@@ -1,0 +1,446 @@
+﻿Winch-In (Pty) Ltd: South African Paid Media, Competitive Creative & Interview Execution Playbook
+Winch-In sits on an unexploited R12,000 to R40,000 per-unit price moat on ADR69-compliant steel bullbars and IP67 water-warranted winches, yet leaks high-intent South African buyers at the click and conversion stages to rivals with stronger checkout finance, vehicle fitment galleries, and frictionless WhatsApp quoting1. This execution playbook delivers five interview-ready assets built for tomorrow's meeting with founder Steve van Zyl: a live creative and conversion teardown of Winch-In's top five South African competitors, a VAT-adjusted 90-day ZAR paid media financial model, a copy-paste Google Ads architecture with verified Responsive Search Ad (RSA) copy, a legally compliant South African channel-conflict and WhatsApp Business triage framework, and a printed leave-behind pitch kit.
+Two critical commercial realities anchor every recommendation below. First, all South African retail prices include 15% VAT, meaning break-even math must run on VAT-exclusive net revenue rather than headline retail ticket prices; at an assumed 40% direct-importer gross margin ex-VAT (the mid-point of the 35%–45% import margin estimate1), a R25,995 MCC bullbar contributes R9,042 in gross profit and a R14,495 Runva 11XPS winch contributes R5,042, requiring 4 MCC bullbars and 5 Runva winches per month to completely fund a R25,000 ad budget plus a R35,000 in-house marketing salary1. Second, enforcing a US-style Minimum Advertised Price (MAP) contract against resellers such as Marlin 4x4 or 4less.co.za is prohibited per se under Section 5(2) of the South African Competition Act 89 of 1998—an enforcement trap that cost local tool wholesaler Vermont Sales R900,000 in March 2025—so dealer harmony must instead be engineered through non-binding Recommended Retail Prices (RRP), unilateral direct-site price discipline, and optional regional fitment lead-routing6.
+Section 1: Live Competitor Ad, Funnel & Creative Teardown (South Africa)
+Live storefront data across Winch-In's five primary South African digital rivals—Ironman 4x4 Africa, 4x4 Mega World, Marlin 4x4, Alpha Accessories, and Front Runner / SnoMaster—reveals a clear structural split in how local 4x4 buyers are captured. Public Meta Ad Library spend logs and live competitor Google Ads click-through rates are not independently published, so the creative and funnel intelligence below is extracted directly from each rival's active 2026 South African promotional banners, pricing matrices, vehicle-build landing pages, and checkout widgets1.
+  
+
+1. Ironman 4x4 Africa
+Ironman 4x4 Africa operates the most conversion-engineered direct-to-consumer funnel in the South African bullbar category. Its primary acquisition hooks centre on price-and-planning transparency: published "Bull Bar Prices in South Africa" comparison guides, prominent "Fitting time: 5hrs" badges on collection and product cards, seasonal urgency banners (e.g., "15% off flat-pack modular canopies, free nationwide delivery until 30th Nov"), and explicit monthly instalment teasers such as "From R14,331.67 p/m, interest & fee free" powered by PayJustNow's three-payment zero-interest split1. Its core value proposition removes online purchase hesitation through free economy courier shipping on accessories over R1,500 (up to 30 kg), free Midrand warehouse collection with same-visit flagship fitment, 30-day guaranteed returns, and a mapped network of 34 to 70 South African fitment centres and resellers across its policy and product pages8.
+On the landing page, Ironman's CRO architecture stacks five trust accelerators above and immediately below the fold: live stock indicators ("In stock" / "Low stock" / "Sold out"), an interactive "Check this part fits your vehicle" tool paired with downloadable PDF installation guides, an inline PayJustNow calculator widget, multi-rail checkout via Stitch Express (Apple Pay, Google Pay, Capitec Pay) and Payfast, and pre-purchase fitment confirmation via WhatsApp (067 479 0352)8. Yet Ironman's own specification tables expose a glaring pricing vulnerability: the Hilux Revo APEX Bull Bar costs R41,500 while explicitly listing DRL & Indicators: Not included, LED Fog Lights: Not included, and Bumper Cut Required: Yes12; similarly, the Hilux Travo 2026 APEX (R42,995) and RAID MKII (R46,995) require a bumper cut and omit fog lights and DRLs from their included-in-box lists2.
+Immediate Creative Gap for Winch-In:
+* Short-Form Video (Reels / TikTok / YouTube Shorts): Film a 30-second walk-around in the Alrode warehouse holding an MCC bumper light pod and 3-piece steel bash plate next to an MCC Hilux bullbar: "Why pay R41,500 to R46,995 and still buy your own fog lights? MCC gives you ADR69 airbag compliance, bumper lights, bash plates, and a 12,000 lb winch cradle starting from R22,995—no hidden extras."1.
+* Static Comparison Ad: A clean two-column "What's Actually In The Box?" graphic contrasting MCC's R25,995–R30,995 all-in specification (ADR69 tested, lights included, bash plates included, no-cut options available on platforms such as Ford Ranger T9 Next Gen) against R41,500–R46,995 competitor bars requiring aftermarket lighting add-ons1.
+2. 4x4 Mega World (ARB / T-Max / Engel)
+4x4 Mega World leverages over 50 years of Australian ARB heritage, a 12-store national footprint, and high-ticket full-rig package selling15. Its highest-performing hooks focus on aspirational vehicle transformation rather than bare hardware SKUs: "Hilux Travo 2026 – ARB MKII Summit Bar", seasonal Black Friday and Clearance promotions, and structured Vehicle Fitment Galleries pairing ARB bullbars with Old Man Emu (OME) suspension lifts, Desert rear bars, and T-Max winches on specific bakkies (such as the Land Cruiser 79 2.8L Single Cab and Ford Ranger Wildtrak)3.
+Crucially, 4x4 Mega World splits its CRO funnel by ticket size. Lower-ticket recovery accessories and T-Max spares (such as wired remotes at R395 or wireless kits at R1,395) offer direct "Add to basket" checkout, whereas flagship ARB bullbars—priced at R46,895 for Land Cruiser 70 MY24+, R54,995 for GWM Tank 300, R59,990 for Ford Ranger 2022+, R66,995 for Hilux 2020+, and R69,995 for Hilux Travo 2026—suppress online checkout behind a "GET INFO" consultative lead-capture form ("Speak directly with our experts to ensure a perfect fitment")3. In winches, its Revo 10,000 lb synthetic winch sits at R19,315, which is R4,820 above Winch-In's Runva 11XPS Adventure Series (11,000 lb synthetic, IP67) at R14,49520.
+Immediate Creative Gap for Winch-In:
+* Short-Form Video: Run a raw, unedited Alrode yard proof test submerging a live Runva 11XPS (R14,495) under muddy water while recovering a loaded Hilux, overlaid with the hook: "Most winch warranties void the second water enters the motor. Runva's Limited Lifetime Mechanical and 5-Year Electrical Warranty covers off-road water ingress under normal use—for under R14,500."1.
+* Static Ad: A "Build Your Entire Front End For Less Than One Bare Bar" bundle visual showing MCC Bullbar (R25,995) + Runva 11XPS IP67 Winch (R14,495) + Winch-In 9" IP68 W-Spotties (R5,995) = R46,485 total—still R20,510 cheaper than a single bare ARB Summit MKII bar on a Hilux 2020+ (R66,995)3.
+3. Marlin 4x4 & Alpha Accessories (Winch-In's Own Resellers)
+Winch-In's own B2B resellers are actively capturing organic and direct retail buyers that Winch-In misses, while exposing Winch-In's brands to immediate multi-brand substitution on the exact same category pages1.
+Marlin 4x4 (Delmas, 1,200 m² fitment and finishing centre) wins on clean WooCommerce usability, instant "Add to cart" buttons across high-ticket bumpers, rapid new-model catalog updates (already listing 2026 Hilux GD6 MCC Post and Pegasus bars at R30,995 and Phoenix at R27,995), and a "Recent Builds" gallery detailing complete client vehicles26. However, only 3 of the 18 front bullbars on Marlin's category page are MCC; the remaining 15 come from Hamer (R35,000–R50,000), Onca (R29,892–R39,938), Wildog (R29,900–R36,300), Jungle 4x4 (R31,500–R50,000), and BZT, with Rhino 4x4 (R34,995–R39,995) and Offroad Animal (R47,150–R62,100) also competing on product pages26. Meanwhile, Marlin lists the Runva 12,000 lb synthetic winch at R13,895, whereas Winch-In's own website currently undercuts its reseller at R13,395 (RW12000S)32.
+Alpha Accessories (Centurion Fitment Centre) excels at top-of-funnel navigation and frictionless mobile contact. Its site displays a sticky top notification banner with WhatsApp: 061 227 1846, "Free Delivery on Selected Items", "Quick shop" overlays, and an exhaustive "Shop By Vehicle" mega-menu spanning 25 vehicle brands—including surging South African Chinese SUV/bakkie platforms such as GWM (P-Series, P300, P500, Tank 300/500), JAC (T6, T8, T9), Chery, BYD, and Jetour9. Alpha carries MCC alongside eight competing bumper brands (Wildog, Solied 4x4, Hamer, Onca 4x4, Taaibos, Gobi-X, 4x4 Wholesalers, and Bosal) and even mislabels an MCC Land Cruiser 70/79 Rocker Bar (R27,995) under the "Runva" brand name9.
+Immediate Creative Gap for Winch-In:
+* Short-Form Video: Shoot a 20-second warehouse authority tour walking down the Alrode racking rows showing stacked MCC bullbar crates and the Runva spare-parts wall (motors, solenoids, control boxes, clutches, synthetic ropes)34: "Don't guess on backorders or wait weeks for a solenoid. Buy backed by the sole South African MCC importer and Africa's largest Runva distributor—with spare parts sitting on our Alrode shelf."1.
+* Static Ad: Vehicle-specific "Direct From Sole Importer" ads targeting underserved platforms Winch-In already stocks—GWM Tank 300 (POSTTANK300), JAC T9 (POSTJACT9), Mitsubishi Triton MV 2025+ (POSTMT25), and Land Cruiser Prado 250 (POSTPR250PH)—driving traffic directly to single-brand pages with zero competing bumper brands on screen35.
+4. Front Runner (Dometic) & SnoMaster (Overlanding & Cooling Rivals)
+In Winch-In's high-margin overlanding expansion categories (Wild Land rooftop tents, Predator roof racks, and Flex dual-zone fridges), Front Runner (now operating inside Dometic's South African storefront) and SnoMaster dominate through lifestyle storytelling and modular ecosystem selling1. Front Runner pairs aspirational expedition visuals with disciplined e-commerce CRO: vehicle-specific rack selectors (Slimline II and Slimline 3 kits from R7,290 to R19,200), prominent "All rack kits ship free*" banners, "Combo Deal" and -10% to -20% discount badges, and verified customer star ratings (4.8 across 68 reviews on awnings; 5.0 on LC79 racks)36.
+SnoMaster captures local cooling search intent via clear two-tier segmentation: budget-friendly Leisure Series plastic fridges (25L at R3,699 up to 75L dual plastic at R8,499 and 95L dual plastic at R10,499) and heavy-duty Expedition Series metal/stainless steel units (60L dual stainless at R12,999, 75L dual metal/plastic at R13,999, 90L dual at R14,999), amplified through national retailers like Makro (66L low-profile at R14,499 with UCount Rewards and 14-day returns) and outdoor specialists39. Against this benchmark, Winch-In's Flex KID75 (R9,999) and Flex KID95 (R10,999) dual-zone Bluetooth app-controlled fridges sit directly in the value sweet spot—undercutting SnoMaster's R13,999–R14,999 Expedition 75L–90L units while adding smartphone Bluetooth control, yet Winch-In currently buries them under bare promotion thumbnails with zero lifestyle proof1.
+Immediate Creative Gap for Winch-In:
+* Short-Form Video: A split-screen "60-Second Camp Setup Challenge" contrasting a camper wrestling ground-tent poles against one person opening the gas-strut Wild Land Desert Cruiser 140 RTT (R35,995) or inflating the Wild Land Air Cruiser (R29,995) and pulling a cold drink from a Flex KID75 (R9,999) monitored via smartphone Bluetooth1.
+* Static Ad: A single-payment "Weekend Overland Starter Pack" bundle graphic combining a Predator Roof Rack + Wild Land Desert Cruiser 140 RTT (R35,995) + Flex KID75 Dual-Zone Fridge (R9,999) with a clean, properly rounded Monthly Rent-to-Buy instalment headline (replacing the broken floating-decimal calculator currently live on the site)1.
+
+
+Competitor
+	Primary Ad Hooks & Value Props
+	Active Landing Page CRO Mechanics
+	Immediate Creative Gap for Winch-In
+	Ironman 4x4 Africa
+	SA bullbar price guides; "5hrs fitting" badges; 0% PayJustNow; free shipping >R1,5002
+	Live stock tags, vehicle fitment checker, PDF install guides, PayJustNow widget, WhatsApp 067 479 03528
+	Expose R12k–R17k savings plus included bumper lights and bash plates omitted on R41.5k–R47k APEX/RAID bars2
+	4x4 Mega World
+	ARB Australian heritage; 12-store national footprint; full-rig OME + bullbar fitment showcases15
+	Vehicle Fitment Galleries, consultative "GET INFO" lead forms on R47k–R70k bars, direct basket on spares3
+	"Full Front-End Rig (MCC Bar + Runva 11XPS + 9" Spotties = R46,485)" vs. single bare ARB bar (R66,995); live IP67 water test3
+	Marlin 4x4 & Alpha Accessories
+	Multi-brand one-stop fitment (Delmas / Centurion); 25 vehicle brands; fast 2026 Hilux GD6 listings9
+	Sticky WhatsApp header (061 227 1846), "Shop By Vehicle" mega-menu, instant "Add to cart", Recent Builds9
+	"Sole SA Importer" warehouse authority, zero rival bumper brands on page, full Alrode Runva spares wall, GWM/JAC/Prado 250 stock4
+	Front Runner / SnoMaster
+	Expedition storytelling; free rack shipping; 10%–20% Combo Deals; Leisure vs. Expedition fridge tiers36
+	Verified star ratings (4.8–5.0), modular vehicle outfitters, national retail trust (Makro/UCount), bundle pricing36
+	60-second Wild Land RTT gas-strut video; Flex KID75/95 Bluetooth dual-zone value vs. R14k–R15k Expedition units; Rent-to-Buy bundles1
+	Section 2: South African Paid Media Financial Model (ZAR)
+No independent South African industry study publishes verified CTRs or WhatsApp quote close rates specifically for 4x4 steel bullbars and winches. The 90-day financial model below therefore calibrates 2026 South African agency CPC and CPL benchmark reports against conservative-to-moderate high-ticket e-commerce conversion estimates1. Specifically, 2026 South African Google Ads agency benchmarks from Endpoint Media and Boost place industrial/manufacturing clicks at R6.70 to R15.00, general e-commerce at R4.00 to R12.00, and automotive repair at R17.00 to R25.0046; high-intent 4x4 hardware terms sit between e-commerce and automotive repair at R12.00 to R15.00 on Search and R6.00 to R7.50 on Shopping5. On Meta Ads, 2026 South African agency datasets from Juicy Designs and Bridge Co. Branding place link CPCs at R1.50 to R8.00, CPMs at R30 to R90, and Cost Per Lead (CPL) at R35 to R250, requiring a minimum R4,000–R6,000/month spend and a 30 to 60 day learning window before judging steady-state acquisition cost47. Finally, 15% VAT is stripped from every ZAR retail price before applying gross margin so Steve van Zyl sees net profit rather than SARS's share5.
+1. Channel Unit Economics & VAT-Adjusted Breakeven ROAS (2026 SA Estimates)
+Metric / Dimension
+	Google Search (High-Intent)
+	Google Shopping (Catalog)
+	Meta Ads (Click-to-WhatsApp / Retargeting)
+	Estimated 2026 SA CPC (ZAR)
+	R12.00 (Mod) – R15.00 (Cons)
+	R6.00 (Mod) – R7.50 (Cons)
+	R4.20 (Mod) – R5.50 (Cons)
+	Estimated CTR
+	4.0% – 6.0%
+	1.1% – 1.8%
+	1.3% – 2.2%
+	Landing Page / WhatsApp Quote CVR
+	4.5% (Cons) – 6.0% (Mod)
+	2.5% (Cons) – 3.2% (Mod)
+	3.5% (Cons) – 5.0% (Mod)
+	Implied Cost Per Quote Lead (CPL)
+	R200 – R333
+	R188 – R300
+	R84 – R157
+	Sales Close Rate (R14k–R45k Tickets)
+	12.0% (Cons) – 15.0% (Mod)
+	10.0% (Cons) – 13.0% (Mod)
+	7.0% (Cons) – 10.0% (Mod)
+	Target Hero SKU / Ticket Anchor
+	MCC Bullbar (R25,995)
+	Runva 11XPS (R14,495)
+	Wild Land RTT / Bundles (R29,995–R45,994)
+	VAT-Adjusted Breakeven ROAS: Because ad platforms report gross checkout or quote revenue inclusive of 15% VAT, while Winch-In earns gross profit on VAT-exclusive net revenue (Gross Revenue ÷ 1.15), the true breakeven Return on Ad Spend is:
+  
+
+At an assumed 40% direct-importer gross margin (mid-point of the 35%–45% direct-import estimate1), Winch-In breaks even on ad spend at 2.50x ROAS ex-VAT, which equals 2.87x ROAS on VAT-inclusive sales (or 3.29x incl. VAT at 35% margin; 2.56x incl. VAT at 45% margin)5. Any campaign sustained above 4.5x–6.0x incl-VAT ROAS generates healthy net contribution margin after ad spend and overhead.
+2. Monthly Steady-State & 90-Day Ramped Budget Scenarios
+To account for the 30–60 day algorithm learning curve cited in South African paid media benchmarks47, the 90-day model applies a disciplined ramp: Month 1 at 60% efficiency (tracking calibration, negative keyword pruning, creative testing), Month 2 at 85% efficiency (winning SKUs and ad sets scaled), and Month 3 at 100% steady-state (total 90-day output equals 2.45x steady-state monthly volume)5. Blended B2C Average Order Value (AOV) is conservatively modeled at R21,500 incl. VAT in the Lean Tier (weighted toward standalone bullbars and winches), rising to R22,500 at Growth Entry and R23,500 at Growth Scale as Meta overlanding bundles (RTT + Rack + Fridge) enter the mix5.
+  
+
+Budget Tier & Channel Mix
+	Scenario
+	Monthly Steady Clicks / Blended CPC
+	Monthly Leads (CPL)
+	Monthly Steady Orders
+	Month 3 Rev Incl. VAT (ROAS)
+	Month 3 Ex-VAT GP @40%
+	90-Day Ramped Orders (M1/M2/M3)
+	90-Day Ramped Rev Incl. VAT (ROAS)
+	90-Day Ramped Ex-VAT GP
+	Lean Starter: R15k/mo (55% Search, 25% Shop, 20% Meta; AOV R21.5k)
+	Conservative
+	1,595 (R9.40)
+	56.3 (R266)
+	5.6
+	R119,462 (7.96x)
+	R41,552
+	13.6 (3.3 / 4.7 / 5.6)
+	R292,681 (6.50x)
+	R101,802
+	Lean Starter: R15k/mo (R45k / 90d)
+	Moderate
+	2,027 (R7.40)
+	97.0 (R155)
+	12.4
+	R265,717 (17.71x)
+	R92,423
+	30.3 (7.4 / 10.5 / 12.4)
+	R651,007 (14.47x)
+	R226,437
+	Growth Entry: R25k/mo (45% Search, 25% Shop, 30% Meta; AOV R22.5k)
+	Conservative
+	2,947 (R8.48)
+	102.3 (R244)
+	9.5
+	R213,170 (8.53x)
+	R74,146
+	23.2 (5.7 / 8.1 / 9.5)
+	R522,268 (6.96x)
+	R181,658
+	Growth Entry: R25k/mo (R75k / 90d)
+	Moderate
+	3,765 (R6.64)
+	178.9 (R140)
+	21.7
+	R488,237 (19.53x)
+	R169,821
+	53.2 (13.0 / 18.4 / 21.7)
+	R1,196,180 (15.95x)
+	R416,063
+	Growth Scale: R40k/mo (40% Search, 25% Shop, 35% Meta; AOV R23.5k)
+	Conservative
+	4,945 (R8.09)
+	170.4 (R235)
+	15.3
+	R360,248 (9.01x)
+	R125,304
+	37.6 (9.2 / 13.0 / 15.3)
+	R882,607 (7.36x)
+	R306,994
+	Growth Scale: R40k/mo (R120k / 90d)
+	Moderate
+	6,333 (R6.32)
+	300.0 (R133)
+	35.6
+	R836,600 (20.91x)
+	R290,991
+	87.2 (21.4 / 30.3 / 35.6)
+	R2,049,670 (17.08x)
+	R712,929
+	The commercial implication for tomorrow's interview is straightforward. On the Lean Tier (R15,000/month), conservative performance comfortably covers the ad spend (+R26,552 net contribution after ads in Month 3) but leaves an R8,448 monthly shortfall against a full-time R35,000 marketing salary until performance trends toward the moderate case (+R42,423 net after ads and salary)5. At R25,000/month (Growth Entry), even conservative estimates generate R74,146/month in steady-state ex-VAT gross profit (+R14,146 net above R60,000 combined ads + salary) and R181,658 across the ramped 90 days—clearing the R180,000 cumulative three-month overhead (R75,000 ads + R105,000 salary) inside Quarter 15.
+3. Show the Math: Monthly Units Needed to Cover Ad Spend + Marketing Salary
+Johannesburg 2026 salary surveys from Indeed (updated October 2026) and PayScale place a Digital Marketing Manager's average annual base pay at R390,000 to R406,473/year (roughly R32,500–R33,900/month), validating a R35,000/month full-time in-house marketing salary benchmark1. Applying a 40% gross margin to VAT-exclusive net revenue per hero SKU gives:
+* MCC Bullbar (Avg R25,995 incl. VAT): R25,995 ÷ 1.15 = R22,604.35 ex-VAT × 40% = R9,041.74 GP/bar5.
+* Runva 11XPS Winch (R14,495 incl. VAT): R14,495 ÷ 1.15 = R12,604.35 ex-VAT × 40% = R5,041.74 GP/winch5.
+Monthly Budget Tier
+	Combined Monthly Overhead (Ads + R35k Salary)
+	Ads-Only Breakeven (MCC Only / Runva Only)
+	Full Overhead Breakeven (MCC Bullbars Only)
+	Full Overhead Breakeven (Runva 11XPS Only)
+	Practical Blended Monthly Breakeven Target
+	Lean Starter (R15k ads)
+	R50,000
+	1.66 bars (2) / 2.98 winches (3)
+	5.53 → 6 bars
+	9.92 → 10 winches
+	3 MCC Bars + 5 Runva Winches (R52,334 GP)
+	Growth Entry (R25k ads)
+	R60,000
+	2.76 bars (3) / 4.96 winches (5)
+	6.64 → 7 bars
+	11.90 → 12 winches
+	4 MCC Bars + 5 Runva Winches (R61,376 GP)
+	Growth Scale (R40k ads)
+	R75,000
+	4.42 bars (5) / 7.93 winches (8)
+	8.29 → 9 bars
+	14.88 → 15 winches
+	5 MCC Bars + 6 Runva Winches (R75,459 GP)
+	Margin sensitivity is equally easy to explain across the table: if Steve confirms true landed gross margin is 35% rather than 40%, MCC gross profit shifts to R7,912 and Runva 11XPS to R4,412, moving the R60,000 Growth Entry breakeven from 4 bars + 5 winches to 5 bars + 5 winches; at 45% gross margin, it drops to 3 bars + 6 winches5.
+Section 3: Ready-to-Launch Google Ads & Negative Keyword Blueprint
+Launch with Manual CPC or Maximize Clicks capped at R18.00 until 30+ verified WhatsApp quote conversions and online checkouts populate GA4 and Google Ads, then transition to Maximize Conversion Value (tROAS). Separate campaigns strictly into Search and Standard Shopping rather than starting on Performance Max, which bleeds budget onto broad Display inventory before negative lists mature. Apply a +15% bid adjustment on Gauteng to prioritize high-margin Alrode walk-in and local fitment orders while keeping nationwide South Africa active for courier and authorized partner-fitment demand1.
+1. High-Intent Commercial Keyword Clusters (Exact & Phrase Match)
+Deploy exact match [keyword] for highest-intent commercial pricing terms and phrase match "keyword" to capture model-year and regional modifiers, including Afrikaans bakkie search variants widely searched across Gauteng, Free State, Mpumalanga, and Limpopo1.
+
+
+Campaign / Ad Group
+	Exact Match Keywords [...]
+	Phrase Match Keywords "..." (incl. Afrikaans Variants)
+	Landing Page Destination
+	AG1: Hilux GD6 / Travo Armour
+	[hilux gd6 bullbar price], [hilux travo bullbar south africa], [mcc bullbar hilux gd6], [hilux gd6 replacement bumper price], [hilux bullbar prys]
+	"hilux gd6 bumper replacement", "hilux travo bullbar price", "bakkie bullbar prys hilux", "mcc pegasus bullbar hilux", "toyota hilux staal bumper prys"
+	/product-category/mcc-front-bar/ (filtered to Hilux)13
+	AG2: Land Cruiser 79 Armour
+	[land cruiser 79 bullbar price sa], [lc79 bumper replacement south africa], [mcc rocker bar land cruiser 79], [land cruiser 79 bullbar prys], [lc79 2024 bullbar price]
+	"land cruiser 79 steel bullbar", "land cruiser 70 series bullbar", "mcc africa bar land cruiser", "land cruiser 79 bumper prys", "lc79 full loop bullbar sa"
+	LC79 MY24+ Rocker / Post Bar Hub4
+	AG3: Ranger Next Gen / Isuzu / GWM Armour
+	[ford ranger next gen bullbar no cut], [isuzu dmax bullbar price sa], [gwm tank 300 bullbar sa], [jac t9 bullbar south africa], [vw amarok bullbar price]
+	"ford ranger t9 steel bumper", "isuzu dmax gen 7 replacement bumper", "gwm p series bullbar replacement", "ranger next gen bullbar prys", "suzuki jimny bumper replacement sa"
+	Ranger T9 / Isuzu / GWM Category Pages14
+	AG4: Runva 12V Retail Winches
+	[runva 11xp winch price sa], [runva 11xps winch south africa], [runva 13xps synthetic winch], [12000lb winch price south africa], [4x4 wenas prys]
+	"runva winch for sale south africa", "4x4 electric winch synthetic rope", "best 4x4 wenas suid afrika", "ip67 waterproof winch sa", "bakkie recovery winch price"
+	/product-category/runva-winches/22
+	AG5: 24V / Hydraulic Fleet Winches
+	[24v recovery winch south africa], [hydraulic winch for sale sa], [15000lb hydraulic winch price], [25000lb 24v winch south africa], [runva hydraulic winch sa]
+	"commercial recovery winch 24v", "heavy duty industrial winch sa", "rollback tow truck hydraulic winch", "mine spec recovery winch sa", "hidrouliese wenas prys"
+	Runva 24V & Hydraulic Range22
+	AG6: Wild Land RTT & Overlanding
+	[wild land rooftop tent price sa], [desert cruiser 140 tent price], [wild land air cruiser south africa], [flex dual zone fridge price], [daktent vir bakkie prys]
+	"hard shell roof top tent south africa", "predator roof rack hilux", "dual zone camping fridge 75l sa", "bakkie daktent te koop", "overland rooftop tent rent to buy"
+	Wild Land RTT & Flex Fridge Pages4
+	2. Master Negative Keyword List (50 Account-Level Exclusions)
+Apply this 50-term list at the account level before launch. Blocking industrial lifting terms (pallet jack, hoist, crane, chain block) is especially urgent because local directories such as Snupit currently misclassify Winch-In under "Lifting Equipment Experts"54.
+second hand
+used
+preloved
+gumtree
+olx
+junkmail
+facebook marketplace
+bidorbuy
+bobshop
+hire
+rental
+rent a
+to rent
+DIY
+plans
+blueprints
+drawings
+how to build
+how to make
+custom fabrication
+free
+cheap
+cheapest
+repairs only
+repair shop
+service manual
+wiring diagram
+pdf download
+workshop manual
+lifting equipment
+pallet jack
+hoist
+electric hoist
+crane
+gantry
+chain block
+forklift
+rigging
+toy car
+scale model
+rc winch
+rc crawler
+1/10 scale
+scrap yard
+breakers
+salvage
+stolen
+job vacancies
+careers
+salaries
+3. Responsive Search Ad (RSA) Copy (Verified Character Counts)
+Every headline below is 30 characters or fewer, every description is 90 characters or fewer, and all copy excludes clichés and em dashes while foregrounding ADR69 airbag compliance, exact ZAR starting prices, Runva's IP67 Lifetime Mechanical Warranty, and Alrode warehouse stock1.
+10 RSA Headlines (Max 30 Characters):
+1. MCC Bullbars From R22,995 (25/30)4
+2. Runva 11XPS From R14,495 (24/30)5
+3. ADR69 Airbag Tested Steel (25/30)1
+4. Sole SA MCC 4x4 Importer (24/30)4
+5. IP67 Lifetime Winch Warranty (28/30)5
+6. In Stock: Alrode Warehouse (26/30)5
+7. Lights & Bash Plates Included (29/30)1
+8. Direct Importer SA Pricing (26/30)1
+9. Hilux, LC79 & Ranger Stock (26/30)4
+10. WhatsApp Quote In Minutes (25/30)1
+4 RSA Descriptions (Max 90 Characters):
+1. ADR69 airbag-tested MCC bars from R22,995. Winch cradle, lights & bash plates included. (87/90)1
+2. Runva IP67 winches from R14,495. Lifetime mechanical and 5-year electrical water warranty. (90/90)5
+3. Sole SA MCC importer in Alrode, Alberton. Full spares shelf and SA-wide fitment network. (88/90)5
+4. Hilux GD6, Travo, LC79 and Ranger bars ready to ship. Buy online or WhatsApp for a quote. (89/90)4
+Pin Headline 1 or 2 to Position 1 depending on the Ad Group (bullbars vs. winches), and pair all RSAs with structured snippets for Vehicle Models, Callouts (ADR69 Airbag Tested, Full Spares in Alrode, 5-Yr Electrical Warranty), and a Call Asset routed to the dedicated sales desk.
+Section 4: B2B vs. B2C Channel Conflict & WhatsApp Triage Playbook
+Resolving channel friction between Winch-In's direct website (winch-in.co.za) and trade resellers (Marlin 4x4, 4less.co.za, Alpha Accessories, regional fitment centres) requires respecting South African competition law while removing founder Steve van Zyl from raw mobile-phone triage.
+1. Protecting the Dealer Network Without Violating the SA Competition Act
+Standard US e-commerce playbooks recommend enforcing a binding Minimum Advertised Price (MAP) agreement against resellers, but in South Africa that exposes Winch-In to severe statutory penalties. Under Section 5(2) of the Competition Act 89 of 1998, minimum resale price maintenance (MRPM) is prohibited per se, meaning no commercial or brand-protection defence can justify it6. The Competition Tribunal fined Federal Mogul Aftermarket Southern Africa R3 million for cutting dealer discounts to enforce resale prices, and in March 2025 confirmed a R900,000 settlement against Vermont Sales (Pty) Ltd—a South African importer and wholesaler of power tools—in a matter involving alleged MRPM6. Furthermore, because Winch-In sells direct B2C in the same market as its resellers, any agreement with resellers to divide geographic territories or allocate customers risks Section 4(1)(b) cartel liability, carrying administrative penalties up to 10% of annual turnover and potential criminal prosecution for directors6.
+Winch-In should instead deploy a three-pillar South African compliant channel architecture:
+1. Non-Binding Recommended Retail Price (RRP) Schedule (Section 5(3) Safe Harbour): Issue a formal trade price list where every retail figure is explicitly labelled "Recommended Retail Price (Non-Binding)", accompanied by written confirmation that resellers remain completely free to set their own selling prices6. Never condition wholesale discount tiers, stock allocation, or rebates on a dealer's advertised retail price6.
+2. Unilateral Direct-Channel Price Discipline on winch-in.co.za: Winch-In holds full legal authority over its own retail storefront. Immediately audit and raise every direct SKU currently undercutting key trade partners—starting with the Runva RW12000S (R13,395 direct vs. R13,895 on Marlin 4x4) and recovery accessories such as the Runva 48" High-Lift Jack (RJACK48, listed at R2,350 on 4less.co.za)—so winch-in.co.za prices strictly at full RRP1. Holding direct retail at RRP allows resellers to match RRP profitably or bundle discounted installation without being undercut by their own importer.
+3. Unilateral "Authorized Fitment Partner" Lead Routing (Zero Market Division): Rather than signing unlawful territorial exclusivity pacts, structure regional lead routing as a customer-choice convenience service initiated unilaterally by Winch-In (mirroring Ironman 4x4's Midrand-plus-partner delivery workflow)8. Gauteng walk-ins are fulfilled direct from Alrode or its local fitment partner, whereas out-of-province buyers (Western Cape, KZN, Mpumalanga, Limpopo, Free State) requesting fitted pricing are quoted hardware at RRP with the option to ship the bullbar straight to a nearby authorized fitment centre. The regional partner retains 100% of the high-margin 4–5 hour installation labour and cross-sell opportunity (suspension, spotlights, wiring) while Winch-In captures the hardware margin1. Priority listing on winch-in.co.za/fitment-centre/ should be governed strictly by objective service standards (qualified airbag/sensor calibration, workshop capacity, and response SLA), never by resale pricing13.
+  
+
+2. Three-Step WhatsApp Business Triage System (2026 SA Cost-Aware Architecture)
+Effective 1 October 2026, Meta changed WhatsApp Business API billing in South Africa: user-initiated service replies are no longer unlimited free, and are now billed at Meta's South African list rate of $0.0095 (~R0.16–R0.18) per delivered message after the first 1,000 free service messages per calendar month per business number60. However, conversations initiated via Click-to-WhatsApp ads enjoy a free entry-point window of 72 hours (with some BSP guides noting up to 7 days) at zero Meta messaging cost60. Designing a tight 3-step interactive triage flow resolves qualification in two automated replies instead of six manual back-and-forths, keeping Winch-In within the free allowance—and Week 1 can launch at R0 software cost on the free WhatsApp Business mobile app (supporting up to 4 linked desktop devices for Sales, Parts, and Steve) before migrating to an entry-tier multi-agent BSP (such as Wati, Trengo, or Respond.io at roughly R600–R1,800/month) once monthly lead volume surpasses 200+60.
+Step 1: Automated Greeting & Intent Selector (Instant Trigger)
+"Welcome to Winch-In (Pty) Ltd, Sole SA Importer of MCC 4x4 & Runva Winches (Alrode, Alberton). Reply with a number or tap an option so we can help you faster:
+1. Retail Quote & Fitment (Bullbars, Winches, RTTs, Fridges)
+2. Dealer / Trade & Wholesale Accounts
+3. Runva Spare Parts & Technical / Warranty Support"
+Step 2: Structured Single-Message Data Capture Quick-Replies
+* Option 1 (Retail Quote): "Great! Please reply in one message with: (A) Vehicle Make, Model & Year (e.g., Hilux GD6 2024), (B) Product Needed (Bullbar / Winch / RTT / Fridge), and (C) Your Town/City (for Alrode collection, courier, or nearest fitment partner)."1
+* Option 2 (Dealer / Trade): "Thank you for partnering with Winch-In. Please reply with: (A) Business / Fitment Centre Name, (B) Town & Province, (C) CIPC Reg or VAT Number, and (D) Core Brands You Currently Fit."1
+* Option 3 (Runva Spares / Warranty): "Our Alrode parts shelf stocks full Runva spares. Please send: (A) Winch Model (e.g., 11XPS / EWX12000), (B) Part Needed (Solenoid / Remote / Motor / Rope), and (C) A clear photo of the part or serial plate."1
+Step 3: Desk Routing, Chat Labels & Founder Escalation Rules
+* Label B2C-Quote (Sales Desk): Sales staff pull the exact SKU, verify Alrode stock, and send a standardized 1-page PDF quote (showing RRP, courier or regional fitment-partner option, and Rent-to-Buy/checkout link). Steve is never interrupted.
+* Label B2B-Trade (Escalated to Steve / B2B Desk): Only pre-qualified fitment centres with verified VAT/CIPC credentials enter Steve's twice-daily trade approval queue, accompanied by a pre-drafted non-binding RRP trade schedule.
+* Label Runva-Spares (Alrode Parts Counter): Parts staff match the exact SKU (RCB13XP, RBRAKE, R12VCBOXCOMBO34), confirm shelf stock, and issue an instant payment link for same-day courier dispatch.
+Section 5: Interview Ammunition & 1-Page Executive Pitch Structure
+1. Top 7 Tough Questions Steve van Zyl Will Ask (and Grounded Answers)
+1. "We already have resellers selling our products online. Why spend money on B2C ads?" Look at Marlin 4x4's front bullbar page right now: only 3 of the 18 featured bars are MCC, sitting right next to Hamer, Onca, Wildog, and Jungle 4x426, while Alpha Accessories lists MCC alongside eight rival bumper brands9. When a bakkie owner clicks a multi-brand reseller, they can easily be cross-sold out of MCC. Direct B2C ads capture vehicle-specific intent exclusively for MCC and Runva, protect full direct margin on Gauteng walk-ins, and turn out-of-province inquiries into free fitment leads we route back to authorized regional dealers.
+2. "What if I can only commit R10,000 a month to paid ads to start?" At R10,000/month, we avoid broad awareness and Meta prospecting completely and put 100% into exact-match Google Search on your highest-margin bakkie platforms (Hilux GD6/Travo, LC79, and Runva 11XPS). At R12 to R15 per click, R10,000 buys 667 to 833 high-intent clicks, producing an estimated 30 to 50 WhatsApp quote leads and 4 to 7 closed orders5. At R9,042 ex-VAT profit per MCC bullbar (40% margin), selling just two extra bullbars or two Runva 11XPS winches covers the entire R10,000 ad bill, allowing us to self-fund the ramp to R25,0005.
+3. "How fast will I actually see cash in the bank from digital marketing?" On two distinct timelines. In Week 1, before spending a single Rand on ads, fixing the broken Rent-to-Buy decimals, adding a sticky WhatsApp quote button, and publishing prices on the unpriced Predator roof racks will immediately capture more conversions from existing organic traffic1. Once Google Search and Shopping launch in Weeks 3–4, qualified WhatsApp quote requests start landing within 48 hours, with steady-state return stabilizing over a 60-to-90-day optimization window1.
+4. "Why should I hire you full-time in-house instead of paying a digital agency R10,000 a month?" A R6,000 to R12,000 agency retainer typically assigns a junior account manager juggling a dozen clients who doesn't know an ADR69 airbag test from a nudge bar, won't fix WooCommerce calculator bugs or your Australian warranty PDF23, and can't walk into your Alrode warehouse to film a live Runva water-submersion video1. In-house, I own the entire revenue engine—website CRO, Google/Meta buying, warehouse video shoots, WhatsApp triage, and dealer co-op kits—and selling just 4 bullbars and 5 winches a month covers both my salary and a R25,000 ad budget5.
+5. "Won't my dealers get furious if we run direct B2C ads?" Only if we undercut them—which winch-in.co.za accidentally does today on SKUs like the Runva 12,000 lb synthetic winch (R13,395 direct vs. R13,895 on Marlin 4x4)32. First, we align winch-in.co.za unilaterally to our non-binding Recommended Retail Price, keeping Winch-In fully compliant with Section 5(2) of the Competition Act, where alleged minimum resale price enforcement just cost Vermont Sales R900,0006. Second, we use direct B2C ads to route out-of-Gauteng installation work to authorized fitment centres so they keep the installation margin while you sell the hardware.
+6. "Does Meta/social media actually sell R25,000 bullbars, or is it just tyre-kickers?" Nobody impulse-buys a R30,000 bullbar on a cold Facebook checkout. We use Meta for two disciplined jobs: retargeting shoppers who already viewed an MCC or Wild Land product page from Google, and running raw Alrode proof videos (IP67 winch tests, 60-second RTT setups) targeted to Gauteng bakkie owners into Click-to-WhatsApp ads—which also qualify for Meta's 72-hour zero-fee messaging window under the October 2026 WhatsApp pricing rules60.
+7. "How can a single Alrode warehouse compete against 4x4 Mega World and Ironman's massive ad budgets?" We never fight them on broad brand awareness; we ambush them on price-to-spec comparison. Ironman charges R41,500 to R46,995 for Hilux APEX and RAID bars with fog lights and DRLs excluded2; 4x4 Mega World charges R66,995 to R69,995 for an ARB Summit MKII3. We bid tightly on exact vehicle-model searches and run side-by-side "What's In The Box?" ads showing MCC delivers ADR69 airbag compliance, lights, bash plates, and a winch cradle from R22,995—backed by Alrode spares and Runva's water-ingress warranty1.
+2. One-Page Printed Leave-Behind Layout (Hand to Steve Tomorrow)
+Print this on a single clean A4 portrait sheet (heavy matte 160gsm paper, restrained blue/charcoal accents, generous margins) and place it in front of Steve van Zyl five minutes into the conversation. It demonstrates immediate commercial ownership without forcing him to read a lengthy slide deck.
+  
+
+
+
+Leave-Behind Zone
+	Exact Content to Include on the Printed Page
+	Why It Wins Over Steve
+	Header Block
+	WINCH-IN (PTY) LTD: 90-DAY DIGITAL GROWTH & REVENUE PLAN — Prepared for Steve van Zyl | Sole SA Importer: MCC 4x4 & Runva Winches.
+	Signals preparation tailored specifically to Alrode operations, not a generic CV.
+	Zone 1: Three Immediate Week-1 Revenue Leaks (R0 Spend)
+	1. Conversion & Trust Bugs: Broken homepage "No data was found" widget, exposed unrounded VAT-excl. floats (11647.826087) on Rent-to-Buy widgets, and missing sticky WhatsApp CTA4.
+
+
+2. Catalog & Warranty Friction: 7–8 Predator Roof Racks missing ZAR prices on homepage promos, "Moving Tips" demo category live on News, and an Australian Runva warranty PDF (info@runvawinch.com.au) hosted on the SA site1.
+
+
+3. Local SEO & Proof Gaps: Snupit misclassifies Winch-In under "Lifting Equipment Experts" with misspelled street name ("Combrink"), and product pages display 0 customer reviews13.
+	Shows you audited his live storefront down to individual SKU calculators and downloadable PDFs.
+	Zone 2: 90-Day Execution Roadmap
+	Days 1–30 (Fix & Instrument): Repair site bugs, deploy sticky WhatsApp 3-step triage, fix NAP/directories, install GA4 + Meta CAPI + polished Rent-to-Buy/PayJustNow UX.
+
+
+Days 31–60 (Capture Demand): Launch exact-match Google Search & Shopping (Hilux GD6/Travo, LC79, Ranger T9, Runva 11XPS), align direct prices to non-binding RRP, initiate regional partner fitment routing.
+
+
+Days 61–90 (Scale Proof & Bundles): Shoot Alrode warehouse proof videos (IP67 winch & 60-sec Wild Land RTT), roll out overland bundles (Rack + RTT + Flex Fridge), scale winning campaigns to R25k–R40k/mo.
+	Demonstrates disciplined sequencing—fixing the leaky bucket before pouring paid media into it.
+	Zone 3: VAT-Adjusted Break-Even Unit Math
+	Overhead Target: R60,000/mo (R25k Ad Spend + R35k Salary).
+
+
+Net Profit (40% GM ex-15% VAT): MCC Bullbar (R25,995) = R9,042 GP | Runva 11XPS (R14,495) = R5,042 GP5.
+
+
+Monthly Self-Funding Target: 4 MCC Bullbars + 5 Runva 11XPS Winches = R61,376 GP (100% covers ads + salary; 90-day ramped model clears R180k cumulative overhead conservatively)5.
+	Speaks founder language: VAT-adjusted gross profit, unit counts, and zero vanity metrics.
+	3. 30-Day Quick-Win Checklist: First 7 Days at R0 Paid Ad Spend
+Execute these five concrete fixes during Week 1 to stop immediate revenue leakage from existing organic and walk-in referral traffic before spending a single Rand on Google or Meta ads:
+1. Fix Broken Homepage & Product-Page CRO Defects: Remove or repair the broken "Recently Viewed – Revisit Your Favorite Picks" widget outputting "No data was found" and the empty image container on the homepage4, and patch the JetPopup Rent-to-Buy calculator so it hides exposed unrounded VAT-exclusive floats (such as 11647.826087 on RW12000S and 9560.869565 on RW8000S) and outputs clean, rounded ZAR monthly instalments33.
+2. Replace the Australian Warranty PDF & Purge Demo Taxonomies: Swap out the downloadable Runva warranty PDF currently hosted on winch-in.co.za—which restricts eligibility to the "Authorised Australian dealer network" and directs claims to info@runvawinch.com.au23—with a localized South African warranty sheet citing Alrode support (orders@winch-in.co.za / Winch-In SA). Simultaneously delete or rename the leftover WordPress demo category "Moving Tips" polluting /news/65 and correct catalog typos (CALBE, STAINLESS STELL, duplicated POSTHI20PH title)34.
+3. Deploy a Sticky Pre-Filled WhatsApp Quote CTA & 3-Step Triage: Install a persistent mobile and desktop WhatsApp button (currently missing on the homepage4) using dynamic URL parameters that pre-populate the exact product SKU/page title into the message, connected to a WhatsApp Business account configured with the 3-step Retail / Trade / Spares quick-reply flow across up to four linked staff devices at R0 software cost1.
+4. Publish Missing Pricing on Homepage Promotional Roof Racks & Align Direct RRP: Add explicit ZAR retail prices and "Add to Cart / Request Fitment Quote" buttons across all 7–8 unpriced Predator Roof Racks sitting in the homepage "Current Promotions" carousel1, and immediately audit flagship Runva and recovery SKUs (starting with RW12000S at R13,395 vs. Marlin 4x4's R13,89532) so winch-in.co.za sits firmly at non-binding RRP rather than undercutting trade dealers.
+5. Fix Local Directory Misclassification & Kickstart Social Proof: Reclassify Winch-In on Snupit out of "Lifting Equipment Experts" into "4x4 / Car Accessories", standardize NAP details everywhere to 4 Combrinck St, Alrode, Alberton, 1451 (fixing Snupit's "Combrink" typo and legacy unit details)1, and send a 1-click Google Review and WooCommerce review WhatsApp link to the last 50 Alrode walk-in customers to eliminate the Reviews (0) trust barrier across flagship bullbar and spotlight product pages13.
+Works cited
+1. https://drive.google.com/open?id=1nZZsC_KILx86u6Dh5dqakn-uiuB25rZ1I3rokJNzJyc
+2. Steel Bull Bars for Bakkies & SUVs | IRONMAN 4x4 Africa, https://www.ironman4x4.co.za/collections/bull-bars
+3. ARB Bull Bars - 4x4 Mega World, https://www.4x4megaworldonline.com/bull-bars/
+4. MCC 4x4 Accessories & Runva Winches | Winch-In SA, https://winch-in.co.za/
+5. unknown_url
+6. Competition Law for Software Resellers and Channel Partners, https://mjkinc.co.za/software-technology-law/competition-law-channel-agreements
+7. Competition Tribunal confirms R900 000 settlement in matter, https://comptrib.co.za/info-library/press-room/competition-tribunal-confirms-r900-000-settlement-in-matter-involving-alleged-minimum-resale-price-maintenance
+8. Delivery, Finance & Fitting | IRONMAN 4x4 Africa, https://www.ironman4x4.co.za/pages/delivery-finance-and-fitting
+9. https://www.alphaaccessories.co.za/
+10. APEX Bull Bar for New Toyota Hilux Travo 2026+, https://www.ironman4x4.co.za/products/apex-bull-bar-toyota-hilux-travo
+11. Shipping & Collections - IRONMAN 4x4 Africa, https://www.ironman4x4.co.za/pages/shipping-policy
+12. APEX Bull Bar for Toyota Hilux Revo 2016+ | IRONMAN 4x4 Africa, https://www.ironman4x4.co.za/products/apex-bull-bar-bbp076a
+13. Hilux 2026 Bullbar | MCC Phoenix Post Type - Winch-In, https://winch-in.co.za/product/mcc-post-type-bumper-replacement-bullbar-for-toyota-hilux-gd6-2026-new-model-posthi26/
+14. MCC Front BullBars For 4x4s - Outdoor Accessories | Winch-In, https://winch-in.co.za/product-category/mcc-front-bar/
+15. Toyota Land Cruiser 2.8 - ARB Bull Bar OME Suspension TMax Winch, https://www.4x4megaworldonline.com/vehicle-fitments/toyota-land-cruiser-2-8-arb-bull-bar-ome-suspension-tmax-winch/
+16. ARB Archives - Page 5 of 6 - 4x4 Mega World, https://www.4x4megaworldonline.com/brand/arb/page/5/
+17. Summit MKII - 4x4 Mega World, https://www.4x4megaworldonline.com/bull-bar-category/summit-mkii/
+18. Bull Bar - 4x4 Mega World, https://www.4x4megaworldonline.com/fitment-type/bull-bar/
+19. Toyota Land Cruiser 2.8 - ARB Summit MKII Bull Bar, OME, https://www.4x4megaworldonline.com/vehicle-fitments/toyota-land-cruiser-single-cab-2-8-arb-summit-mkii-bull-bar-ome-suspension/
+20. TMax Handheld Winch Control - Wired - 4x4 Mega World, https://www.4x4megaworldonline.com/winches-recovery/t-max-winches/tmax-handheld-winch-control-wired/
+21. TMax Wireless Remote Control System - 4x4 Mega World, https://www.4x4megaworldonline.com/winches-recovery/t-max-winches/tmax-wireless-remote-control-system/
+22. Runva Winches, https://winch-in.co.za/product-category/runva-winches/
+23. Runva Winch Warranty, https://winch-in.co.za/?jet_download=0f99ddcabca6a78876f6e3884cca3058db12a168
+24. Why Trust Runva Winches | Warranty & Quality, https://winch-in.co.za/why-trust-runva/
+25. wisl02 “w” spotties – 9inch led spot lights from winch-in, https://winch-in.co.za/product/w-spotties-9inch-led-spot-lights-from-winch-in/
+26. Bullbars (Front) - Marlin 4x4, https://marlin4x4.co.za/product-category/bullbars-front/
+27. Marlin 4x4 | Priemer Fitment and 4x4 Finishing Center | Delmas, https://marlin4x4.co.za/
+28. Marlin 4x4 | Delmas, South Africa | Recent Builds - Marlin 4x4, https://marlin4x4.co.za/recent-builds/
+29. Predator Bull bar to suit, Toyota Prado 250 Series 2025 to current, https://marlin4x4.co.za/product/predator-bull-bar-to-suit-toyota-prado-250-series-2025-to-current/
+30. 2022-Current Land Cruiser 300 Toro Bar - Marlin 4x4, https://marlin4x4.co.za/product/2022-current-land-cruiser-300-toro-bar/
+31. Cruiser - Marlin 4x4, https://marlin4x4.co.za/product-tag/cruiser/
+32. Archive - Marlin 4x4, https://marlin4x4.co.za/brand/runva/
+33. Runva 12000 lb Winch With Synthetic Rope (12 000lbs = 5 443kg), https://winch-in.co.za/product/120000lbs-runva-winch-12v-with-synthetic-rope-12-000lbs-5-443kg-ip67-motor-rw12000s/
+34. Shop 4x4 Accessories Online | MCC Runva - Winch-In, https://winch-in.co.za/shop/page/3/
+35. MCC Rear Bars (Replacement Bumpers) - Winch-In, https://winch-in.co.za/model/mcc/
+36. Toyota Land Cruiser Roof Racks & 4x4 Adventure Gear - Dometic, https://www.dometic.com/en-za/vehicles/toyota-land-cruiser
+37. Land Rover Defender 90/110/130 Roof Racks & 4x4 Adventure Gear, https://www.dometic.com/en-za/vehicles/land-rover-defender-2020
+38. SnoMaster Official - South Africa, https://snomaster.co.za/
+39. Portable Camping Fridges - SnoMaster, https://snomaster.co.za/product-category/camping-fridges/
+40. Snomaster 66 l Low-profile Fridge/freezer 12 V/220 V, https://business.makro.co.za/sports-outdoor-travel/camping/cooler-boxes-refrigeration/compress-driven-refr/compressor-driven-refrigerator/snomaster-66-l-low-profile-fridge-freezer-12-v-220-v/p/000000000000380423_EA
+41. Portable Camping Fridges - SnoMaster, https://snomaster.co.za/product-category/camping-fridges/page/2/
+42. Dual Compartment - SnoMaster, https://snomaster.co.za/product-category/dual-compartment/
+43. A must read: Introduction; Getting to know your winch; Safety, https://winch-in.co.za/product/a-must-read-introduction-getting-to-know-your-winch-safety-precautions-general-tips-for-safe-operation-winching-techniques-a-z-winch-assembly-troubleshooting-and-more/
+44. Wild Land Air Cruiser Inflatable Roof Top Tent - Winch-In, https://winch-in.co.za/product/wild-land-air-cruiser-roof-top-tent/
+45. Expedition Series: Portable Fridges Freezers - SnoMaster, https://snomaster.co.za/product-category/camping-fridges/portable-fridges-freezers4expedition-series/
+46. South Africa Google Ads CPC Benchmarks 2026 | Endpoint Media, https://www.endpointmedia.co.za/insights/south-africa-google-ads-cpc-benchmarks
+47. Facebook Ads Cost in South Africa: R6,000+ a Month (2026), https://www.juicydesigns.co.za/blog/facebook-ads-cost-south-africa/
+48. How Much Do Meta Ads Cost in South Africa? (2026 Guide), https://www.bridgecobranding.co.za/how-much-do-meta-ads-cost-in-south-africa/
+49. A Guide to Google Advertising South Africa in 2026 - Boost Marketing, https://www.marketwithboost.com/insights/google-advertising-south-africa
+50. Digital marketing manager salary in Johannesburg, Gauteng - Indeed, https://za.indeed.com/career/digital-marketing-manager/salaries/Johannesburg--Gauteng
+51. Digital Marketing Manager with Project Management Skills Salary in, https://www.payscale.com/research/ZA/Job=Digital_Marketing_Manager/Salary/677a5420/Johannesburg-Project-Management
+52. Roll Bars For Bakkies / 4x4s / Off Road Vehicles | Winch-In, https://winch-in.co.za/product-category/winch-in/
+53. Wild Land Rooftop Tents South Africa - Winch-In, https://winch-in.co.za/type-of-product/wildland-rooftop-tents/
+54. Winch-In - Alberton. Projects, photos, reviews and more | Snupit, https://www.snupit.co.za/alberton/alrode/winch_in/473877
+55. COMPETITION TRIBUNAL REPUBLIC OF SOUTH AFRICA, https://www.comptrib.co.za/uploads/topics/CompTrib_Case_Files/18IRDEC99.pdf
+56. (PDF) Minimum Resale Price Maintenance: Is South Africa 'lagging, https://www.researchgate.net/publication/327745366_Minimum_Resale_Price_Maintenance_Is_South_Africa_'lagging_behind'_after_Leegin
+57. Competition law for small and medium businesses: what you can, https://oreillylaw.co.za/competition-law-smes-south-africa/
+58. Distribution Agreements in South Africa | MJ Kotze Inc, https://mjkinc.co.za/agreements/distribution-agreement
+59. High Lift Jack 48″ (3ton), https://www.4less.co.za/product/high-lift-jack-48-3ton/
+60. WhatsApp Business pricing: what it costs in 2026 - Cue, https://www.cuedesk.com/blog/whatsapp-business-pricing
+61. Meta WhatsApp Fee Changes: What SA Businesses Need to Know, https://helm.africa/insight-case-studies/what-meta-fee-changes-mean-for-south-african-businesses-using-whatsapp
+62. WhatsApp Business API Pricing 2026: Per-Message Rates by Country, https://waslo.io/blog/whatsapp-business-api-pricing-guide
+63. WhatsApp Business for South Africa SMEs: Complete Guide, https://wise-hustlers.com/blog/whatsapp-business-for-south-africa-smes-complete-guide
+64. WhatsApp Business API Cost in South Africa: 2026 Pricing Guide, https://recadi.co.za/blog/whatsapp-business-api-cost-south-africa
+65. Latest News About Outdoor Gear | Winch-In, https://winch-in.co.za/news/
+66. Winch Electric (8000 lbs) – Runva Winch 12v With Synthetic Rope, https://winch-in.co.za/product/8000lbs-runva-winch-12v-with-synthetic-rope-8-000lbs-3-629kg-rw8000s/
+67. 7inch LED Spot Lights | WISL01 Spotties - Winch-In, https://winch-in.co.za/product/w-spotties-7inch-led-from-winch-in/

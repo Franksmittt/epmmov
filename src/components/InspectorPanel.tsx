@@ -1,0 +1,2700 @@
+import React from 'react';
+import { FolderOpen, LogOut, RefreshCw, RotateCcw, Shuffle, Trash2, Upload, X } from 'lucide-react';
+import { GoogleSignInButton } from './GoogleSignInButton';
+import { ProjectId } from '../engine/projects';
+import { CustomCopy, DEFAULT_COPY, DEFAULT_LAYER_FLAGS, LayerFlags } from '../engine/timeline';
+import {
+  DEFAULT_GOOGLE_COPY,
+  DEFAULT_GOOGLE_LAYERS,
+  GoogleCustomCopy,
+  GoogleLayerFlags,
+} from '../engine/googleTimeline';
+import {
+  DEFAULT_STOMP_COPY,
+  DEFAULT_STOMP_LAYERS,
+  StompCustomCopy,
+  StompLayerFlags,
+} from '../engine/stompTimeline';
+import {
+  DEFAULT_OFFROAD_COPY,
+  DEFAULT_OFFROAD_LAYERS,
+  OFFROAD_BEATS,
+  OffroadCustomCopy,
+  OffroadLayerFlags,
+  OffroadPhotoSlotIndex,
+  OffroadPhotoUrls,
+} from '../engine/offroadTimeline';
+import {
+  DEFAULT_SKY_COPY,
+  DEFAULT_SKY_LAYERS,
+  SkyCustomCopy,
+  SkyLayerFlags,
+} from '../engine/skyTimeline';
+import {
+  AutoCustomCopy,
+  AutoLayerFlags,
+  DEFAULT_AUTO_COPY,
+  DEFAULT_AUTO_LAYERS,
+} from '../engine/autoTimeline';
+import {
+  DEFAULT_MINIMAL_COPY,
+  DEFAULT_MINIMAL_LAYERS,
+  MinimalCustomCopy,
+  MinimalLayerFlags,
+} from '../engine/minimalTimeline';
+import {
+  DEFAULT_HAVOLINE_COPY,
+  DEFAULT_HAVOLINE_LAYERS,
+  HavolineCustomCopy,
+  HavolineLayerFlags,
+} from '../engine/havolineTimeline';
+import {
+  DEFAULT_DODGE_COPY,
+  DEFAULT_DODGE_LAYERS,
+  DodgeCustomCopy,
+  DodgeLayerFlags,
+} from '../engine/dodgeTimeline';
+import {
+  DEFAULT_WINCHIN_AD1_COPY,
+  DEFAULT_WINCHIN_AD1_LAYERS,
+  DEFAULT_WINCHIN_AD2_COPY,
+  DEFAULT_WINCHIN_AD2_LAYERS,
+  DEFAULT_WINCHIN_AD3_COPY,
+  DEFAULT_WINCHIN_AD3_LAYERS,
+  WinchInAd1Copy,
+  WinchInAd1LayerFlags,
+  WinchInAd2Copy,
+  WinchInAd2LayerFlags,
+  WinchInAd3Copy,
+  WinchInAd3LayerFlags,
+} from '../engine/winchinTimeline';
+import {
+  DEFAULT_TURNTABLE_COPY,
+  DEFAULT_TURNTABLE_LAYERS,
+  TURNTABLE_SLOTS,
+  TurntableCustomCopy,
+  TurntableLayerFlags,
+  TurntablePhotoUrls,
+  TurntableSlotIndex,
+} from '../engine/turntableTimeline';
+import {
+  DEFAULT_RUNVA13K_COPY,
+  DEFAULT_RUNVA13K_LAYERS,
+  RUNVA13K_DEFAULT_ASSETS,
+  Runva13kCustomCopy,
+  Runva13kLayerFlags,
+  Runva13kPhotoUrls,
+  Runva13kSlotIndex,
+} from '../engine/runva13kTimeline';
+import {
+  DEFAULT_RUNVA_LOGO_COPY,
+  DEFAULT_RUNVA_LOGO_LAYERS,
+  RUNVA_LOGO_THEMES,
+  RunvaLogoCustomCopy,
+  RunvaLogoLayerFlags,
+  RunvaLogoThemeId,
+} from '../engine/runvaLogoTimeline';
+import {
+  BOESMAN_WAGTAIL_COPY,
+  DEFAULT_WAGTAIL_COPY,
+  DEFAULT_WAGTAIL_LAYERS,
+  WagtailCustomCopy,
+  WagtailLayerFlags,
+  WagtailPresetId,
+} from '../engine/wagtailTimeline';
+import { LoadedDrivePhoto } from '../services/googleDriveBoesman';
+
+interface InspectorPanelProps {
+  projectId: ProjectId;
+  // Project 01: Aesthetic Therapy
+  aestheticLayers: LayerFlags;
+  onToggleAestheticLayer: (key: keyof LayerFlags) => void;
+  aestheticCopy: CustomCopy;
+  onChangeAestheticCopy: (patch: Partial<CustomCopy>) => void;
+  // Project 02: Made by Google IX
+  googleLayers: GoogleLayerFlags;
+  onToggleGoogleLayer: (key: keyof GoogleLayerFlags) => void;
+  googleCopy: GoogleCustomCopy;
+  onChangeGoogleCopy: (patch: Partial<GoogleCustomCopy>) => void;
+  // Project 03: Dynamic Stomp Opener
+  stompLayers: StompLayerFlags;
+  onToggleStompLayer: (key: keyof StompLayerFlags) => void;
+  stompCopy: StompCustomCopy;
+  onChangeStompCopy: (patch: Partial<StompCustomCopy>) => void;
+  // Project 04: Absolute Offroad
+  offroadLayers: OffroadLayerFlags;
+  onToggleOffroadLayer: (key: keyof OffroadLayerFlags) => void;
+  offroadCopy: OffroadCustomCopy;
+  onChangeOffroadCopy: (patch: Partial<OffroadCustomCopy>) => void;
+  offroadPhotoUrls: OffroadPhotoUrls;
+  onUploadOffroadPhoto: (slotIndex: OffroadPhotoSlotIndex, file: File) => void;
+  onClearOffroadPhoto: (slotIndex: OffroadPhotoSlotIndex) => void;
+  // Project 05: Skyscanner in Motion
+  skyLayers: SkyLayerFlags;
+  onToggleSkyLayer: (key: keyof SkyLayerFlags) => void;
+  skyCopy: SkyCustomCopy;
+  onChangeSkyCopy: (patch: Partial<SkyCustomCopy>) => void;
+  // Project 06: AutoStore Flow
+  autoLayers: AutoLayerFlags;
+  onToggleAutoLayer: (key: keyof AutoLayerFlags) => void;
+  autoCopy: AutoCustomCopy;
+  onChangeAutoCopy: (patch: Partial<AutoCustomCopy>) => void;
+  // Project 07: Minimal Kinetic Physics
+  minimalLayers: MinimalLayerFlags;
+  onToggleMinimalLayer: (key: keyof MinimalLayerFlags) => void;
+  minimalCopy: MinimalCustomCopy;
+  onChangeMinimalCopy: (patch: Partial<MinimalCustomCopy>) => void;
+  // Project 08: Havoline Oil Promo
+  havolineLayers: HavolineLayerFlags;
+  onToggleHavolineLayer: (key: keyof HavolineLayerFlags) => void;
+  havolineCopy: HavolineCustomCopy;
+  onChangeHavolineCopy: (patch: Partial<HavolineCustomCopy>) => void;
+  havolineBottleUrl: string | null;
+  onUploadHavolineBottle: (file: File) => void;
+  onClearHavolineBottle: () => void;
+  // Project 09: 1968 Dodge Charger Poster
+  dodgeLayers: DodgeLayerFlags;
+  onToggleDodgeLayer: (key: keyof DodgeLayerFlags) => void;
+  dodgeCopy: DodgeCustomCopy;
+  onChangeDodgeCopy: (patch: Partial<DodgeCustomCopy>) => void;
+  dodgeHeroUrl: string | null;
+  onUploadDodgeHero: (file: File) => void;
+  onClearDodgeHero: () => void;
+  dodgeProfileUrl: string | null;
+  onUploadDodgeProfile: (file: File) => void;
+  onClearDodgeProfile: () => void;
+  // Project 10: Winch-In Ad 01 (MCC Price Ambush)
+  winchinAd1Layers: WinchInAd1LayerFlags;
+  onToggleWinchInAd1Layer: (key: keyof WinchInAd1LayerFlags) => void;
+  winchinAd1Copy: WinchInAd1Copy;
+  onChangeWinchInAd1Copy: (patch: Partial<WinchInAd1Copy>) => void;
+  winchinAd1ImgUrl: string | null;
+  onUploadWinchInAd1Img: (file: File) => void;
+  onClearWinchInAd1Img: () => void;
+  // Project 11: Winch-In Ad 02 (Runva IP67 Proof)
+  winchinAd2Layers: WinchInAd2LayerFlags;
+  onToggleWinchInAd2Layer: (key: keyof WinchInAd2LayerFlags) => void;
+  winchinAd2Copy: WinchInAd2Copy;
+  onChangeWinchInAd2Copy: (patch: Partial<WinchInAd2Copy>) => void;
+  winchinAd2ImgUrl: string | null;
+  onUploadWinchInAd2Img: (file: File) => void;
+  onClearWinchInAd2Img: () => void;
+  // Project 12: Winch-In Ad 03 (Built For Africa)
+  winchinAd3Layers: WinchInAd3LayerFlags;
+  onToggleWinchInAd3Layer: (key: keyof WinchInAd3LayerFlags) => void;
+  winchinAd3Copy: WinchInAd3Copy;
+  onChangeWinchInAd3Copy: (patch: Partial<WinchInAd3Copy>) => void;
+  winchinAd3OverlandUrl: string | null;
+  onUploadWinchInAd3Overland: (file: File) => void;
+  onClearWinchInAd3Overland: () => void;
+  winchinAd3BakkieUrl: string | null;
+  onUploadWinchInAd3Bakkie: (file: File) => void;
+  onClearWinchInAd3Bakkie: () => void;
+  // Project 13: Winch-In Bumper Turntable
+  turntableLayers: TurntableLayerFlags;
+  onToggleTurntableLayer: (key: keyof TurntableLayerFlags) => void;
+  turntableCopy: TurntableCustomCopy;
+  onChangeTurntableCopy: (patch: Partial<TurntableCustomCopy>) => void;
+  turntablePhotoUrls: TurntablePhotoUrls;
+  onUploadTurntablePhoto: (slotIndex: TurntableSlotIndex, file: File) => void;
+  onClearTurntablePhoto: (slotIndex: TurntableSlotIndex) => void;
+  // Project 14: Winch-In Runva 13000LBS
+  runva13kLayers: Runva13kLayerFlags;
+  onToggleRunva13kLayer: (key: keyof Runva13kLayerFlags) => void;
+  runva13kCopy: Runva13kCustomCopy;
+  onChangeRunva13kCopy: (patch: Partial<Runva13kCustomCopy>) => void;
+  runva13kPhotoUrls: Runva13kPhotoUrls;
+  onUploadRunva13kPhoto: (slotIndex: Runva13kSlotIndex, file: File) => void;
+  onClearRunva13kPhoto: (slotIndex: Runva13kSlotIndex) => void;
+  // Project 15: Runva Kinetic Logo Reveal
+  runvaLogoLayers: RunvaLogoLayerFlags;
+  onToggleRunvaLogoLayer: (key: keyof RunvaLogoLayerFlags) => void;
+  runvaLogoCopy: RunvaLogoCustomCopy;
+  onChangeRunvaLogoCopy: (patch: Partial<RunvaLogoCustomCopy>) => void;
+  // Project 16: Wagtail Multiscreen Opener + Boesman LC79 Google Drive Media
+  wagtailLayers: WagtailLayerFlags;
+  onToggleWagtailLayer: (key: keyof WagtailLayerFlags) => void;
+  wagtailCopy: WagtailCustomCopy;
+  onChangeWagtailCopy: (patch: Partial<WagtailCustomCopy>) => void;
+  wagtailPreset: WagtailPresetId;
+  onApplyWagtailPreset: (preset: WagtailPresetId) => void;
+  driveFolderInput: string;
+  onChangeDriveFolderInput: (value: string) => void;
+  driveUserEmail: string | null;
+  driveLoading: boolean;
+  driveProgress: { loaded: number; total: number } | null;
+  driveError: string | null;
+  wagtailDrivePhotos: LoadedDrivePhoto[];
+  onDriveSignInAndLoad: () => void;
+  onReloadDriveFolder: () => void;
+  onDriveSignOut: () => void;
+  onUploadLocalWagtailPhotos: (files: FileList) => void;
+  onShuffleWagtailPhotos: () => void;
+  onClearWagtailPhotos: () => void;
+  onResetCurrent: () => void;
+}
+
+const AESTHETIC_LAYER_ITEMS: { key: keyof LayerFlags; label: string; detail: string }[] = [
+  { key: 'outerBloom', label: 'Multi-Pass Gaussian Bloom', detail: 'Wide cobalt cloud + soft spectral halos' },
+  { key: 'coreRim', label: 'White-Hot Iridescent Rim', detail: '2.4px razor conic perimeter highlight' },
+  { key: 'cameraMotion', label: '2.5D Camera Rig', detail: 'Dutch roll, push-in & 2.15× macro pull-back' },
+  { key: 'typingSpark', label: 'Electric Typing Sparks', detail: 'Cyan plasma cursor & jittering glyph echoes' },
+  { key: 'wireframeCursor', label: 'Hollow Delta Pointer', detail: 'Custom outlined vector cursor spline' },
+  { key: 'uiChrome', label: 'Prompt Box Chrome', detail: 'Paperclip pill, selector chevron & plus icon' },
+  { key: 'ambientLetterbox', label: 'Ambient Letterbox Wash', detail: 'Subtle indigo/violet reflection bars (9:16)' },
+  { key: 'captionOverlay', label: 'Reel Caption Text', detail: 'Optional "Download Link Below" reference label' },
+];
+
+const GOOGLE_LAYER_ITEMS: { key: keyof GoogleLayerFlags; label: string; detail: string }[] = [
+  { key: 'camera3D', label: '3D Pitch, Yaw & Barrel Rig', detail: 'Perspective flips, curved fans & lens warps' },
+  { key: 'geminiGradients', label: 'Gemini Spectral Gradients', detail: 'Electric Blue → Lavender → Coral sweeps' },
+  { key: 'opticalBlurGlow', label: 'Optical Spotlight & Bokeh', detail: 'P[IX]el blur isolation & 3D ribbon mist' },
+  { key: 'polarityFlashes', label: 'White-Mode Polarity Flashes', detail: 'Black ↔ luminous cloud-white portal inversions' },
+  { key: 'phoneSilhouette', label: 'Pixel Phone Rim Silhouette', detail: 'Orbiting metallic bezel specular around "I"' },
+];
+
+const STOMP_LAYER_ITEMS: { key: keyof StompLayerFlags; label: string; detail: string }[] = [
+  { key: 'cinemaPlates', label: '15 Procedural Cinema Plates', detail: 'Sunset city, neon diamond, purple ink & dancers' },
+  { key: 'slitTransitions', label: 'Center-Slit & Stair Curtains', detail: '7× horizontal split ribbons & column polarity wipes' },
+  { key: 'knockoutMasks', label: 'Video-in-Text Knockouts', detail: 'Live footage composited inside "New" & "Promo"' },
+  { key: 'kineticCamera', label: 'Stomp Scale, Tilt & Marquee', detail: '4.6× slam zooms, rotating lilac card & scale jumps' },
+  { key: 'filmGrade', label: 'Cinema Vignette & Grade', detail: 'Optical edge falloff across procedural plates' },
+];
+
+const OFFROAD_LAYER_ITEMS: { key: keyof OffroadLayerFlags; label: string; detail: string }[] = [
+  { key: 'forgePalette', label: 'Forge Amber & Titanium Theme', detail: 'Off = original Aesthetic Therapy cobalt/magenta aura' },
+  { key: 'outerBloom', label: 'Multi-Pass Conic Glow Bloom', detail: 'Velvet orbiting aura around the LC79 prompt box' },
+  { key: 'cameraMotion', label: '2.5D Rig & Still-Photo Motion', detail: 'Dutch roll + dolly zoom & slider pans on still photos' },
+  { key: 'typingSpark', label: '6-Lug Hub & Crosshair Sparks', detail: 'LC79 locking-hub compass & tactical weld reticle' },
+  { key: 'uiChrome', label: 'LC79 Chrome & Send (↑) Launch', detail: 'LC79 Double Cab, LDX-GEN2 pills & Send click' },
+  { key: 'stompSlits', label: 'Alternating H/V Split Cards', detail: 'Editorial cards split open horizontally & vertically' },
+  { key: 'blueprintPlates', label: 'Shot Guide Placeholders', detail: 'Clean shot framing cues before uploading photos' },
+];
+
+const SKY_LAYER_ITEMS: { key: keyof SkyLayerFlags; label: string; detail: string }[] = [
+  { key: 'emphasisedEasing', label: 'Emphasised Easing Curve', detail: 'cubic-bezier(0.38, 0.00, 0.04, 1.00) vs standard' },
+  { key: 'bentoCamera', label: 'Elastic Bento-Wall Camera', detail: 'Live column-weight morphing & 2D grid travel' },
+  { key: 'motionGrids', label: 'Blueprint Motion Grids', detail: 'Safe-area morph grid, co-brand axes & logo rays' },
+  { key: 'parallax3D', label: '3D Z-Depth Parallax Planes', detail: 'Isometric 3-plane separation in Act 05' },
+  { key: 'scenicPlates', label: 'Procedural Travel Plates', detail: 'Black-sand beach, surfer, Tokyo dusk & concourse' },
+  { key: 'deviceFrames', label: 'Mobile & OOH Device Bezels', detail: 'iPhone frames, escalators & subway lightboxes' },
+];
+
+const AUTO_LAYER_ITEMS: { key: keyof AutoLayerFlags; label: string; detail: string }[] = [
+  { key: 'fluidCurves', label: 'Fluid Mechanical Bezier Curves', detail: 'Kurppa Hosk cubic-bezier(0.22, 1, 0.36, 1) ease' },
+  { key: 'conveyorCards', label: 'Horizontal Conveyor Card Rail', detail: 'Act 01 rounded card belt gliding into crimson flow' },
+  { key: 'spectrumMorph', label: '10-Bar Crimson Spectrum Morph', detail: 'Radial accordion pill expansion from white to black' },
+  { key: 'telemetryGlass', label: 'Frosted Telemetry Glass Cards', detail: 'Live 38.72%→38.83% counter & System uptime graph' },
+  { key: 'productObjects', label: '3D Matte Earbuds & Sneaker', detail: 'Sculptural shaded earbuds & red-heel athletic shoe' },
+  { key: 'proceduralPlates', label: 'Warehouse & Robotics Plates', detail: 'R5 cube grid, conveyor, engineer, portrait & masonry' },
+];
+
+const MINIMAL_LAYER_ITEMS: { key: keyof MinimalLayerFlags; label: string; detail: string }[] = [
+  { key: 'physicsParticles', label: 'Physics Bubbles, Map & Tank', detail: '195 wreath bubbles, 260 map dots, 178-ball gravity box & sand' },
+  { key: 'trimPathLines', label: 'Trim-Path Vectors & Warp Rays', detail: 'Barbell bar, globe orbit, twin sine waves, warp lines & hourglass' },
+  { key: 'radialForcefield', label: 'Radial Forcefield Shockwave', detail: 'Expanding circular boundary pushing the 15×8 dot lattice' },
+  { key: 'orbitalMotion', label: 'Planetary Satellites & Moons', detail: 'Quality, Reliability, Creative & Speed orbits around core' },
+  { key: 'motionBlurTrails', label: 'Velocity & Spin Motion Blur', detail: 'Parabolic dot smear and 5-tap barbell propeller trails' },
+  { key: 'typographicMasks', label: 'Slit, Polar & Soft-Edge Masks', detail: 'Barbell angular wipe, center-slit split & feathered sweeps' },
+];
+
+const HAVOLINE_LAYER_ITEMS: { key: keyof HavolineLayerFlags; label: string; detail: string }[] = [
+  { key: 'studioBacklight', label: 'Warm Studio Radial Halo', detail: 'Peach-coral studio spotlight tracking behind the bottle' },
+  { key: 'directionalMotionBlur', label: 'Directional & Macro Slam Blur', detail: '9-tap whip-pan, vertical rocket & 3.6× zoom-slam smear' },
+  { key: 'featureIcons', label: 'Gold Feature Vector Icons', detail: 'Shield+gears, oil-flow arrows & V-twin engine pistons' },
+  { key: 'opposingHeadlineSlides', label: 'Opposing Headline Slide-In', detail: 'Line 1 enters from right while Line 2 enters from left' },
+  { key: 'contactShadow', label: 'Bottle Floor Contact Shadow', detail: 'Soft dark-red studio shadow beneath upright bottle shots' },
+  { key: 'endcardLockup', label: 'Caltex Havoline Endcard', detail: 'Act 07 flat red brand lockup & Caltex Star emblem' },
+];
+
+const DODGE_LAYER_ITEMS: { key: keyof DodgeLayerFlags; label: string; detail: string }[] = [
+  { key: 'sunDisc', label: '61° Diagonal Mustard Sun', detail: 'Constant-radius (173 px) rising & setting disc behind rear fender' },
+  { key: 'windowTransparency', label: 'Cabin Glass Alpha Pass', detail: 'Sun disc & paper backdrop shining through rear & side windows' },
+  { key: 'heroTypography', label: 'Wide DODGE / CHARGER Type', detail: 'Right-to-left staggered tracking glide & unified 200 ms fade' },
+  { key: 'miniProfileCar', label: 'Tire-Anchored Side Profile', detail: 'Top mini Charger scaling cleanly from y = 208 ground line' },
+  { key: 'specMaskReveal', label: 'Masked 1968 | V8 | 375 HP', detail: 'Overflow-clipped downward token drop & reverse upward retract' },
+  { key: 'vintageFilmDust', label: '15 fps 16 mm Film Dust', detail: 'Procedural archival flecks, organic blotches & micro-fibers' },
+];
+
+const WINCHIN_AD1_LAYER_ITEMS: { key: keyof WinchInAd1LayerFlags; label: string; detail: string }[] = [
+  { key: 'stompHook', label: '125 BPM Price-Ambush Stomp', detail: 'WHY PAY → R66,995 → FOR A BARE → BULLBAR?' },
+  { key: 'barbellWipe', label: '180° Motion-Blurred Barbell Wipe', detail: '5-tap rotational polar wipe revealing MCC Post Type bar' },
+  { key: 'telemetryCounter', label: 'Rolling ZAR Telemetry Counter', detail: 'Frosted glass odometer rolling R66,995 → R24,995' },
+  { key: 'specIcons', label: 'Opposing Slide Spec Icons', detail: 'ADR69 shield, lights + 3× bash plates & 12,000 lb cradle' },
+  { key: 'inlineBundleSplit', label: 'AutoStore Inline Bundle Split', detail: 'MCC + Runva 11XPS + 9" W-Spotties = R46,485 cards' },
+  { key: 'spectrumEndcard', label: '10-Bar Spectrum & Steel Badge', detail: 'Yellow/crimson accordion wipe into official Winch-In PNG' },
+];
+
+const WINCHIN_AD2_LAYER_ITEMS: { key: keyof WinchInAd2LayerFlags; label: string; detail: string }[] = [
+  { key: 'waterForcefield', label: '180-Particle IP67 Forcefield', detail: 'Turbulent water droplets repelled by 1M DEPTH shockwave' },
+  { key: 'macroSlamBlur', label: '3.6× Macro Winch Slam-Out', detail: '7-tap radial motion-blur pull-back onto Runva 11XPS' },
+  { key: 'counterPanDetails', label: 'Counter-Panning In-Box Kit', detail: 'Opposing -115 px/s & +88 px/s synthetic kit bands' },
+  { key: 'elasticBentoWall', label: 'Elastic 3-Tile Warranty Bento', detail: 'Lifetime Mechanical, 5-Yr Electrical & Alrode Spares' },
+  { key: 'polarityFlash', label: 'Black ↔ White Polarity Flash', detail: '120 ms optical inversion punching R14,495 savings' },
+  { key: 'badgeEndcard', label: 'Official Winch-In Steel Badge', detail: 'Brushed steel emblem with specular metallic sweep' },
+];
+
+const WINCHIN_AD3_LAYER_ITEMS: { key: keyof WinchInAd3LayerFlags; label: string; detail: string }[] = [
+  { key: 'promptBoxIntro', label: '2.5D Prompt Box & Send (↑)', detail: 'Orbiting safety-yellow bloom typing 60-sec camp search' },
+  { key: 'splitOpenCards', label: 'Alternating H/V Split Cards', detail: 'Wild Land RTT, Flex KID75 -20°C & Predator Racks' },
+  { key: 'posterDissolveSun', label: '100 ms Dissolve & 61° Sun', detail: 'Yellow → archival paper dissolve, 88% whip & rising sun' },
+  { key: 'wideGlidingType', label: 'Wide Gliding Poster Type', detail: 'WINCH-IN / BUILT FOR AFRICA staggered tracking glide' },
+  { key: 'maskedSpecStrip', label: 'Masked ADR69 | IP67 | ALRODE', detail: 'Tire-anchored side rig & overflow-clipped token drop' },
+  { key: 'vintageFilmDust', label: '15 fps 16 mm Archival Dust', detail: 'Authentic vintage flecks & micro-fibers over poster finale' },
+];
+
+const TURNTABLE_LAYER_ITEMS: { key: keyof TurntableLayerFlags; label: string; detail: string }[] = [
+  { key: 'greyDisc', label: 'Off-Center #CCCCC9 Disc', detail: 'Fixed studio circle (cx=69.2, cy=644.1, R=343)' },
+  { key: 'colorSwatches', label: '4 Shadow-Sinking Swatches', detail: 'Static bottom-right dots matching each matte backdrop' },
+  { key: 'cornerBrandMark', label: 'Bottom-Right Brand Mark', detail: 'Persistent WINCH-IN lockup above the 4 color dots' },
+  { key: 'placeholderGuides', label: 'Placeholder Slot Guides', detail: 'Dashed framing & slot labels before uploading PNGs' },
+  { key: 'ecgPulseSweeps', label: '4× QRS ECG Laser Sweeps', detail: 'Yellow, Crimson, Cyan & flat White pulse beams (7.67–8.82s)' },
+  { key: 'endcardLogoPill', label: 'Dual-Pass Logo & Pill', detail: '25fps trim-path WINCH-IN + expanding WINCH-IN.CO.ZA pill' },
+];
+
+const RUNVA13K_LAYER_ITEMS: { key: keyof Runva13kLayerFlags; label: string; detail: string }[] = [
+  { key: 'outerBloom', label: 'Spectral Aura & Studio Rim', detail: '4-pass Apple-style prompt bloom & dark studio rim light' },
+  { key: 'coreRim', label: 'White-Hot Perimeter Rim', detail: '2.4px iridescent conic outline & macro corner trace' },
+  { key: 'cameraMotion', label: '2.5D Dutch Roll & Push-In', detail: 'Aesthetic Therapy camera rig + slow studio push-in' },
+  { key: 'typingSpark', label: 'Cyan Typing Plasma Sparks', detail: 'Precision crosshair spark & electric glyph micro-echoes' },
+  { key: 'uiChrome', label: 'Search Icon & Send (↑)', detail: 'Search lens mark & clickable Send button inside search bar' },
+  { key: 'wireframeCursor', label: 'Hollow Wireframe Cursor', detail: 'Animated cursor glide & click launch at 7.18s' },
+  { key: 'splitTransitions', label: 'H/V Center Splits & Curtain', detail: 'Horizontal/vertical splits & 5-column endcard wipe' },
+  { key: 'studioShadows', label: 'Grounded Floor Shadows', detail: 'Multi-layer elliptical contact shadows under PNGs' },
+];
+
+const RUNVA13K_PHOTO_SLOTS: { slotIndex: Runva13kSlotIndex; label: string; defaultSrc: string }[] = [
+  { slotIndex: 0, label: 'Hero Winch', defaultSrc: RUNVA13K_DEFAULT_ASSETS.heroWinch },
+  { slotIndex: 1, label: '01 Billet Hook', defaultSrc: RUNVA13K_DEFAULT_ASSETS.hook },
+  { slotIndex: 2, label: '02 Hawse Fairlead', defaultSrc: RUNVA13K_DEFAULT_ASSETS.fairlead },
+  { slotIndex: 3, label: '03 IP67 Control Box', defaultSrc: RUNVA13K_DEFAULT_ASSETS.controlBox },
+  { slotIndex: 4, label: '04 Free-Spool Clutch', defaultSrc: RUNVA13K_DEFAULT_ASSETS.clutch },
+];
+
+const RUNVA_LOGO_LAYER_ITEMS: { key: keyof RunvaLogoLayerFlags; label: string; detail: string }[] = [
+  { key: 'invertFlashes', label: 'Polarity-Invert Strobes', detail: '1–2 frame full-screen contrast inversions on impacts' },
+  { key: 'ghostWireframes', label: '1px Alpha-Edge Wireframes', detail: 'Auto-extracted crisp outline trails on tile, R & Runva' },
+  { key: 'sliceGlitch', label: '7-Band Kinetic Slice Glitch', detail: 'Horizontal per-glyph displacement during assembly & exit' },
+  { key: 'speedLines', label: 'Diagonal & Laser Speed-Lines', detail: '3-line plunge vectors & horizontal scanlines' },
+  { key: 'watermarkParallax', label: 'Oversized Parallax Watermark', detail: 'Subtle dark matte drifting R geometry behind stage' },
+  { key: 'ardvSubline', label: 'ARDV Center-Out Subline', detail: 'Symmetrical hairline & wide-tracked subtitle below Runva' },
+  { key: 'microSparks', label: 'Digital Micro-Spark Flecks', detail: 'Crisp high-energy pixel flecks on strobes & warnings' },
+];
+
+const RUNVA_LOGO_THEME_LIST: RunvaLogoThemeId[] = [
+  'weave-ice',
+  'runva-crimson',
+  'winchin-yellow',
+  'titanium-chrome',
+  'ardv-light',
+];
+
+const WAGTAIL_LAYER_ITEMS: { key: keyof WagtailLayerFlags; label: string; detail: string }[] = [
+  { key: 'editorialPlates', label: '38 Editorial Photo Plates', detail: 'Clean extracted photography across all 8 acts' },
+  { key: 'polarityWipes', label: 'White ↔ Obsidian Polarity Wipes', detail: 'WAGTAIL L→R sweep, MULTISCREEN & MIKE GREEN drops' },
+  { key: 'marqueeRibbons', label: 'Marquees & Ticker Ribbons', detail: 'AWESOME rails, #INSPIRATION tickers & DYNA/MIC outlines' },
+  { key: 'concentricTunnel', label: '6-Layer MOOD. Optical Tunnel', detail: 'Staggered concentric picture-in-picture zoom-out' },
+  { key: 'multiscreenGrids', label: '3×2 & 3×3 Multiscreen Cameras', detail: 'Smooth pull-out grid walls & corner dive transitions' },
+  { key: 'knockoutType', label: 'MODERN Live Photo-Knockout', detail: 'Offscreen destination-in photography inside glyphs' },
+  { key: 'centerSlitSplits', label: 'Center-Slit Split Transitions', detail: 'Red NEW & FOLLOW US horizontal center-out reveals' },
+  { key: 'filmGrain', label: '24fps Editorial Film Grain', detail: 'Subtle cinema texture across matte & photo frames' },
+];
+
+export const InspectorPanel: React.FC<InspectorPanelProps> = ({
+  projectId,
+  aestheticLayers,
+  onToggleAestheticLayer,
+  aestheticCopy,
+  onChangeAestheticCopy,
+  googleLayers,
+  onToggleGoogleLayer,
+  googleCopy,
+  onChangeGoogleCopy,
+  stompLayers,
+  onToggleStompLayer,
+  stompCopy,
+  onChangeStompCopy,
+  offroadLayers,
+  onToggleOffroadLayer,
+  offroadCopy,
+  onChangeOffroadCopy,
+  offroadPhotoUrls,
+  onUploadOffroadPhoto,
+  onClearOffroadPhoto,
+  skyLayers,
+  onToggleSkyLayer,
+  skyCopy,
+  onChangeSkyCopy,
+  autoLayers,
+  onToggleAutoLayer,
+  autoCopy,
+  onChangeAutoCopy,
+  minimalLayers,
+  onToggleMinimalLayer,
+  minimalCopy,
+  onChangeMinimalCopy,
+  havolineLayers,
+  onToggleHavolineLayer,
+  havolineCopy,
+  onChangeHavolineCopy,
+  havolineBottleUrl,
+  onUploadHavolineBottle,
+  onClearHavolineBottle,
+  dodgeLayers,
+  onToggleDodgeLayer,
+  dodgeCopy,
+  onChangeDodgeCopy,
+  dodgeHeroUrl,
+  onUploadDodgeHero,
+  onClearDodgeHero,
+  dodgeProfileUrl,
+  onUploadDodgeProfile,
+  onClearDodgeProfile,
+  winchinAd1Layers,
+  onToggleWinchInAd1Layer,
+  winchinAd1Copy,
+  onChangeWinchInAd1Copy,
+  winchinAd1ImgUrl,
+  onUploadWinchInAd1Img,
+  onClearWinchInAd1Img,
+  winchinAd2Layers,
+  onToggleWinchInAd2Layer,
+  winchinAd2Copy,
+  onChangeWinchInAd2Copy,
+  winchinAd2ImgUrl,
+  onUploadWinchInAd2Img,
+  onClearWinchInAd2Img,
+  winchinAd3Layers,
+  onToggleWinchInAd3Layer,
+  winchinAd3Copy,
+  onChangeWinchInAd3Copy,
+  winchinAd3OverlandUrl,
+  onUploadWinchInAd3Overland,
+  onClearWinchInAd3Overland,
+  winchinAd3BakkieUrl,
+  onUploadWinchInAd3Bakkie,
+  onClearWinchInAd3Bakkie,
+  turntableLayers,
+  onToggleTurntableLayer,
+  turntableCopy,
+  onChangeTurntableCopy,
+  turntablePhotoUrls,
+  onUploadTurntablePhoto,
+  onClearTurntablePhoto,
+  runva13kLayers,
+  onToggleRunva13kLayer,
+  runva13kCopy,
+  onChangeRunva13kCopy,
+  runva13kPhotoUrls,
+  onUploadRunva13kPhoto,
+  onClearRunva13kPhoto,
+  runvaLogoLayers,
+  onToggleRunvaLogoLayer,
+  runvaLogoCopy,
+  onChangeRunvaLogoCopy,
+  wagtailLayers,
+  onToggleWagtailLayer,
+  wagtailCopy,
+  onChangeWagtailCopy,
+  wagtailPreset,
+  onApplyWagtailPreset,
+  driveFolderInput,
+  onChangeDriveFolderInput,
+  driveUserEmail,
+  driveLoading,
+  driveProgress,
+  driveError,
+  wagtailDrivePhotos,
+  onDriveSignInAndLoad,
+  onReloadDriveFolder,
+  onDriveSignOut,
+  onUploadLocalWagtailPhotos,
+  onShuffleWagtailPhotos,
+  onClearWagtailPhotos,
+  onResetCurrent,
+}) => {
+  const isModified =
+    projectId === 'aesthetic-therapy'
+      ? JSON.stringify(aestheticLayers) !== JSON.stringify(DEFAULT_LAYER_FLAGS) ||
+        JSON.stringify(aestheticCopy) !== JSON.stringify(DEFAULT_COPY)
+      : projectId === 'made-by-google-ix'
+      ? JSON.stringify(googleLayers) !== JSON.stringify(DEFAULT_GOOGLE_LAYERS) ||
+        JSON.stringify(googleCopy) !== JSON.stringify(DEFAULT_GOOGLE_COPY)
+      : projectId === 'dynamic-stomp-opener'
+      ? JSON.stringify(stompLayers) !== JSON.stringify(DEFAULT_STOMP_LAYERS) ||
+        JSON.stringify(stompCopy) !== JSON.stringify(DEFAULT_STOMP_COPY)
+      : projectId === 'absolute-offroad'
+      ? JSON.stringify(offroadLayers) !== JSON.stringify(DEFAULT_OFFROAD_LAYERS) ||
+        JSON.stringify(offroadCopy) !== JSON.stringify(DEFAULT_OFFROAD_COPY) ||
+        offroadPhotoUrls.some(Boolean)
+      : projectId === 'skyscanner-motion'
+      ? JSON.stringify(skyLayers) !== JSON.stringify(DEFAULT_SKY_LAYERS) ||
+        JSON.stringify(skyCopy) !== JSON.stringify(DEFAULT_SKY_COPY)
+      : projectId === 'autostore-flow'
+      ? JSON.stringify(autoLayers) !== JSON.stringify(DEFAULT_AUTO_LAYERS) ||
+        JSON.stringify(autoCopy) !== JSON.stringify(DEFAULT_AUTO_COPY)
+      : projectId === 'minimal-kinetic'
+      ? JSON.stringify(minimalLayers) !== JSON.stringify(DEFAULT_MINIMAL_LAYERS) ||
+        JSON.stringify(minimalCopy) !== JSON.stringify(DEFAULT_MINIMAL_COPY)
+      : projectId === 'havoline-promo'
+      ? JSON.stringify(havolineLayers) !== JSON.stringify(DEFAULT_HAVOLINE_LAYERS) ||
+        JSON.stringify(havolineCopy) !== JSON.stringify(DEFAULT_HAVOLINE_COPY) ||
+        Boolean(havolineBottleUrl)
+      : projectId === 'dodge-charger'
+      ? JSON.stringify(dodgeLayers) !== JSON.stringify(DEFAULT_DODGE_LAYERS) ||
+        JSON.stringify(dodgeCopy) !== JSON.stringify(DEFAULT_DODGE_COPY) ||
+        Boolean(dodgeHeroUrl) ||
+        Boolean(dodgeProfileUrl)
+      : projectId === 'winchin-bullbar'
+      ? JSON.stringify(winchinAd1Layers) !== JSON.stringify(DEFAULT_WINCHIN_AD1_LAYERS) ||
+        JSON.stringify(winchinAd1Copy) !== JSON.stringify(DEFAULT_WINCHIN_AD1_COPY) ||
+        Boolean(winchinAd1ImgUrl)
+      : projectId === 'winchin-runva'
+      ? JSON.stringify(winchinAd2Layers) !== JSON.stringify(DEFAULT_WINCHIN_AD2_LAYERS) ||
+        JSON.stringify(winchinAd2Copy) !== JSON.stringify(DEFAULT_WINCHIN_AD2_COPY) ||
+        Boolean(winchinAd2ImgUrl)
+      : projectId === 'winchin-overland'
+      ? JSON.stringify(winchinAd3Layers) !== JSON.stringify(DEFAULT_WINCHIN_AD3_LAYERS) ||
+        JSON.stringify(winchinAd3Copy) !== JSON.stringify(DEFAULT_WINCHIN_AD3_COPY) ||
+        Boolean(winchinAd3OverlandUrl) ||
+        Boolean(winchinAd3BakkieUrl)
+      : projectId === 'winchin-turntable'
+      ? JSON.stringify(turntableLayers) !== JSON.stringify(DEFAULT_TURNTABLE_LAYERS) ||
+        JSON.stringify(turntableCopy) !== JSON.stringify(DEFAULT_TURNTABLE_COPY) ||
+        turntablePhotoUrls.some(Boolean)
+      : projectId === 'winchin-runva-13000'
+      ? JSON.stringify(runva13kLayers) !== JSON.stringify(DEFAULT_RUNVA13K_LAYERS) ||
+        JSON.stringify(runva13kCopy) !== JSON.stringify(DEFAULT_RUNVA13K_COPY) ||
+        runva13kPhotoUrls.some(Boolean)
+      : projectId === 'winchin-runva-logo'
+      ? JSON.stringify(runvaLogoLayers) !== JSON.stringify(DEFAULT_RUNVA_LOGO_LAYERS) ||
+        JSON.stringify(runvaLogoCopy) !== JSON.stringify(DEFAULT_RUNVA_LOGO_COPY)
+      : projectId === 'wagtail-opener'
+      ? JSON.stringify(wagtailLayers) !== JSON.stringify(DEFAULT_WAGTAIL_LAYERS) ||
+        JSON.stringify(wagtailCopy) !== JSON.stringify(DEFAULT_WAGTAIL_COPY)
+      : JSON.stringify(wagtailLayers) !== JSON.stringify(DEFAULT_WAGTAIL_LAYERS) ||
+        JSON.stringify(wagtailCopy) !== JSON.stringify(BOESMAN_WAGTAIL_COPY) ||
+        wagtailDrivePhotos.length > 0;
+
+  const renderToggleRow = (
+    key: string,
+    label: string,
+    detail: string,
+    active: boolean,
+    onClick: () => void
+  ) => (
+    <button
+      key={key}
+      type="button"
+      onClick={onClick}
+      aria-pressed={active}
+      className="group w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-left border border-transparent hover:border-zinc-800/80 hover:bg-zinc-900/60 transition-colors cursor-pointer"
+    >
+      <div className="min-w-0">
+        <div className={`text-xs font-medium ${active ? 'text-zinc-100' : 'text-zinc-500'}`}>
+          {label}
+        </div>
+        <div className="text-[11px] text-zinc-500 truncate mt-0.5">{detail}</div>
+      </div>
+      <span
+        className={`w-8 h-4.5 rounded-full relative transition-colors shrink-0 ${
+          active ? 'bg-blue-600' : 'bg-zinc-800'
+        }`}
+      >
+        <span
+          className={`absolute top-0.5 left-0.5 w-3.5 h-3.5 rounded-full bg-white transition-transform duration-150 ${
+            active ? 'translate-x-3.5' : 'translate-x-0'
+          }`}
+        />
+      </span>
+    </button>
+  );
+
+  return (
+    <aside className="bg-[#0B0B0F] border border-zinc-800/80 rounded-xl p-5 flex flex-col gap-6">
+      <div className="flex items-center justify-between gap-4 pb-4 border-b border-zinc-800/70">
+        <div>
+          <h2 className="text-sm font-semibold text-zinc-100">Render Layers & Copy</h2>
+          <p className="text-xs text-zinc-500 mt-0.5">Isolate passes & customize typography live</p>
+        </div>
+        {isModified && (
+          <button
+            type="button"
+            onClick={onResetCurrent}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-zinc-300 hover:text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+            Reset
+          </button>
+        )}
+      </div>
+
+      {/* Render Pass Toggles */}
+      <div className="flex flex-col gap-2">
+        {projectId === 'aesthetic-therapy'
+          ? AESTHETIC_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                aestheticLayers[item.key],
+                () => onToggleAestheticLayer(item.key)
+              )
+            )
+          : projectId === 'made-by-google-ix'
+          ? GOOGLE_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                googleLayers[item.key],
+                () => onToggleGoogleLayer(item.key)
+              )
+            )
+          : projectId === 'dynamic-stomp-opener'
+          ? STOMP_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                stompLayers[item.key],
+                () => onToggleStompLayer(item.key)
+              )
+            )
+          : projectId === 'absolute-offroad'
+          ? OFFROAD_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                offroadLayers[item.key],
+                () => onToggleOffroadLayer(item.key)
+              )
+            )
+          : projectId === 'skyscanner-motion'
+          ? SKY_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                skyLayers[item.key],
+                () => onToggleSkyLayer(item.key)
+              )
+            )
+          : projectId === 'autostore-flow'
+          ? AUTO_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                autoLayers[item.key],
+                () => onToggleAutoLayer(item.key)
+              )
+            )
+          : projectId === 'minimal-kinetic'
+          ? MINIMAL_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                minimalLayers[item.key],
+                () => onToggleMinimalLayer(item.key)
+              )
+            )
+          : projectId === 'havoline-promo'
+          ? HAVOLINE_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                havolineLayers[item.key],
+                () => onToggleHavolineLayer(item.key)
+              )
+            )
+          : projectId === 'dodge-charger'
+          ? DODGE_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                dodgeLayers[item.key],
+                () => onToggleDodgeLayer(item.key)
+              )
+            )
+          : projectId === 'winchin-bullbar'
+          ? WINCHIN_AD1_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                winchinAd1Layers[item.key],
+                () => onToggleWinchInAd1Layer(item.key)
+              )
+            )
+          : projectId === 'winchin-runva'
+          ? WINCHIN_AD2_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                winchinAd2Layers[item.key],
+                () => onToggleWinchInAd2Layer(item.key)
+              )
+            )
+          : projectId === 'winchin-overland'
+          ? WINCHIN_AD3_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                winchinAd3Layers[item.key],
+                () => onToggleWinchInAd3Layer(item.key)
+              )
+            )
+          : projectId === 'winchin-turntable'
+          ? TURNTABLE_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                turntableLayers[item.key],
+                () => onToggleTurntableLayer(item.key)
+              )
+            )
+          : projectId === 'winchin-runva-13000'
+          ? RUNVA13K_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                runva13kLayers[item.key],
+                () => onToggleRunva13kLayer(item.key)
+              )
+            )
+          : projectId === 'winchin-runva-logo'
+          ? RUNVA_LOGO_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                runvaLogoLayers[item.key],
+                () => onToggleRunvaLogoLayer(item.key)
+              )
+            )
+          : WAGTAIL_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                wagtailLayers[item.key],
+                () => onToggleWagtailLayer(item.key)
+              )
+            )}
+      </div>
+
+      {/* Live Text Overrides */}
+      <div className="pt-4 border-t border-zinc-800/70 flex flex-col gap-3.5">
+        <h3 className="text-xs font-semibold text-zinc-300">Live Typography Override</h3>
+
+        {projectId === 'aesthetic-therapy' ? (
+          <>
+            <label className="flex flex-col gap-1.5">
+              <span className="text-[11px] text-zinc-500">Act 02 Horizon Phrase</span>
+              <input
+                type="text"
+                value={aestheticCopy.introPhrase}
+                maxLength={24}
+                onChange={(e) => onChangeAestheticCopy({ introPhrase: e.target.value })}
+                className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                placeholder="Don't Skip"
+              />
+            </label>
+
+            <label className="flex flex-col gap-1.5">
+              <span className="text-[11px] text-zinc-500">Act 05 Prompt Box Phrase</span>
+              <input
+                type="text"
+                value={aestheticCopy.promptPhrase}
+                maxLength={32}
+                onChange={(e) => onChangeAestheticCopy({ promptPhrase: e.target.value })}
+                className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                placeholder="Aesthetic Therapy"
+              />
+            </label>
+          </>
+        ) : projectId === 'made-by-google-ix' ? (
+          <>
+            <div className="grid grid-cols-2 gap-2.5">
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-zinc-500">Opening Prefix</span>
+                <input
+                  type="text"
+                  value={googleCopy.madeBy}
+                  maxLength={16}
+                  onChange={(e) => onChangeGoogleCopy({ madeBy: e.target.value })}
+                  className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                  placeholder="Made by"
+                />
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-zinc-500">Brand Name</span>
+                <input
+                  type="text"
+                  value={googleCopy.brand}
+                  maxLength={16}
+                  onChange={(e) => onChangeGoogleCopy({ brand: e.target.value })}
+                  className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                  placeholder="Google"
+                />
+              </label>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5">
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-zinc-500">Act 02 Word 1</span>
+                <input
+                  type="text"
+                  value={googleCopy.aiName}
+                  maxLength={16}
+                  onChange={(e) => onChangeGoogleCopy({ aiName: e.target.value })}
+                  className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                  placeholder="Gemini"
+                />
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-zinc-500">Act 02 Word 2</span>
+                <input
+                  type="text"
+                  value={googleCopy.osName}
+                  maxLength={16}
+                  onChange={(e) => onChangeGoogleCopy({ osName: e.target.value })}
+                  className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                  placeholder="Android"
+                />
+              </label>
+            </div>
+          </>
+        ) : projectId === 'dynamic-stomp-opener' ? (
+          <>
+            <div className="grid grid-cols-2 gap-2.5">
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-zinc-500">Opening Greeting</span>
+                <input
+                  type="text"
+                  value={stompCopy.opener}
+                  maxLength={14}
+                  onChange={(e) => onChangeStompCopy({ opener: e.target.value })}
+                  className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                  placeholder="Hello!"
+                />
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-zinc-500">Knockout Hero Word</span>
+                <input
+                  type="text"
+                  value={stompCopy.heroWord}
+                  maxLength={10}
+                  onChange={(e) => onChangeStompCopy({ heroWord: e.target.value })}
+                  className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                  placeholder="New"
+                />
+              </label>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5">
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-zinc-500">Violet Square Title</span>
+                <input
+                  type="text"
+                  value={stompCopy.titleCard}
+                  maxLength={18}
+                  onChange={(e) => onChangeStompCopy({ titleCard: e.target.value })}
+                  className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                  placeholder="Stomp Opener"
+                />
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-zinc-500">Endcard Brand</span>
+                <input
+                  type="text"
+                  value={stompCopy.brandMark}
+                  maxLength={16}
+                  onChange={(e) => onChangeStompCopy({ brandMark: e.target.value })}
+                  className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                  placeholder="envato"
+                />
+              </label>
+            </div>
+
+            <label className="flex flex-col gap-1.5">
+              <span className="text-[11px] text-zinc-500">3-Line Stacked Statement</span>
+              <input
+                type="text"
+                value={stompCopy.statement}
+                maxLength={24}
+                onChange={(e) => onChangeStompCopy({ statement: e.target.value })}
+                className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                placeholder="LOVE THE WORDS."
+              />
+            </label>
+          </>
+        ) : projectId === 'absolute-offroad' ? (
+          <>
+            {/* 6 Curated Boesman × Extreme LDX-GEN2 Phone Photo Slots */}
+            <div className="flex flex-col gap-2 pb-3 border-b border-zinc-800/70">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-medium text-zinc-300">
+                  Boesman × LDX-GEN2 Photos (6 Shots)
+                </span>
+                <span className="text-[10px] font-mono tabular-nums text-zinc-500">
+                  100% Clean Photo
+                </span>
+              </div>
+              <p className="text-[11px] text-zinc-500 leading-relaxed">
+                Drop in 6 still phone photos—each card splits open to reveal your photo with smooth dolly or slider motion and zero text over the image.
+              </p>
+
+              <div className="grid grid-cols-2 gap-2 pt-1">
+                {OFFROAD_BEATS.map((beat) => {
+                  const previewUrl = offroadPhotoUrls[beat.index];
+                  return (
+                    <div
+                      key={beat.index}
+                      className="relative rounded-lg border border-zinc-800 bg-black/70 overflow-hidden group"
+                    >
+                      <label className="block cursor-pointer" title={beat.shotHint}>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          className="hidden"
+                          onChange={(e) => {
+                            const file = e.target.files?.[0];
+                            if (file) {
+                              onUploadOffroadPhoto(beat.index, file);
+                            }
+                            e.target.value = '';
+                          }}
+                        />
+                        {previewUrl ? (
+                          <div className="relative h-18 w-full">
+                            <img
+                              src={previewUrl}
+                              alt={`Shot 0${beat.index + 1} ${beat.shotLabel}`}
+                              className="h-full w-full object-cover"
+                            />
+                            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent px-2 py-1">
+                              <div className="text-[10px] font-mono text-zinc-200 truncate">
+                                0{beat.index + 1} · {beat.shotLabel}
+                              </div>
+                            </div>
+                          </div>
+                        ) : (
+                          <div className="h-18 w-full px-2 py-1.5 flex flex-col items-center justify-center gap-0.5 text-center hover:bg-zinc-900/70 transition-colors">
+                            <Upload className="w-3.5 h-3.5 text-zinc-500 group-hover:text-zinc-300 transition-colors" />
+                            <div className="text-[10px] font-medium text-zinc-300 truncate max-w-full">
+                              0{beat.index + 1} · {beat.shotLabel}
+                            </div>
+                            <div className="text-[9px] text-zinc-500 truncate max-w-full">
+                              {beat.splitDir === 'vertical' ? 'V-Split' : 'H-Split'} · {beat.cameraMove}
+                            </div>
+                          </div>
+                        )}
+                      </label>
+
+                      {previewUrl && (
+                        <button
+                          type="button"
+                          onClick={() => onClearOffroadPhoto(beat.index)}
+                          title={`Remove Shot 0${beat.index + 1}`}
+                          aria-label={`Remove Shot 0${beat.index + 1}`}
+                          className="absolute top-1.5 right-1.5 w-5 h-5 rounded-md bg-black/80 hover:bg-zinc-900 border border-zinc-700 text-zinc-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                        >
+                          <X className="w-3 h-3" />
+                        </button>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5">
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-zinc-500">Act 02 Hook Phrase</span>
+                <input
+                  type="text"
+                  value={offroadCopy.hookPhrase}
+                  maxLength={20}
+                  onChange={(e) => onChangeOffroadCopy({ hookPhrase: e.target.value })}
+                  className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                  placeholder="Meet Boesman."
+                />
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-zinc-500">Act 04 Typed Brand</span>
+                <input
+                  type="text"
+                  value={offroadCopy.brandName}
+                  maxLength={24}
+                  onChange={(e) => onChangeOffroadCopy({ brandName: e.target.value })}
+                  className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                  placeholder="Absolute Offroad"
+                />
+              </label>
+            </div>
+
+            <label className="flex flex-col gap-1.5">
+              <span className="text-[11px] text-zinc-500">6 Split Title Cards (comma-separated)</span>
+              <input
+                type="text"
+                value={offroadCopy.servicesCsv}
+                maxLength={160}
+                onChange={(e) => onChangeOffroadCopy({ servicesCsv: e.target.value })}
+                className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                placeholder="BOESMAN, EXTREME LDX-GEN2, LASER CUT CNC, ..."
+              />
+            </label>
+
+            <label className="flex flex-col gap-1.5">
+              <span className="text-[11px] text-zinc-500">Optional Card Subtitles (clear to hide)</span>
+              <input
+                type="text"
+                value={offroadCopy.specsCsv}
+                maxLength={320}
+                onChange={(e) => onChangeOffroadCopy({ specsCsv: e.target.value })}
+                className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                placeholder="Dark Charcoal LC79 Double Cab · Full House Build, ..."
+              />
+            </label>
+
+            <div className="grid grid-cols-2 gap-2.5">
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-zinc-500">Endcard CTA Pill</span>
+                <input
+                  type="text"
+                  value={offroadCopy.ctaText}
+                  maxLength={24}
+                  onChange={(e) => onChangeOffroadCopy({ ctaText: e.target.value })}
+                  className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                  placeholder="BOOK YOUR LC79 BUILD"
+                />
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-zinc-500">Endcard Subline</span>
+                <input
+                  type="text"
+                  value={offroadCopy.subline}
+                  maxLength={64}
+                  onChange={(e) => onChangeOffroadCopy({ subline: e.target.value })}
+                  className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                  placeholder="BOESMAN · LC79 DOUBLE CAB · EXTREME LDX-GEN2"
+                />
+              </label>
+            </div>
+          </>
+        ) : projectId === 'skyscanner-motion' ? (
+          <>
+            <div className="grid grid-cols-2 gap-2.5">
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-zinc-500">Brand Wordmark</span>
+                <input
+                  type="text"
+                  value={skyCopy.brandName}
+                  maxLength={18}
+                  onChange={(e) => onChangeSkyCopy({ brandName: e.target.value })}
+                  className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                  placeholder="Skyscanner"
+                />
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-zinc-500">Motion Grid Word</span>
+                <input
+                  type="text"
+                  value={skyCopy.gridWord}
+                  maxLength={18}
+                  onChange={(e) => onChangeSkyCopy({ gridWord: e.target.value })}
+                  className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                  placeholder="EXTRAORDINARY"
+                />
+              </label>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5">
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-zinc-500">Act 01 Hero Line 1</span>
+                <input
+                  type="text"
+                  value={skyCopy.heroLine1}
+                  maxLength={18}
+                  onChange={(e) => onChangeSkyCopy({ heroLine1: e.target.value })}
+                  className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                  placeholder="OUR BRAND."
+                />
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-zinc-500">Act 01 Hero Line 2</span>
+                <input
+                  type="text"
+                  value={skyCopy.heroLine2}
+                  maxLength={18}
+                  onChange={(e) => onChangeSkyCopy({ heroLine2: e.target.value })}
+                  className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                  placeholder="IN MOTION."
+                />
+              </label>
+            </div>
+
+            <label className="flex flex-col gap-1.5">
+              <span className="text-[11px] text-zinc-500">Act 02 Editorial Serif Line 1</span>
+              <input
+                type="text"
+                value={skyCopy.manifestoLine1}
+                maxLength={36}
+                onChange={(e) => onChangeSkyCopy({ manifestoLine1: e.target.value })}
+                className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                placeholder="Skyscanner is a brand by"
+              />
+            </label>
+
+            <label className="flex flex-col gap-1.5">
+              <span className="text-[11px] text-zinc-500">Act 02 Editorial Serif Line 2</span>
+              <input
+                type="text"
+                value={skyCopy.manifestoLine2}
+                maxLength={36}
+                onChange={(e) => onChangeSkyCopy({ manifestoLine2: e.target.value })}
+                className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                placeholder="travellers, for travellers."
+              />
+            </label>
+
+            <label className="flex flex-col gap-1.5">
+              <span className="text-[11px] text-zinc-500">Act 12 Bookend Billboard</span>
+              <input
+                type="text"
+                value={skyCopy.finaleWord}
+                maxLength={22}
+                onChange={(e) => onChangeSkyCopy({ finaleWord: e.target.value })}
+                className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                placeholder="JOURNEY BEGINS"
+              />
+            </label>
+          </>
+        ) : projectId === 'autostore-flow' ? (
+          <>
+            <div className="grid grid-cols-2 gap-2.5">
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-zinc-500">Brand Wordmark</span>
+                <input
+                  type="text"
+                  value={autoCopy.brandName}
+                  maxLength={18}
+                  onChange={(e) => onChangeAutoCopy({ brandName: e.target.value })}
+                  className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                  placeholder="AutoStore"
+                />
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-zinc-500">Crimson Hero Word</span>
+                <input
+                  type="text"
+                  value={autoCopy.heroWord}
+                  maxLength={14}
+                  onChange={(e) => onChangeAutoCopy({ heroWord: e.target.value })}
+                  className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                  placeholder="flow"
+                />
+              </label>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5">
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-zinc-500">Act 01 Opening Line</span>
+                <input
+                  type="text"
+                  value={autoCopy.openingPhrase}
+                  maxLength={22}
+                  onChange={(e) => onChangeAutoCopy({ openingPhrase: e.target.value })}
+                  className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                  placeholder="We're bringing"
+                />
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-zinc-500">Bento Maroon Headline</span>
+                <input
+                  type="text"
+                  value={autoCopy.bentoHeadline}
+                  maxLength={16}
+                  onChange={(e) => onChangeAutoCopy({ bentoHeadline: e.target.value })}
+                  className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                  placeholder="Think Big."
+                />
+              </label>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5">
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-zinc-500">Billboard Line 1</span>
+                <input
+                  type="text"
+                  value={autoCopy.billboardLine1}
+                  maxLength={16}
+                  onChange={(e) => onChangeAutoCopy({ billboardLine1: e.target.value })}
+                  className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                  placeholder="Scale up."
+                />
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-zinc-500">Billboard Line 2</span>
+                <input
+                  type="text"
+                  value={autoCopy.billboardLine2}
+                  maxLength={16}
+                  onChange={(e) => onChangeAutoCopy({ billboardLine2: e.target.value })}
+                  className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                  placeholder="Speed up."
+                />
+              </label>
+            </div>
+
+            <label className="flex flex-col gap-1.5">
+              <span className="text-[11px] text-zinc-500">Act 08 Crimson Finale</span>
+              <input
+                type="text"
+                value={autoCopy.finaleLine}
+                maxLength={32}
+                onChange={(e) => onChangeAutoCopy({ finaleLine: e.target.value })}
+                className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                placeholder="Moving things forward."
+              />
+            </label>
+          </>
+        ) : projectId === 'minimal-kinetic' ? (
+          <>
+            <div className="grid grid-cols-2 gap-2.5">
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-zinc-500">Act 01 Greeting</span>
+                <input
+                  type="text"
+                  value={minimalCopy.greeting}
+                  maxLength={16}
+                  onChange={(e) => onChangeMinimalCopy({ greeting: e.target.value })}
+                  className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                  placeholder="Hello!"
+                />
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-zinc-500">Core Brand Mark</span>
+                <input
+                  type="text"
+                  value={minimalCopy.brandWord}
+                  maxLength={16}
+                  onChange={(e) => onChangeMinimalCopy({ brandWord: e.target.value })}
+                  className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                  placeholder="fiverr"
+                />
+              </label>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5">
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-zinc-500">Barbell Top Line</span>
+                <input
+                  type="text"
+                  value={minimalCopy.qualityLine1}
+                  maxLength={28}
+                  onChange={(e) => onChangeMinimalCopy({ qualityLine1: e.target.value })}
+                  className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                  placeholder="We always provide"
+                />
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-zinc-500">Barbell Bottom Line</span>
+                <input
+                  type="text"
+                  value={minimalCopy.qualityLine2}
+                  maxLength={28}
+                  onChange={(e) => onChangeMinimalCopy({ qualityLine2: e.target.value })}
+                  className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                  placeholder="high quality freelancers"
+                />
+              </label>
+            </div>
+
+            <label className="flex flex-col gap-1.5">
+              <span className="text-[11px] text-zinc-500">Act 12 CTA Line 1</span>
+              <input
+                type="text"
+                value={minimalCopy.ctaLine1}
+                maxLength={48}
+                onChange={(e) => onChangeMinimalCopy({ ctaLine1: e.target.value })}
+                className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                placeholder="Order this gig for professional projects"
+              />
+            </label>
+
+            <label className="flex flex-col gap-1.5">
+              <span className="text-[11px] text-zinc-500">Act 12 CTA Line 2</span>
+              <input
+                type="text"
+                value={minimalCopy.ctaLine2}
+                maxLength={36}
+                onChange={(e) => onChangeMinimalCopy({ ctaLine2: e.target.value })}
+                className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                placeholder="Exclusively on fiverr"
+              />
+            </label>
+          </>
+        ) : projectId === 'havoline-promo' ? (
+          <>
+            {/* Bottle Asset Switcher: Original Havoline 20W-50 vs Provided AutoZone 5W-40 PNG + Custom Upload */}
+            <div className="flex flex-col gap-2 pb-3 border-b border-zinc-800/70">
+              <span className="text-[11px] font-medium text-zinc-300">Product Bottle Asset</span>
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClearHavolineBottle();
+                    onChangeHavolineCopy({
+                      bottlePreset: 'havoline',
+                      heroLine2: 'HAVOLINE FORMULA',
+                      heroLine3: 'SAE 20W-50',
+                    });
+                  }}
+                  className={`px-2.5 py-2 rounded-lg border text-[11px] font-medium transition-colors cursor-pointer ${
+                    !havolineBottleUrl && havolineCopy.bottlePreset === 'havoline'
+                      ? 'bg-blue-600/20 border-blue-500/60 text-white'
+                      : 'bg-black/60 border-zinc-800 text-zinc-400 hover:text-zinc-200'
+                  }`}
+                >
+                  Havoline 20W-50
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClearHavolineBottle();
+                    onChangeHavolineCopy({
+                      bottlePreset: 'autozone',
+                      heroLine2: 'AUTOZONE SYNTHETIC',
+                      heroLine3: 'SAE 5W-40',
+                    });
+                  }}
+                  className={`px-2.5 py-2 rounded-lg border text-[11px] font-medium transition-colors cursor-pointer ${
+                    !havolineBottleUrl && havolineCopy.bottlePreset === 'autozone'
+                      ? 'bg-blue-600/20 border-blue-500/60 text-white'
+                      : 'bg-black/60 border-zinc-800 text-zinc-400 hover:text-zinc-200'
+                  }`}
+                >
+                  AutoZone 5W-40 PNG
+                </button>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <label className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-zinc-800 bg-black/70 hover:bg-zinc-900 text-[11px] text-zinc-300 cursor-pointer transition-colors">
+                  <Upload className="w-3 h-3" />
+                  {havolineBottleUrl ? 'Replace Custom Bottle PNG' : 'Upload Custom Bottle PNG'}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      if (file) onUploadHavolineBottle(file);
+                      e.target.value = '';
+                    }}
+                  />
+                </label>
+                {havolineBottleUrl && (
+                  <button
+                    type="button"
+                    onClick={onClearHavolineBottle}
+                    className="p-1.5 rounded-lg border border-zinc-800 bg-black/70 text-zinc-400 hover:text-white cursor-pointer"
+                    aria-label="Remove custom bottle"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <label className="flex flex-col gap-1.5">
+              <span className="text-[11px] text-zinc-500">Act 01 Opener Words (4 comma-separated)</span>
+              <input
+                type="text"
+                value={havolineCopy.openerWords}
+                maxLength={48}
+                onChange={(e) => onChangeHavolineCopy({ openerWords: e.target.value })}
+                className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                placeholder="WANT, LONGER, ENGINE, LIFE?"
+              />
+            </label>
+
+            <div className="grid grid-cols-2 gap-2.5">
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-zinc-500">Act 02 Product Line</span>
+                <input
+                  type="text"
+                  value={havolineCopy.heroLine2}
+                  maxLength={24}
+                  onChange={(e) => onChangeHavolineCopy({ heroLine2: e.target.value })}
+                  className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                  placeholder="HAVOLINE FORMULA"
+                />
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-zinc-500">Act 02 Grade Line</span>
+                <input
+                  type="text"
+                  value={havolineCopy.heroLine3}
+                  maxLength={18}
+                  onChange={(e) => onChangeHavolineCopy({ heroLine3: e.target.value })}
+                  className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                  placeholder="SAE 20W-50"
+                />
+              </label>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5">
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-zinc-500">Endcard Top Brand</span>
+                <input
+                  type="text"
+                  value={havolineCopy.endBrandTop}
+                  maxLength={14}
+                  onChange={(e) => onChangeHavolineCopy({ endBrandTop: e.target.value })}
+                  className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                  placeholder="CALTEX"
+                />
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-zinc-500">Endcard Script Logo</span>
+                <input
+                  type="text"
+                  value={havolineCopy.endBrandMain}
+                  maxLength={16}
+                  onChange={(e) => onChangeHavolineCopy({ endBrandMain: e.target.value })}
+                  className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                  placeholder="Havoline"
+                />
+              </label>
+            </div>
+          </>
+        ) : projectId === 'dodge-charger' ? (
+          <>
+            {/* Custom Hero Car & Top Side-Profile PNG Uploaders */}
+            <div className="flex flex-col gap-2 pb-3 border-b border-zinc-800/70">
+              <span className="text-[11px] font-medium text-zinc-300">Vehicle Cutout Assets</span>
+              <p className="text-[11px] text-zinc-500 leading-relaxed">
+                Uses the Smith-Blinn transparent 1968 Dodge Charger cutouts by default—drop in your own transparent PNGs to remix the poster for any vehicle.
+              </p>
+
+              <div className="flex items-center gap-2">
+                <label className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-zinc-800 bg-black/70 hover:bg-zinc-900 text-[11px] text-zinc-300 cursor-pointer transition-colors">
+                  <Upload className="w-3 h-3" />
+                  {dodgeHeroUrl ? 'Replace Hero Car PNG' : 'Upload Hero Car PNG'}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      if (file) onUploadDodgeHero(file);
+                      e.target.value = '';
+                    }}
+                  />
+                </label>
+                {dodgeHeroUrl && (
+                  <button
+                    type="button"
+                    onClick={onClearDodgeHero}
+                    className="p-1.5 rounded-lg border border-zinc-800 bg-black/70 text-zinc-400 hover:text-white cursor-pointer"
+                    aria-label="Remove custom hero car"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+
+              <div className="flex items-center gap-2">
+                <label className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-zinc-800 bg-black/70 hover:bg-zinc-900 text-[11px] text-zinc-300 cursor-pointer transition-colors">
+                  <Upload className="w-3 h-3" />
+                  {dodgeProfileUrl ? 'Replace Side Profile PNG' : 'Upload Side Profile PNG'}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      if (file) onUploadDodgeProfile(file);
+                      e.target.value = '';
+                    }}
+                  />
+                </label>
+                {dodgeProfileUrl && (
+                  <button
+                    type="button"
+                    onClick={onClearDodgeProfile}
+                    className="p-1.5 rounded-lg border border-zinc-800 bg-black/70 text-zinc-400 hover:text-white cursor-pointer"
+                    aria-label="Remove custom side profile"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5">
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-zinc-500">Primary Brand Word</span>
+                <input
+                  type="text"
+                  value={dodgeCopy.brandTitle}
+                  maxLength={14}
+                  onChange={(e) => onChangeDodgeCopy({ brandTitle: e.target.value })}
+                  className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                  placeholder="DODGE"
+                />
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-zinc-500">Flush-Right Model</span>
+                <input
+                  type="text"
+                  value={dodgeCopy.modelSubtitle}
+                  maxLength={18}
+                  onChange={(e) => onChangeDodgeCopy({ modelSubtitle: e.target.value })}
+                  className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                  placeholder="CHARGER"
+                />
+              </label>
+            </div>
+
+            <label className="flex flex-col gap-1.5">
+              <span className="text-[11px] text-zinc-500">Masked Spec Strip (space-separated tokens)</span>
+              <input
+                type="text"
+                value={dodgeCopy.specLine}
+                maxLength={32}
+                onChange={(e) => onChangeDodgeCopy({ specLine: e.target.value })}
+                className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                placeholder="1968 | V8 | 375 HP"
+              />
+            </label>
+          </>
+        ) : projectId === 'winchin-bullbar' ? (
+          <>
+            <div className="flex flex-col gap-2 pb-3 border-b border-zinc-800/70">
+              <span className="text-[11px] font-medium text-zinc-300">MCC Bullbar Product Asset</span>
+              <p className="text-[11px] text-zinc-500 leading-relaxed">
+                Uses a high-detail studio MCC Post Type steel bullbar by default—upload a real photo from winch-in.co.za to swap it straight into Act 02.
+              </p>
+              <div className="flex items-center gap-2">
+                <label className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-zinc-800 bg-black/70 hover:bg-zinc-900 text-[11px] text-zinc-300 cursor-pointer transition-colors">
+                  <Upload className="w-3 h-3" />
+                  {winchinAd1ImgUrl ? 'Replace MCC Bullbar Photo' : 'Upload MCC Bullbar Photo'}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      if (file) onUploadWinchInAd1Img(file);
+                      e.target.value = '';
+                    }}
+                  />
+                </label>
+                {winchinAd1ImgUrl && (
+                  <button
+                    type="button"
+                    onClick={onClearWinchInAd1Img}
+                    className="p-1.5 rounded-lg border border-zinc-800 bg-black/70 text-zinc-400 hover:text-white cursor-pointer"
+                    aria-label="Remove custom bullbar photo"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5">
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-zinc-500">Rival Bare Price</span>
+                <input
+                  type="text"
+                  value={winchinAd1Copy.rivalPrice}
+                  maxLength={14}
+                  onChange={(e) => onChangeWinchInAd1Copy({ rivalPrice: e.target.value })}
+                  className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                  placeholder="R66,995"
+                />
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-zinc-500">MCC Direct Price</span>
+                <input
+                  type="text"
+                  value={winchinAd1Copy.mccPrice}
+                  maxLength={14}
+                  onChange={(e) => onChangeWinchInAd1Copy({ mccPrice: e.target.value })}
+                  className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                  placeholder="R24,995"
+                />
+              </label>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5">
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-zinc-500">Savings Pill</span>
+                <input
+                  type="text"
+                  value={winchinAd1Copy.savingsBadge}
+                  maxLength={18}
+                  onChange={(e) => onChangeWinchInAd1Copy({ savingsBadge: e.target.value })}
+                  className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                  placeholder="SAVE R41,000+"
+                />
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-zinc-500">Full Bundle Total</span>
+                <input
+                  type="text"
+                  value={winchinAd1Copy.bundleTotal}
+                  maxLength={14}
+                  onChange={(e) => onChangeWinchInAd1Copy({ bundleTotal: e.target.value })}
+                  className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                  placeholder="R46,485"
+                />
+              </label>
+            </div>
+
+            <label className="flex flex-col gap-1.5">
+              <span className="text-[11px] text-zinc-500">Fitment Vehicles Strip</span>
+              <input
+                type="text"
+                value={winchinAd1Copy.vehiclesLine}
+                maxLength={48}
+                onChange={(e) => onChangeWinchInAd1Copy({ vehiclesLine: e.target.value })}
+                className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                placeholder="HILUX GD-6 · TRAVO · LC79 · RANGER T9"
+              />
+            </label>
+
+            <label className="flex flex-col gap-1.5">
+              <span className="text-[11px] text-zinc-500">Endcard CTA Button</span>
+              <input
+                type="text"
+                value={winchinAd1Copy.ctaText}
+                maxLength={32}
+                onChange={(e) => onChangeWinchInAd1Copy({ ctaText: e.target.value })}
+                className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                placeholder="WHATSAPP FOR FITTED QUOTE"
+              />
+            </label>
+          </>
+        ) : projectId === 'winchin-runva' ? (
+          <>
+            <div className="flex flex-col gap-2 pb-3 border-b border-zinc-800/70">
+              <span className="text-[11px] font-medium text-zinc-300">Runva 11XPS Product Asset</span>
+              <p className="text-[11px] text-zinc-500 leading-relaxed">
+                Uses a studio Runva 11XPS synthetic winch render by default—drop in a real winch PNG/photo to feature it in the 3.6× macro slam.
+              </p>
+              <div className="flex items-center gap-2">
+                <label className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-zinc-800 bg-black/70 hover:bg-zinc-900 text-[11px] text-zinc-300 cursor-pointer transition-colors">
+                  <Upload className="w-3 h-3" />
+                  {winchinAd2ImgUrl ? 'Replace Runva Winch Photo' : 'Upload Runva Winch Photo'}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      if (file) onUploadWinchInAd2Img(file);
+                      e.target.value = '';
+                    }}
+                  />
+                </label>
+                {winchinAd2ImgUrl && (
+                  <button
+                    type="button"
+                    onClick={onClearWinchInAd2Img}
+                    className="p-1.5 rounded-lg border border-zinc-800 bg-black/70 text-zinc-400 hover:text-white cursor-pointer"
+                    aria-label="Remove custom winch photo"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <label className="flex flex-col gap-1.5">
+              <span className="text-[11px] text-zinc-500">Act 01 Problem Hook</span>
+              <input
+                type="text"
+                value={winchinAd2Copy.hookLine1}
+                maxLength={32}
+                onChange={(e) => onChangeWinchInAd2Copy({ hookLine1: e.target.value })}
+                className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                placeholder="WATER KILLS MOST WINCHES."
+              />
+            </label>
+
+            <div className="grid grid-cols-2 gap-2.5">
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-zinc-500">Punchline</span>
+                <input
+                  type="text"
+                  value={winchinAd2Copy.hookLine2}
+                  maxLength={18}
+                  onChange={(e) => onChangeWinchInAd2Copy({ hookLine2: e.target.value })}
+                  className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                  placeholder="NOT RUNVA."
+                />
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-zinc-500">Polarity Flash Price</span>
+                <input
+                  type="text"
+                  value={winchinAd2Copy.priceTag}
+                  maxLength={14}
+                  onChange={(e) => onChangeWinchInAd2Copy({ priceTag: e.target.value })}
+                  className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                  placeholder="R14,495"
+                />
+              </label>
+            </div>
+
+            <label className="flex flex-col gap-1.5">
+              <span className="text-[11px] text-zinc-500">Model Title</span>
+              <input
+                type="text"
+                value={winchinAd2Copy.modelName}
+                maxLength={28}
+                onChange={(e) => onChangeWinchInAd2Copy({ modelName: e.target.value })}
+                className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                placeholder="RUNVA 11XPS ADVENTURE"
+              />
+            </label>
+
+            <label className="flex flex-col gap-1.5">
+              <span className="text-[11px] text-zinc-500">Competitor Savings Line</span>
+              <input
+                type="text"
+                value={winchinAd2Copy.savingsSub}
+                maxLength={40}
+                onChange={(e) => onChangeWinchInAd2Copy({ savingsSub: e.target.value })}
+                className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                placeholder="SAVE R10,000 VS WARN VR EVO 12S"
+              />
+            </label>
+
+            <label className="flex flex-col gap-1.5">
+              <span className="text-[11px] text-zinc-500">Endcard CTA Button</span>
+              <input
+                type="text"
+                value={winchinAd2Copy.ctaText}
+                maxLength={32}
+                onChange={(e) => onChangeWinchInAd2Copy({ ctaText: e.target.value })}
+                className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                placeholder="ORDER DIRECT · WINCH-IN.CO.ZA"
+              />
+            </label>
+          </>
+        ) : projectId === 'winchin-overland' ? (
+          <>
+            <div className="flex flex-col gap-2 pb-3 border-b border-zinc-800/70">
+              <span className="text-[11px] font-medium text-zinc-300">Overland & Hero Bakkie Assets</span>
+              <p className="text-[11px] text-zinc-500 leading-relaxed">
+                Procedural studio Wild Land RTT & kitted overland bakkie render cleanly out of the box—upload real Winch-In photos to swap either hero plate.
+              </p>
+
+              <div className="flex items-center gap-2">
+                <label className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-zinc-800 bg-black/70 hover:bg-zinc-900 text-[11px] text-zinc-300 cursor-pointer transition-colors">
+                  <Upload className="w-3 h-3" />
+                  {winchinAd3OverlandUrl ? 'Replace Wild Land RTT Photo' : 'Upload Wild Land RTT Photo'}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      if (file) onUploadWinchInAd3Overland(file);
+                      e.target.value = '';
+                    }}
+                  />
+                </label>
+                {winchinAd3OverlandUrl && (
+                  <button
+                    type="button"
+                    onClick={onClearWinchInAd3Overland}
+                    className="p-1.5 rounded-lg border border-zinc-800 bg-black/70 text-zinc-400 hover:text-white cursor-pointer"
+                    aria-label="Remove custom RTT photo"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+
+              <div className="flex items-center gap-2">
+                <label className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-zinc-800 bg-black/70 hover:bg-zinc-900 text-[11px] text-zinc-300 cursor-pointer transition-colors">
+                  <Upload className="w-3 h-3" />
+                  {winchinAd3BakkieUrl ? 'Replace Poster Bakkie PNG' : 'Upload Poster Bakkie PNG'}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      if (file) onUploadWinchInAd3Bakkie(file);
+                      e.target.value = '';
+                    }}
+                  />
+                </label>
+                {winchinAd3BakkieUrl && (
+                  <button
+                    type="button"
+                    onClick={onClearWinchInAd3Bakkie}
+                    className="p-1.5 rounded-lg border border-zinc-800 bg-black/70 text-zinc-400 hover:text-white cursor-pointer"
+                    aria-label="Remove custom poster bakkie"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <label className="flex flex-col gap-1.5">
+              <span className="text-[11px] text-zinc-500">Act 01 Search Prompt</span>
+              <input
+                type="text"
+                value={winchinAd3Copy.searchPrompt}
+                maxLength={32}
+                onChange={(e) => onChangeWinchInAd3Copy({ searchPrompt: e.target.value })}
+                className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                placeholder="60-second camp setup SA"
+              />
+            </label>
+
+            <div className="grid grid-cols-2 gap-2.5">
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-zinc-500">Poster Headline</span>
+                <input
+                  type="text"
+                  value={winchinAd3Copy.posterTitle}
+                  maxLength={14}
+                  onChange={(e) => onChangeWinchInAd3Copy({ posterTitle: e.target.value })}
+                  className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                  placeholder="WINCH-IN"
+                />
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-zinc-500">Poster Subhead</span>
+                <input
+                  type="text"
+                  value={winchinAd3Copy.posterSub}
+                  maxLength={22}
+                  onChange={(e) => onChangeWinchInAd3Copy({ posterSub: e.target.value })}
+                  className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                  placeholder="BUILT FOR AFRICA"
+                />
+              </label>
+            </div>
+
+            <label className="flex flex-col gap-1.5">
+              <span className="text-[11px] text-zinc-500">Masked Spec Strip</span>
+              <input
+                type="text"
+                value={winchinAd3Copy.specStrip}
+                maxLength={32}
+                onChange={(e) => onChangeWinchInAd3Copy({ specStrip: e.target.value })}
+                className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                placeholder="ADR69 | IP67 | ALRODE"
+              />
+            </label>
+
+            <label className="flex flex-col gap-1.5">
+              <span className="text-[11px] text-zinc-500">Poster Footer Line</span>
+              <input
+                type="text"
+                value={winchinAd3Copy.ctaText}
+                maxLength={36}
+                onChange={(e) => onChangeWinchInAd3Copy({ ctaText: e.target.value })}
+                className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                placeholder="ONE-STOP OVERLANDING · RENT-TO-BUY"
+              />
+            </label>
+          </>
+        ) : projectId === 'winchin-turntable' ? (
+          <>
+            {/* 4 Transparent Bumper PNG Upload Slots */}
+            <div className="flex flex-col gap-2 pb-3 border-b border-zinc-800/70">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-medium text-zinc-300">
+                  4 Turntable Bumper PNGs
+                </span>
+                <span className="text-[10px] font-mono tabular-nums text-zinc-500">
+                  Transparent PNG
+                </span>
+              </div>
+              <p className="text-[11px] text-zinc-500 leading-relaxed">
+                Clean architectural placeholders sit on the 4 turntable spokes by default—drop in up to 4 transparent bumper PNGs and they snap straight into the clockwise rotation with zero box or text overlay.
+              </p>
+
+              <div className="grid grid-cols-2 gap-2 pt-1">
+                {TURNTABLE_SLOTS.map((slot) => {
+                  const previewUrl = turntablePhotoUrls[slot.index];
+                  return (
+                    <div
+                      key={slot.index}
+                      className="relative rounded-lg border border-zinc-800 bg-black/70 overflow-hidden group"
+                    >
+                      <label className="block cursor-pointer" title={`Upload Bumper ${slot.code} PNG`}>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          className="hidden"
+                          onChange={(e) => {
+                            const file = e.target.files?.[0];
+                            if (file) onUploadTurntablePhoto(slot.index, file);
+                            e.target.value = '';
+                          }}
+                        />
+                        {previewUrl ? (
+                          <div className="relative h-18 w-full flex items-center justify-center p-1.5" style={{ backgroundColor: slot.bgHex }}>
+                            <img
+                              src={previewUrl}
+                              alt={`Bumper ${slot.code}`}
+                              className="max-h-full max-w-full object-contain"
+                            />
+                            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent px-2 py-0.5">
+                              <div className="text-[10px] font-mono text-zinc-100 truncate">
+                                {slot.code} · Custom PNG
+                              </div>
+                            </div>
+                          </div>
+                        ) : (
+                          <div className="h-18 w-full px-2 py-1.5 flex flex-col items-center justify-center gap-0.5 text-center hover:bg-zinc-900/70 transition-colors">
+                            <div className="flex items-center gap-1.5">
+                              <span
+                                className="w-2.5 h-2.5 rounded-full shrink-0 border border-white/20"
+                                style={{ backgroundColor: slot.bgHex }}
+                              />
+                              <Upload className="w-3 h-3 text-zinc-500 group-hover:text-zinc-300 transition-colors" />
+                            </div>
+                            <div className="text-[10px] font-medium text-zinc-300 truncate max-w-full">
+                              {slot.code} · {slot.defaultName}
+                            </div>
+                            <div className="text-[9px] text-zinc-500 truncate max-w-full">
+                              Drop Bumper PNG
+                            </div>
+                          </div>
+                        )}
+                      </label>
+                      {previewUrl && (
+                        <button
+                          type="button"
+                          onClick={() => onClearTurntablePhoto(slot.index)}
+                          title={`Remove Bumper ${slot.code}`}
+                          aria-label={`Remove Bumper ${slot.code}`}
+                          className="absolute top-1 right-1 w-5 h-5 rounded-md bg-black/80 hover:bg-zinc-900 border border-zinc-700 text-zinc-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                        >
+                          <X className="w-3 h-3" />
+                        </button>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Endcard Style Toggle: Clean Dual-Pass Trim Type vs Official Steel Badge PNG */}
+            <div className="flex flex-col gap-1.5">
+              <span className="text-[11px] text-zinc-500">Act 05 Endcard Mark</span>
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => onChangeTurntableCopy({ useBadgeOnEndcard: false })}
+                  className={`px-2.5 py-2 rounded-lg border text-[11px] font-medium transition-colors cursor-pointer ${
+                    !turntableCopy.useBadgeOnEndcard
+                      ? 'bg-blue-600/20 border-blue-500/60 text-white'
+                      : 'bg-black/60 border-zinc-800 text-zinc-400 hover:text-zinc-200'
+                  }`}
+                >
+                  Trim-Path Type
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onChangeTurntableCopy({ useBadgeOnEndcard: true })}
+                  className={`px-2.5 py-2 rounded-lg border text-[11px] font-medium transition-colors cursor-pointer ${
+                    turntableCopy.useBadgeOnEndcard
+                      ? 'bg-blue-600/20 border-blue-500/60 text-white'
+                      : 'bg-black/60 border-zinc-800 text-zinc-400 hover:text-zinc-200'
+                  }`}
+                >
+                  Official Steel Badge
+                </button>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5">
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-zinc-500">Brand Wordmark</span>
+                <input
+                  type="text"
+                  value={turntableCopy.brandWord}
+                  maxLength={14}
+                  onChange={(e) => onChangeTurntableCopy({ brandWord: e.target.value })}
+                  className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                  placeholder="WINCH-IN"
+                />
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-zinc-500">Website Pill</span>
+                <input
+                  type="text"
+                  value={turntableCopy.websitePill}
+                  maxLength={22}
+                  onChange={(e) => onChangeTurntableCopy({ websitePill: e.target.value })}
+                  className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                  placeholder="WINCH-IN.CO.ZA"
+                />
+              </label>
+            </div>
+
+            <label className="flex flex-col gap-1.5">
+              <span className="text-[11px] text-zinc-500">Subhead Tagline</span>
+              <input
+                type="text"
+                value={turntableCopy.tagline}
+                maxLength={28}
+                onChange={(e) => onChangeTurntableCopy({ tagline: e.target.value })}
+                className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                placeholder="MCC 4X4 · RUNVA SA"
+              />
+            </label>
+
+            <div className="grid grid-cols-2 gap-2">
+              <label className="flex flex-col gap-1">
+                <span className="text-[10px] text-zinc-500">Slot 01 Placeholder</span>
+                <input
+                  type="text"
+                  value={turntableCopy.slot1Label}
+                  maxLength={20}
+                  onChange={(e) => onChangeTurntableCopy({ slot1Label: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[10px] text-zinc-500">Slot 02 Placeholder</span>
+                <input
+                  type="text"
+                  value={turntableCopy.slot2Label}
+                  maxLength={20}
+                  onChange={(e) => onChangeTurntableCopy({ slot2Label: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[10px] text-zinc-500">Slot 03 Placeholder</span>
+                <input
+                  type="text"
+                  value={turntableCopy.slot3Label}
+                  maxLength={20}
+                  onChange={(e) => onChangeTurntableCopy({ slot3Label: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[10px] text-zinc-500">Slot 04 Placeholder</span>
+                <input
+                  type="text"
+                  value={turntableCopy.slot4Label}
+                  maxLength={20}
+                  onChange={(e) => onChangeTurntableCopy({ slot4Label: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+            </div>
+          </>
+        ) : projectId === 'winchin-runva-13000' ? (
+          <>
+            {/* 5 Built-in Real Runva PNGs with Optional Custom Override */}
+            <div className="flex flex-col gap-2 pb-3 border-b border-zinc-800/70">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-medium text-zinc-300">
+                  Runva 13000LBS Product PNGs
+                </span>
+                <span className="text-[10px] font-mono tabular-nums text-emerald-400">
+                  5 Loaded
+                </span>
+              </div>
+              <p className="text-[11px] text-zinc-500 leading-relaxed">
+                All 5 real Runva cutout PNGs are built in and active—click any slot to swap in a replacement transparent PNG.
+              </p>
+
+              <div className="grid grid-cols-2 gap-2 pt-1">
+                {RUNVA13K_PHOTO_SLOTS.map((slot) => {
+                  const customUrl = runva13kPhotoUrls[slot.slotIndex];
+                  const preview = customUrl ?? slot.defaultSrc;
+                  return (
+                    <div
+                      key={slot.slotIndex}
+                      className={`relative rounded-lg border border-zinc-800 bg-zinc-950/90 overflow-hidden group ${
+                        slot.slotIndex === 0 ? 'col-span-2' : ''
+                      }`}
+                    >
+                      <label className="block cursor-pointer" title={`Replace ${slot.label}`}>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          className="hidden"
+                          onChange={(e) => {
+                            const file = e.target.files?.[0];
+                            if (file) onUploadRunva13kPhoto(slot.slotIndex, file);
+                            e.target.value = '';
+                          }}
+                        />
+                        <div className="relative h-16 w-full flex items-center justify-center p-2 bg-zinc-900/60">
+                          <img
+                            src={preview}
+                            alt={slot.label}
+                            className="max-h-full max-w-full object-contain"
+                          />
+                          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent px-2 py-0.5 flex items-center justify-between">
+                            <span className="text-[10px] font-mono text-zinc-200 truncate">
+                              {slot.label}
+                            </span>
+                            {customUrl && (
+                              <span className="text-[9px] font-mono text-blue-400">Custom</span>
+                            )}
+                          </div>
+                        </div>
+                      </label>
+                      {customUrl && (
+                        <button
+                          type="button"
+                          onClick={() => onClearRunva13kPhoto(slot.slotIndex)}
+                          title={`Restore default ${slot.label}`}
+                          aria-label={`Restore default ${slot.label}`}
+                          className="absolute top-1 right-1 w-5 h-5 rounded-md bg-black/80 hover:bg-zinc-900 border border-zinc-700 text-zinc-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                        >
+                          <X className="w-3 h-3" />
+                        </button>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            <label className="flex flex-col gap-1.5">
+              <span className="text-[11px] text-zinc-500">Act 02 Intro Phrase (replaces &quot;Don&apos;t Skip&quot;)</span>
+              <input
+                type="text"
+                value={runva13kCopy.introPhrase}
+                maxLength={28}
+                onChange={(e) => onChangeRunva13kCopy({ introPhrase: e.target.value })}
+                className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                placeholder="Looking for a Winch?"
+              />
+            </label>
+
+            <label className="flex flex-col gap-1.5">
+              <span className="text-[11px] text-zinc-500">Act 03 Main Prompt Query</span>
+              <input
+                type="text"
+                value={runva13kCopy.promptPhrase}
+                maxLength={24}
+                onChange={(e) => onChangeRunva13kCopy({ promptPhrase: e.target.value })}
+                className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                placeholder="13000lbs?"
+              />
+            </label>
+
+            <div className="grid grid-cols-2 gap-2.5">
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-zinc-500">Hero Display Title</span>
+                <input
+                  type="text"
+                  value={runva13kCopy.heroTitle}
+                  maxLength={18}
+                  onChange={(e) => onChangeRunva13kCopy({ heroTitle: e.target.value })}
+                  className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                  placeholder="13,000 LBS"
+                />
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-zinc-500">Endcard Price</span>
+                <input
+                  type="text"
+                  value={runva13kCopy.priceText}
+                  maxLength={14}
+                  onChange={(e) => onChangeRunva13kCopy({ priceText: e.target.value })}
+                  className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                  placeholder="R15,995"
+                />
+              </label>
+            </div>
+
+            <label className="flex flex-col gap-1.5">
+              <span className="text-[11px] text-zinc-500">Hero Spec Subline</span>
+              <input
+                type="text"
+                value={runva13kCopy.heroSubline}
+                maxLength={44}
+                onChange={(e) => onChangeRunva13kCopy({ heroSubline: e.target.value })}
+                className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                placeholder="5,897 KG · 12V · FULLY IP67 RATED"
+              />
+            </label>
+
+            <label className="flex flex-col gap-1.5">
+              <span className="text-[11px] text-zinc-500">Endcard CTA Pill</span>
+              <input
+                type="text"
+                value={runva13kCopy.ctaUrl}
+                maxLength={24}
+                onChange={(e) => onChangeRunva13kCopy({ ctaUrl: e.target.value })}
+                className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                placeholder="WINCH-IN.CO.ZA"
+              />
+            </label>
+
+            <label className="flex flex-col gap-1.5">
+              <span className="text-[11px] text-zinc-500">Contact WhatsApp / Phone</span>
+              <input
+                type="text"
+                value={runva13kCopy.contactPhone}
+                maxLength={24}
+                onChange={(e) => onChangeRunva13kCopy({ contactPhone: e.target.value })}
+                className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                placeholder="+27 82 375 6051"
+              />
+            </label>
+
+            <label className="flex flex-col gap-1.5">
+              <span className="text-[11px] text-zinc-500">Contact Address / Footer</span>
+              <input
+                type="text"
+                value={runva13kCopy.footerLine}
+                maxLength={44}
+                onChange={(e) => onChangeRunva13kCopy({ footerLine: e.target.value })}
+                className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                placeholder="4 COMBRINCK ST  ·  ALRODE, ALBERTON"
+              />
+            </label>
+          </>
+        ) : projectId === 'winchin-runva-logo' ? (
+          <>
+            {/* Color Palette Presets */}
+            <div className="flex flex-col gap-2 pb-3 border-b border-zinc-800/70">
+              <span className="text-[11px] font-medium text-zinc-300">Logo Color Theme</span>
+              <div className="flex flex-col gap-1.5">
+                {RUNVA_LOGO_THEME_LIST.map((tid) => {
+                  const th = RUNVA_LOGO_THEMES[tid];
+                  const active = runvaLogoCopy.themeId === tid && !runvaLogoCopy.customFgHex;
+                  return (
+                    <button
+                      key={tid}
+                      type="button"
+                      onClick={() => onChangeRunvaLogoCopy({ themeId: tid, customFgHex: '' })}
+                      className={`w-full flex items-center justify-between gap-2.5 px-2.5 py-2 rounded-lg border text-left transition-colors cursor-pointer ${
+                        active
+                          ? 'bg-zinc-900 border-blue-500/70 text-white'
+                          : 'bg-black/60 border-zinc-800/80 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
+                      }`}
+                    >
+                      <span className="text-xs font-medium">{th.label}</span>
+                      <span className="flex items-center gap-1 shrink-0">
+                        <span
+                          className="w-4 h-4 rounded-sm border border-zinc-700"
+                          style={{ backgroundColor: th.bg }}
+                          title={`Background ${th.bg}`}
+                        />
+                        <span
+                          className="w-4 h-4 rounded-sm border border-zinc-700"
+                          style={{ backgroundColor: th.fg }}
+                          title={`Logo ${th.fg}`}
+                        />
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Custom Hex Tint Override */}
+            <div className="flex flex-col gap-1.5">
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] text-zinc-500">Custom Logo Hex Tint (optional)</span>
+                {runvaLogoCopy.customFgHex && (
+                  <button
+                    type="button"
+                    onClick={() => onChangeRunvaLogoCopy({ customFgHex: '' })}
+                    className="text-[10px] text-blue-400 hover:text-blue-300 cursor-pointer"
+                  >
+                    Use Preset
+                  </button>
+                )}
+              </div>
+              <div className="flex items-center gap-2">
+                <input
+                  type="color"
+                  value={
+                    /^#[0-9a-fA-F]{6}$/.test(runvaLogoCopy.customFgHex)
+                      ? runvaLogoCopy.customFgHex
+                      : RUNVA_LOGO_THEMES[runvaLogoCopy.themeId].fg
+                  }
+                  onChange={(e) => onChangeRunvaLogoCopy({ customFgHex: e.target.value.toUpperCase() })}
+                  className="w-9 h-8 rounded border border-zinc-800 bg-black cursor-pointer shrink-0"
+                  aria-label="Pick custom logo color"
+                />
+                <input
+                  type="text"
+                  value={runvaLogoCopy.customFgHex}
+                  maxLength={7}
+                  onChange={(e) => onChangeRunvaLogoCopy({ customFgHex: e.target.value })}
+                  className="w-full px-3 py-1.5 text-xs font-mono text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                  placeholder="#D4EDF8"
+                />
+              </div>
+            </div>
+
+            {/* ARDV Architectural Subline */}
+            <label className="flex flex-col gap-1.5">
+              <span className="text-[11px] text-zinc-500">ARDV Center-Out Subline (clear to hide)</span>
+              <input
+                type="text"
+                value={runvaLogoCopy.sublineText}
+                maxLength={42}
+                onChange={(e) => onChangeRunvaLogoCopy({ sublineText: e.target.value })}
+                className="w-full px-3 py-2 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                placeholder="WINCH INDUSTRIES  ·  SINCE 1989"
+              />
+            </label>
+          </>
+        ) : (
+          <>
+            {/* Boesman LC79 Google Drive Photo Loader & Copy Preset (Project 17) */}
+            {projectId === 'boesman-lc79-wagtail' && (
+            <div className="flex flex-col gap-3 pb-3.5 border-b border-zinc-800/70">
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-zinc-200">
+                  <FolderOpen className="w-3.5 h-3.5 text-red-500" />
+                  Boesman LC79 · Google Drive Media
+                </span>
+                <span className="text-[10px] font-mono tabular-nums text-zinc-500">
+                  {wagtailDrivePhotos.length > 0 ? `${wagtailDrivePhotos.length} loaded` : 'Studio plates'}
+                </span>
+              </div>
+
+              {/* Copy Preset Switcher */}
+              <div className="grid grid-cols-2 gap-1.5 p-1 bg-black/70 border border-zinc-800 rounded-lg">
+                <button
+                  type="button"
+                  onClick={() => onApplyWagtailPreset('boesman')}
+                  className={`px-2 py-1.5 text-[11px] font-medium rounded-md transition-colors cursor-pointer ${
+                    wagtailPreset === 'boesman'
+                      ? 'bg-red-600 text-white'
+                      : 'text-zinc-400 hover:text-zinc-200'
+                  }`}
+                >
+                  Boesman LC79 Copy
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onApplyWagtailPreset('wagtail')}
+                  className={`px-2 py-1.5 text-[11px] font-medium rounded-md transition-colors cursor-pointer ${
+                    wagtailPreset === 'wagtail'
+                      ? 'bg-zinc-800 text-white'
+                      : 'text-zinc-400 hover:text-zinc-200'
+                  }`}
+                >
+                  Original Wagtail
+                </button>
+              </div>
+
+              {/* Drive Folder Link / ID Input */}
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Google Drive Folder Link or ID</span>
+                <input
+                  type="text"
+                  value={driveFolderInput}
+                  onChange={(e) => onChangeDriveFolderInput(e.target.value)}
+                  className="w-full px-2.5 py-1.5 text-[11px] font-mono text-zinc-200 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                  placeholder="https://drive.google.com/drive/folders/..."
+                />
+              </label>
+
+              {/* Auth & Load Controls */}
+              {!driveUserEmail ? (
+                <div className="flex flex-col gap-2">
+                  <GoogleSignInButton
+                    onClick={onDriveSignInAndLoad}
+                    disabled={driveLoading}
+                    label={driveLoading ? 'Loading Drive photos…' : 'Sign in with Google'}
+                    compact
+                  />
+                  <p className="text-[11px] text-zinc-500 leading-relaxed">
+                    Signs in read-only to load your Boesman LC79 photos from the folder above straight into all 8 acts.
+                  </p>
+                </div>
+              ) : (
+                <div className="flex flex-col gap-2">
+                  <div className="flex items-center justify-between gap-2 text-[11px] text-zinc-400">
+                    <span className="truncate">{driveUserEmail}</span>
+                    <button
+                      type="button"
+                      onClick={onDriveSignOut}
+                      className="inline-flex items-center gap-1 text-zinc-500 hover:text-zinc-200 transition-colors cursor-pointer shrink-0"
+                    >
+                      <LogOut className="w-3 h-3" />
+                      Sign out
+                    </button>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={onReloadDriveFolder}
+                      disabled={driveLoading}
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-red-600 hover:bg-red-500 disabled:opacity-60 rounded-lg transition-colors cursor-pointer"
+                    >
+                      <RefreshCw className={`w-3.5 h-3.5 ${driveLoading ? 'animate-spin' : ''}`} />
+                      {driveLoading
+                        ? driveProgress && driveProgress.total > 0
+                          ? `Loading ${driveProgress.loaded}/${driveProgress.total}`
+                          : 'Scanning…'
+                        : 'Load Folder Photos'}
+                    </button>
+                    <label className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-zinc-300 hover:text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-lg transition-colors cursor-pointer shrink-0">
+                      <Upload className="w-3.5 h-3.5" />
+                      Local
+                      <input
+                        type="file"
+                        accept="image/*"
+                        multiple
+                        className="hidden"
+                        onChange={(e) => {
+                          if (e.target.files?.length) {
+                            onUploadLocalWagtailPhotos(e.target.files);
+                          }
+                          e.target.value = '';
+                        }}
+                      />
+                    </label>
+                  </div>
+                </div>
+              )}
+
+              {driveError && (
+                <div className="text-[11px] text-red-400 bg-red-950/30 border border-red-900/50 rounded-lg px-2.5 py-2 leading-relaxed">
+                  {driveError}
+                </div>
+              )}
+
+              {/* Loaded Boesman Photo Strip */}
+              {wagtailDrivePhotos.length > 0 && (
+                <div className="flex flex-col gap-2 pt-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11px] text-zinc-400">
+                      Active Boesman Photos ({wagtailDrivePhotos.length})
+                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={onShuffleWagtailPhotos}
+                        className="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium text-zinc-300 hover:text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded cursor-pointer"
+                      >
+                        <Shuffle className="w-3 h-3" />
+                        Shuffle
+                      </button>
+                      <button
+                        type="button"
+                        onClick={onClearWagtailPhotos}
+                        className="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium text-zinc-400 hover:text-red-300 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded cursor-pointer"
+                      >
+                        <Trash2 className="w-3 h-3" />
+                        Clear
+                      </button>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-4 gap-1.5 max-h-36 overflow-y-auto pr-0.5">
+                    {wagtailDrivePhotos.slice(0, 16).map((photo) => (
+                      <div
+                        key={photo.id}
+                        className="aspect-square rounded border border-zinc-800 overflow-hidden bg-black"
+                        title={photo.name}
+                      >
+                        <img
+                          src={photo.objectUrl}
+                          alt={photo.name}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+            )}
+
+            <div className="flex flex-col gap-1.5 pb-2 border-b border-zinc-800/70">
+              <span className="text-[11px] text-zinc-500">Signature Accent Bar Color</span>
+              <div className="flex items-center gap-2">
+                <input
+                  type="color"
+                  value={/^#[0-9a-fA-F]{6}$/.test(wagtailCopy.accentHex) ? wagtailCopy.accentHex : '#F91908'}
+                  onChange={(e) => onChangeWagtailCopy({ accentHex: e.target.value.toUpperCase() })}
+                  className="w-9 h-8 rounded border border-zinc-800 bg-black cursor-pointer shrink-0"
+                  aria-label="Pick Wagtail accent color"
+                />
+                <input
+                  type="text"
+                  value={wagtailCopy.accentHex}
+                  maxLength={7}
+                  onChange={(e) => onChangeWagtailCopy({ accentHex: e.target.value })}
+                  className="w-full px-3 py-1.5 text-xs font-mono text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+                  placeholder="#F91908"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2">
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Act 01 Hero Title</span>
+                <input
+                  type="text"
+                  value={wagtailCopy.mainTitle}
+                  maxLength={14}
+                  onChange={(e) => onChangeWagtailCopy({ mainTitle: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Act 01 Red Badge</span>
+                <input
+                  type="text"
+                  value={wagtailCopy.badgeText}
+                  maxLength={16}
+                  onChange={(e) => onChangeWagtailCopy({ badgeText: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2">
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Marquee Word</span>
+                <input
+                  type="text"
+                  value={wagtailCopy.marqueeWord}
+                  maxLength={14}
+                  onChange={(e) => onChangeWagtailCopy({ marqueeWord: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Tunnel Word</span>
+                <input
+                  type="text"
+                  value={wagtailCopy.moodWord}
+                  maxLength={12}
+                  onChange={(e) => onChangeWagtailCopy({ moodWord: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2">
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">3×2 Grid Banner</span>
+                <input
+                  type="text"
+                  value={wagtailCopy.gridWord}
+                  maxLength={16}
+                  onChange={(e) => onChangeWagtailCopy({ gridWord: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Knockout Headline</span>
+                <input
+                  type="text"
+                  value={wagtailCopy.modernWord}
+                  maxLength={14}
+                  onChange={(e) => onChangeWagtailCopy({ modernWord: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2">
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Credit First / Last</span>
+                <input
+                  type="text"
+                  value={wagtailCopy.creditFirst}
+                  maxLength={12}
+                  onChange={(e) => onChangeWagtailCopy({ creditFirst: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">&nbsp;</span>
+                <input
+                  type="text"
+                  value={wagtailCopy.creditLast}
+                  maxLength={12}
+                  onChange={(e) => onChangeWagtailCopy({ creditLast: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2">
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Outro CTA Ribbon</span>
+                <input
+                  type="text"
+                  value={wagtailCopy.ctaWord}
+                  maxLength={18}
+                  onChange={(e) => onChangeWagtailCopy({ ctaWord: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Endcard Brand</span>
+                <input
+                  type="text"
+                  value={wagtailCopy.endBrand}
+                  maxLength={16}
+                  onChange={(e) => onChangeWagtailCopy({ endBrand: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+            </div>
+          </>
+        )}
+      </div>
+    </aside>
+  );
+};

@@ -1,0 +1,293 @@
+=====================================================================
+LAND CRUISER 79 SERIES - ACCESSORY & SHOT LIBRARY
+Shoot folder : boesman   (36 photos, taken 02 Dec 2026, 09:56 - 10:07)
+Camera       : phone, ultra-wide lens, portrait (3:4)
+Crops        : boesman_cropped\  (originals untouched in boesman\)
+=====================================================================
+
+0. CROP NOTE
+---------------------------------------------------------------------
+- Phone watermark ("nubia Focus 2 5G") sat in the bottom-left corner of
+  every original.
+- Originals: 3000 x 4000 px (3:4). Crop box (left, top, right, bottom):
+  0, 0, 2880, 3840  ->  2880 x 3840 px, still exactly 3:4.
+  That removes 160 px off the bottom and 120 px off the right.
+- Checked the bottom-left strip of all 36 crops: no watermark left.
+- Files are named boesman_NN_HHMMSS.jpg, NN = shot number used below.
+  Original name = IMG_20261202_HHMMSS.jpg.jpeg.
+- Known flaws: #17 has a blue lens flare, #18 has an orange blur top-left
+  (flare/finger). Avoid these for hero use.
+
+
+1. THE VEHICLE
+---------------------------------------------------------------------
+- Toyota Land Cruiser 79 Series, double-cab pick-up (4 doors, open load
+  bay), right-hand drive (South Africa). Facelift front end (square LED
+  headlight units, new bonnet with scoop).
+- Colour: dark metallic grey / gunmetal with a speckled, textured finish
+  on bonnet, fenders and snorkel (looks like a textured coating, not
+  smooth gloss paint).
+- Tailgate lettering: "YOTA" (small engine-size text next to it, looks
+  like 4.5). Fender badge: "TOYOTA LANDCRUISER".
+- Door decal (driver and passenger sides, white letters): "ALBERTON
+  BATTERY MART" - the client's brand. Also seen reflected in the paint
+  (#17) and on the building behind the vehicle (#28). Brand is on the
+  truck, so it works as a branded hero in the edit.
+- Number plate readable in #08, #23, #24, #25, #26: MY 29 MP GP. Blur it
+  or crop it if the images will be posted publicly.
+- Stance: heavily lifted suspension, very large tyres, much taller than
+  the VW Transporter and other cars parked behind it in #01.
+
+
+2. STOCK vs. ADDED (what to focus on)
+---------------------------------------------------------------------
+Standard on the vehicle: body, cab, headlight units, grille, bonnet,
+doors, tailgate, chassis.
+EVERYTHING in section 3 is an add-on.
+
+
+3. ACCESSORY CATALOGUE (non-standard items)
+---------------------------------------------------------------------
+Legend: [ID certain] = brand clearly legible.
+        [ID likely]  = looks like it, not confirmed.
+        [ID unknown] = fitted, brand not visible.
+
+FRONT END
+A1  Steel bull-bar bumper with single hoop              [ID likely: ONCA OFFROAD badge on bumper face, read at full res in the sharpened #14]
+    - Heavy powder-coated grey/black replacement bumper, wrap-around
+      wings, integrated hoop, winch-ready centre, vents cut into the
+      bottom, an extra plate behind the hoop.
+    - Best shots: #02, #03, #04, #05, #12, #13, #14, #15, #34
+A2  Round driving lights x2 on top of the hoop           [ID likely: HELLA logo on the lens cover, read at full res in #14]
+    - Black round housings with a chevron "A" logo on a hard cover.
+    - Best shots: #03, #04, #12, #34
+A3  Square LED pod lights x2 in the bumper wings (lower, left & right)
+    [ID unknown]
+    - Best shots: #03, #12, #33, #34
+A4  Recovery gear: red D-shackles (rubber-wrapped bow, grey pin) x2
+    on the bumper recovery points; red hawse fairlead / winch line in
+    the middle                                           [ID unknown]
+    - Best shots: #03, #12, #34, #13 (red wired parts underneath)
+A5  Roof LED light bar across the front edge of the roof rack
+    - Best shots: #01, #05, #10, #31
+A6  Roof rack (flat, low-profile) with mounts for extra gear  [ID unknown]
+    - Black bar mounts and small fittings on the driver's-side front
+      corner next to the snorkel.
+    - Best shots: #01, #10, #17, #31
+
+SNORKEL (DRIVER'S SIDE, RIGHT-HAND SIDE OF THE VEHICLE)
+A7  Raised air intake snorkel running up the A-pillar     [ID likely]
+    - Black, textured finish, diamond-mesh ram head with moulded text
+      (partly legible, looks like "ARMAX" / "AIRMAX"). The body of the
+      snorkel carries a script badge (partly legible).
+    - Best shots: #09, #10, #11 (close-up of head), #16, #17, #18
+A8  Fender flares / body extension on the front wheel arches
+    - Wide, same textured finish as the bonnet; clean fit.
+    - Best shots: #06, #07, #09, #16, #31
+A9  Extended side-mirror arms with larger black mirror heads
+    - Black bracket with "LAND CRUISER"-style text, mounts to the door
+      frame, pushes mirror out wider (good for towing / wide tyres).
+    - Best shots: #29 (close), #30 (close), #10, #17
+A10 Black tubular side steps / rock sliders            [ID unknown]
+    - Best shots: #09, #16, #17, #18
+
+WHEELS, TYRES, SUSPENSION, BRAKES
+A11 Mud-terrain tyres, very large (looks like 35-inch class), deep
+    aggressive tread, chunky side lugs. Tread pattern resembles Maxxis
+    RAZR MT [ID likely, sidewall text too small to confirm].
+    - Best shots: #19, #20 (close), #16, #06, #07
+A12 Alloy wheels - matte graphite grey, 8-spoke, black outer ring with
+    bolts (beadlock-style look)                         [ID unknown]
+    - Best shots: #16, #19, #20, #07
+A13 Lift kit / long-travel suspension
+    - Taller stance, visible red shock absorbers (front and rear),
+      rear leaf springs, extended brake lines.
+    - Best shots: #13 (front underside), #35, #36 (rear), #16 (side)
+A14 Red brake callipers (visible behind the front wheel)
+    - Best shot: #16
+A15 Mud flaps on front and rear arches
+    - Best shots: #19, #27
+
+REAR END / LOAD BAY
+A16 Rear steel bumper with recovery points and tow point cut-out
+    - Best shots: #23, #24, #27, #36
+A17 Red D-shackle on the rear recovery point
+    - Best shot: #36 (extreme close), #23
+A18 Swing-away rear spare wheel carrier on the bumper (left / passenger
+    side), carries a spare matching the mud-terrain tyre and wheel
+    - Best shots: #08, #23, #24, #25, #26, #27
+A19 Under-vehicle skid plate / tank guard branded "BROWN DAVIS"
+    [ID certain] - looks like a long-range fuel tank or underbody
+    protection plate, with mounting brackets and bolts.
+    - Best shots: #35 (clear branding), #36
+A20 Roll-over / cargo hoop frame on the tub (tubular grey tube)
+    - Best shots: #21, #22, #28, #29
+A21 Bed rack / cargo platform, branded "ABSOLUTE OFFROAD" (AOR logo on
+    bracket) [ID certain]; side brackets and tie-down bolts
+    - Best shots: #21 (close logo), #22, #28
+A22 Water tank / storage box on the bed rack, logo looks like "ONCA"
+    (jaguar graphic) [ID likely]; over-centre latch and brass padlock.
+    - Best shots: #22 (close), #28 (two boxes side by side)
+A23 Red fire extinguishers x2, mounted on the hoop frame, rear
+    - Best shots: #21, #22, #26, #28
+A24 Tall whip antenna (radio / UHF) on the rear
+    - Best shots: #23, #24, #26, #29 area
+A25 Rear exhaust / extended pipe exit visible behind the left rear wheel
+    - Best shots: #27
+A26 Round black mounts on the rear of the cab roof/rack (unidentified,
+    maybe light or camera mounts)
+    - Best shots: #21, #26
+
+OTHER
+A27 White "ALBERTON BATTERY MART" side decals on both doors
+    - Best shots: #17, #18 (side, low), reflection in #17
+
+
+4. SHOT-BY-SHOT LIBRARY (all 36)
+---------------------------------------------------------------------
+Format: #NN | original time | angle & height | what is in frame |
+        notes for use
+
+FULL / WIDE SHOTS
+#01 | 09:56:57 | Standing eye height, ~8-10 m away, front 3/4 from the
+    driver's side, slightly low wide angle.
+    Whole truck in context: street, house, palm trees, parked VW van
+    behind it. Shows scale (it towers over the van).
+    Use: establishing / context shot; plain-looking road dominates the
+    lower half (crop tighter for social).
+#05 | 09:57:36 | Dead-centre front, very low (about knee height), 3-4 m
+    away. Symmetrical hero: bumper, hoop, two driving lights, roof bar,
+    snorkel, both tyres, red shackles.
+    Use: best hero for the front end; strong symmetry.
+#13 | 10:00:48 | Dead-centre front, ground level, ultra-wide. Full
+    underside of front: axle, shocks, bumper from below. Dramatic.
+    Use: hero / thumbnail for lift and stance.
+#14 | 10:01:04 | Front 3/4 from driver's side, ground level, wide.
+    Whole front with tyres and snorkel in frame, house behind.
+    Use: hero.
+#15 | 10:01:15 | Front 3/4 from driver's side, slightly higher and
+    closer than #14. Tyre is a big element.
+    Use: hero / ad frame.
+#16 | 10:02:08 | Pure side profile of the driver's side, low (~0.5 m),
+    a few metres away, near-orthogonal. Full wheel, brake calliper,
+    snorkel, flare, slider.
+    Use: best side profile and wheel/tyre shot.
+#08 | 09:58:26 | Rear 3/4 from the driver's side, mid height, slightly
+    low. Tailgate, plate, spare, hoop frame, rack.
+    Use: rear hero, plate visible (blur for posting).
+#23 | 10:03:59 | Rear, near centre, low (~0.5 m), tilting up. Spare,
+    tailgate, plate, rear lights, antenna, rack.
+    Use: strong rear hero; sky and clouds give a clean background.
+#24 | 10:04:09 | Rear, a little higher, wider, slightly right of
+    centre, parking lot behind. Spare, tailgate, rack, whole load bay.
+    Use: rear wide.
+#25 | 10:04:15 | Rear 3/4 from driver's side, mid height, wide.
+    Same content as #24 from a slightly different angle.
+
+FRONT 3/4 AND CLOSE FRONT
+#02 | 09:57:06 | Front 3/4 from driver's side, low, ~2-3 m. Snorkel,
+    roof bar, bumper, tyre.
+#03 | 09:57:19 | Close front, very low, slightly off-centre toward the
+    driver's side. Bumper wing, driving light, shackle, red hawse,
+    tyre fills the left of the frame.
+#04 | 09:57:26 | Close front-right (driver's side) corner, very low,
+    looking along the bumper. Hoop, driving light, shackle, grass
+    behind.
+#06 | 09:57:55 | Front 3/4 from driver's side, low, ~2 m. Front tyre,
+    flare, snorkel, rack, bumper wing.
+#07 | 09:58:05 | Very close, low, front-right corner: tyre, wheel,
+    flare, indicator, headlight, slider. Extremely wide-angle
+    distortion.
+#12 | 10:00:30 | Close front-right corner, very low, from the driver's
+    side: bullbar hoop, driving lights, grille, bumper pod light,
+    shackle, red fairlead.
+#33 | 10:06:24 | Close, front-right (driver's side) corner, mid-height:
+    headlight unit and indicator, grille mesh, bumper wing.
+#34 | 10:06:31 | Close, low, front-left corner (passenger's side)
+    looking across the bumper: bullbar hoop, two driving lights,
+    pod light, red shackle.
+
+SNORKEL / SIDE / MIRRORS
+#09 | 09:59:23 | Low, driver's side, at front-fender level, looking up
+    the A-pillar: snorkel base, flare, mirror, side step.
+#10 | 09:59:51 | Low, driver's side, looking up the snorkel: ram head
+    against the sky, roof rack and light bar, mirror, A-pillar.
+#11 | 10:00:10 | Extreme close of the snorkel ram head (moulded text,
+    diamond mesh), roof rack and windscreen edge behind.
+    Use: macro detail.
+#17 | 10:02:28 | Driver's side, front 3/4, very low, close. Door
+    handle, "ALBERTON BATTERY MART" decal, mirror arm, snorkel run,
+    side step, front tyre. Blue lens flare lower-left (flaw).
+#18 | 10:02:40 | Same as #17 slightly further back/higher, orange blur
+    top-left corner (flaw). Mirror bracket and snorkel detail.
+#29 | 10:05:30 | Close, driver's side mirror head and its bracket at
+    the door frame, from the side, mid-height, with the A-pillar
+    behind. (Bed rack is in #28.)
+#30 | 10:05:45 | Mid-height, driver's side, A-pillar and mirror bracket
+    close-up: shows the extension arm and its text, doors reflect
+    the sky.
+#31 | 10:06:04 | Front-left (passenger side), bonnet and A-pillar with
+    "TOYOTA LANDCRUISER" fender badge, roof rack and LED bar.
+#32 | 10:06:12 | Close-up of the "TOYOTA LANDCRUISER" fender badge,
+    textured grey finish, window and roof rack behind.
+    Use: macro detail.
+
+WHEELS & TYRES
+#19 | 10:02:57 | Ground level, close to the front tyre (driver's
+    side, front-right), tread and wheel face, mud flap on the left.
+#20 | 10:03:13 | Same as #19 closer: tread blocks, sidewall, wheel
+    ring and bolts. Use: macro tyre / wheel.
+
+LOAD BAY / REAR
+#21 | 10:03:32 | Low, rear driver's-side bed corner, looking up and
+    along the tub rail: AOR "Absolute Offroad" bracket, rack leg, hoop,
+    red extinguisher, tailgate handle, round mount.
+#22 | 10:03:47 | Low beside the tub rail looking along the bed rack:
+    water tank / box with latch and padlock ("ONCA" logo), hoop tube,
+    red extinguisher, bolts and rack slats.
+#26 | 10:04:42 | Rear 3/4 from the passenger side, low, wide: full
+    spare wheel and tyre, antenna, rack, rear lights, exhaust.
+#27 | 10:04:50 | Closer, low, passenger-side rear quarter: spare
+    carrier, rear flare, mud flap, rear spring and shocks, exhaust
+    pipe, tail lamp, antenna.
+#28 | 10:05:12 | Low, rear-left over the tub rail: bed rack, two black
+    storage boxes, antenna, hoop frame with red extinguisher, bed
+    mat, rack brackets; "Battery Mart" sign on the building behind.
+
+UNDERSIDE
+#35 | 10:06:51 | Extreme low looking up at the rear underbody: "BROWN
+    DAVIS" skid plate / tank guard, brackets, bolts, leaf spring,
+    red shock, rear tyre, grass.
+#36 | 10:07:10 | Extreme low, rear: red D-shackle in the foreground,
+    tow point hole, plate edge, skid plate branding, leaf spring and
+    shock. Use: macro detail.
+
+
+5. SHOTS TO PICK FOR EACH JOB
+---------------------------------------------------------------------
+Hero / full truck ........ #05, #13, #14, #15, #16, #23, #24
+Context (truck in street)  #01
+Front accessories ........ #03, #04, #12, #34 (bull bar, lights, shackles)
+Snorkel .................. #10, #11, #17, #09
+Wheels & tyres ........... #16, #19, #20, #07
+Suspension & stance ...... #13, #16, #35
+Rear / load bay .......... #21, #22, #28, #23, #26
+Branded details (macro) .. #11 (snorkel), #21 (AOR), #22 (ONCA), #32
+                           (badge), #35 (Brown Davis)
+Recovery gear (red) ...... #03, #12, #34, #36
+Mirrors .................. #29, #30
+
+
+6. THINGS NOT CONFIRMED (check with the builder before using in copy)
+---------------------------------------------------------------------
+- Bumper brand, driving-light brand, light-bar brand, wheel brand.
+- Tyre brand and size (looks like Maxxis RAZR MT, ~35").
+- Snorkel brand (moulded text not 100% legible).
+- Shock/lift-kit brand (red dampers).
+- Water tank brand ("ONCA" is a best reading).
+- Whether the large tank under the rear is a long-range fuel tank or a
+  protection plate (branding reads "BROWN DAVIS").
+- What the round black mounts on the rear of the roof rack are.
+- Engine-size text on the tailgate (looks like 4.5).
+- Number plate MY 29 MP GP and the Alberton Battery Mart decals are
+  visible - decide whether to blur/leave them for public posts.

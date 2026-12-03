@@ -1,0 +1,6 @@
+{
+  "name": "Aesthetic Therapy Motion Recreation",
+  "description": "Frame-accurate 60fps code recreation and deep motion-design breakdown of the Aesthetic Therapy kinetic UI sequence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
