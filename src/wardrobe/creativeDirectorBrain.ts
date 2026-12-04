@@ -215,8 +215,9 @@ const KEYWORD_SIGNALS: KeywordSignal[] = [
     reason: 'drives rapid anticipation and hype momentum toward a reveal',
   },
   {
-    keywords: ['color', 'colour', 'swatch', 'range', 'lineup', 'package', 'options', 'finishes', 'collection', 'fashion', 'shoes', 'shirt'],
+    keywords: ['color', 'colour', 'swatch', 'range', 'lineup', 'package', 'options', 'finishes', 'collection', 'fashion', 'shoes', 'shirt', 'catalog', 'shop', 'store', 'audio', 'speaker', 'headphone', 'hi-fi'],
     boostModules: [
+      'modular-editorial-carousel',
       'four-spoke-turntable',
       'pac-four-tile-accordion',
       'color-pillar-hero',
@@ -226,8 +227,10 @@ const KEYWORD_SIGNALS: KeywordSignal[] = [
     reason: 'showcases multiple product variants and palette choices cleanly',
   },
   {
-    keywords: ['luxury', 'premium', 'minimal', 'studio', 'architect', 'gallery', 'modern', 'sleek', 'design', 'clean'],
+    keywords: ['luxury', 'premium', 'minimal', 'studio', 'architect', 'gallery', 'modern', 'sleek', 'design', 'clean', 'portfolio', 'agency', 'case study', 'index', 'reel'],
     boostModules: [
+      'vertical-accordion-index',
+      'modular-editorial-carousel',
       'asterisk-split-opener',
       'roller-curtain-intro',
       'swiss-statement-card',
@@ -293,6 +296,8 @@ const GOAL_BLUEPRINTS: Record<
     preferredModules: [
       'roller-curtain-intro',
       'asterisk-split-opener',
+      'vertical-accordion-index',
+      'modular-editorial-carousel',
       'pac-four-tile-accordion',
       'swiss-statement-card',
       'color-pillar-hero',
@@ -318,10 +323,11 @@ const GOAL_BLUEPRINTS: Record<
     summaryAngle: 'a fast-escalating hype arc layering multi-frame kinetic depth into an unmistakable teaser climax',
   },
   'product-showcase': {
-    slots: ['opener', 'hero', 'split', 'hero', 'outro'],
+    slots: ['opener', 'montage', 'split', 'hero', 'outro'],
     preferredModules: [
       'asterisk-split-opener',
       'prompt-search-launch',
+      'modular-editorial-carousel',
       'four-spoke-turntable',
       'horizontal-band-slice',
       'macro-slam-product',
@@ -329,7 +335,7 @@ const GOAL_BLUEPRINTS: Record<
       'charcoal-curtain-outro',
     ],
     transitionStyle: ['cut', 'cut', 'shutter-pinch', 'flash', 'cut'],
-    summaryAngle: 'a tactile product showcase balancing macro texture proof with clean variant presentation',
+    summaryAngle: 'a tactile product showcase balancing stepped gallery cards and macro texture proof',
   },
 };
 
@@ -487,6 +493,18 @@ function buildTailoredCopy(
         headline: punchWord,
         subline: brand,
         tag: 'OPTICAL CLIMAX',
+      };
+    case 'modular-editorial-carousel':
+      return {
+        headline: `${shortProduct} DEMANDS ATTENTION`,
+        subline: shortProduct,
+        tag: cta.length <= 16 ? cta : 'SHOP NOW',
+      };
+    case 'vertical-accordion-index':
+      return {
+        headline: `${brand} ${makeCleanWords(shortProduct)[0] || 'Index'}`,
+        subline: shortProduct,
+        tag: kit.industry || 'Selected Works',
       };
     case 'macro-slam-product':
       return {

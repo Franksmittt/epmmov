@@ -108,6 +108,18 @@ import {
   SOFTWAREWOW_REFERENCE_URL,
   SOFTWAREWOW_TOTAL_FRAMES,
 } from './softwareWowTimeline';
+import {
+  CAMBRIDGE_AUDIO_ACTS,
+  CAMBRIDGE_AUDIO_DURATION,
+  CAMBRIDGE_AUDIO_REFERENCE_URL,
+  CAMBRIDGE_AUDIO_TOTAL_FRAMES,
+} from './cambridgeAudioTimeline';
+import {
+  VERTICAL_INDEX_ACTS,
+  VERTICAL_INDEX_DURATION,
+  VERTICAL_INDEX_REFERENCE_URL,
+  VERTICAL_INDEX_TOTAL_FRAMES,
+} from './verticalIndexTimeline';
 
 export type ProjectId =
   | 'aesthetic-therapy'
@@ -133,7 +145,9 @@ export type ProjectId =
   | 'kdp-roof-nuptse'
   | 'kdp-roof-arrows'
   | 'coca-cola-zero-caffeine'
-  | 'softwarewow-reel';
+  | 'softwarewow-reel'
+  | 'cambridge-audio-carousel'
+  | 'vertical-accordion-index';
 
 export interface ProjectMeta {
   id: ProjectId;
@@ -696,7 +710,49 @@ export const STUDIO_LIBRARY: ProjectMeta[] = [
       'sw-act-9': 25.45,
     },
     description:
-      '1:1 Trio reverse-engineered 26.73-second 9:16 agency showreel (107.14 BPM, 60fps): opens on a drifting #5F5ACC → #EF8B92 mesh gradient with a dancing 4-point sparkle revealing "Don\'t settle for ordinary design", transitions into an opposing dual-row portfolio marquee that zooms out to a 20-card 4-row wall and blinks down to a single tilted survivor card, slams 7 rotating square cards onto center, hits a 4.0× beat-drop kinetic "to the / next" kerning stretch, sweeps dual coral-rose portal circles over matte "level", blooms a vector sparkle into "Outstanding style and exceptional", blinks open a minimalist glancing eye that morphs into a "quality" pill, opens a vertical craft window behind "in every detail", and scales smoothly into the SoftwareWOW! brand sign-off.',
+      '1:1 Trio reverse-engineered 28.97-second 9:16 agency showreel (107.14 BPM, 60fps): opens on a drifting #5F5ACC → #EF8B92 mesh gradient with a dancing 4-point sparkle revealing "Don\'t settle for ordinary design", sweeps seamlessly onto obsidian with a full-bleed 4-row card wall, inward wave extinction, steady 1-card-start rotating deck, beat-drop kinetic "to the / next", dual coral portal circles over "level", watching eye→"quality" pill morph, blooming craft window, and brand sign-off.',
+  },
+  {
+    id: 'cambridge-audio-carousel',
+    index: '25',
+    title: 'Cambridge Audio: Modular Hi-Fi Carousel',
+    tagline: '11-card seamless 1.50s dwell-and-whip editorial & product carousel on pure obsidian',
+    duration: CAMBRIDGE_AUDIO_DURATION,
+    totalFrames: CAMBRIDGE_AUDIO_TOTAL_FRAMES,
+    defaultAspect: '16:9',
+    nativeResolution: '720×480',
+    referenceVideoUrl: CAMBRIDGE_AUDIO_REFERENCE_URL,
+    acts: CAMBRIDGE_AUDIO_ACTS,
+    heroJumpTimes: {
+      'ca-act-1': 0.15,
+      'ca-act-2': 3.15,
+      'ca-act-3': 6.15,
+      'ca-act-4': 9.15,
+      'ca-act-5': 12.15,
+    },
+    description:
+      '1:1 Trio reverse-engineered 16.50-second seamless modular Hi-Fi showcase loop (60fps, 11 cards @ exact 1.50s detents): every 1.50s cycle holds dead-still for 0.48s before launching into a 0.97s cubic-bezier(0.16, 1, 0.3, 1) whip-settle across 11 luxury audio cards — serif obsidian quote plates (#131313), live beat-cut Melomania headphone & vinyl lifestyle portraits, vertical ALVA split-poster, monochrome CAMBRIDGE blur plate, floating Edge A amplifier, giant CXA81 MKII monolith, brushed chassis macro, and spinning overhead Alva TT V2 turntable.',
+  },
+  {
+    id: 'vertical-accordion-index',
+    index: '26',
+    title: 'Editorial Index: Vertical Depth Accordion',
+    tagline: 'Power-of-2 vertical accordion stack (400→200→100px), gap-revealed titles & stop-motion reel',
+    duration: VERTICAL_INDEX_DURATION,
+    totalFrames: VERTICAL_INDEX_TOTAL_FRAMES,
+    defaultAspect: '9:16',
+    nativeResolution: '720×1280',
+    referenceVideoUrl: VERTICAL_INDEX_REFERENCE_URL,
+    acts: VERTICAL_INDEX_ACTS,
+    heroJumpTimes: {
+      'vi-act-1': 0.48,
+      'vi-act-2': 2.25,
+      'vi-act-3': 4.05,
+      'vi-act-4': 5.85,
+      'vi-act-5': 7.65,
+    },
+    description:
+      '1:1 Trio reverse-engineered 18.00-second 9:16 vertical portfolio index (2 seamless 9.00s cycles of 5 projects @ exact 1.80s asymmetric whip-settle detents): 5 stacked 400px-wide cards scale dynamically by power-of-2 depth (400 → 200 → 100px) with constant 54px hairline/micro-label gaps. Giant behind-card center titles peek out along the black side margins (Lu…eo, Hu…on, Ri…ply, Vis…tric, JID…ker) and flash cleanly in full through the 54px parting gap during every vertical surge, featuring Lummi silhouette, 3D Hunter® Icon hub, 6.7fps Rico® Supply stop-motion archive, Visual Electric portrait, and levitating isometric JIDU hardware.',
   },
 ];
 

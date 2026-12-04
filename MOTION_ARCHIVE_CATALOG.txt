@@ -2375,11 +2375,11 @@ PROJECT 23 — COCA-COLA ZERO SUGAR ZERO CAFFEINE (15.0s ORIGINAL EVENING SPOT)
 
 
 ================================================================================
-PROJECT 24 — SOFTWAREWOW!: ORDINARY DESIGN REEL (26.73s 1:1 RECREATION)
+PROJECT 24 — SOFTWAREWOW!: ORDINARY DESIGN REEL (28.97s 1:1 RECREATION)
 ================================================================================
   ID:            softwarewow-reel
   Index:         24
-  Duration:      26.73 seconds (1604 frames @ 60.0 fps) | 107.14 BPM (0.560s beat)
+  Duration:      28.97 seconds (1738 frames @ 60.0 fps) | 107.14 BPM (0.560s beat)
   Aspect:        9:16 default (720×1280) + responsive 16:9 Cinema support
   Reference:     /assets/aistudio/57c4600d5e10523a83ae6c05d7316511_720w_f2510c54.mp4
   Files:
@@ -2395,21 +2395,115 @@ PROJECT 24 — SOFTWAREWOW!: ORDINARY DESIGN REEL (26.73s 1:1 RECREATION)
   9 Beat-Locked Acts (107.14 BPM):
     - Act 01 (0.00–2.58s): Drifting mesh gradient + dancing 4-point sparkle revealing
       "Don't settle for ordinary design" word-by-word before intruding cards sweep to black.
-    - Act 02 (2.58–7.05s): Opposing 2-row portfolio marquee framing "Unleash your creative
-      power", zooming out at 4.92s into a 4-row × 5-column 20-card wall (12 bespoke procedural
-      agency/UI card templates), blinking off in clusters down to 1 tilted survivor card.
-    - Act 03 (7.05–9.83s): 7 rotating square cards slamming onto dead center every ~0.40s
-      (-18°, +12°, -6°, +24°, -14°, +8°, 0°) building a scallop-edged fan deck.
-    - Act 04 (9.83–12.70s): Hard cut back to mesh gradient on bass drop: 4.2× -> 1.0×
+    - Act 02 (2.58–9.29s): Opposing 2-row portfolio marquee framing "Unleash your creative
+      power", zooming out into a full-bleed 4-row × 5-column 20-card wall (supports custom
+      uploaded card images), blinking off in 6 inward clusters down to 1 tilted survivor card.
+    - Act 03 (9.29–12.07s): 7 rotating square cards slamming onto dead center every ~0.40s
+      (-18°, +12°, -6°, +24°, -14°, +8°, 0°) with "Bring your brand" cleanly below the deck.
+    - Act 04 (12.07–14.94s): Hard cut back to mesh gradient on bass drop: 4.2× -> 1.0×
       zoom-slam "to the" -> left nudge -> "next" with elastic letter-tracking stretch ("n  e  x  t").
-    - Act 05 (12.70–15.07s): Matte #101010 scaling "level" + two oversized coral-rose (#EE8A93)
+    - Act 05 (14.94–17.31s): Matte #101010 scaling "level" + two oversized coral-rose (#EE8A93)
       portal circles orbiting from opposite corners and colliding to reopen the gradient.
-    - Act 06 (15.07–16.20s): 4-point astroid star sparkle + 6 orbiting micro-dots blooming
+    - Act 06 (17.31–18.44s): 4-point astroid star sparkle + 6 orbiting micro-dots blooming
       into "Outstanding style / and exceptional".
-    - Act 07 (16.20–18.70s): Minimalist white oval eye blinking open on #030303, circular
+    - Act 07 (18.44–20.94s): Minimalist white oval eye blinking open on #030303, circular
       eyeball glancing Left -> Center -> Right, morphing into a clean pill framing "quality".
-    - Act 08 (18.70–21.03s): "in every detail" over a blooming vertical rounded craft window
+    - Act 08 (20.94–23.27s): "in every detail" over a blooming vertical rounded craft window
       (stylized studio pen-tablet & hand drawing) snapping cleanly shut.
-    - Act 09 (21.03–26.73s): Bold "We are" expanding smoothly into "We are open to bold ideas",
+    - Act 09 (23.27–28.97s): Bold "We are" expanding smoothly into "We are open to bold ideas",
       then micro-to-hero pop into "SoftwareWOW!" + "www.softwarewow.ca".
+================================================================================
+
+
+================================================================================
+PROJECT 25 — CAMBRIDGE AUDIO: MODULAR HI-FI CAROUSEL (16.50s 1:1 RECREATION)
+================================================================================
+  ID:            cambridge-audio-carousel
+  Index:         25
+  Duration:      16.50 seconds (990 frames @ 60.0 fps) | Seamless 11-Card Circular Loop
+  Aspect:        16:9 default (720×480 3:2 native source) + responsive 1:1 & 9:16 layouts
+  Reference:     /assets/aistudio/38fb7e45efa8654592f86deaa230c984_720w_6c729e85.mp4
+  Files:
+    - Timeline:  src/engine/cambridgeAudioTimeline.ts
+    - Renderer:  src/engine/cambridgeAudioRenderer.ts
+    - Audio:     src/audio/cambridgeAudioSoundEngine.ts
+    - Wardrobe:  `modular-editorial-carousel` (Module #25 in Mix & Match Studio + Brain)
+
+  Trio Forensic Measurements:
+    - Geometry & Palette (Angle 1): Pure #000000 canvas, 4:5 vertical gallery cards
+      (183×230px in 720×480 = 25.4% W × 47.9% H), uniform 14px black gutters (7.65% of cardW),
+      7px subtle corners (3.9% of cardW). Every detent centers 3 full cards + 2 symmetrical ~30%
+      peek edges. Palette: #000000 Canvas, #131313 Matte Dark Serif Quote Cards, #FFFFFF Pure
+      Gallery Product Cards, #D4D5D9 Anodized Aluminum, #EAE3D7 Warm Cream Studio, #0A0A0A CTA Pills.
+    - Temporal & Kinematics (Angle 2): Exact 11-card circular stepped carousel at 1.500s per card
+      (11 × 1.500s = 16.500s). Each 1.500s step = 0.48s dead-still dwell (dx = 0px) + 0.97s
+      explosive-launch long-tail exponential glide (cubic-bezier(0.16, 1, 0.3, 1), peaking -32px
+      and feathering smoothly to 0px) + 0.05s detent lock. Live internal beat cuts on lifestyle
+      headphone & framed-vinyl cards during dwell.
+    - Audio (Angle 3): Reference MP4 is native video-only (nb_streams: 1, silent loop).
+      Synthesized a warm audiophile Rhodes harmonic loop (Fmaj7 -> G6 -> Am9 -> Em7) paired with
+      machined rotary-dial detent clicks locked to all 11 launch timestamps (0.48s, 1.98s, ..., 15.48s).
+
+  11-Card Modular Deck (5 Studio Acts):
+    - Card 00: #131313 "Great sound demands attention" serif manifesto + speaker-dot emblem
+    - Card 01: Live beat-cut Melomania over-ear headphone lifestyle portrait (swappable photo)
+    - Card 02: Pure #FFFFFF vertical rotated "ALVA" split-poster + floating side-profile turntable
+    - Card 03: Pure #FFFFFF 16%-matted gallery frame with live beat-cut vinyl/headphone cuts (swappable)
+    - Card 04: B&W motion-blur drummer streaks + wide bold "CAMBRIDGE" banner (swappable)
+    - Card 05: Pure #FFFFFF floating Edge A brushed-aluminum amplifier + "Shop now" pill
+    - Card 06: #131313 "Tuned by ear, not machine" serif manifesto + speaker-dot emblem
+    - Card 07: Warm cream (#EAE3D7) 3/4 headphone studio portrait (swappable)
+    - Card 08: Pure #FFFFFF inverted speaker-dot emblem + monumental "MKII" (CXA81 MKII) + "Shop now"
+    - Card 09: Curved anodized-aluminum chassis macro with live specular light sweep (swappable)
+    - Card 10: Pure #FFFFFF overhead Alva TT V2 turntable with spinning 33⅓ RPM platter + "Shop now"
+
+  Wardrobe Module #25 Extracted:
+    - `modular-editorial-carousel` — Stepped Editorial Product Carousel (4.5s default, role: montage)
+      Rebuilds the exact 0.48s dwell + 0.97s cubic-bezier(0.16, 1, 0.3, 1) stepped carousel grammar
+      using any client's brand kit colors, logo mark, headlines, CTA pill, and uploaded photos.
+================================================================================
+
+
+================================================================================
+PROJECT 26 — EDITORIAL INDEX: VERTICAL DEPTH ACCORDION (18.00s 1:1 RECREATION)
+================================================================================
+  ID:            vertical-accordion-index
+  Index:         26
+  Duration:      18.00 seconds (1080 frames @ 60.0 fps) | 2× Seamless 9.00s Cycles
+  Aspect:        9:16 default (720×1280 native source) + responsive 1:1 & 16:9 layouts
+  Reference:     /assets/aistudio/e969affd49b0aad36a280c9ee577de4e_720w_c0ea094f.mp4
+  Files:
+    - Timeline:  src/engine/verticalIndexTimeline.ts
+    - Renderer:  src/engine/verticalIndexRenderer.ts
+    - Audio:     src/audio/verticalIndexSoundEngine.ts + original 140 BPM MP4 audio sync
+    - Wardrobe:  `vertical-accordion-index` (Module #26 in Mix & Match Studio + Brain)
+
+  Trio Forensic Measurements:
+    - Geometry & Depth Scaling (Angle 1): Pure #000000 canvas (720×1280), 5 stacked 400px-wide
+      centered media cards (x = 160..559, 160px left/right margins) whose heights follow an exact
+      power-of-2 depth progression around dead center y = 640: H(d) = 400 × 0.5^|d| (400px center,
+      200px immediate neighbors, 100px outer rows) separated by exact constant 54px vertical gaps.
+      Each gap carries a full-width 1px hairline rule + flush left/right monospace micro-captions.
+    - Behind-Card Center Title Layering (Angle 1): Giant centered neo-grotesk title (~106px) sits
+      BEHIND all media cards at y = 640 with bright #ECECEC side wings (x < 160 and x > 560) and
+      a subtle #5E5E5E dimmed middle band. During dwells only the wings peek out (Lu…eo, Hu…on,
+      Ri…ply, Vis…tric, JID…ker); as the 54px parting gap glides across y = 640, the full title
+      flashes cleanly through the gap before snapping to the next project at frac = 0.68.
+    - Temporal & Kinematics (Angle 2): Exact 1.800s per vertical step (5 × 1.800s = 9.000s cycle,
+      2 seamless cycles = 18.000s). Driven by a Trio-fitted asymmetric whip-settle curve peaking
+      at t_step = 0.45s and feathering smoothly over a 1.15s long-tail exponential settle into 1.80s.
+    - Audio (Angle 3): 44.1 kHz stereo HE-AACv2 ~140 BPM minimal dark trap beat (IOI ≈ 0.429s)
+      synced directly from the reference MP4 + procedural 140 BPM WebAudio synth & whip detents.
+
+  5-Project Vertical Index Stack (Supports Custom Uploaded Slot Photos):
+    - Slot 01: `Lummi Video` (Lummi / AI Video) — Burnt-orange (#C43100) backlit human silhouette
+    - Slot 02: `Hunter® Icon` (HUNTER® / Icon Collection) — Matte-white 3D mechanical turbine hub
+    - Slot 03: `Rico® Supply` (Rico® Supply / Interactive A-Z) — 6.7fps 14-plate stop-motion archive
+    - Slot 04: `Visual Electric` (Visual Electric / Human) — Moody petrol-teal studio portrait
+    - Slot 05: `JIDU Sticker` (JIDU / Studio Rhaz®) — Levitating isometric 3D hardware & screws
+
+  Wardrobe Module #26 Extracted:
+    - `vertical-accordion-index` — Vertical Depth-Accordion Index (5.4s default, role: montage)
+      Rebuilds the power-of-2 depth stack, 1px hairline micro-captions, and gap-revealed behind-card
+      giant center titles dynamically for any client brand kit & uploaded photos.
 ================================================================================

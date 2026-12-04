@@ -1158,6 +1158,347 @@ export function renderWardrobeModule(
       return;
     }
 
+    // 25. STEPPED EDITORIAL PRODUCT CAROUSEL (Extracted from Project 25 · Cambridge Audio)
+    case 'modular-editorial-carousel': {
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(0, 0, w, h);
+
+      const stepPeriod = 1.5;
+      const dwellSec = 0.48;
+      const glideSec = 0.97;
+      const stepIdx = Math.floor(localTime / stepPeriod);
+      const stepT = localTime - stepIdx * stepPeriod;
+      let moveEased = 0;
+      if (stepT > dwellSec) {
+        moveEased = cubicBezier(0.16, 1, 0.3, 1, clamp01((stepT - dwellSec) / glideSec));
+      }
+      const scrollIndex = stepIdx + moveEased;
+
+      const isLandscape = w >= h * 1.15;
+      const cardH = isLandscape ? h * 0.54 : h * 0.48;
+      const cardW = isLandscape ? cardH * 0.796 : Math.min(w * 0.76, cardH * 0.8);
+      const gapX = cardW * 0.0765;
+      const stride = cardW + gapX;
+      const radius = cardW * 0.039;
+      const cardTop = (h - cardH) * 0.5;
+      const deckCount = 6;
+      const brandUpper = (kit.brandName || 'BRAND').trim().toUpperCase();
+      const ctaPillLabel = (kit.ctaText || tag || 'Shop now').trim();
+      const shortCta = ctaPillLabel.length > 16 ? 'Shop now' : ctaPillLabel;
+
+      const roundedClip = (rx: number, ry: number, rw: number, rh: number, rr: number) => {
+        const r = Math.min(rr, rw * 0.5, rh * 0.5);
+        ctx.beginPath();
+        ctx.moveTo(rx + r, ry);
+        ctx.arcTo(rx + rw, ry, rx + rw, ry + rh, r);
+        ctx.arcTo(rx + rw, ry + rh, rx, ry + rh, r);
+        ctx.arcTo(rx, ry + rh, rx, ry, r);
+        ctx.arcTo(rx, ry, rx + rw, ry, r);
+        ctx.closePath();
+      };
+
+      const startK = Math.floor(scrollIndex) - 3;
+      const endK = Math.floor(scrollIndex) + 3;
+
+      for (let k = startK; k <= endK; k++) {
+        const slotCx = cx + (k - scrollIndex) * stride;
+        const rx = slotCx - cardW * 0.5;
+        if (rx + cardW < -8 || rx > w + 8) continue;
+
+        const cardType = ((k % deckCount) + deckCount) % deckCount;
+
+        ctx.save();
+        roundedClip(rx, cardTop, cardW, cardH, radius);
+        ctx.clip();
+
+        if (cardType === 0) {
+          // Dark editorial serif manifesto card
+          ctx.fillStyle = '#131313';
+          ctx.fillRect(rx, cardTop, cardW, cardH);
+
+          ctx.fillStyle = '#F5F5F5';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'top';
+          const words = headline.split(/\s+/).filter(Boolean);
+          const lines: string[] = [];
+          let lineBuf = '';
+          for (const word of words) {
+            const candidate = lineBuf ? `${lineBuf} ${word}` : word;
+            if (candidate.length > 11 && lineBuf) {
+              lines.push(lineBuf);
+              lineBuf = word;
+            } else {
+              lineBuf = candidate;
+            }
+          }
+          if (lineBuf) lines.push(lineBuf);
+          const displayLines = lines.slice(0, 4);
+          const fontPx = Math.round(cardW * 0.145);
+          displayLines.forEach((ln, li) => {
+            drawFittedText(
+              ctx,
+              ln,
+              rx + cardW * 0.085,
+              cardTop + cardH * 0.085 + li * fontPx * 1.12,
+              cardW * 0.82,
+              fontPx,
+              400,
+              'Georgia, "Times New Roman", serif'
+            );
+          });
+
+          // Bottom-left emblem dot
+          ctx.fillStyle = kit.accentHex;
+          ctx.beginPath();
+          ctx.arc(rx + cardW * 0.15, cardTop + cardH * 0.885, cardW * 0.068, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#131313';
+          ctx.beginPath();
+          ctx.arc(rx + cardW * 0.15, cardTop + cardH * 0.903, cardW * 0.025, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (cardType === 1) {
+          // Live full-bleed photography card with subtle editorial push-in
+          const zoom = 1.03 + 0.05 * Math.sin(localTime * 0.7);
+          drawCover(ctx, photo(0), rx, cardTop, cardW, cardH, kit.darkHex, zoom);
+          const vig = ctx.createLinearGradient(rx, cardTop, rx, cardTop + cardH);
+          vig.addColorStop(0, 'rgba(0,0,0,0.08)');
+          vig.addColorStop(1, 'rgba(0,0,0,0.35)');
+          ctx.fillStyle = vig;
+          ctx.fillRect(rx, cardTop, cardW, cardH);
+        } else if (cardType === 2) {
+          // Pure white vertical-type gallery poster card
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(rx, cardTop, cardW, cardH);
+
+          ctx.save();
+          ctx.translate(rx + cardW * 0.5, cardTop + cardH * 0.5);
+          ctx.rotate(Math.PI * 0.5);
+          ctx.fillStyle = '#0A0A0A';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          drawFittedText(ctx, brandUpper, 0, 0, cardH * 0.88, cardW * 0.34, 800);
+          ctx.restore();
+
+          // Inset clean product/photo strip slicing through the middle
+          const insetW = cardW * 0.84;
+          const insetH = cardH * 0.3;
+          const ix = rx + (cardW - insetW) * 0.5;
+          const iy = cardTop + (cardH - insetH) * 0.5;
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(ix - 4, iy - 4, insetW + 8, insetH + 8);
+          drawCover(ctx, photo(1), ix, iy, insetW, insetH, kit.darkHex, 1.08);
+        } else if (cardType === 3) {
+          // Monochrome high-contrast brand banner card
+          ctx.save();
+          ctx.filter = 'grayscale(100%) contrast(1.22) brightness(0.75)';
+          drawCover(ctx, photo(2), rx, cardTop, cardW, cardH, '#111111', 1.12);
+          ctx.restore();
+
+          ctx.fillStyle = 'rgba(0,0,0,0.28)';
+          ctx.fillRect(rx, cardTop, cardW, cardH);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          drawFittedText(ctx, brandUpper, rx + cardW * 0.5, cardTop + cardH * 0.5, cardW * 0.86, cardW * 0.14, 900);
+        } else if (cardType === 4) {
+          // White gallery studio product + Shop now pill card
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(rx, cardTop, cardW, cardH);
+
+          const padX = cardW * 0.08;
+          const imgY = cardTop + cardH * 0.14;
+          const imgH = cardH * 0.56;
+          drawCover(ctx, photo(1), rx + padX, imgY, cardW - padX * 2, imgH, kit.bgHex, 1.04);
+
+          ctx.fillStyle = '#111111';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'top';
+          drawFittedText(
+            ctx,
+            subline,
+            rx + padX,
+            cardTop + cardH * 0.84,
+            cardW * 0.48,
+            cardW * 0.056,
+            600
+          );
+          ctx.fillStyle = '#666666';
+          drawFittedText(
+            ctx,
+            kit.offerText || brandUpper,
+            rx + padX,
+            cardTop + cardH * 0.895,
+            cardW * 0.48,
+            cardW * 0.044,
+            400
+          );
+
+          // Crisp dark CTA pill
+          const pillW = cardW * 0.34;
+          const pillH = cardH * 0.072;
+          const pillX = rx + cardW - padX - pillW;
+          const pillY = cardTop + cardH * 0.855;
+          ctx.fillStyle = '#0A0A0A';
+          roundedClip(pillX, pillY, pillW, pillH, pillH * 0.5);
+          ctx.fill();
+          ctx.fillStyle = '#FFFFFF';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          drawFittedText(
+            ctx,
+            shortCta,
+            pillX + pillW * 0.5,
+            pillY + pillH * 0.5 + 0.5,
+            pillW * 0.82,
+            pillH * 0.46,
+            500
+          );
+        } else {
+          // Framed white-mat lookbook card with accent tag
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(rx, cardTop, cardW, cardH);
+          const matX = cardW * 0.12;
+          const matY = cardH * 0.12;
+          drawCover(
+            ctx,
+            photo(2),
+            rx + matX,
+            cardTop + matY,
+            cardW - matX * 2,
+            cardH - matY * 2,
+            kit.darkHex,
+            1.06
+          );
+          drawBrandMark(ctx, kit, rx + cardW * 0.5, cardTop + cardH * 0.935, cardW * 0.36, cardH * 0.055, true);
+        }
+
+        ctx.restore();
+      }
+      return;
+    }
+
+    // 26. VERTICAL DEPTH-ACCORDION INDEX (Extracted from Project 26 · Editorial Index)
+    case 'vertical-accordion-index': {
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(0, 0, w, h);
+
+      const stepPeriod = 1.8;
+      const stepIdx = Math.floor(localTime / stepPeriod);
+      const uRaw = (localTime - stepIdx * stepPeriod) / stepPeriod;
+      const frac = cubicBezier(0.68, 0.0, 0.08, 1.0, clamp01(uRaw));
+      const scrollIdx = stepIdx + frac;
+
+      const isLandscape = w > h * 1.1;
+      const heroSize = isLandscape ? h * 0.42 : Math.min(w * 0.56, h * 0.3125);
+      const cardW = heroSize;
+      const gapY = heroSize * 0.135;
+      const cardLeft = (w - cardW) * 0.5;
+      const cardRight = cardLeft + cardW;
+      const heightForDist = (d: number) => heroSize * Math.pow(0.5, Math.abs(d));
+
+      const brandClean = (kit.brandName || 'STUDIO').trim();
+      const prodClean = (kit.productOrService || headline).trim();
+      const slideTitles = [
+        headline,
+        `${brandClean} Craft`,
+        prodClean,
+        kit.offerText || `${brandClean} Index`,
+      ];
+      const slideTags = [tag, kit.industry || 'Editorial', '03 / Archive', kit.ctaText || 'Featured'];
+
+      // Behind-card giant title at dead center (bright outer wings + dimmed center revealed through 54px gap)
+      const activeTitleIdx = (((frac < 0.68 ? stepIdx : stepIdx + 1) % slideTitles.length) + slideTitles.length) % slideTitles.length;
+      const titleStr = slideTitles[activeTitleIdx];
+      const maxTitleW = isLandscape ? Math.min(w * 0.64, cardW * 2.15) : w * 0.92;
+      const basePx = isLandscape ? heroSize * 0.26 : w * 0.142;
+
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(cardLeft, 0, cardW, h);
+      ctx.clip();
+      ctx.fillStyle = '#5E5E5E';
+      drawFittedText(ctx, titleStr, cx, cy, maxTitleW, basePx, 400);
+      ctx.restore();
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, cardLeft, h);
+      ctx.rect(cardRight, 0, w - cardRight, h);
+      ctx.clip();
+      ctx.fillStyle = kit.lightHex || '#ECECEC';
+      drawFittedText(ctx, titleStr, cx, cy, maxTitleW, basePx, 400);
+      ctx.restore();
+      ctx.restore();
+
+      // Continuous power-of-2 depth stack
+      const hA = heightForDist(frac);
+      const hB = heightForDist(1 - frac);
+      const distAB = hA * 0.5 + gapY + hB * 0.5;
+      const cyA = cy - frac * distAB;
+      const topA = cyA - hA * 0.5;
+      const botA = cyA + hA * 0.5;
+
+      const rows: { k: number; top: number; rh: number }[] = [{ k: stepIdx, top: topA, rh: hA }];
+      let cTop = topA;
+      for (let off = 1; off <= 3; off++) {
+        const k = stepIdx - off;
+        const rh = heightForDist(k - scrollIdx);
+        const top = cTop - gapY - rh;
+        rows.push({ k, top, rh });
+        cTop = top;
+      }
+      let cBot = botA;
+      for (let off = 1; off <= 4; off++) {
+        const k = stepIdx + off;
+        const rh = heightForDist(k - scrollIdx);
+        const top = cBot + gapY;
+        rows.push({ k, top, rh });
+        cBot = top + rh;
+      }
+
+      const metaPadX = Math.max(14, w * 0.024);
+      const metaPx = Math.max(9, Math.round(heroSize * 0.028));
+      for (const r of rows) {
+        if (r.top + r.rh < -gapY - 12 || r.top > h + gapY + 12) continue;
+        const idx = ((r.k % slideTitles.length) + slideTitles.length) % slideTitles.length;
+
+        const lineY = Math.round(r.top - gapY * 0.34) + 0.5;
+        ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, lineY);
+        ctx.lineTo(w, lineY);
+        ctx.stroke();
+
+        ctx.fillStyle = 'rgba(255,255,255,0.62)';
+        ctx.font = `500 ${metaPx}px ui-monospace, SFMono-Regular, monospace`;
+        ctx.textBaseline = 'top';
+        ctx.textAlign = 'left';
+        ctx.fillText(brandClean, metaPadX, lineY + 4);
+        ctx.textAlign = 'right';
+        ctx.fillText(slideTags[idx], w - metaPadX, lineY + 4);
+
+        if (r.rh > 1) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(cardLeft, r.top, cardW, r.rh);
+          ctx.clip();
+          const innerTop = r.top + (r.rh - heroSize) * 0.5;
+          drawCover(ctx, photo(idx), cardLeft, innerTop, cardW, heroSize, kit.darkHex, 1.05);
+          const dist = Math.abs(r.k - scrollIdx);
+          if (dist > 0.35) {
+            ctx.fillStyle = `rgba(0,0,0,${Math.min(0.42, (dist - 0.35) * 0.22).toFixed(3)})`;
+            ctx.fillRect(cardLeft, r.top, cardW, r.rh);
+          }
+          ctx.restore();
+        }
+      }
+      return;
+    }
+
     default: {
       drawDarkGrain(ctx, w, h, kit.darkHex, localTime);
       drawCover(ctx, photo(0), 0, 0, w, h, kit.darkHex, 1.04);

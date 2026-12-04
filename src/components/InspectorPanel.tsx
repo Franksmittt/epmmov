@@ -139,6 +139,18 @@ import {
   SoftwareWowCustomCopy,
   SoftwareWowLayerFlags,
 } from '../engine/softwareWowTimeline';
+import {
+  CambridgeAudioCustomCopy,
+  CambridgeAudioLayerFlags,
+  DEFAULT_CAMBRIDGE_AUDIO_COPY,
+  DEFAULT_CAMBRIDGE_AUDIO_LAYERS,
+} from '../engine/cambridgeAudioTimeline';
+import {
+  DEFAULT_VERTICAL_INDEX_COPY,
+  DEFAULT_VERTICAL_INDEX_LAYERS,
+  VerticalIndexCustomCopy,
+  VerticalIndexLayerFlags,
+} from '../engine/verticalIndexTimeline';
 import { LoadedDrivePhoto } from '../services/googleDriveBoesman';
 
 interface InspectorPanelProps {
@@ -307,6 +319,22 @@ interface InspectorPanelProps {
   softwareWowPhotos: LoadedDrivePhoto[];
   onUploadSoftwareWowPhotos: (files: FileList) => void;
   onClearSoftwareWowPhotos: () => void;
+  // Project 25: Cambridge Audio Modular Hi-Fi Carousel
+  cambridgeAudioLayers: CambridgeAudioLayerFlags;
+  onToggleCambridgeAudioLayer: (key: keyof CambridgeAudioLayerFlags) => void;
+  cambridgeAudioCopy: CambridgeAudioCustomCopy;
+  onChangeCambridgeAudioCopy: (patch: Partial<CambridgeAudioCustomCopy>) => void;
+  cambridgeAudioPhotos: LoadedDrivePhoto[];
+  onUploadCambridgeAudioPhotos: (files: FileList) => void;
+  onClearCambridgeAudioPhotos: () => void;
+  // Project 26: Editorial Vertical Accordion Index
+  verticalIndexLayers: VerticalIndexLayerFlags;
+  onToggleVerticalIndexLayer: (key: keyof VerticalIndexLayerFlags) => void;
+  verticalIndexCopy: VerticalIndexCustomCopy;
+  onChangeVerticalIndexCopy: (patch: Partial<VerticalIndexCustomCopy>) => void;
+  verticalIndexPhotos: LoadedDrivePhoto[];
+  onUploadVerticalIndexPhotos: (files: FileList) => void;
+  onClearVerticalIndexPhotos: () => void;
   onResetCurrent: () => void;
 }
 
@@ -535,6 +563,24 @@ const SOFTWAREWOW_LAYER_ITEMS: { key: keyof SoftwareWowLayerFlags; label: string
   { key: 'typography', label: 'Kinetic Sans & Italic Type', detail: 'Word reveals, elastic "n e x t" tracking & sign-off' },
 ];
 
+const CAMBRIDGE_AUDIO_LAYER_ITEMS: { key: keyof CambridgeAudioLayerFlags; label: string; detail: string }[] = [
+  { key: 'cards', label: '11-Card Stepped Carousel Rail', detail: '4:5 editorial & product cards advancing every 1.50s' },
+  { key: 'typography', label: 'Serif Quotes & Display Wordmarks', detail: 'High-contrast quotes, vertical ALVA, CAMBRIDGE & MKII' },
+  { key: 'productHardware', label: 'Hi-Fi Hardware Plates', detail: 'Alva side/overhead turntables, Edge A amp & chassis macro' },
+  { key: 'motionPortraits', label: 'Editorial Lifestyle & Blur Cuts', detail: 'Live beat-synced headphone/vinyl portraits & B&W blur' },
+  { key: 'ctaPills', label: 'Retail "Shop now" Pill CTAs', detail: 'Black rounded action pills anchored on white product cards' },
+  { key: 'brandEmblem', label: 'Concentric Speaker-Dot Emblem', detail: 'Inverted Cambridge circular dot mark on quote & MKII cards' },
+];
+
+const VERTICAL_INDEX_LAYER_ITEMS: { key: keyof VerticalIndexLayerFlags; label: string; detail: string }[] = [
+  { key: 'mediaCards', label: '5-Row Depth Accordion Cards', detail: '400 → 200 → 100px power-of-2 vertical aperture stack' },
+  { key: 'centerTitle', label: 'Gap-Revealed Giant Titles', detail: 'Behind-card center titles with bright outer wings & dimmed middle' },
+  { key: 'hairlinesAndMeta', label: '1px Hairlines & Monospace Meta', detail: 'Full-width divider rules & left/right index tags in 54px gaps' },
+  { key: 'stopMotionReel', label: '6.7fps Stop-Motion Archive Reel', detail: '14-plate Rico® Supply rapid-cut graphic design showcase' },
+  { key: 'hardwareMotion', label: '3D Hub & Floating Hardware Rig', detail: 'Rotating Hunter® turbine core & zero-gravity JIDU screws' },
+  { key: 'filmGrain', label: 'Edge Vignette Depth Polish', detail: 'Subtle top/bottom optical falloff on collapsed strips' },
+];
+
 export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   projectId,
   aestheticLayers,
@@ -679,6 +725,20 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   softwareWowPhotos,
   onUploadSoftwareWowPhotos,
   onClearSoftwareWowPhotos,
+  cambridgeAudioLayers,
+  onToggleCambridgeAudioLayer,
+  cambridgeAudioCopy,
+  onChangeCambridgeAudioCopy,
+  cambridgeAudioPhotos,
+  onUploadCambridgeAudioPhotos,
+  onClearCambridgeAudioPhotos,
+  verticalIndexLayers,
+  onToggleVerticalIndexLayer,
+  verticalIndexCopy,
+  onChangeVerticalIndexCopy,
+  verticalIndexPhotos,
+  onUploadVerticalIndexPhotos,
+  onClearVerticalIndexPhotos,
   onResetCurrent,
 }) => {
   const isModified =
@@ -767,6 +827,14 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
       ? JSON.stringify(softwareWowLayers) !== JSON.stringify(DEFAULT_SOFTWAREWOW_LAYERS) ||
         JSON.stringify(softwareWowCopy) !== JSON.stringify(DEFAULT_SOFTWAREWOW_COPY) ||
         softwareWowPhotos.length > 0
+      : projectId === 'cambridge-audio-carousel'
+      ? JSON.stringify(cambridgeAudioLayers) !== JSON.stringify(DEFAULT_CAMBRIDGE_AUDIO_LAYERS) ||
+        JSON.stringify(cambridgeAudioCopy) !== JSON.stringify(DEFAULT_CAMBRIDGE_AUDIO_COPY) ||
+        cambridgeAudioPhotos.length > 0
+      : projectId === 'vertical-accordion-index'
+      ? JSON.stringify(verticalIndexLayers) !== JSON.stringify(DEFAULT_VERTICAL_INDEX_LAYERS) ||
+        JSON.stringify(verticalIndexCopy) !== JSON.stringify(DEFAULT_VERTICAL_INDEX_COPY) ||
+        verticalIndexPhotos.length > 0
       : JSON.stringify(resistanceLayers) !== JSON.stringify(DEFAULT_RESISTANCE_LAYERS) ||
         JSON.stringify(resistanceCopy) !== JSON.stringify(DEFAULT_RESISTANCE_COPY) ||
         resistanceCustomPhotos.length > 0;
@@ -1055,6 +1123,26 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 item.detail,
                 softwareWowLayers[item.key],
                 () => onToggleSoftwareWowLayer(item.key)
+              )
+            )
+          : projectId === 'cambridge-audio-carousel'
+          ? CAMBRIDGE_AUDIO_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                cambridgeAudioLayers[item.key],
+                () => onToggleCambridgeAudioLayer(item.key)
+              )
+            )
+          : projectId === 'vertical-accordion-index'
+          ? VERTICAL_INDEX_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                verticalIndexLayers[item.key],
+                () => onToggleVerticalIndexLayer(item.key)
               )
             )
           : WAGTAIL_LAYER_ITEMS.map((item) =>
@@ -3430,6 +3518,278 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                   value={softwareWowCopy.brandUrl}
                   maxLength={32}
                   onChange={(e) => onChangeSoftwareWowCopy({ brandUrl: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+            </div>
+          </>
+        ) : projectId === 'cambridge-audio-carousel' ? (
+          <>
+            {/* Custom Portrait / Lifestyle / Macro Card Photo Uploader */}
+            <div className="flex flex-col gap-2.5 pb-3 border-b border-zinc-800/70">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-medium text-zinc-300">
+                  Editorial & Lifestyle Card Photos
+                </span>
+                <span className="text-[10px] font-mono tabular-nums text-zinc-500">
+                  {cambridgeAudioPhotos.length > 0
+                    ? `${cambridgeAudioPhotos.length} Custom Active`
+                    : 'Built-in Hi-Fi Plates'}
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <label className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium text-zinc-200 hover:text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 rounded-lg transition-colors cursor-pointer">
+                  <Upload className="w-3.5 h-3.5" />
+                  {cambridgeAudioPhotos.length > 0 ? 'Add / Swap Card Photos' : 'Upload Card Photos'}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    multiple
+                    className="hidden"
+                    onChange={(e) => {
+                      if (e.target.files?.length) {
+                        onUploadCambridgeAudioPhotos(e.target.files);
+                      }
+                      e.target.value = '';
+                    }}
+                  />
+                </label>
+                {cambridgeAudioPhotos.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={onClearCambridgeAudioPhotos}
+                    title="Clear uploaded card photos"
+                    className="inline-flex items-center gap-1 px-2.5 py-2 text-xs text-zinc-400 hover:text-red-300 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-lg cursor-pointer"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+              {cambridgeAudioPhotos.length > 0 && (
+                <div className="grid grid-cols-4 gap-1.5 max-h-28 overflow-y-auto pr-0.5">
+                  {cambridgeAudioPhotos.slice(0, 12).map((photo) => (
+                    <div
+                      key={photo.id}
+                      className="aspect-square rounded border border-zinc-800 overflow-hidden bg-black"
+                      title={photo.name}
+                    >
+                      <img
+                        src={photo.objectUrl}
+                        alt={photo.name}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className="grid grid-cols-2 gap-2">
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Quote Card 1</span>
+                <textarea
+                  rows={3}
+                  value={cambridgeAudioCopy.quote1}
+                  onChange={(e) => onChangeCambridgeAudioCopy({ quote1: e.target.value })}
+                  className="w-full px-2 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 resize-none"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Quote Card 2</span>
+                <textarea
+                  rows={3}
+                  value={cambridgeAudioCopy.quote2}
+                  onChange={(e) => onChangeCambridgeAudioCopy({ quote2: e.target.value })}
+                  className="w-full px-2 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500 resize-none"
+                />
+              </label>
+            </div>
+
+            <div className="grid grid-cols-3 gap-2">
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Vertical Poster</span>
+                <input
+                  type="text"
+                  value={cambridgeAudioCopy.posterVerticalWord}
+                  maxLength={10}
+                  onChange={(e) => onChangeCambridgeAudioCopy({ posterVerticalWord: e.target.value })}
+                  className="w-full px-2 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Blur Wordmark</span>
+                <input
+                  type="text"
+                  value={cambridgeAudioCopy.brandWordmark}
+                  maxLength={16}
+                  onChange={(e) => onChangeCambridgeAudioCopy({ brandWordmark: e.target.value })}
+                  className="w-full px-2 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Monolith Type</span>
+                <input
+                  type="text"
+                  value={cambridgeAudioCopy.heroSpecWord}
+                  maxLength={10}
+                  onChange={(e) => onChangeCambridgeAudioCopy({ heroSpecWord: e.target.value })}
+                  className="w-full px-2 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2">
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Product 1 Title</span>
+                <input
+                  type="text"
+                  value={cambridgeAudioCopy.product1Title}
+                  maxLength={22}
+                  onChange={(e) => onChangeCambridgeAudioCopy({ product1Title: e.target.value })}
+                  className="w-full px-2 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Product 2 Title</span>
+                <input
+                  type="text"
+                  value={cambridgeAudioCopy.product2Title}
+                  maxLength={22}
+                  onChange={(e) => onChangeCambridgeAudioCopy({ product2Title: e.target.value })}
+                  className="w-full px-2 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2">
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Product 3 Title</span>
+                <input
+                  type="text"
+                  value={cambridgeAudioCopy.product3Title}
+                  maxLength={22}
+                  onChange={(e) => onChangeCambridgeAudioCopy({ product3Title: e.target.value })}
+                  className="w-full px-2 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">CTA Pill Label</span>
+                <input
+                  type="text"
+                  value={cambridgeAudioCopy.ctaLabel}
+                  maxLength={14}
+                  onChange={(e) => onChangeCambridgeAudioCopy({ ctaLabel: e.target.value })}
+                  className="w-full px-2 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+            </div>
+          </>
+        ) : projectId === 'vertical-accordion-index' ? (
+          <>
+            <div className="flex flex-col gap-2 pb-3 border-b border-zinc-800/70">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-medium text-zinc-300">
+                  Custom Project Photos (5 Slots + Stop-Motion)
+                </span>
+                <span className="text-[10px] font-mono tabular-nums text-zinc-500">
+                  {verticalIndexPhotos.length > 0
+                    ? `${verticalIndexPhotos.length} Custom Active`
+                    : '5 Built-In Studies'}
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <label className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg border border-zinc-700/80 bg-zinc-900 hover:bg-zinc-800 text-[11px] font-medium text-zinc-200 cursor-pointer transition-colors">
+                  <Upload className="w-3.5 h-3.5" />
+                  {verticalIndexPhotos.length > 0 ? 'Add / Swap Slot Photos' : 'Upload Slot Photos'}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    multiple
+                    className="hidden"
+                    onChange={(e) => {
+                      if (e.target.files?.length) onUploadVerticalIndexPhotos(e.target.files);
+                      e.target.value = '';
+                    }}
+                  />
+                </label>
+                {verticalIndexPhotos.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={onClearVerticalIndexPhotos}
+                    className="px-2.5 py-2 rounded-lg border border-zinc-800 bg-black/70 text-[11px] text-zinc-400 hover:text-white cursor-pointer"
+                    title="Clear custom photos"
+                  >
+                    Clear
+                  </button>
+                )}
+              </div>
+              {verticalIndexPhotos.length > 0 && (
+                <div className="grid grid-cols-5 gap-1.5 pt-1">
+                  {verticalIndexPhotos.slice(0, 10).map((photo) => (
+                    <div
+                      key={photo.id}
+                      className="aspect-square rounded border border-zinc-800 overflow-hidden bg-black"
+                      title={photo.name}
+                    >
+                      <img
+                        src={photo.objectUrl}
+                        alt={photo.name}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 gap-2">
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Slot 01 Center Title</span>
+                <input
+                  type="text"
+                  value={verticalIndexCopy.item1Title}
+                  maxLength={24}
+                  onChange={(e) => onChangeVerticalIndexCopy({ item1Title: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Slot 02 Center Title</span>
+                <input
+                  type="text"
+                  value={verticalIndexCopy.item2Title}
+                  maxLength={24}
+                  onChange={(e) => onChangeVerticalIndexCopy({ item2Title: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Slot 03 Center Title (Stop-Motion)</span>
+                <input
+                  type="text"
+                  value={verticalIndexCopy.item3Title}
+                  maxLength={24}
+                  onChange={(e) => onChangeVerticalIndexCopy({ item3Title: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Slot 04 Center Title</span>
+                <input
+                  type="text"
+                  value={verticalIndexCopy.item4Title}
+                  maxLength={24}
+                  onChange={(e) => onChangeVerticalIndexCopy({ item4Title: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Slot 05 Center Title</span>
+                <input
+                  type="text"
+                  value={verticalIndexCopy.item5Title}
+                  maxLength={24}
+                  onChange={(e) => onChangeVerticalIndexCopy({ item5Title: e.target.value })}
                   className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
                 />
               </label>

@@ -87,6 +87,14 @@ import {
   SoftwareWowSoundEngine,
   renderSoftwareWowOfflineAudioBuffer,
 } from './audio/softwareWowSoundEngine';
+import {
+  CambridgeAudioSoundEngine,
+  renderCambridgeAudioOfflineAudioBuffer,
+} from './audio/cambridgeAudioSoundEngine';
+import {
+  VerticalIndexSoundEngine,
+  renderVerticalIndexOfflineAudioBuffer,
+} from './audio/verticalIndexSoundEngine';
 import { BreakdownMonograph } from './components/BreakdownMonograph';
 import { CanvasStage } from './components/CanvasStage';
 import { ExportModal } from './components/ExportModal';
@@ -114,6 +122,8 @@ import { renderKdpNuptseFrame } from './engine/kdpNuptseRenderer';
 import { renderKdpArrowsFrame } from './engine/kdpArrowsRenderer';
 import { renderCokeZeroFrame } from './engine/cokeZeroRenderer';
 import { renderSoftwareWowFrame } from './engine/softwareWowRenderer';
+import { renderCambridgeAudioFrame } from './engine/cambridgeAudioRenderer';
+import { renderVerticalIndexFrame } from './engine/verticalIndexRenderer';
 import {
   AspectMode,
   CustomCopy,
@@ -281,6 +291,21 @@ import {
   SoftwareWowLayerFlags,
   getActiveSoftwareWowAct,
 } from './engine/softwareWowTimeline';
+import {
+  CambridgeAudioCustomCopy,
+  CambridgeAudioLayerFlags,
+  DEFAULT_CAMBRIDGE_AUDIO_COPY,
+  DEFAULT_CAMBRIDGE_AUDIO_LAYERS,
+  getActiveCambridgeAudioAct,
+} from './engine/cambridgeAudioTimeline';
+import {
+  DEFAULT_VERTICAL_INDEX_COPY,
+  DEFAULT_VERTICAL_INDEX_LAYERS,
+  VERTICAL_INDEX_REFERENCE_URL,
+  VerticalIndexCustomCopy,
+  VerticalIndexLayerFlags,
+  getActiveVerticalIndexAct,
+} from './engine/verticalIndexTimeline';
 import { getProjectById, ProjectId, STUDIO_LIBRARY } from './engine/projects';
 import {
   BOESMAN_DEFAULT_FOLDER_URL,
@@ -296,8 +321,8 @@ type StudioTab = 'recreation' | 'compare' | 'mix-match';
 type AudioSource = 'synth' | 'original' | 'muted';
 
 export default function App() {
-  // Default to Project 24 ("SoftwareWOW!: Ordinary Design Reel"), preserving Projects 01–23 intact
-  const [projectId, setProjectId] = useState<ProjectId>('softwarewow-reel');
+  // Default to Project 26 ("Editorial Index: Vertical Depth Accordion"), preserving Projects 01–25 intact
+  const [projectId, setProjectId] = useState<ProjectId>('vertical-accordion-index');
   const [activeTab, setActiveTab] = useState<StudioTab>('recreation');
   const [aspectMode, setAspectMode] = useState<AspectMode>('9:16');
   const [isPlaying, setIsPlaying] = useState(true);
@@ -459,6 +484,26 @@ export default function App() {
   const [softwareWowPhotos, setSoftwareWowPhotos] = useState<LoadedDrivePhoto[]>([]);
   const softwareWowPhotosRef = useRef<LoadedDrivePhoto[]>([]);
 
+  // Project 25: Cambridge Audio Modular Hi-Fi Carousel (16.50s 1:1 Recreation)
+  const [cambridgeAudioLayers, setCambridgeAudioLayers] = useState<CambridgeAudioLayerFlags>(
+    DEFAULT_CAMBRIDGE_AUDIO_LAYERS
+  );
+  const [cambridgeAudioCopy, setCambridgeAudioCopy] = useState<CambridgeAudioCustomCopy>(
+    DEFAULT_CAMBRIDGE_AUDIO_COPY
+  );
+  const [cambridgeAudioPhotos, setCambridgeAudioPhotos] = useState<LoadedDrivePhoto[]>([]);
+  const cambridgeAudioPhotosRef = useRef<LoadedDrivePhoto[]>([]);
+
+  // Project 26: Editorial Vertical Accordion Index (18.00s 1:1 Recreation)
+  const [verticalIndexLayers, setVerticalIndexLayers] = useState<VerticalIndexLayerFlags>(
+    DEFAULT_VERTICAL_INDEX_LAYERS
+  );
+  const [verticalIndexCopy, setVerticalIndexCopy] = useState<VerticalIndexCustomCopy>(
+    DEFAULT_VERTICAL_INDEX_COPY
+  );
+  const [verticalIndexPhotos, setVerticalIndexPhotos] = useState<LoadedDrivePhoto[]>([]);
+  const verticalIndexPhotosRef = useRef<LoadedDrivePhoto[]>([]);
+
   const replaceResistancePhotos = useCallback((nextPhotos: LoadedDrivePhoto[]) => {
     setResistancePhotos((prev) => {
       for (const old of prev) {
@@ -507,6 +552,30 @@ export default function App() {
     });
   }, []);
 
+  const replaceCambridgeAudioPhotos = useCallback((nextPhotos: LoadedDrivePhoto[]) => {
+    setCambridgeAudioPhotos((prev) => {
+      for (const old of prev) {
+        if (!nextPhotos.some((n) => n.objectUrl === old.objectUrl)) {
+          URL.revokeObjectURL(old.objectUrl);
+        }
+      }
+      cambridgeAudioPhotosRef.current = nextPhotos;
+      return nextPhotos;
+    });
+  }, []);
+
+  const replaceVerticalIndexPhotos = useCallback((nextPhotos: LoadedDrivePhoto[]) => {
+    setVerticalIndexPhotos((prev) => {
+      for (const old of prev) {
+        if (!nextPhotos.some((n) => n.objectUrl === old.objectUrl)) {
+          URL.revokeObjectURL(old.objectUrl);
+        }
+      }
+      verticalIndexPhotosRef.current = nextPhotos;
+      return nextPhotos;
+    });
+  }, []);
+
   const replaceWagtailPhotos = useCallback((nextPhotos: LoadedDrivePhoto[]) => {
     setWagtailDrivePhotos((prev) => {
       for (const old of prev) {
@@ -545,6 +614,12 @@ export default function App() {
       for (const item of softwareWowPhotosRef.current) {
         URL.revokeObjectURL(item.objectUrl);
       }
+      for (const item of cambridgeAudioPhotosRef.current) {
+        URL.revokeObjectURL(item.objectUrl);
+      }
+      for (const item of verticalIndexPhotosRef.current) {
+        URL.revokeObjectURL(item.objectUrl);
+      }
       if (customAudioUrlRef.current) {
         URL.revokeObjectURL(customAudioUrlRef.current);
       }
@@ -575,6 +650,8 @@ export default function App() {
   const kdpArrowsSoundRef = useRef<KdpArrowsSoundEngine | null>(null);
   const cokeZeroSoundRef = useRef<CokeZeroSoundEngine | null>(null);
   const softwareWowSoundRef = useRef<SoftwareWowSoundEngine | null>(null);
+  const cambridgeAudioSoundRef = useRef<CambridgeAudioSoundEngine | null>(null);
+  const verticalIndexSoundRef = useRef<VerticalIndexSoundEngine | null>(null);
   const rafRef = useRef<number | null>(null);
   const lastFrameRef = useRef<number | null>(null);
   const timeRef = useRef<number>(0);
@@ -604,6 +681,12 @@ export default function App() {
   if (!kdpArrowsSoundRef.current) kdpArrowsSoundRef.current = new KdpArrowsSoundEngine();
   if (!cokeZeroSoundRef.current) cokeZeroSoundRef.current = new CokeZeroSoundEngine();
   if (!softwareWowSoundRef.current) softwareWowSoundRef.current = new SoftwareWowSoundEngine();
+  if (!cambridgeAudioSoundRef.current) {
+    cambridgeAudioSoundRef.current = new CambridgeAudioSoundEngine();
+  }
+  if (!verticalIndexSoundRef.current) {
+    verticalIndexSoundRef.current = new VerticalIndexSoundEngine();
+  }
 
   // Sync synth mute states across all sound engines
   useEffect(() => {
@@ -632,6 +715,10 @@ export default function App() {
     const playKdpArrows = audioSource === 'synth' && projectId === 'kdp-roof-arrows';
     const playCokeZero = audioSource === 'synth' && projectId === 'coca-cola-zero-caffeine';
     const playSoftwareWow = audioSource === 'synth' && projectId === 'softwarewow-reel';
+    const playCambridgeAudio =
+      audioSource === 'synth' && projectId === 'cambridge-audio-carousel';
+    const playVerticalIndex =
+      audioSource === 'synth' && projectId === 'vertical-accordion-index';
     aestheticSoundRef.current?.setMuted(!playAesthetic);
     googleSoundRef.current?.setMuted(!playGoogle);
     stompSoundRef.current?.setMuted(!playStomp);
@@ -655,6 +742,8 @@ export default function App() {
     kdpArrowsSoundRef.current?.setMuted(!playKdpArrows);
     cokeZeroSoundRef.current?.setMuted(!playCokeZero);
     softwareWowSoundRef.current?.setMuted(!playSoftwareWow);
+    cambridgeAudioSoundRef.current?.setMuted(!playCambridgeAudio);
+    verticalIndexSoundRef.current?.setMuted(!playVerticalIndex);
   }, [audioSource, projectId]);
 
   // Switch projects cleanly while preserving each project's independent state
@@ -688,6 +777,8 @@ export default function App() {
     kdpArrowsSoundRef.current?.resetEvents();
     cokeZeroSoundRef.current?.resetEvents();
     softwareWowSoundRef.current?.resetEvents();
+    cambridgeAudioSoundRef.current?.resetEvents();
+    verticalIndexSoundRef.current?.resetEvents();
   }, []);
 
   // 60fps Master Playback Loop
@@ -757,6 +848,10 @@ export default function App() {
         cokeZeroSoundRef.current?.update(nextT, true);
       } else if (projectId === 'softwarewow-reel') {
         softwareWowSoundRef.current?.update(nextT, true);
+      } else if (projectId === 'cambridge-audio-carousel') {
+        cambridgeAudioSoundRef.current?.update(nextT, true);
+      } else if (projectId === 'vertical-accordion-index') {
+        verticalIndexSoundRef.current?.update(nextT, true);
       } else {
         resistanceSoundRef.current?.update(nextT, true);
       }
@@ -800,6 +895,8 @@ export default function App() {
       kdpArrowsSoundRef.current?.resetEvents();
       cokeZeroSoundRef.current?.resetEvents();
       softwareWowSoundRef.current?.resetEvents();
+      cambridgeAudioSoundRef.current?.resetEvents();
+      verticalIndexSoundRef.current?.resetEvents();
       if (realAudioRef.current) {
         const durAudio = realAudioRef.current.duration;
         realAudioRef.current.currentTime =
@@ -1215,6 +1312,14 @@ export default function App() {
       setSoftwareWowLayers(DEFAULT_SOFTWAREWOW_LAYERS);
       setSoftwareWowCopy(DEFAULT_SOFTWAREWOW_COPY);
       replaceSoftwareWowPhotos([]);
+    } else if (projectId === 'cambridge-audio-carousel') {
+      setCambridgeAudioLayers(DEFAULT_CAMBRIDGE_AUDIO_LAYERS);
+      setCambridgeAudioCopy(DEFAULT_CAMBRIDGE_AUDIO_COPY);
+      replaceCambridgeAudioPhotos([]);
+    } else if (projectId === 'vertical-accordion-index') {
+      setVerticalIndexLayers(DEFAULT_VERTICAL_INDEX_LAYERS);
+      setVerticalIndexCopy(DEFAULT_VERTICAL_INDEX_COPY);
+      replaceVerticalIndexPhotos([]);
     } else {
       setResistanceLayers(DEFAULT_RESISTANCE_LAYERS);
       setResistanceCopy(DEFAULT_RESISTANCE_COPY);
@@ -1227,6 +1332,8 @@ export default function App() {
     replaceBoesmanResistancePhotos,
     replaceKdpPhotos,
     replaceSoftwareWowPhotos,
+    replaceCambridgeAudioPhotos,
+    replaceVerticalIndexPhotos,
   ]);
 
   const handleToggleTurntableLayer = useCallback((key: keyof TurntableLayerFlags) => {
@@ -1599,6 +1706,106 @@ export default function App() {
     [softwareWowPhotos]
   );
 
+  const handleToggleCambridgeAudioLayer = useCallback((key: keyof CambridgeAudioLayerFlags) => {
+    setCambridgeAudioLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+  }, []);
+
+  const handleChangeCambridgeAudioCopy = useCallback((patch: Partial<CambridgeAudioCustomCopy>) => {
+    setCambridgeAudioCopy((prev) => ({ ...prev, ...patch }));
+  }, []);
+
+  const handleUploadCambridgeAudioPhotos = useCallback(
+    async (files: FileList) => {
+      const fileArr = Array.from(files).filter((f) => f.type.startsWith('image/')).slice(0, 11);
+      if (fileArr.length === 0) return;
+      const loaded: LoadedDrivePhoto[] = [];
+      for (const file of fileArr) {
+        const objectUrl = URL.createObjectURL(file);
+        const img = await new Promise<HTMLImageElement | null>((resolve) => {
+          const el = new Image();
+          el.decoding = 'async';
+          el.onload = () => resolve(el);
+          el.onerror = () => {
+            URL.revokeObjectURL(objectUrl);
+            resolve(null);
+          };
+          el.src = objectUrl;
+        });
+        if (img) {
+          loaded.push({
+            id: `ca-${file.name}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+            name: file.name,
+            objectUrl,
+            image: img,
+          });
+        }
+      }
+      if (loaded.length > 0) {
+        replaceCambridgeAudioPhotos([...cambridgeAudioPhotosRef.current, ...loaded].slice(0, 11));
+      }
+    },
+    [replaceCambridgeAudioPhotos]
+  );
+
+  const handleClearCambridgeAudioPhotos = useCallback(() => {
+    replaceCambridgeAudioPhotos([]);
+  }, [replaceCambridgeAudioPhotos]);
+
+  const cambridgeAudioCustomImages = useMemo(
+    () => cambridgeAudioPhotos.map((p) => p.image),
+    [cambridgeAudioPhotos]
+  );
+
+  const handleToggleVerticalIndexLayer = useCallback((key: keyof VerticalIndexLayerFlags) => {
+    setVerticalIndexLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+  }, []);
+
+  const handleChangeVerticalIndexCopy = useCallback((patch: Partial<VerticalIndexCustomCopy>) => {
+    setVerticalIndexCopy((prev) => ({ ...prev, ...patch }));
+  }, []);
+
+  const handleUploadVerticalIndexPhotos = useCallback(
+    async (files: FileList) => {
+      const fileArr = Array.from(files).filter((f) => f.type.startsWith('image/')).slice(0, 14);
+      if (fileArr.length === 0) return;
+      const loaded: LoadedDrivePhoto[] = [];
+      for (const file of fileArr) {
+        const objectUrl = URL.createObjectURL(file);
+        const img = await new Promise<HTMLImageElement | null>((resolve) => {
+          const el = new Image();
+          el.decoding = 'async';
+          el.onload = () => resolve(el);
+          el.onerror = () => {
+            URL.revokeObjectURL(objectUrl);
+            resolve(null);
+          };
+          el.src = objectUrl;
+        });
+        if (img) {
+          loaded.push({
+            id: `vi-${file.name}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+            name: file.name,
+            objectUrl,
+            image: img,
+          });
+        }
+      }
+      if (loaded.length > 0) {
+        replaceVerticalIndexPhotos([...verticalIndexPhotosRef.current, ...loaded].slice(0, 14));
+      }
+    },
+    [replaceVerticalIndexPhotos]
+  );
+
+  const handleClearVerticalIndexPhotos = useCallback(() => {
+    replaceVerticalIndexPhotos([]);
+  }, [replaceVerticalIndexPhotos]);
+
+  const verticalIndexCustomImages = useMemo(
+    () => verticalIndexPhotos.map((p) => p.image),
+    [verticalIndexPhotos]
+  );
+
   const handleUploadKdpPhotos = useCallback(
     async (files: FileList) => {
       const fileArr = Array.from(files).filter((f) => f.type.startsWith('image/')).slice(0, 12);
@@ -1709,6 +1916,7 @@ export default function App() {
     projectId === 'illuzion-resistance' ||
     projectId === 'boesman-lc79-resistance' ||
     projectId === 'softwarewow-reel' ||
+    projectId === 'vertical-accordion-index' ||
     (isKdpCampaign && Boolean(customAudioUrl));
   const defaultProjectTrackUrl =
     projectId === 'boesman-lc79-resistance'
@@ -1717,6 +1925,8 @@ export default function App() {
       ? RESISTANCE_ORIGINAL_AUDIO_URL
       : projectId === 'softwarewow-reel'
       ? SOFTWAREWOW_REFERENCE_URL
+      : projectId === 'vertical-accordion-index'
+      ? VERTICAL_INDEX_REFERENCE_URL
       : BOESMAN_ORIGINAL_AUDIO_URL;
   const activeRealTrackUrl = customAudioUrl ?? defaultProjectTrackUrl;
 
@@ -2047,6 +2257,28 @@ export default function App() {
           softwareWowCopy,
           softwareWowCustomImages
         );
+      } else if (projectId === 'cambridge-audio-carousel') {
+        renderCambridgeAudioFrame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          aspect,
+          cambridgeAudioLayers,
+          cambridgeAudioCopy,
+          cambridgeAudioCustomImages
+        );
+      } else if (projectId === 'vertical-accordion-index') {
+        renderVerticalIndexFrame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          aspect,
+          verticalIndexLayers,
+          verticalIndexCopy,
+          verticalIndexCustomImages
+        );
       } else {
         renderResistanceFrame(
           ctx,
@@ -2126,6 +2358,12 @@ export default function App() {
       softwareWowLayers,
       softwareWowCopy,
       softwareWowCustomImages,
+      cambridgeAudioLayers,
+      cambridgeAudioCopy,
+      cambridgeAudioCustomImages,
+      verticalIndexLayers,
+      verticalIndexCopy,
+      verticalIndexCustomImages,
     ]
   );
 
@@ -2220,6 +2458,17 @@ export default function App() {
           sampleRate
         ).catch(() => renderSoftwareWowOfflineAudioBuffer(loops, sampleRate));
       }
+      if (projectId === 'cambridge-audio-carousel') {
+        return renderCambridgeAudioOfflineAudioBuffer(loops, sampleRate);
+      }
+      if (projectId === 'vertical-accordion-index') {
+        return renderAudioTrackOfflineBuffer(
+          activeRealTrackUrl,
+          project.duration,
+          loops,
+          sampleRate
+        ).catch(() => renderVerticalIndexOfflineAudioBuffer(loops, sampleRate));
+      }
       if (
         projectId === 'wagtail-opener' ||
         projectId === 'boesman-lc79-wagtail' ||
@@ -2292,6 +2541,10 @@ export default function App() {
         ? getActiveCokeZeroAct(currentTime)
         : projectId === 'softwarewow-reel'
         ? getActiveSoftwareWowAct(currentTime)
+        : projectId === 'cambridge-audio-carousel'
+        ? getActiveCambridgeAudioAct(currentTime)
+        : projectId === 'vertical-accordion-index'
+        ? getActiveVerticalIndexAct(currentTime)
         : getActiveResistanceAct(currentTime),
     [projectId, currentTime]
   );
@@ -2879,6 +3132,136 @@ export default function App() {
               </div>
             )}
 
+            {/* Project 25 (Cambridge Audio Modular Hi-Fi Carousel) Quick Audio & Side-by-Side Bar */}
+            {projectId === 'cambridge-audio-carousel' && (
+              <div className="bg-[#0B0B0F] border border-zinc-800/80 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2 min-w-0">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setAudioSource((prev) => (prev === 'synth' ? 'muted' : 'synth'))
+                    }
+                    className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      audioSource === 'synth'
+                        ? 'bg-zinc-100 text-zinc-950 hover:bg-white'
+                        : 'bg-zinc-900 text-zinc-200 hover:text-white border border-zinc-700/80'
+                    }`}
+                  >
+                    <Music className="w-3.5 h-3.5" />
+                    {audioSource === 'synth'
+                      ? 'Hi-Fi Detent Audio On'
+                      : 'Enable Hi-Fi Detent Audio'}
+                  </button>
+                  <span className="text-[11px] font-mono text-zinc-500 whitespace-nowrap">
+                    11 Cards · 1.50s Stepped Detent Loop (Native Silent Source)
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <label className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-zinc-200 hover:text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer">
+                    <Upload className="w-3.5 h-3.5" />
+                    {cambridgeAudioPhotos.length > 0
+                      ? `${cambridgeAudioPhotos.length} Lifestyle Photos`
+                      : 'Swap Card Photos'}
+                    <input
+                      type="file"
+                      accept="image/*"
+                      multiple
+                      className="hidden"
+                      onChange={(e) => {
+                        if (e.target.files?.length) {
+                          handleUploadCambridgeAudioPhotos(e.target.files);
+                        }
+                        e.target.value = '';
+                      }}
+                    />
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveTab((prev) => (prev === 'compare' ? 'recreation' : 'compare'));
+                      setAspectMode('16:9');
+                    }}
+                    className={`px-3 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap cursor-pointer ${
+                      activeTab === 'compare'
+                        ? 'bg-white text-zinc-950 border-white'
+                        : 'bg-zinc-900 text-zinc-200 hover:text-white border-zinc-700/80'
+                    }`}
+                  >
+                    {activeTab === 'compare' ? 'Exit Side-by-Side' : 'Side-by-Side vs Original'}
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* Project 26 (Editorial Vertical Accordion Index) Quick Audio & Side-by-Side Bar */}
+            {projectId === 'vertical-accordion-index' && (
+              <div className="bg-[#0B0B0F] border border-zinc-800/80 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2 min-w-0">
+                  <button
+                    type="button"
+                    onClick={handleToggleBoesmanMusic}
+                    className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      audioSource === 'original'
+                        ? 'bg-orange-500/20 text-orange-300 border border-orange-500/50 hover:bg-orange-500/30'
+                        : 'bg-[#C43100] text-white hover:bg-[#ad2b00]'
+                    }`}
+                  >
+                    <Music className="w-3.5 h-3.5" />
+                    {audioSource === 'original'
+                      ? 'Playing Original 140 BPM Audio'
+                      : 'Play Original 140 BPM Audio'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setAudioSource((prev) => (prev === 'synth' ? 'muted' : 'synth'))
+                    }
+                    className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      audioSource === 'synth'
+                        ? 'bg-zinc-100 text-zinc-950 border-white'
+                        : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800'
+                    }`}
+                  >
+                    {audioSource === 'synth' ? 'Synth 140 BPM On' : 'Synth 140 BPM'}
+                  </button>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <label className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-zinc-200 hover:text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer">
+                    <Upload className="w-3.5 h-3.5" />
+                    {verticalIndexPhotos.length > 0
+                      ? `${verticalIndexPhotos.length} Slot Photos`
+                      : 'Swap Slot Photos'}
+                    <input
+                      type="file"
+                      accept="image/*"
+                      multiple
+                      className="hidden"
+                      onChange={(e) => {
+                        if (e.target.files?.length) {
+                          handleUploadVerticalIndexPhotos(e.target.files);
+                        }
+                        e.target.value = '';
+                      }}
+                    />
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveTab((prev) => (prev === 'compare' ? 'recreation' : 'compare'));
+                      setAspectMode('9:16');
+                    }}
+                    className={`px-3 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap cursor-pointer ${
+                      activeTab === 'compare'
+                        ? 'bg-white text-zinc-950 border-white'
+                        : 'bg-zinc-900 text-zinc-200 hover:text-white border-zinc-700/80'
+                    }`}
+                  >
+                    {activeTab === 'compare' ? 'Exit Side-by-Side' : 'Side-by-Side vs Original'}
+                  </button>
+                </div>
+              </div>
+            )}
+
             <div
               onDragOver={(e) => {
                 if (
@@ -2886,6 +3269,8 @@ export default function App() {
                   projectId !== 'illuzion-resistance' &&
                   projectId !== 'boesman-lc79-resistance' &&
                   projectId !== 'softwarewow-reel' &&
+                  projectId !== 'cambridge-audio-carousel' &&
+                  projectId !== 'vertical-accordion-index' &&
                   !isKdpCampaign
                 )
                   return;
@@ -2898,6 +3283,8 @@ export default function App() {
                   projectId !== 'illuzion-resistance' &&
                   projectId !== 'boesman-lc79-resistance' &&
                   projectId !== 'softwarewow-reel' &&
+                  projectId !== 'cambridge-audio-carousel' &&
+                  projectId !== 'vertical-accordion-index' &&
                   !isKdpCampaign
                 )
                   return;
@@ -2911,6 +3298,8 @@ export default function App() {
                   projectId !== 'illuzion-resistance' &&
                   projectId !== 'boesman-lc79-resistance' &&
                   projectId !== 'softwarewow-reel' &&
+                  projectId !== 'cambridge-audio-carousel' &&
+                  projectId !== 'vertical-accordion-index' &&
                   !isKdpCampaign
                 )
                   return;
@@ -2926,7 +3315,11 @@ export default function App() {
                 }
                 const hasImages = Array.from(dropped).some((f) => f.type.startsWith('image/'));
                 if (hasImages) {
-                  if (projectId === 'softwarewow-reel') {
+                  if (projectId === 'vertical-accordion-index') {
+                    handleUploadVerticalIndexPhotos(dropped);
+                  } else if (projectId === 'cambridge-audio-carousel') {
+                    handleUploadCambridgeAudioPhotos(dropped);
+                  } else if (projectId === 'softwarewow-reel') {
                     handleUploadSoftwareWowPhotos(dropped);
                   } else if (isKdpCampaign) {
                     handleUploadKdpPhotos(dropped);
@@ -2964,6 +3357,8 @@ export default function App() {
                   projectId === 'boesman-lc79-resistance' ||
                   projectId === 'illuzion-resistance' ||
                   projectId === 'softwarewow-reel' ||
+                  projectId === 'cambridge-audio-carousel' ||
+                  projectId === 'vertical-accordion-index' ||
                   isKdpCampaign) && (
                   <div className="pointer-events-none absolute inset-5 md:inset-7 rounded-xl bg-black/75 border-2 border-dashed border-red-500 flex flex-col items-center justify-center gap-2 z-10">
                     <Upload className="w-7 h-7 text-red-500" />
@@ -3280,6 +3675,20 @@ export default function App() {
               softwareWowPhotos={softwareWowPhotos}
               onUploadSoftwareWowPhotos={handleUploadSoftwareWowPhotos}
               onClearSoftwareWowPhotos={handleClearSoftwareWowPhotos}
+              cambridgeAudioLayers={cambridgeAudioLayers}
+              onToggleCambridgeAudioLayer={handleToggleCambridgeAudioLayer}
+              cambridgeAudioCopy={cambridgeAudioCopy}
+              onChangeCambridgeAudioCopy={handleChangeCambridgeAudioCopy}
+              cambridgeAudioPhotos={cambridgeAudioPhotos}
+              onUploadCambridgeAudioPhotos={handleUploadCambridgeAudioPhotos}
+              onClearCambridgeAudioPhotos={handleClearCambridgeAudioPhotos}
+              verticalIndexLayers={verticalIndexLayers}
+              onToggleVerticalIndexLayer={handleToggleVerticalIndexLayer}
+              verticalIndexCopy={verticalIndexCopy}
+              onChangeVerticalIndexCopy={handleChangeVerticalIndexCopy}
+              verticalIndexPhotos={verticalIndexPhotos}
+              onUploadVerticalIndexPhotos={handleUploadVerticalIndexPhotos}
+              onClearVerticalIndexPhotos={handleClearVerticalIndexPhotos}
               onResetCurrent={handleResetCurrent}
             />
           </div>
