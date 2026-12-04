@@ -79,6 +79,14 @@ import {
   KdpArrowsSoundEngine,
   renderKdpArrowsOfflineAudioBuffer,
 } from './audio/kdpArrowsSoundEngine';
+import {
+  CokeZeroSoundEngine,
+  renderCokeZeroOfflineAudioBuffer,
+} from './audio/cokeZeroSoundEngine';
+import {
+  SoftwareWowSoundEngine,
+  renderSoftwareWowOfflineAudioBuffer,
+} from './audio/softwareWowSoundEngine';
 import { BreakdownMonograph } from './components/BreakdownMonograph';
 import { CanvasStage } from './components/CanvasStage';
 import { ExportModal } from './components/ExportModal';
@@ -104,6 +112,8 @@ import { renderResistanceFrame } from './engine/resistanceRenderer';
 import { renderKdpFrame } from './engine/kdpRenderer';
 import { renderKdpNuptseFrame } from './engine/kdpNuptseRenderer';
 import { renderKdpArrowsFrame } from './engine/kdpArrowsRenderer';
+import { renderCokeZeroFrame } from './engine/cokeZeroRenderer';
+import { renderSoftwareWowFrame } from './engine/softwareWowRenderer';
 import {
   AspectMode,
   CustomCopy,
@@ -256,6 +266,21 @@ import {
   KdpArrowsLayerFlags,
   getActiveKdpArrowsAct,
 } from './engine/kdpArrowsTimeline';
+import {
+  CokeZeroCustomCopy,
+  CokeZeroLayerFlags,
+  DEFAULT_COKE_ZERO_COPY,
+  DEFAULT_COKE_ZERO_LAYERS,
+  getActiveCokeZeroAct,
+} from './engine/cokeZeroTimeline';
+import {
+  DEFAULT_SOFTWAREWOW_COPY,
+  DEFAULT_SOFTWAREWOW_LAYERS,
+  SOFTWAREWOW_REFERENCE_URL,
+  SoftwareWowCustomCopy,
+  SoftwareWowLayerFlags,
+  getActiveSoftwareWowAct,
+} from './engine/softwareWowTimeline';
 import { getProjectById, ProjectId, STUDIO_LIBRARY } from './engine/projects';
 import {
   BOESMAN_DEFAULT_FOLDER_URL,
@@ -271,8 +296,8 @@ type StudioTab = 'recreation' | 'compare' | 'mix-match';
 type AudioSource = 'synth' | 'original' | 'muted';
 
 export default function App() {
-  // Default to Project 21 ("Krugersdorp Painting: Roof Grid (9:16)"), preserving Projects 01–20 & 22 intact
-  const [projectId, setProjectId] = useState<ProjectId>('kdp-roof-nuptse');
+  // Default to Project 24 ("SoftwareWOW!: Ordinary Design Reel"), preserving Projects 01–23 intact
+  const [projectId, setProjectId] = useState<ProjectId>('softwarewow-reel');
   const [activeTab, setActiveTab] = useState<StudioTab>('recreation');
   const [aspectMode, setAspectMode] = useState<AspectMode>('9:16');
   const [isPlaying, setIsPlaying] = useState(true);
@@ -419,6 +444,21 @@ export default function App() {
   const [kdpPhotos, setKdpPhotos] = useState<LoadedDrivePhoto[]>([]);
   const kdpPhotosRef = useRef<LoadedDrivePhoto[]>([]);
 
+  // Project 23: Coca-Cola Zero Sugar Zero Caffeine (15s Original Evening Spot)
+  const [cokeZeroLayers, setCokeZeroLayers] =
+    useState<CokeZeroLayerFlags>(DEFAULT_COKE_ZERO_LAYERS);
+  const [cokeZeroCopy, setCokeZeroCopy] = useState<CokeZeroCustomCopy>(DEFAULT_COKE_ZERO_COPY);
+
+  // Project 24: SoftwareWOW! Ordinary Design Reel (26.73s 1:1 Recreation)
+  const [softwareWowLayers, setSoftwareWowLayers] = useState<SoftwareWowLayerFlags>(
+    DEFAULT_SOFTWAREWOW_LAYERS
+  );
+  const [softwareWowCopy, setSoftwareWowCopy] = useState<SoftwareWowCustomCopy>(
+    DEFAULT_SOFTWAREWOW_COPY
+  );
+  const [softwareWowPhotos, setSoftwareWowPhotos] = useState<LoadedDrivePhoto[]>([]);
+  const softwareWowPhotosRef = useRef<LoadedDrivePhoto[]>([]);
+
   const replaceResistancePhotos = useCallback((nextPhotos: LoadedDrivePhoto[]) => {
     setResistancePhotos((prev) => {
       for (const old of prev) {
@@ -451,6 +491,18 @@ export default function App() {
         }
       }
       kdpPhotosRef.current = nextPhotos;
+      return nextPhotos;
+    });
+  }, []);
+
+  const replaceSoftwareWowPhotos = useCallback((nextPhotos: LoadedDrivePhoto[]) => {
+    setSoftwareWowPhotos((prev) => {
+      for (const old of prev) {
+        if (!nextPhotos.some((n) => n.objectUrl === old.objectUrl)) {
+          URL.revokeObjectURL(old.objectUrl);
+        }
+      }
+      softwareWowPhotosRef.current = nextPhotos;
       return nextPhotos;
     });
   }, []);
@@ -490,6 +542,9 @@ export default function App() {
       for (const item of kdpPhotosRef.current) {
         URL.revokeObjectURL(item.objectUrl);
       }
+      for (const item of softwareWowPhotosRef.current) {
+        URL.revokeObjectURL(item.objectUrl);
+      }
       if (customAudioUrlRef.current) {
         URL.revokeObjectURL(customAudioUrlRef.current);
       }
@@ -518,6 +573,8 @@ export default function App() {
   const kdpSoundRef = useRef<KdpSoundEngine | null>(null);
   const kdpNuptseSoundRef = useRef<KdpNuptseSoundEngine | null>(null);
   const kdpArrowsSoundRef = useRef<KdpArrowsSoundEngine | null>(null);
+  const cokeZeroSoundRef = useRef<CokeZeroSoundEngine | null>(null);
+  const softwareWowSoundRef = useRef<SoftwareWowSoundEngine | null>(null);
   const rafRef = useRef<number | null>(null);
   const lastFrameRef = useRef<number | null>(null);
   const timeRef = useRef<number>(0);
@@ -545,6 +602,8 @@ export default function App() {
   if (!kdpSoundRef.current) kdpSoundRef.current = new KdpSoundEngine();
   if (!kdpNuptseSoundRef.current) kdpNuptseSoundRef.current = new KdpNuptseSoundEngine();
   if (!kdpArrowsSoundRef.current) kdpArrowsSoundRef.current = new KdpArrowsSoundEngine();
+  if (!cokeZeroSoundRef.current) cokeZeroSoundRef.current = new CokeZeroSoundEngine();
+  if (!softwareWowSoundRef.current) softwareWowSoundRef.current = new SoftwareWowSoundEngine();
 
   // Sync synth mute states across all sound engines
   useEffect(() => {
@@ -571,6 +630,8 @@ export default function App() {
     const playKdp = audioSource === 'synth' && projectId === 'krugersdorp-painters';
     const playKdpNuptse = audioSource === 'synth' && projectId === 'kdp-roof-nuptse';
     const playKdpArrows = audioSource === 'synth' && projectId === 'kdp-roof-arrows';
+    const playCokeZero = audioSource === 'synth' && projectId === 'coca-cola-zero-caffeine';
+    const playSoftwareWow = audioSource === 'synth' && projectId === 'softwarewow-reel';
     aestheticSoundRef.current?.setMuted(!playAesthetic);
     googleSoundRef.current?.setMuted(!playGoogle);
     stompSoundRef.current?.setMuted(!playStomp);
@@ -592,6 +653,8 @@ export default function App() {
     kdpSoundRef.current?.setMuted(!playKdp);
     kdpNuptseSoundRef.current?.setMuted(!playKdpNuptse);
     kdpArrowsSoundRef.current?.setMuted(!playKdpArrows);
+    cokeZeroSoundRef.current?.setMuted(!playCokeZero);
+    softwareWowSoundRef.current?.setMuted(!playSoftwareWow);
   }, [audioSource, projectId]);
 
   // Switch projects cleanly while preserving each project's independent state
@@ -623,6 +686,8 @@ export default function App() {
     kdpSoundRef.current?.resetEvents();
     kdpNuptseSoundRef.current?.resetEvents();
     kdpArrowsSoundRef.current?.resetEvents();
+    cokeZeroSoundRef.current?.resetEvents();
+    softwareWowSoundRef.current?.resetEvents();
   }, []);
 
   // 60fps Master Playback Loop
@@ -688,6 +753,10 @@ export default function App() {
         kdpNuptseSoundRef.current?.update(nextT, true);
       } else if (projectId === 'kdp-roof-arrows') {
         kdpArrowsSoundRef.current?.update(nextT, true);
+      } else if (projectId === 'coca-cola-zero-caffeine') {
+        cokeZeroSoundRef.current?.update(nextT, true);
+      } else if (projectId === 'softwarewow-reel') {
+        softwareWowSoundRef.current?.update(nextT, true);
       } else {
         resistanceSoundRef.current?.update(nextT, true);
       }
@@ -729,6 +798,8 @@ export default function App() {
       kdpSoundRef.current?.resetEvents();
       kdpNuptseSoundRef.current?.resetEvents();
       kdpArrowsSoundRef.current?.resetEvents();
+      cokeZeroSoundRef.current?.resetEvents();
+      softwareWowSoundRef.current?.resetEvents();
       if (realAudioRef.current) {
         const durAudio = realAudioRef.current.duration;
         realAudioRef.current.currentTime =
@@ -1137,6 +1208,13 @@ export default function App() {
       setKdpArrowsLayers(DEFAULT_KDP_ARROWS_LAYERS);
       setKdpArrowsCopy(DEFAULT_KDP_ARROWS_COPY);
       replaceKdpPhotos([]);
+    } else if (projectId === 'coca-cola-zero-caffeine') {
+      setCokeZeroLayers(DEFAULT_COKE_ZERO_LAYERS);
+      setCokeZeroCopy(DEFAULT_COKE_ZERO_COPY);
+    } else if (projectId === 'softwarewow-reel') {
+      setSoftwareWowLayers(DEFAULT_SOFTWAREWOW_LAYERS);
+      setSoftwareWowCopy(DEFAULT_SOFTWAREWOW_COPY);
+      replaceSoftwareWowPhotos([]);
     } else {
       setResistanceLayers(DEFAULT_RESISTANCE_LAYERS);
       setResistanceCopy(DEFAULT_RESISTANCE_COPY);
@@ -1148,6 +1226,7 @@ export default function App() {
     replaceResistancePhotos,
     replaceBoesmanResistancePhotos,
     replaceKdpPhotos,
+    replaceSoftwareWowPhotos,
   ]);
 
   const handleToggleTurntableLayer = useCallback((key: keyof TurntableLayerFlags) => {
@@ -1462,6 +1541,64 @@ export default function App() {
     setKdpArrowsCopy((prev) => ({ ...prev, ...patch }));
   }, []);
 
+  const handleToggleCokeZeroLayer = useCallback((key: keyof CokeZeroLayerFlags) => {
+    setCokeZeroLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+  }, []);
+
+  const handleChangeCokeZeroCopy = useCallback((patch: Partial<CokeZeroCustomCopy>) => {
+    setCokeZeroCopy((prev) => ({ ...prev, ...patch }));
+  }, []);
+
+  const handleToggleSoftwareWowLayer = useCallback((key: keyof SoftwareWowLayerFlags) => {
+    setSoftwareWowLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+  }, []);
+
+  const handleChangeSoftwareWowCopy = useCallback((patch: Partial<SoftwareWowCustomCopy>) => {
+    setSoftwareWowCopy((prev) => ({ ...prev, ...patch }));
+  }, []);
+
+  const handleUploadSoftwareWowPhotos = useCallback(
+    async (files: FileList) => {
+      const fileArr = Array.from(files).filter((f) => f.type.startsWith('image/')).slice(0, 20);
+      if (fileArr.length === 0) return;
+      const loaded: LoadedDrivePhoto[] = [];
+      for (const file of fileArr) {
+        const objectUrl = URL.createObjectURL(file);
+        const img = await new Promise<HTMLImageElement | null>((resolve) => {
+          const el = new Image();
+          el.decoding = 'async';
+          el.onload = () => resolve(el);
+          el.onerror = () => {
+            URL.revokeObjectURL(objectUrl);
+            resolve(null);
+          };
+          el.src = objectUrl;
+        });
+        if (img) {
+          loaded.push({
+            id: `sw-${file.name}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+            name: file.name,
+            objectUrl,
+            image: img,
+          });
+        }
+      }
+      if (loaded.length > 0) {
+        replaceSoftwareWowPhotos([...softwareWowPhotosRef.current, ...loaded].slice(0, 20));
+      }
+    },
+    [replaceSoftwareWowPhotos]
+  );
+
+  const handleClearSoftwareWowPhotos = useCallback(() => {
+    replaceSoftwareWowPhotos([]);
+  }, [replaceSoftwareWowPhotos]);
+
+  const softwareWowCustomImages = useMemo(
+    () => softwareWowPhotos.map((p) => p.image),
+    [softwareWowPhotos]
+  );
+
   const handleUploadKdpPhotos = useCallback(
     async (files: FileList) => {
       const fileArr = Array.from(files).filter((f) => f.type.startsWith('image/')).slice(0, 12);
@@ -1571,12 +1708,15 @@ export default function App() {
     projectId === 'wagtail-opener' ||
     projectId === 'illuzion-resistance' ||
     projectId === 'boesman-lc79-resistance' ||
+    projectId === 'softwarewow-reel' ||
     (isKdpCampaign && Boolean(customAudioUrl));
   const defaultProjectTrackUrl =
     projectId === 'boesman-lc79-resistance'
       ? BOESMAN_STOMP_ROCK_AUDIO_URL
       : projectId === 'illuzion-resistance'
       ? RESISTANCE_ORIGINAL_AUDIO_URL
+      : projectId === 'softwarewow-reel'
+      ? SOFTWAREWOW_REFERENCE_URL
       : BOESMAN_ORIGINAL_AUDIO_URL;
   const activeRealTrackUrl = customAudioUrl ?? defaultProjectTrackUrl;
 
@@ -1886,6 +2026,27 @@ export default function App() {
           customCopy: kdpArrowsCopy,
           customImages: kdpCustomImages,
         });
+      } else if (projectId === 'coca-cola-zero-caffeine') {
+        renderCokeZeroFrame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          aspect,
+          cokeZeroLayers,
+          cokeZeroCopy
+        );
+      } else if (projectId === 'softwarewow-reel') {
+        renderSoftwareWowFrame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          aspect,
+          softwareWowLayers,
+          softwareWowCopy,
+          softwareWowCustomImages
+        );
       } else {
         renderResistanceFrame(
           ctx,
@@ -1960,6 +2121,11 @@ export default function App() {
       kdpArrowsLayers,
       kdpArrowsCopy,
       kdpCustomImages,
+      cokeZeroLayers,
+      cokeZeroCopy,
+      softwareWowLayers,
+      softwareWowCopy,
+      softwareWowCustomImages,
     ]
   );
 
@@ -2043,6 +2209,17 @@ export default function App() {
         }
         return renderKdpArrowsOfflineAudioBuffer(loops, sampleRate);
       }
+      if (projectId === 'coca-cola-zero-caffeine') {
+        return renderCokeZeroOfflineAudioBuffer(loops, sampleRate);
+      }
+      if (projectId === 'softwarewow-reel') {
+        return renderAudioTrackOfflineBuffer(
+          activeRealTrackUrl,
+          project.duration,
+          loops,
+          sampleRate
+        ).catch(() => renderSoftwareWowOfflineAudioBuffer(loops, sampleRate));
+      }
       if (
         projectId === 'wagtail-opener' ||
         projectId === 'boesman-lc79-wagtail' ||
@@ -2111,6 +2288,10 @@ export default function App() {
         ? getActiveKdpNuptseAct(currentTime)
         : projectId === 'kdp-roof-arrows'
         ? getActiveKdpArrowsAct(currentTime)
+        : projectId === 'coca-cola-zero-caffeine'
+        ? getActiveCokeZeroAct(currentTime)
+        : projectId === 'softwarewow-reel'
+        ? getActiveSoftwareWowAct(currentTime)
         : getActiveResistanceAct(currentTime),
     [projectId, currentTime]
   );
@@ -2601,12 +2782,110 @@ export default function App() {
               </div>
             )}
 
+            {/* Project 23 (Coca-Cola Zero Sugar Zero Caffeine) Quick Audio Action Bar */}
+            {projectId === 'coca-cola-zero-caffeine' && (
+              <div className="bg-[#0B0B0F] border border-zinc-800/80 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2.5 min-w-0">
+                  <button
+                    type="button"
+                    onClick={() => setAudioSource((prev) => (prev === 'synth' ? 'muted' : 'synth'))}
+                    className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      audioSource === 'synth'
+                        ? 'bg-amber-500/20 text-amber-300 border border-amber-500/50 hover:bg-amber-500/30'
+                        : 'bg-[#E61D2B] text-white hover:bg-[#cf1926]'
+                    }`}
+                  >
+                    <Music className="w-3.5 h-3.5" />
+                    {audioSource === 'synth'
+                      ? 'Playing 128 BPM Tab-Pop & Fizz Audio'
+                      : 'Play 128 BPM Tab-Pop & Fizz Audio'}
+                  </button>
+                  <span className="text-xs text-zinc-400 hidden sm:inline">
+                    15.0s Original Evening Spot · 0g Sugar · 0mg Caffeine · 0 Calories
+                  </span>
+                </div>
+                <span className="text-[11px] font-mono text-zinc-500 whitespace-nowrap shrink-0">
+                  5 Studio Plates · 128 BPM
+                </span>
+              </div>
+            )}
+
+            {/* Project 24 (SoftwareWOW! Ordinary Design Reel) Quick Audio & Side-by-Side Bar */}
+            {projectId === 'softwarewow-reel' && (
+              <div className="bg-[#0B0B0F] border border-zinc-800/80 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2 min-w-0">
+                  <button
+                    type="button"
+                    onClick={handleToggleBoesmanMusic}
+                    className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      audioSource === 'original'
+                        ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/50 hover:bg-indigo-500/30'
+                        : 'bg-[#5F5ACC] text-white hover:bg-[#504bb8]'
+                    }`}
+                  >
+                    <Music className="w-3.5 h-3.5" />
+                    {audioSource === 'original'
+                      ? 'Playing 107.1 BPM Original Audio'
+                      : 'Play 107.1 BPM Original Audio'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setAudioSource((prev) => (prev === 'synth' ? 'muted' : 'synth'))
+                    }
+                    className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      audioSource === 'synth'
+                        ? 'bg-pink-500/20 text-pink-300 border-pink-500/50'
+                        : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800'
+                    }`}
+                  >
+                    {audioSource === 'synth' ? 'Synth 107 BPM On' : 'Synth 107 BPM'}
+                  </button>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <label className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-zinc-200 hover:text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer">
+                    <Upload className="w-3.5 h-3.5" />
+                    {softwareWowPhotos.length > 0
+                      ? `${softwareWowPhotos.length} Card Images`
+                      : 'Swap Card Images'}
+                    <input
+                      type="file"
+                      accept="image/*"
+                      multiple
+                      className="hidden"
+                      onChange={(e) => {
+                        if (e.target.files?.length) {
+                          handleUploadSoftwareWowPhotos(e.target.files);
+                        }
+                        e.target.value = '';
+                      }}
+                    />
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveTab((prev) => (prev === 'compare' ? 'recreation' : 'compare'));
+                      setAspectMode('9:16');
+                    }}
+                    className={`px-3 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap cursor-pointer ${
+                      activeTab === 'compare'
+                        ? 'bg-white text-zinc-950 border-white'
+                        : 'bg-zinc-900 text-zinc-200 hover:text-white border-zinc-700/80'
+                    }`}
+                  >
+                    {activeTab === 'compare' ? 'Exit Side-by-Side' : 'Side-by-Side vs Original'}
+                  </button>
+                </div>
+              </div>
+            )}
+
             <div
               onDragOver={(e) => {
                 if (
                   projectId !== 'boesman-lc79-wagtail' &&
                   projectId !== 'illuzion-resistance' &&
                   projectId !== 'boesman-lc79-resistance' &&
+                  projectId !== 'softwarewow-reel' &&
                   !isKdpCampaign
                 )
                   return;
@@ -2618,6 +2897,7 @@ export default function App() {
                   projectId !== 'boesman-lc79-wagtail' &&
                   projectId !== 'illuzion-resistance' &&
                   projectId !== 'boesman-lc79-resistance' &&
+                  projectId !== 'softwarewow-reel' &&
                   !isKdpCampaign
                 )
                   return;
@@ -2630,6 +2910,7 @@ export default function App() {
                   projectId !== 'boesman-lc79-wagtail' &&
                   projectId !== 'illuzion-resistance' &&
                   projectId !== 'boesman-lc79-resistance' &&
+                  projectId !== 'softwarewow-reel' &&
                   !isKdpCampaign
                 )
                   return;
@@ -2645,7 +2926,9 @@ export default function App() {
                 }
                 const hasImages = Array.from(dropped).some((f) => f.type.startsWith('image/'));
                 if (hasImages) {
-                  if (isKdpCampaign) {
+                  if (projectId === 'softwarewow-reel') {
+                    handleUploadSoftwareWowPhotos(dropped);
+                  } else if (isKdpCampaign) {
                     handleUploadKdpPhotos(dropped);
                   } else if (
                     projectId === 'illuzion-resistance' ||
@@ -2680,6 +2963,7 @@ export default function App() {
                 (projectId === 'boesman-lc79-wagtail' ||
                   projectId === 'boesman-lc79-resistance' ||
                   projectId === 'illuzion-resistance' ||
+                  projectId === 'softwarewow-reel' ||
                   isKdpCampaign) && (
                   <div className="pointer-events-none absolute inset-5 md:inset-7 rounded-xl bg-black/75 border-2 border-dashed border-red-500 flex flex-col items-center justify-center gap-2 z-10">
                     <Upload className="w-7 h-7 text-red-500" />
@@ -2985,6 +3269,17 @@ export default function App() {
               onToggleKdpArrowsLayer={handleToggleKdpArrowsLayer}
               kdpArrowsCopy={kdpArrowsCopy}
               onChangeKdpArrowsCopy={handleChangeKdpArrowsCopy}
+              cokeZeroLayers={cokeZeroLayers}
+              onToggleCokeZeroLayer={handleToggleCokeZeroLayer}
+              cokeZeroCopy={cokeZeroCopy}
+              onChangeCokeZeroCopy={handleChangeCokeZeroCopy}
+              softwareWowLayers={softwareWowLayers}
+              onToggleSoftwareWowLayer={handleToggleSoftwareWowLayer}
+              softwareWowCopy={softwareWowCopy}
+              onChangeSoftwareWowCopy={handleChangeSoftwareWowCopy}
+              softwareWowPhotos={softwareWowPhotos}
+              onUploadSoftwareWowPhotos={handleUploadSoftwareWowPhotos}
+              onClearSoftwareWowPhotos={handleClearSoftwareWowPhotos}
               onResetCurrent={handleResetCurrent}
             />
           </div>

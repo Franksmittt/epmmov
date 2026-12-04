@@ -127,6 +127,18 @@ import {
   KdpArrowsCustomCopy,
   KdpArrowsLayerFlags,
 } from '../engine/kdpArrowsTimeline';
+import {
+  CokeZeroCustomCopy,
+  CokeZeroLayerFlags,
+  DEFAULT_COKE_ZERO_COPY,
+  DEFAULT_COKE_ZERO_LAYERS,
+} from '../engine/cokeZeroTimeline';
+import {
+  DEFAULT_SOFTWAREWOW_COPY,
+  DEFAULT_SOFTWAREWOW_LAYERS,
+  SoftwareWowCustomCopy,
+  SoftwareWowLayerFlags,
+} from '../engine/softwareWowTimeline';
 import { LoadedDrivePhoto } from '../services/googleDriveBoesman';
 
 interface InspectorPanelProps {
@@ -282,6 +294,19 @@ interface InspectorPanelProps {
   onToggleKdpArrowsLayer: (key: keyof KdpArrowsLayerFlags) => void;
   kdpArrowsCopy: KdpArrowsCustomCopy;
   onChangeKdpArrowsCopy: (patch: Partial<KdpArrowsCustomCopy>) => void;
+  // Project 23: Coca-Cola Zero Sugar Zero Caffeine
+  cokeZeroLayers: CokeZeroLayerFlags;
+  onToggleCokeZeroLayer: (key: keyof CokeZeroLayerFlags) => void;
+  cokeZeroCopy: CokeZeroCustomCopy;
+  onChangeCokeZeroCopy: (patch: Partial<CokeZeroCustomCopy>) => void;
+  // Project 24: SoftwareWOW! Ordinary Design Reel
+  softwareWowLayers: SoftwareWowLayerFlags;
+  onToggleSoftwareWowLayer: (key: keyof SoftwareWowLayerFlags) => void;
+  softwareWowCopy: SoftwareWowCustomCopy;
+  onChangeSoftwareWowCopy: (patch: Partial<SoftwareWowCustomCopy>) => void;
+  softwareWowPhotos: LoadedDrivePhoto[];
+  onUploadSoftwareWowPhotos: (files: FileList) => void;
+  onClearSoftwareWowPhotos: () => void;
   onResetCurrent: () => void;
 }
 
@@ -491,6 +516,25 @@ const KDP_ARROWS_LAYER_ITEMS: { key: keyof KdpArrowsLayerFlags; label: string; d
   { key: 'outroLockup', label: 'Arrow-Bracket Official KDP Outro', detail: 'Official KDP logo framed between horizontal arrows' },
 ];
 
+const COKE_ZERO_LAYER_ITEMS: { key: keyof CokeZeroLayerFlags; label: string; detail: string }[] = [
+  { key: 'carbonationBubbles', label: 'Live Champagne-Gold Fizz', detail: '42 procedural rising CO2 micro-bubbles across every act' },
+  { key: 'accentGraphics', label: 'Dynamic Ribbon & Corner Arrows', detail: 'Metallic gold/crimson waves, split rules & 7-blade wipe' },
+  { key: 'heroGlow', label: 'Obsidian-Gold Rim Glow', detail: 'Radial chill aura & diagonal metallic specular light sweep' },
+  { key: 'typography', label: 'Editorial & Stomp Typography', detail: '128 BPM hook, 0g/0mg rolling odometers & serif sign-off' },
+  { key: 'grainOverlay', label: 'Matte Cinema Grain', detail: '14fps organic dark film texture across all 7 acts' },
+];
+
+const SOFTWAREWOW_LAYER_ITEMS: { key: keyof SoftwareWowLayerFlags; label: string; detail: string }[] = [
+  { key: 'meshGradient', label: 'Indigo → Coral Mesh Gradient', detail: 'Animated #5F5ACC → #EF8B92 diagonal gradient canvas' },
+  { key: 'sparkleVectors', label: '4-Point Sparkles & Micro-Dots', detail: 'Dancing intro star & Act 06 6-dot astroid bloom' },
+  { key: 'portfolioWall', label: 'Marquee → 20-Card Wall', detail: 'Opposing dual rows zooming out to 4×5 grid & blink-off' },
+  { key: 'cardFanStack', label: 'Rotating 7-Card Fan Deck', detail: 'Center-slammed alternating square cards (-18° to 0°)' },
+  { key: 'portalCircles', label: 'Dual Coral Portal Circles', detail: 'Opposing #EE8A93 corner orbs colliding over "level"' },
+  { key: 'eyeMorph', label: 'Watching Eye → Pill Morph', detail: 'Blinking oval eye glancing L→C→R into "quality" pill' },
+  { key: 'detailWindow', label: 'Blooming Vertical Craft Window', detail: 'Rounded studio pen-tablet portal behind "in every detail"' },
+  { key: 'typography', label: 'Kinetic Sans & Italic Type', detail: 'Word reveals, elastic "n e x t" tracking & sign-off' },
+];
+
 export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   projectId,
   aestheticLayers,
@@ -624,6 +668,17 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   onToggleKdpArrowsLayer,
   kdpArrowsCopy,
   onChangeKdpArrowsCopy,
+  cokeZeroLayers,
+  onToggleCokeZeroLayer,
+  cokeZeroCopy,
+  onChangeCokeZeroCopy,
+  softwareWowLayers,
+  onToggleSoftwareWowLayer,
+  softwareWowCopy,
+  onChangeSoftwareWowCopy,
+  softwareWowPhotos,
+  onUploadSoftwareWowPhotos,
+  onClearSoftwareWowPhotos,
   onResetCurrent,
 }) => {
   const isModified =
@@ -705,6 +760,13 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
       ? JSON.stringify(kdpArrowsLayers) !== JSON.stringify(DEFAULT_KDP_ARROWS_LAYERS) ||
         JSON.stringify(kdpArrowsCopy) !== JSON.stringify(DEFAULT_KDP_ARROWS_COPY) ||
         kdpCustomPhotos.length > 0
+      : projectId === 'coca-cola-zero-caffeine'
+      ? JSON.stringify(cokeZeroLayers) !== JSON.stringify(DEFAULT_COKE_ZERO_LAYERS) ||
+        JSON.stringify(cokeZeroCopy) !== JSON.stringify(DEFAULT_COKE_ZERO_COPY)
+      : projectId === 'softwarewow-reel'
+      ? JSON.stringify(softwareWowLayers) !== JSON.stringify(DEFAULT_SOFTWAREWOW_LAYERS) ||
+        JSON.stringify(softwareWowCopy) !== JSON.stringify(DEFAULT_SOFTWAREWOW_COPY) ||
+        softwareWowPhotos.length > 0
       : JSON.stringify(resistanceLayers) !== JSON.stringify(DEFAULT_RESISTANCE_LAYERS) ||
         JSON.stringify(resistanceCopy) !== JSON.stringify(DEFAULT_RESISTANCE_COPY) ||
         resistanceCustomPhotos.length > 0;
@@ -973,6 +1035,26 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 item.detail,
                 kdpArrowsLayers[item.key],
                 () => onToggleKdpArrowsLayer(item.key)
+              )
+            )
+          : projectId === 'coca-cola-zero-caffeine'
+          ? COKE_ZERO_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                cokeZeroLayers[item.key],
+                () => onToggleCokeZeroLayer(item.key)
+              )
+            )
+          : projectId === 'softwarewow-reel'
+          ? SOFTWAREWOW_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                softwareWowLayers[item.key],
+                () => onToggleSoftwareWowLayer(item.key)
               )
             )
           : WAGTAIL_LAYER_ITEMS.map((item) =>
@@ -2998,6 +3080,357 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                   value={/^#[0-9a-fA-F]{6}$/.test(kdpArrowsCopy.accentHex) ? kdpArrowsCopy.accentHex : '#C85A32'}
                   onChange={(e) => onChangeKdpArrowsCopy({ accentHex: e.target.value.toUpperCase() })}
                   className="w-full h-8 rounded border border-zinc-800 bg-black cursor-pointer"
+                />
+              </label>
+            </div>
+          </>
+        ) : projectId === 'coca-cola-zero-caffeine' ? (
+          <>
+            <div className="grid grid-cols-3 gap-2">
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Beat 1 Hook</span>
+                <input
+                  type="text"
+                  value={cokeZeroCopy.hookWord1}
+                  maxLength={16}
+                  onChange={(e) => onChangeCokeZeroCopy({ hookWord1: e.target.value })}
+                  className="w-full px-2 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Beat 2 Hook</span>
+                <input
+                  type="text"
+                  value={cokeZeroCopy.hookWord2}
+                  maxLength={18}
+                  onChange={(e) => onChangeCokeZeroCopy({ hookWord2: e.target.value })}
+                  className="w-full px-2 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Beat 3 Hook</span>
+                <input
+                  type="text"
+                  value={cokeZeroCopy.hookWord3}
+                  maxLength={16}
+                  onChange={(e) => onChangeCokeZeroCopy({ hookWord3: e.target.value })}
+                  className="w-full px-2 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2">
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Split Top Counter</span>
+                <input
+                  type="text"
+                  value={cokeZeroCopy.splitTopLabel}
+                  maxLength={20}
+                  onChange={(e) => onChangeCokeZeroCopy({ splitTopLabel: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Split Bottom Counter</span>
+                <input
+                  type="text"
+                  value={cokeZeroCopy.splitBottomLabel}
+                  maxLength={20}
+                  onChange={(e) => onChangeCokeZeroCopy({ splitBottomLabel: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+            </div>
+
+            <label className="flex flex-col gap-1">
+              <span className="text-[11px] text-zinc-500">Center-Band Headline</span>
+              <input
+                type="text"
+                value={cokeZeroCopy.bandHeadline}
+                maxLength={28}
+                onChange={(e) => onChangeCokeZeroCopy({ bandHeadline: e.target.value })}
+                className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+              />
+            </label>
+
+            <label className="flex flex-col gap-1">
+              <span className="text-[11px] text-zinc-500">Triptych Headline</span>
+              <input
+                type="text"
+                value={cokeZeroCopy.triptychHeadline}
+                maxLength={28}
+                onChange={(e) => onChangeCokeZeroCopy({ triptychHeadline: e.target.value })}
+                className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+              />
+            </label>
+
+            <label className="flex flex-col gap-1">
+              <span className="text-[11px] text-zinc-500">Outro Brand Wordmark</span>
+              <input
+                type="text"
+                value={cokeZeroCopy.outroBrand}
+                maxLength={28}
+                onChange={(e) => onChangeCokeZeroCopy({ outroBrand: e.target.value })}
+                className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+              />
+            </label>
+
+            <label className="flex flex-col gap-1">
+              <span className="text-[11px] text-zinc-500">Outro Product Line</span>
+              <input
+                type="text"
+                value={cokeZeroCopy.outroProduct}
+                maxLength={38}
+                onChange={(e) => onChangeCokeZeroCopy({ outroProduct: e.target.value })}
+                className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+              />
+            </label>
+
+            <label className="flex flex-col gap-1">
+              <span className="text-[11px] text-zinc-500">Outro Evening Tagline</span>
+              <input
+                type="text"
+                value={cokeZeroCopy.outroTagline}
+                maxLength={42}
+                onChange={(e) => onChangeCokeZeroCopy({ outroTagline: e.target.value })}
+                className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+              />
+            </label>
+          </>
+        ) : projectId === 'softwarewow-reel' ? (
+          <>
+            {/* Custom Card & Craft Window Photo Uploader */}
+            <div className="flex flex-col gap-2.5 pb-3 border-b border-zinc-800/70">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-medium text-zinc-300">
+                  Card Wall, Stack & Craft Images
+                </span>
+                <span className="text-[10px] font-mono tabular-nums text-zinc-500">
+                  {softwareWowPhotos.length > 0
+                    ? `${softwareWowPhotos.length} Custom Active`
+                    : 'Built-in UI Cards'}
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <label className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium text-zinc-200 hover:text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 rounded-lg transition-colors cursor-pointer">
+                  <Upload className="w-3.5 h-3.5" />
+                  {softwareWowPhotos.length > 0 ? 'Add / Swap Card Images' : 'Upload Card Images'}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    multiple
+                    className="hidden"
+                    onChange={(e) => {
+                      if (e.target.files?.length) {
+                        onUploadSoftwareWowPhotos(e.target.files);
+                      }
+                      e.target.value = '';
+                    }}
+                  />
+                </label>
+                {softwareWowPhotos.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={onClearSoftwareWowPhotos}
+                    title="Clear uploaded card images"
+                    className="inline-flex items-center gap-1 px-2.5 py-2 text-xs text-zinc-400 hover:text-red-300 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-lg cursor-pointer"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+              {softwareWowPhotos.length > 0 && (
+                <div className="grid grid-cols-4 gap-1.5 max-h-28 overflow-y-auto pr-0.5">
+                  {softwareWowPhotos.slice(0, 12).map((photo) => (
+                    <div
+                      key={photo.id}
+                      className="aspect-square rounded border border-zinc-800 overflow-hidden bg-black"
+                      title={photo.name}
+                    >
+                      <img
+                        src={photo.objectUrl}
+                        alt={photo.name}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className="grid grid-cols-2 gap-2 pb-2 border-b border-zinc-800/70">
+              <div className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Mesh Start Hex</span>
+                <div className="flex items-center gap-1.5">
+                  <input
+                    type="color"
+                    value={
+                      /^#[0-9a-fA-F]{6}$/.test(softwareWowCopy.gradStartHex)
+                        ? softwareWowCopy.gradStartHex
+                        : '#5F5ACC'
+                    }
+                    onChange={(e) =>
+                      onChangeSoftwareWowCopy({ gradStartHex: e.target.value.toUpperCase() })
+                    }
+                    className="w-8 h-7 rounded border border-zinc-800 bg-black cursor-pointer shrink-0"
+                    aria-label="Mesh gradient start color"
+                  />
+                  <input
+                    type="text"
+                    value={softwareWowCopy.gradStartHex}
+                    maxLength={7}
+                    onChange={(e) => onChangeSoftwareWowCopy({ gradStartHex: e.target.value })}
+                    className="w-full px-2 py-1 text-[11px] font-mono text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                  />
+                </div>
+              </div>
+              <div className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Mesh End / Portal Hex</span>
+                <div className="flex items-center gap-1.5">
+                  <input
+                    type="color"
+                    value={
+                      /^#[0-9a-fA-F]{6}$/.test(softwareWowCopy.gradEndHex)
+                        ? softwareWowCopy.gradEndHex
+                        : '#EF8B92'
+                    }
+                    onChange={(e) =>
+                      onChangeSoftwareWowCopy({ gradEndHex: e.target.value.toUpperCase() })
+                    }
+                    className="w-8 h-7 rounded border border-zinc-800 bg-black cursor-pointer shrink-0"
+                    aria-label="Mesh gradient end color"
+                  />
+                  <input
+                    type="text"
+                    value={softwareWowCopy.gradEndHex}
+                    maxLength={7}
+                    onChange={(e) => onChangeSoftwareWowCopy({ gradEndHex: e.target.value })}
+                    className="w-full px-2 py-1 text-[11px] font-mono text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-3 gap-2">
+              <label className="col-span-2 flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Act 01 Opener</span>
+                <input
+                  type="text"
+                  value={softwareWowCopy.openerLine}
+                  maxLength={36}
+                  onChange={(e) => onChangeSoftwareWowCopy({ openerLine: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Italic Word</span>
+                <input
+                  type="text"
+                  value={softwareWowCopy.openerItalicWord}
+                  maxLength={14}
+                  onChange={(e) => onChangeSoftwareWowCopy({ openerItalicWord: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs italic text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+            </div>
+
+            <label className="flex flex-col gap-1">
+              <span className="text-[11px] text-zinc-500">Act 02 Marquee Center Line</span>
+              <input
+                type="text"
+                value={softwareWowCopy.marqueeCenterLine}
+                maxLength={36}
+                onChange={(e) => onChangeSoftwareWowCopy({ marqueeCenterLine: e.target.value })}
+                className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+              />
+            </label>
+
+            <div className="grid grid-cols-3 gap-2">
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Drop Slam 1</span>
+                <input
+                  type="text"
+                  value={softwareWowCopy.slamPhrase1}
+                  maxLength={14}
+                  onChange={(e) => onChangeSoftwareWowCopy({ slamPhrase1: e.target.value })}
+                  className="w-full px-2 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Stretch Word</span>
+                <input
+                  type="text"
+                  value={softwareWowCopy.slamWord2}
+                  maxLength={10}
+                  onChange={(e) => onChangeSoftwareWowCopy({ slamWord2: e.target.value })}
+                  className="w-full px-2 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Portal Word</span>
+                <input
+                  type="text"
+                  value={softwareWowCopy.levelWord}
+                  maxLength={12}
+                  onChange={(e) => onChangeSoftwareWowCopy({ levelWord: e.target.value })}
+                  className="w-full px-2 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2">
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Act 07 Eye Pill Word</span>
+                <input
+                  type="text"
+                  value={softwareWowCopy.eyePillWord}
+                  maxLength={14}
+                  onChange={(e) => onChangeSoftwareWowCopy({ eyePillWord: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Act 08 Craft Line</span>
+                <input
+                  type="text"
+                  value={softwareWowCopy.detailLine}
+                  maxLength={24}
+                  onChange={(e) => onChangeSoftwareWowCopy({ detailLine: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+            </div>
+
+            <label className="flex flex-col gap-1">
+              <span className="text-[11px] text-zinc-500">Act 09 Statement</span>
+              <input
+                type="text"
+                value={softwareWowCopy.weAreFull}
+                maxLength={38}
+                onChange={(e) => onChangeSoftwareWowCopy({ weAreFull: e.target.value })}
+                className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+              />
+            </label>
+
+            <div className="grid grid-cols-2 gap-2">
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Outro Brand Name</span>
+                <input
+                  type="text"
+                  value={softwareWowCopy.brandName}
+                  maxLength={24}
+                  onChange={(e) => onChangeSoftwareWowCopy({ brandName: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Outro Website</span>
+                <input
+                  type="text"
+                  value={softwareWowCopy.brandUrl}
+                  maxLength={32}
+                  onChange={(e) => onChangeSoftwareWowCopy({ brandUrl: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
                 />
               </label>
             </div>

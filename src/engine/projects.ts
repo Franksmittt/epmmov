@@ -97,6 +97,18 @@ import {
   KDP_ARROWS_TOTAL_FRAMES,
 } from './kdpArrowsTimeline';
 
+import {
+  COKE_ZERO_ACTS,
+  COKE_ZERO_DURATION,
+  COKE_ZERO_TOTAL_FRAMES,
+} from './cokeZeroTimeline';
+import {
+  SOFTWAREWOW_ACTS,
+  SOFTWAREWOW_DURATION,
+  SOFTWAREWOW_REFERENCE_URL,
+  SOFTWAREWOW_TOTAL_FRAMES,
+} from './softwareWowTimeline';
+
 export type ProjectId =
   | 'aesthetic-therapy'
   | 'made-by-google-ix'
@@ -119,7 +131,9 @@ export type ProjectId =
   | 'boesman-lc79-resistance'
   | 'krugersdorp-painters'
   | 'kdp-roof-nuptse'
-  | 'kdp-roof-arrows';
+  | 'kdp-roof-arrows'
+  | 'coca-cola-zero-caffeine'
+  | 'softwarewow-reel';
 
 export interface ProjectMeta {
   id: ProjectId;
@@ -635,6 +649,54 @@ export const STUDIO_LIBRARY: ProjectMeta[] = [
     },
     description:
       '11.00-second 60fps editorial commercial for Krugersdorp Painting (Roof Painting) triple reverse-engineered from the Asterisk / Dual-Arrow Split-Frame reference: opens with an 8-ray white asterisk splitting into opposing diagonal corner arrows (→ ←), alternates polarity on every razor 0px vertical shutter pinch across a hero roof square, weathered-vs-coated before/after split, hydro-wash/airless-spray split, and narrowed portrait pillar before re-fusing into the asterisk and bracketing the official Krugersdorp Painting logo.',
+  },
+  {
+    id: 'coca-cola-zero-caffeine',
+    index: '23',
+    title: 'Coca-Cola Zero Sugar Zero Caffeine',
+    tagline: '15s original obsidian-gold evening spot: 128 BPM tab pop, 0g/0mg split, 3.6× can slam',
+    duration: COKE_ZERO_DURATION,
+    totalFrames: COKE_ZERO_TOTAL_FRAMES,
+    defaultAspect: '9:16',
+    nativeResolution: '1080×1920',
+    referenceVideoUrl: '',
+    acts: COKE_ZERO_ACTS,
+    heroJumpTimes: {
+      'act-1': 1.48,
+      'act-2': 3.1,
+      'act-3': 5.2,
+      'act-4': 7.55,
+      'act-5': 9.65,
+      'act-6': 11.65,
+      'act-7': 13.75,
+    },
+    description:
+      'Original 15.00-second 60fps commercial built in-house for Coca-Cola Zero Sugar Zero Caffeine around its signature matte-black & metallic champagne-gold evening identity: opens on a 128 BPM midnight stomp ("11:47 PM. / CRAVING COLA? / ZERO BUZZ.") cracking straight into a high-speed pull-tab mist burst, rolls live 0g SUGAR / 0mg CAFFEINE counters inside a dual-arrow 50/50 split, slices macro golden ice across sparkling cola, counter-pans a 3-panel evening triptych, slams 3.6× onto the frosted obsidian-gold hero can, sweeps 7 crimson-gold blades into a 3-pillar proof bento, and closes with a dynamic gold ribbon sign-off.',
+  },
+  {
+    id: 'softwarewow-reel',
+    index: '24',
+    title: 'SoftwareWOW!: Ordinary Design Reel',
+    tagline: 'Mesh gradient opener, 20-card marquee wall, card-fan deck, eye→pill morph & craft window',
+    duration: SOFTWAREWOW_DURATION,
+    totalFrames: SOFTWAREWOW_TOTAL_FRAMES,
+    defaultAspect: '9:16',
+    nativeResolution: '720×1280',
+    referenceVideoUrl: SOFTWAREWOW_REFERENCE_URL,
+    acts: SOFTWAREWOW_ACTS,
+    heroJumpTimes: {
+      'sw-act-1': 1.15,
+      'sw-act-2': 5.35,
+      'sw-act-3': 8.55,
+      'sw-act-4': 11.75,
+      'sw-act-5': 14.35,
+      'sw-act-6': 15.75,
+      'sw-act-7': 18.05,
+      'sw-act-8': 19.95,
+      'sw-act-9': 25.45,
+    },
+    description:
+      '1:1 Trio reverse-engineered 26.73-second 9:16 agency showreel (107.14 BPM, 60fps): opens on a drifting #5F5ACC → #EF8B92 mesh gradient with a dancing 4-point sparkle revealing "Don\'t settle for ordinary design", transitions into an opposing dual-row portfolio marquee that zooms out to a 20-card 4-row wall and blinks down to a single tilted survivor card, slams 7 rotating square cards onto center, hits a 4.0× beat-drop kinetic "to the / next" kerning stretch, sweeps dual coral-rose portal circles over matte "level", blooms a vector sparkle into "Outstanding style and exceptional", blinks open a minimalist glancing eye that morphs into a "quality" pill, opens a vertical craft window behind "in every detail", and scales smoothly into the SoftwareWOW! brand sign-off.',
   },
 ];
 

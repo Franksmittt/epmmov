@@ -105,6 +105,28 @@ export const CLIENT_BRIEF_PRESETS: ClientBriefPreset[] = [
       audioEnergy: 'kinetic-shutter',
     },
   },
+  {
+    id: 'coca-cola-zero-caffeine',
+    label: 'Coca-Cola · Zero Sugar Zero Caffeine',
+    category: 'Beverage / Evening Luxury Spot',
+    kit: {
+      brandName: 'Coca-Cola',
+      productOrService: 'Zero Sugar Zero Caffeine',
+      briefText:
+        'Sleek late-night obsidian black and metallic champagne gold commercial for Coca-Cola Zero Sugar Zero Caffeine. Highlight 0 calories, 0g sugar, and 0mg caffeine — all the iconic crisp Coca-Cola taste for evening relaxation, movies, and unwinding without the buzz.',
+      industry: 'Beverage & Lifestyle',
+      goal: 'product-showcase',
+      vibe: 'luxury',
+      offerText: '0g SUGAR · 0mg CAFFEINE',
+      ctaText: 'ZERO WORRIES. ENJOY THE NIGHT.',
+      bgHex: '#09090B',
+      darkHex: '#09090B',
+      accentHex: '#D8B25C',
+      lightHex: '#FAF8F4',
+      logoUrl: null,
+      audioEnergy: 'sub-bass',
+    },
+  },
 ];
 
 export const GOAL_OPTIONS: { id: string; label: string; hint: string }[] = [

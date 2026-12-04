@@ -2324,3 +2324,92 @@ Every time you Trio Reverse-Engineer a new video (see root file
 ================================================================================
 END OF CATALOG — 22 STANDALONE STUDIES + 24 WARDROBE MODULES + 6 TRANSITIONS
 ================================================================================
+
+
+================================================================================
+PROJECT 23 — COCA-COLA ZERO SUGAR ZERO CAFFEINE (15.0s ORIGINAL EVENING SPOT)
+================================================================================
+  ID:            coca-cola-zero-caffeine
+  Index:         23
+  Duration:      15.00 seconds (900 frames @ 60.0 fps) | 128 BPM beat grid
+  Aspect:        9:16 default (1080×1920) + full 16:9 Cinema responsive layout
+  Files:
+    - Timeline:  src/engine/cokeZeroTimeline.ts
+    - Renderer:  src/engine/cokeZeroRenderer.ts
+    - Audio:     src/audio/cokeZeroSoundEngine.ts
+    - Mix Preset:Registered in CLIENT_BRIEF_PRESETS (src/wardrobe/creativeDirectorBrain.ts)
+    - Plates:    5 bespoke 9:16 studio beverage plates generated in src/assets/images/
+                 (pull-tab mist pop, high-speed cola ice splash, late-night city
+                 rocks glass, extreme macro golden ice, frosted obsidian-gold hero can)
+
+  Creative Positioning & Visual Palette (Researched):
+    - Built around Coca-Cola Zero Sugar Zero Caffeine's signature sleek
+      **Matte Obsidian Black (#09090B) + Metallic Champagne Gold (#D8B25C)**
+      packaging identity with **Iconic Coca-Cola Crimson (#E61D2B)** accents.
+    - Positioned around the product's core **"Evening Occasion"** insight:
+      zero calories, 0g sugar, 0mg caffeine — full iconic Coca-Cola taste late
+      at night without disrupting sleep ("Zero Worries. Enjoy The Night.").
+
+  7 Beat-Locked Acts (128 BPM):
+    - Act 01 (0.00–1.88s): Midnight Stomp & Tab Pop ("11:47 PM. / CRAVING COLA?
+      / ZERO BUZZ.") cracking into high-speed pull-tab mist burst + CO2 hiss.
+    - Act 02 (1.88–4.22s): Dual-Arrow 50/50 Split with animated odometer counters
+      rolling down to 0g SUGAR (top) and 0mg CAFFEINE (bottom).
+    - Act 03 (4.22–6.56s): Fizz Splash & Horizontal 50% Center-Band Punch-In
+      with macro golden ice & flowing metallic-gold Dynamic Ribbon wave.
+    - Act 04 (6.56–8.91s): 3-Panel Midnight Triptych ("ENJOY THE NIGHT.") running
+      staggered horizontal counter-pans over obsidian-gold hairlines.
+    - Act 05 (8.91–10.78s): 3.6× Macro Hero Can Slam onto frosted obsidian/gold
+      can on wet basalt stone with diagonal metallic gold specular sweep.
+    - Act 06 (10.78–12.66s): 7-Blade Crimson/Gold Wipe sweeping open a 3-pillar
+      elastic bento wall spotlighting 0 CALORIES, 0g SUGAR, and 0mg CAFFEINE.
+    - Act 07 (12.66–15.00s): Obsidian & Gold Evening Sign-Off featuring chilled
+      hero packshot, dual gold/crimson waves, italic Playfair brand wordmark,
+      and "ZERO WORRIES. ENJOY THE NIGHT." tagline.
+
+  Procedural WebAudio & Offline 48 kHz Stereo Soundtrack:
+    - Custom 128 BPM midnight house-pop groove + realistic aluminum pull-tab
+      snap, high-pass CO2 effervescence spray, crystal ice-in-glass harmonic
+      clinks, blade transition whooshes, and a silky evening Fmaj9 closing chord.
+================================================================================
+
+
+================================================================================
+PROJECT 24 — SOFTWAREWOW!: ORDINARY DESIGN REEL (26.73s 1:1 RECREATION)
+================================================================================
+  ID:            softwarewow-reel
+  Index:         24
+  Duration:      26.73 seconds (1604 frames @ 60.0 fps) | 107.14 BPM (0.560s beat)
+  Aspect:        9:16 default (720×1280) + responsive 16:9 Cinema support
+  Reference:     /assets/aistudio/57c4600d5e10523a83ae6c05d7316511_720w_f2510c54.mp4
+  Files:
+    - Timeline:  src/engine/softwareWowTimeline.ts
+    - Renderer:  src/engine/softwareWowRenderer.ts
+    - Audio:     src/audio/softwareWowSoundEngine.ts + original reference MP4 audio sync
+
+  Trio Reverse-Engineered Palette & Typography:
+    - Animated diagonal mesh gradient: Periwinkle Indigo (#5F5ACC) -> Coral Rose (#EF8B92)
+    - Matte dark stages: Pure Obsidian (#000000), Matte Stage (#101010 / #030303)
+    - High-contrast Pure White (#FFFFFF) geometric sans paired with italic editorial contrast
+
+  9 Beat-Locked Acts (107.14 BPM):
+    - Act 01 (0.00–2.58s): Drifting mesh gradient + dancing 4-point sparkle revealing
+      "Don't settle for ordinary design" word-by-word before intruding cards sweep to black.
+    - Act 02 (2.58–7.05s): Opposing 2-row portfolio marquee framing "Unleash your creative
+      power", zooming out at 4.92s into a 4-row × 5-column 20-card wall (12 bespoke procedural
+      agency/UI card templates), blinking off in clusters down to 1 tilted survivor card.
+    - Act 03 (7.05–9.83s): 7 rotating square cards slamming onto dead center every ~0.40s
+      (-18°, +12°, -6°, +24°, -14°, +8°, 0°) building a scallop-edged fan deck.
+    - Act 04 (9.83–12.70s): Hard cut back to mesh gradient on bass drop: 4.2× -> 1.0×
+      zoom-slam "to the" -> left nudge -> "next" with elastic letter-tracking stretch ("n  e  x  t").
+    - Act 05 (12.70–15.07s): Matte #101010 scaling "level" + two oversized coral-rose (#EE8A93)
+      portal circles orbiting from opposite corners and colliding to reopen the gradient.
+    - Act 06 (15.07–16.20s): 4-point astroid star sparkle + 6 orbiting micro-dots blooming
+      into "Outstanding style / and exceptional".
+    - Act 07 (16.20–18.70s): Minimalist white oval eye blinking open on #030303, circular
+      eyeball glancing Left -> Center -> Right, morphing into a clean pill framing "quality".
+    - Act 08 (18.70–21.03s): "in every detail" over a blooming vertical rounded craft window
+      (stylized studio pen-tablet & hand drawing) snapping cleanly shut.
+    - Act 09 (21.03–26.73s): Bold "We are" expanding smoothly into "We are open to bold ideas",
+      then micro-to-hero pop into "SoftwareWOW!" + "www.softwarewow.ca".
+================================================================================
