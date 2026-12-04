@@ -1,0 +1,379 @@
+================================================================================
+TRIO REVERSE-ENGINEERING METHODOLOGY — MOTION ARCHIVE STUDIO PLAYBOOK
+================================================================================
+Purpose:
+  This document is the complete, repeatable technical playbook for reverse-
+  engineering ANY reference motion-design video (TikTok, Instagram Reels,
+  commercials, SaaS promos, kinetic typography edits) to pixel-accurate,
+  frame-locked 60 fps procedural Canvas 2D code — and then extracting its best
+  scenes into the Motion Wardrobe so the Mix & Match Creative Director Brain
+  can remix them for any client.
+
+  Designed for local use in Cursor / VS Code right after cloning this repo.
+
+================================================================================
+WHY "TRIO" REVERSE-ENGINEERING?
+================================================================================
+Watching a 10–15 second motion commercial by eye misses ~60% of what makes it
+feel expensive:
+  - You feel a cut is "snappy", but you don't know if it's 11 frames or 19 frames,
+    or if there's a 2-frame white flash bridging the cut.
+  - You see a "grid", but you don't know if the columns are exact 25%/25%/25%/25%
+    or asymmetric 90:174:55:138 proportions (like PAC NYC / Project 20).
+  - You hear "it hits the beat", but you don't know if the edit runs on 125 BPM
+    half-bar grids (0.96s) or 140 BPM trap hi-hat syncopation.
+
+Trio Reverse-Engineering attacks every reference video simultaneously from
+THREE independent forensic angles — then synthesizes them into deterministic,
+pure-code 60 fps rendering:
+
+  ANGLE 1 · PIXEL GEOMETRY, LAYOUT & COLOR FORENSICS
+            (Exact resolution, aspect ratio, RGB palette, grain/matte noise,
+             split coordinates, safe margins, bounding boxes, and typography)
+
+  ANGLE 2 · TEMPORAL CUT DETECTION, CONTACT SHEETS & MOTION CURVE FORENSICS
+            (Exact frame-by-frame scene cuts via MAD luminance diffing, visual
+             contact sheets, spring/cubic-bezier curve fitting, and transitions)
+
+  ANGLE 3 · AUDIO WAVEFORM, BPM & TRANSIENT BEAT-MAP FORENSICS
+            (Exact sample rate, BPM autocorrelation, sub-bass/kick/snare
+             transient timestamps, and foley/sound-design architecture)
+
+================================================================================
+PREREQUISITES (LOCAL MACHINE / CURSOR)
+================================================================================
+  - ffmpeg + ffprobe installed (`brew install ffmpeg` on macOS,
+    `apt install ffmpeg` on Linux, `winget install Gyan.FFmpeg` on Windows)
+  - Python 3 (standard library only — zero pip packages required!)
+  - Node.js 20+ (`npm install && npm run dev`)
+
+================================================================================
+ANGLE 1: PIXEL GEOMETRY, SPLIT-GRID & COLOR/LUT FORENSICS
+================================================================================
+Goal: Extract exact container specs, exact background hex codes (never guess
+"#000000" when it's actually mottled "#0E0E10" or warm gallery "#EBEADD"),
+and exact pixel coordinates of every mask, split line, column, or graphic.
+
+STEP 1.1 — Inspect Container Metadata (ffprobe)
+--------------------------------------------------------------------------------
+Run in Cursor terminal:
+
+  ffprobe -v error -show_entries format=duration,size,bit_rate \
+    -show_entries stream=index,codec_type,codec_name,width,height,r_frame_rate,nb_frames,sample_rate,channels \
+    -of json reference_video.mp4
+
+Record:
+  - Source resolution (e.g. 720×1280 = 9:16, or 1920×1080 = 16:9)
+  - Native FPS (24 / 25 / 30 / 60) -> ALWAYS normalize our Canvas engine to
+    constant 60.0 fps (`TARGET_FPS = 60`), converting frame numbers to exact
+    seconds (`t = frame / native_fps`).
+  - Exact duration in seconds (`TOTAL_DURATION`) -> `totalFrames = Math.round(duration * 60)`.
+
+STEP 1.2 — Extract Exact Color Palette, Matte Grain & Split Bounding Boxes
+--------------------------------------------------------------------------------
+Pipe decoded RGB24 frames straight from ffmpeg into Python 3 (stdlib only) to
+measure exact background colors, luminance profiles, active non-black bounding
+boxes, and column/row split seams:
+
+  python3 - <<'PY'
+  import subprocess, math
+
+  VIDEO = "reference_video.mp4"
+  W, H = 360, 640   # downscale proportionally for fast scanning (use 640x360 for 16:9)
+  FPS = 10          # 10 samples/sec for broad scan; raise to 30 for micro-transitions
+
+  cmd = [
+      "ffmpeg", "-v", "error", "-i", VIDEO,
+      "-vf", f"fps={FPS},scale={W}:{H}",
+      "-f", "rawvideo", "-pix_fmt", "rgb24", "-"
+  ]
+  proc = subprocess.Popen(cmd, stdout=subprocess.PIPE)
+  frame_bytes = W * H * 3
+  idx = 0
+
+  while True:
+      raw = proc.stdout.read(frame_bytes)
+      if len(raw) < frame_bytes:
+          break
+      t = idx / FPS
+
+      # Sample corners for exact background RGB
+      def px(x, y):
+          o = (y * W + x) * 3
+          return raw[o], raw[o+1], raw[o+2]
+
+      tl = px(8, 8)
+      br = px(W - 9, H - 9)
+      mid = px(W // 2, H // 2)
+
+      # Measure active content bounding box vs top-left background
+      bg_r, bg_g, bg_b = tl
+      min_x, max_x, min_y, max_y = W, 0, H, 0
+      diff_count = 0
+      for y in range(0, H, 4):
+          for x in range(0, W, 4):
+              r, g, b = px(x, y)
+              if abs(r - bg_r) + abs(g - bg_g) + abs(b - bg_b) > 45:
+                  diff_count += 1
+                  if x < min_x: min_x = x
+                  if x > max_x: max_x = x
+                  if y < min_y: min_y = y
+                  if y > max_y: max_y = y
+
+      if diff_count > 10:
+          bbox = f"x=[{min_x/W:.2f}..{max_x/W:.2f}] y=[{min_y/H:.2f}..{max_y/H:.2f}]"
+      else:
+          bbox = "SOLID/EMPTY"
+
+      print(f"t={t:5.2f}s | bg=#{tl[0]:02X}{tl[1]:02X}{tl[2]:02X} | mid=#{mid[0]:02X}{mid[1]:02X}{mid[2]:02X} | {bbox}")
+      idx += 1
+  PY
+
+What Angle 1 Reveals Immediately:
+  - Exact normalized coordinates (`x = 0.00..1.00`, `y = 0.00..1.00`) of every
+    photo tile, split window, text card, and animated shutter!
+  - Whether the background is pure `#000000`, mottled matte charcoal (`#0F0F11`
+    with procedural cloud grain like Project 21), or warm gallery cream
+    (`#EBEADD` like Project 20).
+  - Exact column/row ratios (e.g. `25% | 50% | 25%` color pillars, or exact
+    50/50 horizontal split seam at `y = 0.50`).
+
+================================================================================
+ANGLE 2: TEMPORAL CUT DETECTION, CONTACT SHEETS & MOTION CURVE FORENSICS
+================================================================================
+Goal: Lock down EVERY scene cut to ±0.03s accuracy, inspect visual keyframes
+on high-density contact sheets, and classify every easing curve (cubic-bezier,
+elastic snap, linear mechanical shutter, or zero-frame hard cut).
+
+STEP 2.1 — Automated Frame-by-Frame Scene Cut Detector (MAD Diffing)
+--------------------------------------------------------------------------------
+Run this Python script to detect every cut, flash frame, and motion burst by
+measuring Mean Absolute Difference (MAD) between consecutive frames at native
+30 fps:
+
+  python3 - <<'PY'
+  import subprocess
+
+  VIDEO = "reference_video.mp4"
+  W, H, FPS = 160, 284, 30
+
+  cmd = [
+      "ffmpeg", "-v", "error", "-i", VIDEO,
+      "-vf", f"fps={FPS},scale={W}:{H}",
+      "-f", "rawvideo", "-pix_fmt", "gray", "-"
+  ]
+  proc = subprocess.Popen(cmd, stdout=subprocess.PIPE)
+  n = W * H
+  prev = None
+  idx = 0
+
+  while True:
+      cur = proc.stdout.read(n)
+      if len(cur) < n:
+          break
+      if prev is not None:
+          mad = sum(abs(a - b) for a, b in zip(cur, prev)) / n
+          mean_luma = sum(cur) / n
+          if mad > 12.0:  # tune threshold: 8-12 for subtle cuts, 20+ for hard cuts
+              print(f"CUT/BURST @ f={idx:04d} (t={idx/FPS:6.3f}s) | MAD={mad:5.1f} | Luma={mean_luma:5.1f}")
+      prev = cur
+      idx += 1
+  PY
+
+STEP 2.2 — High-Density Visual Contact Sheets (ffmpeg tile)
+--------------------------------------------------------------------------------
+Generate clean contact sheets so you (and your AI coding assistant in Cursor)
+can visually verify typography, fonts, arrow shapes, spacing, and transitions:
+
+  # Overview sheet (2 frames per second, 6 columns x 6 rows):
+  ffmpeg -y -i reference_video.mp4 \
+    -vf "fps=2,scale=320:-1,drawtext=text='%{pts\:hms}':x=8:y=8:fontsize=18:fontcolor=white:box=1:boxcolor=black@0.7,tile=6x6" \
+    -frames:v 1 contact_overview.png
+
+  # Micro-transition sheet (inspect 1.5s window at 15 fps to measure exact curve):
+  ffmpeg -y -ss 1.0 -t 1.5 -i reference_video.mp4 \
+    -vf "fps=15,scale=270:-1,tile=6x4" \
+    -frames:v 1 contact_transition_micro.png
+
+STEP 2.3 — Classify Every Easing Curve & Transition Mechanic
+--------------------------------------------------------------------------------
+When inspecting a micro-transition sheet (e.g. a window expanding from 0% to
+100% over 12 frames):
+  - Measure width/height at frame 2, 4, 6, 8, 10, 12.
+  - Plot progress p(t):
+      * Explosive launch + ultra-long soft settle -> cubic-bezier(0.16, 1, 0.3, 1)
+        or cubic-bezier(0.38, 0, 0.04, 1) (Project 05 Skyscanner / Project 20 KDP)
+      * Symmetrical whip-in / whip-out -> cubic-bezier(0.76, 0, 0.24, 1)
+        (Project 22 Dual-Arrow shutter pinch & asterisk split)
+      * Instant snap with 1-frame mechanical hold -> step function / 0ms hard cut
+        (Project 21 4-column grid snaps & 4x4 checkerboard extinction waves)
+      * Overshoot bounce -> easeOutBack / damped spring
+        (Project 01 Search prompt / Project 13 4-spoke turntable)
+
+Record EVERY transition between acts explicitly:
+  - Hard cut (`0ms`)
+  - 2-frame polarity strobe flash (`180ms`)
+  - Vertical shutter pinch to 0px slit (`340ms`)
+  - 7-blade center-out wipe (`380ms`)
+  - Center-slit horizontal curtain (`320ms`)
+  - 180-degree barbell propeller wipe (`380ms`)
+
+================================================================================
+ANGLE 3: AUDIO WAVEFORM, BPM & TRANSIENT BEAT-MAP FORENSICS
+================================================================================
+Goal: Extract the exact sonic rhythm so every visual cut lands within ±1 frame
+of an acoustic transient — and decide whether to synthesize a procedural
+WebAudio engine or sync a real music track.
+
+STEP 3.1 — Extract RMS Energy Envelope & Transient Beat Timestamps
+--------------------------------------------------------------------------------
+Run this Python script on the reference video's audio stream:
+
+  python3 - <<'PY'
+  import subprocess, struct, math
+
+  VIDEO = "reference_video.mp4"
+  SR = 22050
+  HOP = 441  # 20ms windows (50 energy samples/sec)
+
+  cmd = [
+      "ffmpeg", "-v", "error", "-i", VIDEO,
+      "-ac", "1", "-ar", str(SR),
+      "-f", "s16le", "-"
+  ]
+  raw = subprocess.check_output(cmd)
+  samples = struct.unpack(f"<{len(raw)//2}h", raw)
+
+  rms = []
+  for i in range(0, len(samples) - HOP, HOP):
+      chunk = samples[i:i+HOP]
+      val = math.sqrt(sum(s*s for s in chunk) / HOP) / 32768.0
+      rms.append(val)
+
+  # Detect onset flux peaks (sudden loudness jumps = kicks, snares, impacts)
+  flux = [max(0.0, rms[i] - rms[i-1]) for i in range(1, len(rms))]
+  avg_flux = sum(flux) / max(1, len(flux))
+  thresh = avg_flux * 2.4
+
+  peaks = []
+  for i in range(1, len(flux) - 1):
+      if flux[i] > thresh and flux[i] >= flux[i-1] and flux[i] >= flux[i+1]:
+          t = (i + 1) * HOP / SR
+          if not peaks or (t - peaks[-1]) > 0.16:
+              peaks.append(t)
+
+  print(f"Detected {len(peaks)} major transients:")
+  for p in peaks[:40]:
+      print(f"  t = {p:6.3f}s")
+
+  # Estimate BPM via inter-onset interval histogram (60..180 BPM)
+  intervals = [peaks[i+1] - peaks[i] for i in range(len(peaks)-1)]
+  bpm_bins = {}
+  for dt in intervals:
+      if 0.25 <= dt <= 1.2:
+          bpm = round(60.0 / dt)
+          while bpm < 80: bpm *= 2
+          while bpm > 170: bpm = round(bpm / 2)
+          bpm_bins[bpm] = bpm_bins.get(bpm, 0) + 1
+  if bpm_bins:
+      top = sorted(bpm_bins.items(), key=lambda kv: -kv[1])[:5]
+      print("Top BPM candidates:", top)
+  PY
+
+STEP 3.2 — Align Visual Timeline Acts to the Beat Map
+--------------------------------------------------------------------------------
+Cross-reference Angle 2's CUT timestamps against Angle 3's TRANSIENT peaks:
+  - Snap scene transitions to the exact acoustic downbeats (e.g., 125 BPM ->
+    0.48s per beat, 0.96s per 2 beats, 1.92s per bar).
+  - Map sonic layers to procedural WebAudio (`AudioContext` + `OfflineAudioContext`):
+      * Sub-bass / 808 kick (sine pitch sweep 140Hz -> 42Hz)
+      * Snare / rim / shutter click (bandpass-filtered noise bursts 1.8–4.2kHz)
+      * Whoosh / blade sweeps (swept bandpass noise 600Hz -> 2400Hz)
+      * Warm chord / synth pad resolve for the Logo Outro
+
+================================================================================
+SYNTHESIS & CURSOR WORKFLOW: HOW TO ADD EVERY NEW VIDEO TO THE STUDIO + BRAIN
+================================================================================
+Whenever you reverse-engineer a new reference video locally in Cursor (say,
+Project 23), ALWAYS do BOTH Part A (Standalone Study) AND Part B (Wardrobe +
+Brain Upgrade) so your Mix & Match library keeps growing automatically!
+
+PART A — ADD AS A STANDALONE STUDY (PROJECTS 23, 24, 25...)
+--------------------------------------------------------------------------------
+1. Create `src/engine/<slug>Timeline.ts`
+   - Define `TOTAL_DURATION`, `TOTAL_FRAMES = Math.round(duration * 60)`,
+     `<Slug>Act`, `<Slug>LayerFlags`, `<Slug>CustomCopy`, `DEFAULT_<SLUG>_COPY`,
+     and `getActive<Slug>Act(t)`.
+2. Create `src/engine/<slug>Renderer.ts`
+   - Export `render<Slug>Frame(ctx, width, height, rawTime, aspect, layers, copy, customImages?)`.
+   - Use pure normalized coordinates (`w`, `h`) so it works flawlessly at both
+     720×1280 / 1080×1920 (9:16) and 1280×720 / 1920×1080 (16:9).
+3. Create `src/audio/<slug>SoundEngine.ts`
+   - Export `<Slug>SoundEngine` (live playback) + `render<Slug>OfflineAudioBuffer`
+     (48 kHz stereo offline rendering for 60 fps MP4 export).
+4. Register in `src/engine/projects.ts`
+   - Add the new `ProjectId` union member and append the full `ProjectMeta`
+     entry to `STUDIO_LIBRARY`.
+5. Wire in `src/App.tsx` and `src/components/InspectorPanel.tsx`
+   - Connect state, live playback, offline export, and copy/layer toggles.
+
+PART B — EXTRACT REUSABLE SCENES INTO THE MOTION WARDROBE + BRAIN
+--------------------------------------------------------------------------------
+Every great commercial usually contributes 1–3 killer reusable "garments"
+(e.g., a fresh Opener, a unique Split/Grid Montage, or a sharp Logo Outro) and
+optionally 1 new Transition!
+
+1. Register each reusable scene in `src/wardrobe/wardrobeRegistry.ts`:
+   - Add a `WardrobeModule` object to `WARDROBE_MODULES` with:
+       * `id` (kebab-case unique ID, e.g. `'neon-ticker-opener'`)
+       * `role`: `'opener' | 'hook' | 'split' | 'montage' | 'hero' | 'outro'`
+       * `sourceProjectId` & `sourceLabel`
+       * `defaultDuration`, `minDuration`, `maxDuration`
+       * `vibes`: matching `VibeTag[]` (e.g. `['editorial', 'luxury']`)
+       * `bestFor`: domain keywords (e.g. `['fashion', 'product-drop', 'before-after']`)
+       * `description`, `photoSlotsNeeded`, `defaultHeadline`, `defaultSubline`, `defaultTag`
+       * `defaultTransitionIn`
+   - If the video introduced a new transition mechanic, add it to `TransitionId`
+     and `TRANSITION_LIBRARY`.
+
+2. Implement the standalone module renderer in `src/wardrobe/sceneRenderers.ts`:
+   - Add a `case '<your-module-id>':` inside `renderWardrobeModule(...)`.
+   - IMPORTANT: Always pull colors from `kit.bgHex`, `kit.darkHex`, `kit.accentHex`,
+     `kit.lightHex`, draw logos via `drawClientLogo(ctx, kit, ...)`, and draw
+     photos via `getPhotoAt(customPhotos, scene.photoOffset + slotIndex)` so ANY
+     client's brand kit, logo PNG, and photos instantly reskin the module!
+
+3. Teach the Creative Director Brain in `src/wardrobe/creativeDirectorBrain.ts`:
+   - Add your new module ID to relevant `KEYWORD_SIGNALS` (e.g., if it's great
+     for food, real estate, fitness, or automotive) and `GOAL_BLUEPRINTS`.
+   - Add a tailored copy generator `case '<your-module-id>':` in `buildTailoredCopy(...)`
+     so the Brain automatically writes sharp client-specific text for it.
+
+4. Update `/MOTION_ARCHIVE_CATALOG.txt`:
+   - Append the new Project summary to Part 2 and the new Wardrobe Module(s) to
+     Part 4 so your master catalog stays the single source of truth!
+
+5. Verify & Commit:
+   - Run `npm run lint && npm run build` to guarantee zero TypeScript or Vite errors.
+   - Commit and push to GitHub.
+
+================================================================================
+CURSOR AI PROMPT TEMPLATE (COPY & PASTE WHEN ANALYZING A NEW VIDEO LOCALLY)
+================================================================================
+When you open this repo in Cursor with a new `new_reference.mp4`, paste this:
+
+  "Read TRIO_REVERSE_ENGINEERING_METHODOLOGY.txt and MOTION_ARCHIVE_CATALOG.txt.
+   Run Trio Reverse-Engineering (Angle 1 pixel geometry/palette, Angle 2 MAD cut
+   detection + contact sheets + easing curves, Angle 3 audio RMS/BPM transient
+   extraction) on `public/assets/new_reference.mp4`.
+   Then:
+   1. Build it as Project [N] for [CLIENT NAME / PRODUCT] in `src/engine/` and
+      `src/audio/`, wired into `STUDIO_LIBRARY` and `App.tsx`.
+   2. Extract its best reusable scenes into `src/wardrobe/wardrobeRegistry.ts`,
+      `src/wardrobe/sceneRenderers.ts`, and `src/wardrobe/creativeDirectorBrain.ts`.
+   3. Update `MOTION_ARCHIVE_CATALOG.txt` with the new project and wardrobe modules.
+   4. Run `npm run lint && npm run build` and verify zero errors."
+
+================================================================================
+END OF TRIO REVERSE-ENGINEERING METHODOLOGY PLAYBOOK
+================================================================================

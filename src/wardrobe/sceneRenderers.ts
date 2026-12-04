@@ -1,0 +1,1323 @@
+import {
+  ClientBrandKit,
+  MixSceneInstance,
+  TransitionId,
+  TRANSITION_LIBRARY,
+  getTotalRecipeDuration,
+} from './wardrobeRegistry';
+
+import roofHeroWideUrl from '../assets/images/kdp_roof_hero_wide_1796385439523.jpg';
+import roofSprayMacroUrl from '../assets/images/kdp_roof_spray_macro_1796385439183.jpg';
+import roofPressureWashUrl from '../assets/images/kdp_roof_pressure_wash_1796385440243.jpg';
+import roofRollerCraftUrl from '../assets/images/kdp_roof_roller_craft_1796385440842.jpg';
+import roofFinishedHomeUrl from '../assets/images/kdp_roof_finished_home_1796385442309.jpg';
+import roofBeforeWeatheredUrl from '../assets/images/kdp_roof_before_weathered_1796386496319.jpg';
+import roofPainterPortraitUrl from '../assets/images/kdp_roof_painter_portrait_1796386496682.jpg';
+import roofTileMacroSheenUrl from '../assets/images/kdp_roof_tile_macro_sheen_1796386497002.jpg';
+import roofIbrSprayUrl from '../assets/images/kdp_roof_ibr_sheeting_spray_1796386497606.jpg';
+
+const DEFAULT_FALLBACK_URLS = [
+  roofHeroWideUrl,
+  roofBeforeWeatheredUrl,
+  roofTileMacroSheenUrl,
+  roofPressureWashUrl,
+  roofIbrSprayUrl,
+  roofRollerCraftUrl,
+  roofPainterPortraitUrl,
+  roofFinishedHomeUrl,
+  roofSprayMacroUrl,
+];
+
+let fallbackImgs: HTMLImageElement[] | null = null;
+const logoCache = new Map<string, HTMLImageElement>();
+let grainCanvas: HTMLCanvasElement | null = null;
+let offscreenPrev: HTMLCanvasElement | null = null;
+let offscreenNext: HTMLCanvasElement | null = null;
+let knockoutCanvas: HTMLCanvasElement | null = null;
+
+function loadImage(src: string): HTMLImageElement {
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.decoding = 'async';
+  img.src = src;
+  return img;
+}
+
+function getFallbackPhotos(): HTMLImageElement[] {
+  if (!fallbackImgs) {
+    fallbackImgs = DEFAULT_FALLBACK_URLS.map(loadImage);
+  }
+  return fallbackImgs;
+}
+
+function getLogoImage(url: string | null): HTMLImageElement | null {
+  if (!url) return null;
+  let img = logoCache.get(url);
+  if (!img) {
+    img = loadImage(url);
+    logoCache.set(url, img);
+  }
+  return img;
+}
+
+function isReady(img: HTMLImageElement | null | undefined): img is HTMLImageElement {
+  return Boolean(img && img.complete && img.naturalWidth > 0 && img.naturalHeight > 0);
+}
+
+function getGrainTile(): HTMLCanvasElement {
+  if (grainCanvas) return grainCanvas;
+  const size = 256;
+  const c = document.createElement('canvas');
+  c.width = size;
+  c.height = size;
+  const gctx = c.getContext('2d');
+  if (gctx) {
+    const img = gctx.createImageData(size, size);
+    const d = img.data;
+    let seed = 6131;
+    const rand = () => {
+      seed = (seed * 16807) % 2147483647;
+      return (seed - 1) / 2147483646;
+    };
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        const idx = (y * size + x) * 4;
+        const cloud =
+          Math.sin(x * 0.05) * Math.cos(y * 0.05) * 0.5 +
+          Math.sin((x + y) * 0.03) * 0.35;
+        const v = Math.max(0, Math.min(255, Math.round(14 + cloud * 7 + (rand() - 0.5) * 14)));
+        d[idx] = v;
+        d[idx + 1] = v;
+        d[idx + 2] = Math.min(255, v + 1);
+        d[idx + 3] = 255;
+      }
+    }
+    gctx.putImageData(img, 0, 0);
+  }
+  grainCanvas = c;
+  return c;
+}
+
+function clamp01(v: number): number {
+  return v < 0 ? 0 : v > 1 ? 1 : v;
+}
+
+function seg(p: number, s: number, e: number): number {
+  if (e <= s) return p >= e ? 1 : 0;
+  return clamp01((p - s) / (e - s));
+}
+
+function lerp(a: number, b: number, t: number): number {
+  return a + (b - a) * t;
+}
+
+function easeOutCubic(x: number): number {
+  return 1 - Math.pow(1 - x, 3);
+}
+
+function easeInOutCubic(x: number): number {
+  return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+}
+
+function easeOutExpo(x: number): number {
+  return x >= 1 ? 1 : 1 - Math.pow(2, -9 * x);
+}
+
+function easeInExpo(x: number): number {
+  return x <= 0 ? 0 : Math.pow(2, 9 * (x - 1));
+}
+
+function cubicBezier(p1x: number, p1y: number, p2x: number, p2y: number, t: number): number {
+  const x = clamp01(t);
+  let u = x;
+  for (let i = 0; i < 6; i++) {
+    const bx = 3 * (1 - u) * (1 - u) * u * p1x + 3 * (1 - u) * u * u * p2x + u * u * u;
+    const dbx =
+      3 * (1 - u) * (1 - u) * p1x +
+      6 * (1 - u) * u * (p2x - p1x) +
+      3 * u * u * (1 - p2x);
+    if (Math.abs(dbx) < 1e-5) break;
+    u = clamp01(u - (bx - x) / dbx);
+  }
+  return 3 * (1 - u) * (1 - u) * u * p1y + 3 * (1 - u) * u * u * p2y + u * u * u;
+}
+
+function drawDarkGrain(
+  ctx: CanvasRenderingContext2D,
+  w: number,
+  h: number,
+  hex: string,
+  t: number
+): void {
+  ctx.fillStyle = hex;
+  ctx.fillRect(0, 0, w, h);
+  const pat = ctx.createPattern(getGrainTile(), 'repeat');
+  if (pat) {
+    ctx.save();
+    const step = Math.floor(t * 12);
+    const ox = (step * 41) % 256;
+    const oy = (step * 59) % 256;
+    ctx.globalAlpha = 0.36;
+    ctx.translate(-ox, -oy);
+    ctx.fillStyle = pat;
+    ctx.fillRect(ox, oy, w + 256, h + 256);
+    ctx.restore();
+  }
+}
+
+function drawCover(
+  ctx: CanvasRenderingContext2D,
+  img: HTMLImageElement | null | undefined,
+  rx: number,
+  ry: number,
+  rw: number,
+  rh: number,
+  fallbackHex: string,
+  zoom = 1.0,
+  fx = 0.5,
+  fy = 0.5
+): void {
+  if (rw <= 0.5 || rh <= 0.5) return;
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(rx, ry, rw, rh);
+  ctx.clip();
+  if (!isReady(img)) {
+    ctx.fillStyle = fallbackHex;
+    ctx.fillRect(rx, ry, rw, rh);
+    ctx.restore();
+    return;
+  }
+  const scale = Math.max(rw / img.naturalWidth, rh / img.naturalHeight) * zoom;
+  const dw = img.naturalWidth * scale;
+  const dh = img.naturalHeight * scale;
+  ctx.drawImage(img, rx + (rw - dw) * fx, ry + (rh - dh) * fy, dw, dh);
+  ctx.restore();
+}
+
+function drawFittedText(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  x: number,
+  y: number,
+  maxWidth: number,
+  basePx: number,
+  weight: number,
+  family = '"Inter", "Helvetica Neue", Arial, sans-serif',
+  italic = false
+): number {
+  const clean = text.trim();
+  if (!clean) return basePx;
+  const style = italic ? 'italic ' : '';
+  ctx.font = `${style}${weight} ${Math.round(basePx)}px ${family}`;
+  const m = ctx.measureText(clean).width;
+  const finalPx = m > maxWidth ? basePx * (maxWidth / m) : basePx;
+  ctx.font = `${style}${weight} ${Math.round(finalPx)}px ${family}`;
+  ctx.fillText(clean, x, y);
+  return finalPx;
+}
+
+function drawAsterisk(
+  ctx: CanvasRenderingContext2D,
+  cx: number,
+  cy: number,
+  radius: number,
+  strokeW: number,
+  color: string,
+  rot = 0,
+  alpha = 1
+): void {
+  if (alpha <= 0.01) return;
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(rot);
+  ctx.globalAlpha = alpha;
+  ctx.strokeStyle = color;
+  ctx.lineWidth = strokeW;
+  ctx.lineCap = 'butt';
+  for (let i = 0; i < 4; i++) {
+    const a = (i * Math.PI) / 4;
+    ctx.beginPath();
+    ctx.moveTo(-Math.cos(a) * radius, -Math.sin(a) * radius);
+    ctx.lineTo(Math.cos(a) * radius, Math.sin(a) * radius);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawArrow(
+  ctx: CanvasRenderingContext2D,
+  tipX: number,
+  cy: number,
+  dir: 1 | -1,
+  size: number,
+  strokeW: number,
+  color: string,
+  alpha = 1
+): void {
+  if (alpha <= 0.01) return;
+  const head = size * 0.44;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.strokeStyle = color;
+  ctx.lineWidth = strokeW;
+  ctx.lineCap = 'butt';
+  ctx.lineJoin = 'miter';
+  ctx.beginPath();
+  ctx.moveTo(tipX - dir * size, cy);
+  ctx.lineTo(tipX - dir * strokeW * 0.3, cy);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(tipX - dir * head, cy - head);
+  ctx.lineTo(tipX, cy);
+  ctx.lineTo(tipX - dir * head, cy + head);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawBrandMark(
+  ctx: CanvasRenderingContext2D,
+  kit: ClientBrandKit,
+  cx: number,
+  cy: number,
+  maxW: number,
+  maxH: number,
+  lightMode = false
+): { w: number; h: number } {
+  const logo = getLogoImage(kit.logoUrl);
+  if (isReady(logo)) {
+    const aspect = logo.naturalWidth / logo.naturalHeight;
+    let dw = maxW;
+    let dh = dw / aspect;
+    if (dh > maxH) {
+      dh = maxH;
+      dw = dh * aspect;
+    }
+    ctx.drawImage(logo, cx - dw * 0.5, cy - dh * 0.5, dw, dh);
+    return { w: dw, h: dh };
+  }
+  // Clean geometric typographic monogram fallback when no custom logo PNG is uploaded
+  const initials = kit.brandName
+    .trim()
+    .split(/\s+/)
+    .map((w) => w[0])
+    .join('')
+    .slice(0, 3)
+    .toUpperCase() || 'BRD';
+  const boxH = Math.min(maxH * 0.85, maxW * 0.45);
+  const boxW = Math.min(maxW, boxH * 2.1);
+  ctx.save();
+  ctx.strokeStyle = lightMode ? kit.darkHex : kit.lightHex;
+  ctx.lineWidth = Math.max(2, boxH * 0.06);
+  ctx.strokeRect(cx - boxW * 0.5, cy - boxH * 0.5, boxW, boxH);
+  ctx.fillStyle = lightMode ? kit.darkHex : kit.lightHex;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  drawFittedText(ctx, initials, cx, cy + 1, boxW * 0.8, boxH * 0.56, 900);
+  ctx.restore();
+  return { w: boxW, h: boxH };
+}
+
+/**
+ * Renders ANY single Wardrobe Module at local normalized progress p (0..1) and localTime (seconds).
+ */
+export function renderWardrobeModule(
+  ctx: CanvasRenderingContext2D,
+  w: number,
+  h: number,
+  scene: MixSceneInstance,
+  kit: ClientBrandKit,
+  customPhotos: HTMLImageElement[],
+  localTime: number,
+  p: number
+): void {
+  const unit = Math.min(w, h);
+  const cx = w * 0.5;
+  const cy = h * 0.5;
+  const readyCustom = customPhotos.filter(isReady);
+  const fallbacks = getFallbackPhotos();
+  const pool = readyCustom.length > 0 ? readyCustom : fallbacks;
+  const photo = (slot: number) => pool[(scene.photoOffset + slot) % pool.length];
+
+  const headline = (scene.headline || kit.brandName).trim().toUpperCase();
+  const subline = (scene.subline || kit.productOrService).trim().toUpperCase();
+  const tag = (scene.tag || kit.ctaText).trim().toUpperCase();
+
+  switch (scene.moduleId) {
+    // 1. PAINT-ROLLER CURTAIN WIPE OPENER
+    case 'roller-curtain-intro': {
+      drawDarkGrain(ctx, w, h, kit.darkHex, localTime);
+      const wipe = cubicBezier(0.76, 0, 0.16, 1, seg(p, 0.06, 0.52));
+      const wipeX = w * wipe;
+      ctx.fillStyle = kit.bgHex;
+      ctx.fillRect(0, 0, wipeX, h);
+
+      // Leading accent seam + brand mark gliding along curtain edge
+      if (wipe > 0.01 && wipe < 0.99) {
+        ctx.fillStyle = kit.accentHex;
+        ctx.fillRect(wipeX - 3, 0, 6, h);
+        ctx.save();
+        ctx.translate(wipeX + unit * 0.02, cy);
+        drawBrandMark(ctx, kit, 0, 0, unit * 0.18, unit * 0.14, false);
+        ctx.restore();
+      }
+
+      // Clipped masked typography unveiled on the painted linen field
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, wipeX, h);
+      ctx.clip();
+      const textP = easeOutCubic(seg(p, 0.34, 0.68));
+      const slideY = (1 - textP) * unit * 0.06;
+      ctx.fillStyle = kit.darkHex;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const titlePx = drawFittedText(ctx, headline, cx, cy - unit * 0.03 + slideY, w * 0.84, unit * 0.11, 900);
+      const ruleW = unit * 0.22 * easeOutCubic(seg(p, 0.45, 0.78));
+      ctx.fillStyle = kit.accentHex;
+      ctx.fillRect(cx - ruleW * 0.5, cy + titlePx * 0.48, ruleW, Math.max(2, unit * 0.005));
+      ctx.fillStyle = kit.darkHex;
+      ctx.globalAlpha = 0.75 * textP;
+      drawFittedText(ctx, subline, cx, cy + titlePx * 0.84 + slideY * 0.5, w * 0.78, unit * 0.032, 700);
+      ctx.restore();
+      return;
+    }
+
+    // 2. 2.5D PROMPT SEARCH & SEND LAUNCH
+    case 'prompt-search-launch': {
+      ctx.fillStyle = '#050608';
+      ctx.fillRect(0, 0, w, h);
+      const boxW = Math.min(w * 0.86, unit * 0.92);
+      const boxH = unit * 0.175;
+      const enterP = easeOutExpo(seg(p, 0.04, 0.28));
+      const clickP = seg(p, 0.78, 0.92);
+      const scale = lerp(0.84, 1.0, enterP) * (1 - Math.sin(clickP * Math.PI) * 0.05);
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(scale, scale);
+
+      // Orbiting radial accent aura
+      const grad = ctx.createRadialGradient(0, 0, boxH * 0.2, 0, 0, boxW * 0.72);
+      grad.addColorStop(0, `${kit.accentHex}55`);
+      grad.addColorStop(0.55, `${kit.accentHex}18`);
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(-boxW, -boxH * 2.5, boxW * 2, boxH * 5);
+
+      // Prompt pill box with sharp rim
+      const r = boxH * 0.5;
+      ctx.beginPath();
+      ctx.roundRect(-boxW * 0.5, -boxH * 0.5, boxW, boxH, r);
+      ctx.fillStyle = '#0D0F13';
+      ctx.fill();
+      ctx.strokeStyle = kit.accentHex;
+      ctx.lineWidth = Math.max(2, unit * 0.004);
+      ctx.stroke();
+
+      // Typed text progression
+      const promptStr = headline;
+      const typedLen = Math.floor(seg(p, 0.18, 0.7) * promptStr.length);
+      const shown = promptStr.slice(0, typedLen);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      const fSize = Math.round(boxH * 0.34);
+      ctx.font = `700 ${fSize}px "Inter", sans-serif`;
+      const tx = -boxW * 0.5 + boxH * 0.42;
+      ctx.fillText(shown, tx, 0);
+
+      // Blinking plasma cursor
+      if (Math.floor(localTime * 6) % 2 === 0 && p < 0.82) {
+        const tw = ctx.measureText(shown).width;
+        ctx.fillStyle = kit.accentHex;
+        ctx.fillRect(tx + tw + 4, -fSize * 0.55, 3, fSize * 1.1);
+      }
+
+      // Send (↑) button
+      const btnR = boxH * 0.34;
+      const btnX = boxW * 0.5 - boxH * 0.5;
+      ctx.beginPath();
+      ctx.arc(btnX, 0, btnR, 0, Math.PI * 2);
+      ctx.fillStyle = clickP > 0.2 ? '#FFFFFF' : kit.accentHex;
+      ctx.fill();
+      ctx.strokeStyle = clickP > 0.2 ? '#050608' : '#FFFFFF';
+      ctx.lineWidth = Math.max(2, btnR * 0.14);
+      ctx.beginPath();
+      ctx.moveTo(btnX, btnR * 0.35);
+      ctx.lineTo(btnX, -btnR * 0.35);
+      ctx.moveTo(btnX - btnR * 0.3, -btnR * 0.08);
+      ctx.lineTo(btnX, -btnR * 0.38);
+      ctx.lineTo(btnX + btnR * 0.3, -btnR * 0.08);
+      ctx.stroke();
+
+      // Hollow delta cursor gliding onto Send button
+      const curP = easeInOutCubic(seg(p, 0.52, 0.8));
+      const curX = lerp(boxW * 0.18, btnX + 4, curP);
+      const curY = lerp(boxH * 1.1, 4, curP);
+      if (curP > 0.01) {
+        ctx.save();
+        ctx.translate(curX, curY);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(0, unit * 0.055);
+        ctx.lineTo(unit * 0.016, unit * 0.042);
+        ctx.lineTo(unit * 0.04, unit * 0.042);
+        ctx.closePath();
+        ctx.fillStyle = '#050608';
+        ctx.fill();
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.restore();
+      }
+      ctx.restore();
+      return;
+    }
+
+    // 3. 125 BPM KINETIC STOMP WORD HOOK
+    case 'stomp-word-hook': {
+      const words = headline.split(/\s+/).filter(Boolean);
+      const count = Math.max(1, words.length);
+      const idx = Math.min(count - 1, Math.floor(p * count));
+      const localStep = (p * count) % 1;
+      const isAccent = idx % 2 === 1;
+      ctx.fillStyle = isAccent ? kit.accentHex : kit.darkHex;
+      ctx.fillRect(0, 0, w, h);
+
+      const slam = lerp(1.38, 1.0, easeOutExpo(clamp01(localStep * 3.2)));
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(slam, slam);
+      ctx.fillStyle = isAccent ? '#FFFFFF' : kit.lightHex;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      drawFittedText(ctx, words[idx], 0, 0, w * 0.86, unit * 0.2, 900);
+      ctx.restore();
+
+      if (subline) {
+        ctx.fillStyle = isAccent ? 'rgba(255,255,255,0.8)' : kit.accentHex;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        drawFittedText(ctx, subline, cx, h * 0.84, w * 0.82, unit * 0.032, 700);
+      }
+      return;
+    }
+
+    // 4. 4-COLUMN MODULAR GRID OPENER (NUPTSE)
+    case 'four-col-grid-opener': {
+      drawDarkGrain(ctx, w, h, kit.darkHex, localTime);
+      const cw = w / 4;
+      const rh = h / 4;
+      if (p >= 0.08 && p < 0.3) {
+        drawCover(ctx, photo(0), cw, rh, cw, rh * 2, '#3A322C', 1.05);
+      } else if (p >= 0.3 && p < 0.54) {
+        drawCover(ctx, photo(0), cw, rh, cw, rh * 2, '#3A322C', 1.05);
+        drawCover(ctx, photo(1), cw * 2, rh, cw, rh * 2, '#242A32', 1.05);
+      } else if (p >= 0.54 && p < 0.78) {
+        drawCover(ctx, photo(0), cw, 0, cw, h, '#3A322C', 1.06);
+        drawCover(ctx, photo(1), cw * 2, 0, cw, h, '#242A32', 1.06);
+        drawCover(ctx, photo(2), cw * 3, 0, cw + 1, h, '#1D232A', 1.06);
+      } else if (p >= 0.78) {
+        for (let c = 0; c < 4; c++) {
+          drawCover(ctx, photo(c), cw * c, 0, cw + 1, h, '#20262E', 1.08);
+        }
+      }
+      return;
+    }
+
+    // 5. 8-RAY ASTERISK -> OPPOSING CORNER ARROWS OPENER
+    case 'asterisk-split-opener': {
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(0, 0, w, h);
+      const ref = Math.min(w, h * 0.8);
+      const sq = ref * 0.74;
+      const aSize = ref * 0.068;
+      const aStroke = Math.max(2.5, ref * 0.0115);
+      const aGap = ref * 0.014;
+      const astR = ref * 0.066;
+
+      if (p < 0.22) {
+        drawAsterisk(ctx, cx, cy, astR, aStroke, '#FFFFFF', 0, 1);
+      } else if (p < 0.38) {
+        const m = easeInOutCubic(seg(p, 0.22, 0.38));
+        drawAsterisk(ctx, cx, cy, lerp(astR, astR * 0.75, m), aStroke, '#FFFFFF', m * (Math.PI / 4), clamp01(1 - m * 1.6));
+        const sep = lerp(ref * 0.01, ref * 0.06, m);
+        drawArrow(ctx, cx - sep, cy - sep * 0.7, 1, aSize, aStroke, '#FFFFFF', clamp01(m * 1.5));
+        drawArrow(ctx, cx + sep, cy + sep * 0.7, -1, aSize, aStroke, '#FFFFFF', clamp01(m * 1.5));
+      } else {
+        const open = easeOutExpo(seg(p, 0.38, 0.62));
+        const bw = lerp(ref * 0.08, sq, open);
+        const bh = lerp(ref * 0.08, sq, open);
+        const l = cx - bw * 0.5;
+        const tp = cy - bh * 0.5;
+        drawCover(ctx, photo(0), l, tp, bw, bh, '#232930', 1.02 + p * 0.05);
+        drawArrow(ctx, l - aGap, tp + aSize * 0.08, 1, aSize, aStroke, '#FFFFFF', 1);
+        drawArrow(ctx, l + bw + aGap, tp + bh - aSize * 0.08, -1, aSize, aStroke, '#FFFFFF', 1);
+      }
+      return;
+    }
+
+    // 6. SWISS CHARCOAL GRAIN STATEMENT CARD
+    case 'swiss-statement-card': {
+      drawDarkGrain(ctx, w, h, kit.darkHex, localTime);
+      ctx.fillStyle = '#F7F7F7';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      drawFittedText(ctx, headline, cx, cy, w * 0.84, Math.min(w * 0.14, h * 0.085), 900);
+      return;
+    }
+
+    // 7. EDITORIAL SERIF KINETIC SLAM (COMING SOON)
+    case 'coming-soon-kinetic': {
+      drawCover(ctx, photo(0), 0, 0, w, h, kit.darkHex, 1.04 + p * 0.06);
+      ctx.fillStyle = 'rgba(8, 10, 14, 0.58)';
+      ctx.fillRect(0, 0, w, h);
+
+      const slam = easeOutExpo(seg(p, 0.02, 0.34));
+      const fadeOut = 1 - easeInCubicSafe(seg(p, 0.78, 1.0));
+      const sc = lerp(1.5, 1.0, slam);
+      ctx.save();
+      ctx.globalAlpha = fadeOut;
+      ctx.translate(cx, cy);
+      ctx.scale(sc, sc);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const px = drawFittedText(
+        ctx,
+        headline,
+        0,
+        -unit * 0.02,
+        w * 0.86,
+        unit * 0.135,
+        800,
+        '"Playfair Display", Georgia, serif',
+        true
+      );
+      if (subline) {
+        ctx.fillStyle = kit.accentHex;
+        drawFittedText(ctx, subline, 0, px * 0.78, w * 0.78, unit * 0.032, 700);
+      }
+      ctx.restore();
+      return;
+    }
+
+    // 8. ACCENT POLARITY WIPE & COUNTER-MARQUEE
+    case 'polarity-wipe-marquee': {
+      ctx.fillStyle = kit.darkHex;
+      ctx.fillRect(0, 0, w, h);
+      const wipeH = h * easeOutExpo(seg(p, 0, 0.25));
+      ctx.fillStyle = kit.accentHex;
+      ctx.fillRect(0, cy - wipeH * 0.5, w, wipeH);
+
+      const rows = [headline, subline || headline, headline];
+      const fPx = Math.round(unit * 0.125);
+      ctx.font = `900 ${fPx}px "Inter", sans-serif`;
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'left';
+      rows.forEach((word, i) => {
+        const y = cy + (i - 1) * (fPx * 1.18);
+        const dir = i % 2 === 0 ? -1 : 1;
+        const txt = `${word}  ·  `.repeat(6);
+        const tw = ctx.measureText(`${word}  ·  `).width;
+        const shift = ((p * 1.4 * tw) % tw) * dir;
+        ctx.fillStyle = i === 1 ? '#FFFFFF' : 'rgba(255,255,255,0.28)';
+        ctx.fillText(txt, -tw + shift, y);
+      });
+      return;
+    }
+
+    // 9. LIVE PHOTO-INSIDE-TEXT KNOCKOUT
+    case 'photo-knockout-headline': {
+      ctx.fillStyle = kit.darkHex;
+      ctx.fillRect(0, 0, w, h);
+      if (!knockoutCanvas) knockoutCanvas = document.createElement('canvas');
+      if (knockoutCanvas.width !== w || knockoutCanvas.height !== h) {
+        knockoutCanvas.width = w;
+        knockoutCanvas.height = h;
+      }
+      const kctx = knockoutCanvas.getContext('2d');
+      if (kctx) {
+        kctx.clearRect(0, 0, w, h);
+        drawCover(kctx, photo(0), 0, 0, w, h, kit.accentHex, 1.08 + p * 0.12);
+        kctx.globalCompositeOperation = 'destination-in';
+        kctx.fillStyle = '#FFFFFF';
+        kctx.textAlign = 'center';
+        kctx.textBaseline = 'middle';
+        drawFittedText(kctx, headline, cx, cy, w * 0.9, unit * 0.28, 900);
+        kctx.globalCompositeOperation = 'source-over';
+        ctx.drawImage(knockoutCanvas, 0, 0);
+      }
+      if (subline) {
+        ctx.fillStyle = kit.accentHex;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        drawFittedText(ctx, subline, cx, h * 0.84, w * 0.8, unit * 0.032, 700);
+      }
+      return;
+    }
+
+    // 10. DUAL-ARROW 50/50 BEFORE/AFTER SPLIT
+    case 'dual-arrow-before-after': {
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(0, 0, w, h);
+      const ref = Math.min(w, h * 0.8);
+      const side = ref * 0.74;
+      const open = easeOutExpo(seg(p, 0.0, 0.24));
+      const bh = side * open;
+      const bw = side;
+      const l = cx - bw * 0.5;
+      const tp = cy - bh * 0.5;
+      const drift = 1.02 + p * 0.05;
+
+      drawCover(ctx, photo(0), l, tp, bw, bh * 0.5, '#4A362B', drift, 0.5, 0.5);
+      drawCover(ctx, photo(1), l, tp + bh * 0.5, bw, bh * 0.5 + 0.5, '#1F242C', drift, 0.5, 0.5);
+
+      // Opposing TR (←) and BL (→) corner arrows
+      const aSize = ref * 0.068;
+      const aStroke = Math.max(2.5, ref * 0.0115);
+      const aGap = ref * 0.014;
+      drawArrow(ctx, l + bw + aGap, tp + aSize * 0.08, -1, aSize, aStroke, '#FFFFFF', 1);
+      drawArrow(ctx, l - aGap, tp + bh - aSize * 0.08, 1, aSize, aStroke, '#FFFFFF', 1);
+
+      if (headline && p > 0.22) {
+        ctx.fillStyle = 'rgba(255,255,255,0.75)';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        drawFittedText(ctx, headline, cx, tp + bh + ref * 0.045, bw, ref * 0.022, 700);
+      }
+      return;
+    }
+
+    // 11. HORIZONTAL 50% CENTER-BAND PUNCH-IN
+    case 'horizontal-band-slice': {
+      drawDarkGrain(ctx, w, h, kit.darkHex, localTime);
+      const rh = h / 4;
+      if (p < 0.34) {
+        drawCover(ctx, photo(0), 0, 0, w, h, '#222830', 1.0 + p * 0.05);
+      } else if (p < 0.78) {
+        drawCover(ctx, photo(0), 0, 0, w, h, '#222830', 1.04);
+        drawCover(ctx, photo(1), 0, rh, w, rh * 2, '#1C2229', 1.08 + p * 0.05);
+      } else {
+        // Isolated center strip punctuation beat
+        drawCover(ctx, photo(1), 0, rh, w, rh * 2, '#1C2229', 1.14);
+      }
+      return;
+    }
+
+    // 12. COLOR-BLOCK FLANKED VERTICAL PILLAR
+    case 'color-pillar-hero': {
+      drawDarkGrain(ctx, w, h, kit.darkHex, localTime);
+      const cw = w / 4;
+      if (p < 0.55) {
+        ctx.fillStyle = kit.accentHex;
+        ctx.fillRect(0, 0, cw, h * 0.5);
+        ctx.fillRect(cw * 3, 0, cw + 1, h * 0.5);
+        drawCover(ctx, photo(0), cw, 0, cw * 2, h, '#252B33', 1.02 + p * 0.04);
+      } else {
+        // Polarity flip!
+        ctx.fillStyle = kit.accentHex;
+        ctx.fillRect(cw * 3, 0, cw + 1, h);
+        drawCover(ctx, photo(1), cw, 0, cw * 2, h, '#1F252D', 1.04 + (p - 0.55) * 0.04);
+      }
+      return;
+    }
+
+    // 13. CENTER-OUT H/V SPLIT EDITORIAL CARD
+    case 'hv-split-editorial-card': {
+      ctx.fillStyle = kit.darkHex;
+      ctx.fillRect(0, 0, w, h);
+      const open = easeOutExpo(seg(p, 0.0, 0.28));
+      const pad = unit * 0.045;
+      const cw = w - pad * 2;
+      const ch = (h - pad * 2) * open;
+      const y = cy - ch * 0.5;
+      drawCover(ctx, photo(0), pad, y, cw, ch, '#222830', 1.02 + p * 0.07);
+
+      // Subtle architectural bottom legibility scrim
+      const scrim = ctx.createLinearGradient(0, y + ch * 0.55, 0, y + ch);
+      scrim.addColorStop(0, 'rgba(0,0,0,0)');
+      scrim.addColorStop(1, 'rgba(0,0,0,0.78)');
+      ctx.fillStyle = scrim;
+      ctx.fillRect(pad, y + ch * 0.55, cw, ch * 0.45);
+
+      const textA = easeOutCubic(seg(p, 0.2, 0.45));
+      ctx.save();
+      ctx.globalAlpha = textA;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'bottom';
+      ctx.fillStyle = kit.accentHex;
+      drawFittedText(ctx, tag, pad + unit * 0.04, y + ch - unit * 0.145, cw * 0.8, unit * 0.026, 700);
+      ctx.fillStyle = '#FFFFFF';
+      drawFittedText(ctx, headline, pad + unit * 0.04, y + ch - unit * 0.075, cw * 0.85, unit * 0.068, 900);
+      ctx.fillStyle = 'rgba(255,255,255,0.78)';
+      drawFittedText(ctx, subline, pad + unit * 0.04, y + ch - unit * 0.036, cw * 0.85, unit * 0.028, 600);
+      ctx.restore();
+      return;
+    }
+
+    // 14. PAC ■ NYC 4-TILE ASYMMETRIC ACCORDION
+    case 'pac-four-tile-accordion': {
+      ctx.fillStyle = kit.bgHex;
+      ctx.fillRect(0, 0, w, h);
+      const ratios = [
+        { wr: 90, hr: 91 },
+        { wr: 174, hr: 215 },
+        { wr: 55, hr: 53 },
+        { wr: 138, hr: 171 },
+      ];
+      const scaleK = Math.min((w * 0.56) / 457, (h * 0.54) / 215);
+      const gap = Math.max(5, Math.round(unit * 0.011));
+
+      const opens = ratios.map((_, i) => {
+        const openIn = cubicBezier(0.76, 0, 0.16, 1, seg(p, 0.05 + i * 0.07, 0.34 + i * 0.07));
+        const closeOut = cubicBezier(0.76, 0, 0.16, 1, seg(p, 0.72 + (3 - i) * 0.05, 0.88 + (3 - i) * 0.03));
+        return clamp01(openIn - closeOut);
+      });
+
+      const widths = ratios.map((r, i) => r.wr * scaleK * opens[i]);
+      const heights = ratios.map((r, i) => r.hr * scaleK * opens[i]);
+      const totalTilesW = widths.reduce((a, b) => a + b, 0) + gap * 3;
+      const startX = cx - totalTilesW * 0.5;
+
+      let cursorX = startX;
+      for (let i = 0; i < 4; i++) {
+        const tw = widths[i];
+        const th = heights[i];
+        if (tw > 1.5 && th > 1.5) {
+          drawCover(ctx, photo(i), cursorX, cy - th * 0.5, tw, th, kit.darkHex, 1.06);
+        }
+        cursorX += tw + gap;
+      }
+
+      // Flanking wide architectural caliper words
+      const flankSize = Math.round(Math.min(w * 0.055, unit * 0.068));
+      ctx.font = `900 ${flankSize}px "Inter", sans-serif`;
+      ctx.fillStyle = kit.darkHex;
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'right';
+      ctx.fillText(headline.slice(0, 8), startX - gap * 1.4, cy);
+      ctx.textAlign = 'left';
+      ctx.fillText((subline || 'ROOF').slice(0, 8), startX + totalTilesW + gap * 1.4, cy);
+      return;
+    }
+
+    // 15. 3-PANEL CINEMA FILMSTRIP TRIPTYCH
+    case 'three-panel-triptych': {
+      ctx.fillStyle = '#07080A';
+      ctx.fillRect(0, 0, w, h);
+      const barH = Math.max(6, Math.round(h * 0.012));
+      const panelH = (h - barH * 2) / 3;
+      for (let i = 0; i < 3; i++) {
+        const y = i * (panelH + barH);
+        const fx = i === 1 ? lerp(0.38, 0.62, p) : lerp(0.62, 0.38, p);
+        drawCover(ctx, photo(i), 0, y, w, panelH, '#1F242B', 1.12, fx, 0.45);
+      }
+      return;
+    }
+
+    // 16. ELASTIC 3-TILE PROOF BENTO WALL
+    case 'elastic-bento-proof': {
+      ctx.fillStyle = kit.darkHex;
+      ctx.fillRect(0, 0, w, h);
+      const pad = unit * 0.04;
+      const gap = unit * 0.02;
+      const innerW = w - pad * 2;
+      const innerH = h - pad * 2;
+      const labels = (subline || 'PREP | SEAL | COAT').split(/[|·]/).map((s) => s.trim()).filter(Boolean);
+      const focusIdx = p < 0.35 ? 0 : p < 0.7 ? 1 : 2;
+
+      const weights = [0, 1, 2].map((i) => {
+        const target = i === focusIdx ? 1.85 : 0.72;
+        return target;
+      });
+      const wSum = weights.reduce((a, b) => a + b, 0);
+      const isVertical = h > w;
+
+      let cursor = isVertical ? pad : pad;
+      for (let i = 0; i < 3; i++) {
+        const frac = weights[i] / wSum;
+        const rx = isVertical ? pad : cursor;
+        const ry = isVertical ? cursor : pad;
+        const rw = isVertical ? innerW : (innerW - gap * 2) * frac;
+        const rh = isVertical ? (innerH - gap * 2) * frac : innerH;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(rx, ry, rw, rh, 10);
+        ctx.clip();
+        drawCover(ctx, photo(i), rx, ry, rw, rh, '#242A32', i === focusIdx ? 1.06 : 1.0);
+        ctx.fillStyle = i === focusIdx ? 'rgba(0,0,0,0.34)' : 'rgba(0,0,0,0.58)';
+        ctx.fillRect(rx, ry, rw, rh);
+
+        ctx.fillStyle = i === focusIdx ? kit.accentHex : 'rgba(255,255,255,0.6)';
+        ctx.fillRect(rx, ry, rw, 4);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'bottom';
+        drawFittedText(
+          ctx,
+          `0${i + 1} · ${labels[i] ?? `PILLAR ${i + 1}`}`,
+          rx + unit * 0.03,
+          ry + rh - unit * 0.03,
+          rw - unit * 0.06,
+          unit * 0.042,
+          800
+        );
+        ctx.restore();
+        cursor += (isVertical ? rh : rw) + gap;
+      }
+      return;
+    }
+
+    // 17. 6-LAYER CONCENTRIC OPTICAL TUNNEL
+    case 'concentric-mood-tunnel': {
+      ctx.fillStyle = kit.darkHex;
+      ctx.fillRect(0, 0, w, h);
+      for (let i = 0; i < 6; i++) {
+        const shellScale = Math.pow(0.76, i) * (1 + p * 0.28);
+        const sw = w * shellScale;
+        const sh = h * shellScale;
+        if (sw < 12 || sh < 12) continue;
+        drawCover(ctx, photo(i), cx - sw * 0.5, cy - sh * 0.5, sw, sh, '#242A32', 1.05);
+        ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(cx - sw * 0.5, cy - sh * 0.5, sw, sh);
+      }
+      ctx.fillStyle = 'rgba(0,0,0,0.28)';
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      drawFittedText(ctx, headline, cx, cy, w * 0.78, unit * 0.145, 900);
+      return;
+    }
+
+    // 18. 3.6× MACRO BLUR-SLAM PRODUCT HERO
+    case 'macro-slam-product': {
+      const slamP = easeOutExpo(seg(p, 0, 0.34));
+      const zoom = lerp(2.8, 1.04, slamP) + p * 0.05;
+      drawCover(ctx, photo(0), 0, 0, w, h, kit.darkHex, zoom);
+      const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, unit * 0.65);
+      glow.addColorStop(0, `${kit.accentHex}38`);
+      glow.addColorStop(1, 'rgba(0,0,0,0.68)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, w, h);
+
+      const textIn = easeOutCubic(seg(p, 0.22, 0.52));
+      ctx.save();
+      ctx.globalAlpha = textIn;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = kit.accentHex;
+      drawFittedText(ctx, tag, cx, h * 0.72, w * 0.82, unit * 0.03, 800);
+      ctx.fillStyle = '#FFFFFF';
+      drawFittedText(ctx, headline, cx, h * 0.79, w * 0.86, unit * 0.088, 900);
+      ctx.fillStyle = 'rgba(255,255,255,0.82)';
+      drawFittedText(ctx, subline, cx, h * 0.86, w * 0.82, unit * 0.032, 600);
+      ctx.restore();
+      return;
+    }
+
+    // 19. 180° BARBELL WIPE & ROLLING OFFER / PRICE DROP
+    case 'barbell-price-drop': {
+      ctx.fillStyle = kit.bgHex;
+      ctx.fillRect(0, 0, w, h);
+      const revealP = easeOutExpo(seg(p, 0.12, 0.5));
+      ctx.fillStyle = kit.darkHex;
+      ctx.fillRect(0, 0, w, h * 0.14);
+      ctx.fillStyle = kit.accentHex;
+      ctx.fillRect(0, h * 0.14, w * revealP, 5);
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = kit.accentHex;
+      drawFittedText(ctx, tag, cx, cy - unit * 0.16, w * 0.82, unit * 0.036, 800);
+
+      ctx.save();
+      const pop = lerp(0.78, 1.0, revealP);
+      ctx.translate(cx, cy);
+      ctx.scale(pop, pop);
+      ctx.fillStyle = kit.darkHex;
+      drawFittedText(ctx, headline, 0, 0, w * 0.88, unit * 0.145, 900);
+      ctx.restore();
+
+      if (subline) {
+        ctx.fillStyle = kit.darkHex;
+        ctx.globalAlpha = 0.78;
+        drawFittedText(ctx, subline, cx, cy + unit * 0.15, w * 0.84, unit * 0.036, 700);
+        ctx.globalAlpha = 1;
+      }
+      return;
+    }
+
+    // 20. CLOCKWISE 4-SPOKE SHOWCASE WHEEL
+    case 'four-spoke-turntable': {
+      ctx.fillStyle = kit.bgHex;
+      ctx.fillRect(0, 0, w, h);
+      const discX = w * 0.12;
+      const discY = cy;
+      const discR = unit * 0.44;
+      ctx.fillStyle = 'rgba(20, 23, 26, 0.08)';
+      ctx.beginPath();
+      ctx.arc(discX, discY, discR, 0, Math.PI * 2);
+      ctx.fill();
+
+      const stepIdx = Math.min(3, Math.floor(p * 4));
+      const localS = (p * 4) % 1;
+      const rot = (stepIdx + cubicBezier(0.61, 0, 0.39, 1, seg(localS, 0.65, 1.0))) * (Math.PI / 2);
+
+      for (let i = 0; i < 4; i++) {
+        const ang = i * (Math.PI / 2) - rot;
+        const px = discX + Math.cos(ang) * (unit * 0.42);
+        const py = discY + Math.sin(ang) * (unit * 0.42);
+        const cardS = unit * 0.34;
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(px - cardS * 0.5, py - cardS * 0.5, cardS, cardS, 12);
+        ctx.clip();
+        drawCover(ctx, photo(i), px - cardS * 0.5, py - cardS * 0.5, cardS, cardS, kit.darkHex, 1.05);
+        ctx.restore();
+      }
+
+      // Header & 4-dot swatch indicator
+      ctx.fillStyle = kit.darkHex;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      drawFittedText(ctx, headline, cx, h * 0.12, w * 0.84, unit * 0.052, 900);
+      for (let i = 0; i < 4; i++) {
+        ctx.beginPath();
+        ctx.arc(cx + (i - 1.5) * 24, h * 0.88, i === stepIdx ? 7 : 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = i === stepIdx ? kit.accentHex : 'rgba(20,23,26,0.28)';
+        ctx.fill();
+      }
+      return;
+    }
+
+    // 21. CHARCOAL CURTAIN & OFFICIAL LOGO OUTRO
+    case 'charcoal-curtain-outro': {
+      ctx.fillStyle = kit.bgHex;
+      ctx.fillRect(0, 0, w, h);
+      const exp = easeOutCubic(seg(p, 0.0, 0.3));
+      const pw = w * exp;
+      const ph = h * exp;
+      ctx.fillStyle = kit.darkHex;
+      ctx.fillRect(cx - pw * 0.5, cy - ph * 0.5, pw, ph);
+
+      const contentA = easeOutCubic(seg(p, 0.22, 0.48));
+      ctx.save();
+      ctx.globalAlpha = contentA;
+      const mark = drawBrandMark(ctx, kit, cx, cy - unit * 0.1, unit * 0.46, unit * 0.24, false);
+      const ruleW = unit * 0.24 * easeOutCubic(seg(p, 0.32, 0.6));
+      const ruleY = cy - unit * 0.1 + mark.h * 0.5 + unit * 0.04;
+      ctx.fillStyle = kit.accentHex;
+      ctx.fillRect(cx - ruleW * 0.5, ruleY, ruleW, 3);
+
+      ctx.fillStyle = kit.lightHex;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      const bPx = drawFittedText(ctx, headline, cx, ruleY + unit * 0.036, w * 0.84, unit * 0.056, 800);
+      ctx.fillStyle = 'rgba(225, 213, 206, 0.78)';
+      drawFittedText(ctx, subline, cx, ruleY + unit * 0.036 + bPx * 1.35, w * 0.82, unit * 0.026, 600);
+      ctx.fillStyle = kit.accentHex;
+      drawFittedText(ctx, tag, cx, ruleY + unit * 0.036 + bPx * 2.15, w * 0.82, unit * 0.025, 700);
+      ctx.restore();
+      return;
+    }
+
+    // 22. DUAL-COLUMN MANIFESTO + LOGO END CARD
+    case 'dual-column-endcard': {
+      drawDarkGrain(ctx, w, h, kit.darkHex, localTime);
+      const alpha = easeOutCubic(seg(p, 0.08, 0.24)) * (1 - easeInCubicSafe(seg(p, 0.84, 1.0)));
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      const lockW = Math.min(w * 0.82, h * 0.9);
+      const leftEdge = cx - lockW * 0.5;
+      const rightCx = cx + lockW * 0.25;
+      const words = headline.split(/\s+/).filter(Boolean);
+      const lines =
+        words.length >= 3
+          ? [words[0], words[1], words.slice(2).join(' ')]
+          : words.length === 2
+          ? [words[0], words[1], tag]
+          : [headline, subline, tag].filter(Boolean);
+
+      const sPx = Math.round(Math.min(lockW * 0.072, h * 0.036));
+      const step = sPx * 1.18;
+      ctx.fillStyle = kit.lightHex;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      const startY = cy - ((lines.length - 1) * step) / 2;
+      lines.forEach((ln, i) => {
+        drawFittedText(ctx, ln, leftEdge, startY + i * step, lockW * 0.45, sPx, 800);
+      });
+
+      const divH = Math.max(step * lines.length * 0.95, sPx * 3);
+      ctx.fillStyle = kit.accentHex;
+      ctx.fillRect(cx - 1, cy - divH * 0.5, 2, divH);
+
+      const m = drawBrandMark(ctx, kit, rightCx, cy - sPx * 0.25, lockW * 0.42, divH * 0.85, false);
+      ctx.fillStyle = 'rgba(225, 213, 206, 0.82)';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      drawFittedText(ctx, kit.brandName.toUpperCase(), rightCx, cy + m.h * 0.42, lockW * 0.44, Math.max(9, sPx * 0.44), 700);
+      ctx.restore();
+      return;
+    }
+
+    // 23. OPPOSING ARROW-BRACKET LOGO LOCKUP
+    case 'arrow-bracket-outro': {
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(0, 0, w, h);
+      const ref = Math.min(w, h * 0.8);
+      const aSize = ref * 0.066;
+      const aStroke = Math.max(2.5, ref * 0.011);
+      const aGap = ref * 0.014;
+      const openP = easeOutExpo(seg(p, 0.08, 0.34));
+      const closeP = easeInExpo(seg(p, 0.82, 0.96));
+      const span = clamp01(openP - closeP);
+      const halfSpan = lerp(ref * 0.02, ref * 0.375, span);
+
+      if (p < 0.14 || p > 0.9) {
+        drawAsterisk(ctx, cx, cy, ref * 0.064, aStroke, '#FFFFFF', p * Math.PI, 1);
+      } else {
+        drawArrow(ctx, cx - halfSpan - aGap, cy, 1, aSize, aStroke, '#FFFFFF', 1);
+        drawArrow(ctx, cx + halfSpan + aGap, cy, -1, aSize, aStroke, '#FFFFFF', 1);
+      }
+
+      if (halfSpan > 6) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(cx - halfSpan, 0, halfSpan * 2, h);
+        ctx.clip();
+        const m = drawBrandMark(ctx, kit, cx, cy - ref * 0.08, halfSpan * 1.15, ref * 0.22, false);
+        const ruleY = cy - ref * 0.08 + m.h * 0.5 + ref * 0.032;
+        ctx.fillStyle = kit.accentHex;
+        ctx.fillRect(cx - halfSpan * 0.3, ruleY, halfSpan * 0.6, 3);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        const bp = drawFittedText(ctx, headline, cx, ruleY + ref * 0.028, halfSpan * 1.85, ref * 0.044, 800);
+        ctx.fillStyle = 'rgba(225,213,206,0.8)';
+        drawFittedText(ctx, subline, cx, ruleY + ref * 0.028 + bp * 1.32, halfSpan * 1.85, ref * 0.02, 600);
+        ctx.fillStyle = kit.accentHex;
+        drawFittedText(ctx, tag, cx, ruleY + ref * 0.028 + bp * 2.05, halfSpan * 1.85, ref * 0.019, 700);
+        ctx.restore();
+      }
+      return;
+    }
+
+    // 24. 4×4 CHECKERBOARD EXTINCTION -> LOGO OUTRO
+    case 'checkerboard-to-logo-outro': {
+      drawDarkGrain(ctx, w, h, kit.darkHex, localTime);
+      if (p < 0.38) {
+        const wave = Math.floor(seg(p, 0, 0.38) * 5);
+        const cw = w / 4;
+        const rh = h / 4;
+        for (let r = 0; r < 4; r++) {
+          for (let c = 0; c < 4; c++) {
+            const offAt = ((c * 3 + r * 2) % 5) + 1;
+            if (wave >= offAt) continue;
+            if ((r + c) % 5 === 0) {
+              ctx.fillStyle = kit.accentHex;
+              ctx.fillRect(c * cw, r * rh, cw + 0.5, rh + 0.5);
+            } else if ((r + c) % 4 === 1) {
+              ctx.fillStyle = kit.lightHex;
+              ctx.fillRect(c * cw, r * rh, cw + 0.5, rh + 0.5);
+            } else {
+              drawCover(ctx, photo(r * 4 + c), c * cw, r * rh, cw + 0.5, rh + 0.5, '#262C34', 1.1);
+            }
+          }
+        }
+        return;
+      }
+
+      // Polarity strobe flash at 0.38–0.44 -> official logo lockup
+      if (p < 0.44) {
+        ctx.fillStyle = kit.lightHex;
+        ctx.fillRect(0, 0, w, h);
+        return;
+      }
+
+      const inP = easeOutExpo(seg(p, 0.44, 0.65));
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(lerp(0.9, 1.0, inP), lerp(0.9, 1.0, inP));
+      const m = drawBrandMark(ctx, kit, 0, -unit * 0.09, unit * 0.5, unit * 0.25, false);
+      ctx.fillStyle = kit.accentHex;
+      ctx.fillRect(-unit * 0.14 * inP, m.h * 0.5 - unit * 0.05, unit * 0.28 * inP, 3);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      const bp = drawFittedText(ctx, headline, 0, m.h * 0.5 - unit * 0.015, w * 0.85, unit * 0.056, 900);
+      ctx.fillStyle = 'rgba(225,213,206,0.82)';
+      drawFittedText(ctx, subline, 0, m.h * 0.5 - unit * 0.015 + bp * 1.35, w * 0.82, unit * 0.028, 600);
+      ctx.restore();
+      return;
+    }
+
+    default: {
+      drawDarkGrain(ctx, w, h, kit.darkHex, localTime);
+      drawCover(ctx, photo(0), 0, 0, w, h, kit.darkHex, 1.04);
+    }
+  }
+}
+
+function easeInCubicSafe(x: number): number {
+  const c = clamp01(x);
+  return c * c * c;
+}
+
+function getTransitionDuration(id: TransitionId): number {
+  return TRANSITION_LIBRARY.find((t) => t.id === id)?.duration ?? 0;
+}
+
+function ensureOffscreen(canvas: HTMLCanvasElement | null, w: number, h: number): HTMLCanvasElement {
+  const c = canvas ?? document.createElement('canvas');
+  if (c.width !== w || c.height !== h) {
+    c.width = w;
+    c.height = h;
+  }
+  return c;
+}
+
+/**
+ * Master Mix-and-Match Sequence Renderer:
+ * Evaluates the user's ordered MixSceneInstance[] timeline at `rawTime`,
+ * rendering active scenes AND any plug-and-play transition overlay between scenes at 60fps.
+ */
+export function renderMixSequenceFrame(
+  ctx: CanvasRenderingContext2D,
+  w: number,
+  h: number,
+  rawTime: number,
+  scenes: MixSceneInstance[],
+  kit: ClientBrandKit,
+  customPhotos: HTMLImageElement[]
+): { activeSceneIndex: number; activeSceneId: string | null } {
+  if (scenes.length === 0) {
+    ctx.fillStyle = '#090A0D';
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#71717A';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = `600 ${Math.round(Math.min(w, h) * 0.036)}px "Inter", sans-serif`;
+    ctx.fillText('Add scenes from the Motion Wardrobe below', w * 0.5, h * 0.5);
+    return { activeSceneIndex: -1, activeSceneId: null };
+  }
+
+  const totalDur = getTotalRecipeDuration(scenes);
+  const t = ((rawTime % totalDur) + totalDur) % totalDur;
+
+  let acc = 0;
+  let activeIdx = scenes.length - 1;
+  let sceneStart = 0;
+  for (let i = 0; i < scenes.length; i++) {
+    const d = Math.max(0.6, scenes[i].duration);
+    if (t >= acc && t < acc + d) {
+      activeIdx = i;
+      sceneStart = acc;
+      break;
+    }
+    acc += d;
+  }
+
+  const curScene = scenes[activeIdx];
+  const curDur = Math.max(0.6, curScene.duration);
+  const localT = t - sceneStart;
+  const localP = clamp01(localT / curDur);
+
+  const transId = activeIdx === 0 ? 'cut' : curScene.transitionIn;
+  const transDur = Math.min(getTransitionDuration(transId), curDur * 0.45);
+
+  if (transId === 'cut' || transDur <= 0.001 || localT >= transDur) {
+    renderWardrobeModule(ctx, w, h, curScene, kit, customPhotos, localT, localP);
+    return { activeSceneIndex: activeIdx, activeSceneId: curScene.instanceId };
+  }
+
+  // Render outgoing previous scene + incoming current scene through the chosen Transition!
+  const prevScene = scenes[activeIdx - 1];
+  const prevDur = Math.max(0.6, prevScene.duration);
+  const tp = clamp01(localT / transDur);
+
+  offscreenPrev = ensureOffscreen(offscreenPrev, w, h);
+  offscreenNext = ensureOffscreen(offscreenNext, w, h);
+  const pCtx = offscreenPrev.getContext('2d');
+  const nCtx = offscreenNext.getContext('2d');
+  if (!pCtx || !nCtx) {
+    renderWardrobeModule(ctx, w, h, curScene, kit, customPhotos, localT, localP);
+    return { activeSceneIndex: activeIdx, activeSceneId: curScene.instanceId };
+  }
+
+  renderWardrobeModule(pCtx, w, h, prevScene, kit, customPhotos, prevDur, 0.999);
+  renderWardrobeModule(nCtx, w, h, curScene, kit, customPhotos, localT, localP);
+
+  if (transId === 'flash') {
+    ctx.drawImage(tp < 0.5 ? offscreenPrev : offscreenNext, 0, 0);
+    const flashA = Math.sin(tp * Math.PI);
+    ctx.fillStyle = `rgba(255, 255, 255, ${(flashA * 0.92).toFixed(3)})`;
+    ctx.fillRect(0, 0, w, h);
+  } else if (transId === 'shutter-pinch') {
+    ctx.fillStyle = '#000000';
+    ctx.fillRect(0, 0, w, h);
+    if (tp < 0.5) {
+      const k = 1 - easeInExpo(tp * 2);
+      const sh = h * k;
+      ctx.drawImage(offscreenPrev, 0, (h - sh) * 0.5, w, sh);
+    } else {
+      const k = easeOutExpo((tp - 0.5) * 2);
+      const sh = h * k;
+      ctx.drawImage(offscreenNext, 0, (h - sh) * 0.5, w, sh);
+    }
+  } else if (transId === 'center-slit') {
+    ctx.drawImage(offscreenNext, 0, 0);
+    const split = easeInOutCubic(tp) * (h * 0.5);
+    // Outgoing top half slides up, bottom half slides down
+    ctx.drawImage(offscreenPrev, 0, 0, w, h * 0.5, 0, -split, w, h * 0.5);
+    ctx.drawImage(offscreenPrev, 0, h * 0.5, w, h * 0.5, 0, h * 0.5 + split, w, h * 0.5);
+  } else if (transId === 'seven-blade') {
+    ctx.drawImage(offscreenPrev, 0, 0);
+    const blades = 7;
+    const bw = w / blades;
+    for (let i = 0; i < blades; i++) {
+      const dist = Math.abs(i - 3) / 3;
+      const bp = easeOutCubic(seg(tp, dist * 0.25, 0.65 + dist * 0.35));
+      const clipW = bw * bp;
+      const bx = i * bw + (bw - clipW) * 0.5;
+      if (clipW > 0.5) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(bx, 0, clipW + 0.5, h);
+        ctx.clip();
+        ctx.drawImage(offscreenNext, 0, 0);
+        ctx.restore();
+      }
+    }
+  } else if (transId === 'barbell-wipe') {
+    ctx.drawImage(tp < 0.5 ? offscreenPrev : offscreenNext, 0, 0);
+    const ang = easeInOutCubic(tp) * Math.PI;
+    const alpha = Math.sin(tp * Math.PI);
+    ctx.save();
+    ctx.translate(w * 0.5, h * 0.5);
+    ctx.rotate(ang);
+    ctx.globalAlpha = alpha;
+    const len = Math.hypot(w, h) * 0.55;
+    ctx.strokeStyle = kit.lightHex;
+    ctx.lineWidth = Math.max(12, Math.min(w, h) * 0.04);
+    ctx.beginPath();
+    ctx.moveTo(-len * 0.5, 0);
+    ctx.lineTo(len * 0.5, 0);
+    ctx.stroke();
+    ctx.fillStyle = kit.accentHex;
+    const r = Math.min(w, h) * 0.065;
+    ctx.beginPath();
+    ctx.arc(-len * 0.5, 0, r, 0, Math.PI * 2);
+    ctx.arc(len * 0.5, 0, r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  return { activeSceneIndex: activeIdx, activeSceneId: curScene.instanceId };
+}

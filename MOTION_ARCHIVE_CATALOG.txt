@@ -2113,3 +2113,214 @@ ACT-BY-ACT ANIMATION, CAMERA, EASING, SHAPE & AUDIO BREAKDOWN (5 Acts):
 ============================================================================================
 END OF MOTION ARCHIVE STUDIO COMPLETE CATALOG (22 PROJECTS)
 ============================================================================================
+
+
+================================================================================
+PART 4 — THE MOTION WARDROBE, MIX & MATCH STUDIO & CREATIVE DIRECTOR BRAIN
+================================================================================
+Location in Codebase:
+  - Registry & Types:       src/wardrobe/wardrobeRegistry.ts
+  - 60fps Scene Renderers:  src/wardrobe/sceneRenderers.ts
+  - Creative Director Brain:src/wardrobe/creativeDirectorBrain.ts
+  - Dynamic Sound Engine:   src/wardrobe/mixSoundEngine.ts
+  - Interactive Studio UI:  src/components/MixMatchStudio.tsx
+  - Studio Navigation Tab:  "Mix & Match" in top nav & "Mix & Match Brain" mode tab
+
+CONCEPT ("FASHION STORE OUTFIT STYLIST FOR SOCIAL MEDIA CLIENTS")
+--------------------------------------------------------------------------------
+Instead of locking every commercial inside a single fixed 15-second template,
+Motion Archive decomposes the best scenes from Projects 01–22 into a modular
+**Motion Wardrobe** of **24 standalone 60fps scene components** and **6 reusable
+transitions** — all dynamically brand-reskinnable (colors, logo PNG, client
+photos, typography, copy, duration, and audio energy).
+
+Just like a stylist picking shoes, shirt, pants, and jacket for a beach day vs.
+a night out, the **Creative Director Brain** inspects any client brief:
+  - Brand Name & Product/Service
+  - Campaign Goal (Before & After Proof, Price Drop / Special Offer, Brand Craft
+    & Authority, Hype Launch / Coming Soon, Product / Color Lineup)
+  - Visual Vibe (Architectural, Editorial, Minimal, Rugged, High-Energy,
+    Direct Response, Luxury, Industrial)
+  - Free-text Client Brief (semantic keyword scoring across painting/roofing,
+    before/after, pricing/discounts, 4x4/automotive, launches/events, variants,
+    luxury/minimal, search-intent questions)
+  - Offer Text, CTA Text, Palette (Canvas Bg, Dark Matte, Brand Accent),
+    Client Logo PNG, Uploaded Client Photos, and Audio Groove.
+
+The Brain scores all 24 Wardrobe modules across structured narrative roles
+(Opener -> Hook/Split/Montage/Hero -> Outro), picks a cohesive 5–6 scene
+"outfit", selects matching transitions, writes client-tailored uppercase copy
+for every scene, explains WHY each garment was chosen (Director Notes + per-scene
+rationale), and lets the user:
+  - Click **Remix Outfit** to generate fresh creative variations immediately
+  - Manually **Add**, **Swap Active**, **Reorder (←/→)**, **Duplicate**, or
+    **Remove** any scene from the 24-module Wardrobe
+  - Preview all 24 Wardrobe modules rendered LIVE in the active client's colors,
+    logo, and uploaded photos
+  - Edit per-scene headline, subline, tag, duration slider, photo slot offset,
+    and incoming transition
+  - Switch between **9:16 Reel** and **16:9 Cinema** live at 60 fps
+  - Save / Load **Recipe JSON** files for client reuse in Cursor
+  - Export directly to **constant 60.0 fps MP4 (H.264) or WebM (VP9)** with
+    dynamically generated frame-locked 48 kHz stereo audio (or uploaded custom
+    MP3/WAV soundtrack).
+
+BUILT-IN 1-CLICK CLIENT PRESETS (src/wardrobe/creativeDirectorBrain.ts)
+--------------------------------------------------------------------------------
+  1. Krugersdorp Painting · Roof Painting & Waterproofing
+     - Goal: Before & After Proof | Vibe: Architectural | Audio: Architectural
+     - Pre-loaded with official KDP PNG logo (/assets/aistudio/kdp_of_b0158fb0.png)
+       and Gallery Cream (#EBEADD) / Matte Charcoal (#14171A) / Terracotta (#C85A32).
+  2. Absolute Offroad · Boesman LC79 Custom 4x4 Build
+     - Goal: Hype Launch / Coming Soon | Vibe: Rugged | Audio: Stomp Hype
+     - Obsidian (#0D0F12) / Crimson (#E11D48).
+  3. Winch-In · Heavy-Duty 4x4 Steel Bullbars
+     - Goal: Price Drop / Special Offer | Vibe: Direct Response | Audio: Stomp Hype
+     - Studio Off-White (#F4F3EE) / Obsidian (#121417) / Hazard Yellow (#EAB308).
+  4. Veloce Studio · 9H Ceramic Paint Protection
+     - Goal: Product / Color Lineup | Vibe: Luxury | Audio: Kinetic Shutter
+     - Deep Obsidian (#0B0C10) / Cobalt (#3B82F6).
+
+--------------------------------------------------------------------------------
+COMPLETE MOTION WARDROBE INVENTORY — 24 REUSABLE 60FPS SCENE MODULES
+--------------------------------------------------------------------------------
+
+CATEGORY 1: OPENERS / INTROS (5 MODULES)
+  01. `roller-curtain-intro` — Paint-Roller Curtain Wipe (2.6s default)
+      Source: Project 20 · KDP Modular | Vibes: architectural, minimal, editorial
+      Sweeps a fresh coat of client gallery surface across dark matte charcoal
+      with the client logo leading the wipe, unveiling baseline-masked uppercase
+      typography.
+  02. `prompt-search-launch` — 2.5D Prompt Search & Send (↑) Launch (3.0s)
+      Source: Projects 01, 04, 12, 14 | Vibes: high-energy, direct-response, luxury, rugged
+      Glowing 2.5D search prompt types a high-intent customer question with a
+      plasma cursor while a hollow delta pointer clicks Send (↑).
+  03. `stomp-word-hook` — 125 BPM Kinetic Stomp Hook (2.6s)
+      Source: Projects 03, 08, 10 | Vibes: high-energy, direct-response, rugged, industrial
+      Rapid beat-synced word-by-word stomp typography slamming full-screen across
+      alternating dark/accent polarity flashes to freeze scrollers in 0.4s.
+  04. `four-col-grid-opener` — 4-Column Modular Grid Opener (2.2s)
+      Source: Project 21 · Roof Grid | Vibes: architectural, editorial, rugged, industrial
+      Strict 4-column vertical grid over mottled charcoal grain: snaps open 1
+      slot, adds an adjacent contrast slot, expands 3 full-height strips, and
+      locks all 4 edge-to-edge.
+  05. `asterisk-split-opener` — 8-Ray Asterisk -> Corner Arrows (2.5s)
+      Source: Project 22 · Dual-Arrow | Vibes: minimal, editorial, luxury, architectural
+      Pitch-black stage with an 8-ray white asterisk splitting smoothly into
+      opposing diagonal arrows (-> <-) that bloom open a crisp hero window.
+
+CATEGORY 2: STATEMENT HOOKS & BREAKERS (4 MODULES)
+  06. `swiss-statement-card` — Swiss Charcoal Grain Statement Card (1.2s)
+      Source: Project 21 · Roof Grid | Vibes: editorial, minimal, rugged, architectural
+      Stark mottled matte charcoal card stamped dead-center with giant pure-white
+      grotesque uppercase typography (e.g., SEALED. / PROTECTED. / FOREVER.).
+  07. `coming-soon-kinetic` — Editorial Serif Kinetic Slam (2.0s)
+      Source: Project 19 · Boesman LC79 | Vibes: luxury, rugged, high-energy, editorial
+      High-contrast editorial italic display typography slamming in with lateral
+      speed streaks and a luminous center flare over darkened hero photography.
+  08. `polarity-wipe-marquee` — Accent Wipe & Counter-Marquee (2.2s)
+      Source: Projects 16, 17 · Wagtail | Vibes: high-energy, editorial, direct-response
+      Full-bleed brand-accent curtain wipe revealing three opposing oversized
+      typographic marquee bands gliding seamlessly across the viewport.
+  09. `photo-knockout-headline` — Live Photo-Inside-Text Knockout (2.2s)
+      Source: Projects 03, 16, 17 | Vibes: high-energy, luxury, rugged, editorial
+      Massive ultra-bold display letters punched as a live offscreen mask showing
+      slowly zooming full-color client photography inside every glyph.
+
+CATEGORY 3: SPLIT-SCREENS & BEFORE/AFTER (4 MODULES)
+  10. `dual-arrow-before-after` — Dual-Arrow 50/50 Before/After Split (2.4s)
+      Source: Project 22 · Dual-Arrow | Vibes: minimal, architectural, editorial, direct-response
+      Opposing diagonal corner arrows bracket a sharp 50/50 horizontal split
+      comparing Photo A (top: Before/Prep) directly against Photo B (bottom:
+      After/Finished).
+  11. `horizontal-band-slice` — Horizontal 50% Center-Band Punch-In (2.2s)
+      Source: Project 21 · Roof Grid | Vibes: editorial, rugged, architectural, high-energy
+      Full-bleed wide hero shot dynamically sliced across the middle 25%–75% band
+      by a tight contrasting macro/action shot before isolating the center strip.
+  12. `color-pillar-hero` — Color-Block Flanked Vertical Pillar (2.4s)
+      Source: Project 21 · Roof Grid | Vibes: architectural, editorial, minimal, rugged
+      Centered 50% vertical hero pillar framed by alternating brand-accent and
+      deep charcoal 25% side columns that flip left/right polarity mid-scene.
+  13. `hv-split-editorial-card` — Center-Out H/V Split Editorial Card (2.6s)
+      Source: Projects 04, 12, 14 | Vibes: rugged, direct-response, industrial, luxury
+      Splits open cleanly from center with Ken Burns dolly pan over full-color
+      photography and crisp architectural lower-third headline & spec line.
+
+CATEGORY 4: MULTI-FRAME GRIDS & MONTAGES (4 MODULES)
+  14. `pac-four-tile-accordion` — PAC NYC 4-Tile Asymmetric Accordion (3.8s)
+      Source: Project 20 · KDP Modular | Vibes: architectural, minimal, editorial, luxury
+      Flanking wide architectural words push cleanly apart as 4 exact PAC-
+      proportioned windows (90:174:55:138) stagger open left-to-right and
+      cascade shut.
+  15. `three-panel-triptych` — 3-Panel Cinema Filmstrip Triptych (2.4s)
+      Source: Projects 18, 19 · Resistance | Vibes: high-energy, rugged, editorial, industrial
+      3 stacked horizontal cinema frames separated by razor matte bars, running
+      staggered counter-pans across three distinct shots simultaneously.
+  16. `elastic-bento-proof` — Elastic 3-Tile Proof Bento Wall (3.2s)
+      Source: Projects 05, 11 · Skyscanner | Vibes: architectural, direct-response, minimal, editorial
+      Emphasised cubic-bezier(0.38, 0, 0.04, 1) bento wall dynamically shifting
+      layout weight across 3 proof tiles so each guarantee gets spotlight focus.
+  17. `concentric-mood-tunnel` — 6-Layer Concentric Optical Tunnel (2.6s)
+      Source: Projects 16, 17 · Wagtail | Vibes: high-energy, luxury, editorial, rugged
+      Six concentric nested picture-in-picture photo frames zooming smoothly
+      outward around a bold centered single-word anchor.
+
+CATEGORY 5: PRODUCT HERO & OFFER MODULES (3 MODULES)
+  18. `macro-slam-product` — 3.6x Macro Blur-Slam Product Hero (2.4s)
+      Source: Projects 08, 11 · Havoline/Runva | Vibes: direct-response, high-energy, rugged, industrial
+      Oversized 3.6x macro frame slams down rapidly to crisp 1.0x focal lock with
+      a radial glow burst and clean high-contrast title callout.
+  19. `barbell-price-drop` — 180° Barbell Wipe & Rolling Offer (2.8s)
+      Source: Projects 07, 10 · Winch-In | Vibes: direct-response, industrial, high-energy, minimal
+      Direct-response offer slam opening into a bold oversized offer/price
+      headline and crisp action subline.
+  20. `four-spoke-turntable` — Clockwise 4-Spoke Showcase Wheel (3.2s)
+      Source: Project 13 · Oxygo Turntable | Vibes: minimal, luxury, architectural, editorial
+      Concentric studio disc with a left-pivoted Easy-Ease clockwise arc rotating
+      through 4 distinct product/color showcase cards with swatch indicators.
+
+CATEGORY 6: LOGO OUTROS (4 MODULES)
+  21. `charcoal-curtain-outro` — Charcoal Curtain & Official Logo Outro (3.0s)
+      Source: Project 20 · KDP Modular | Vibes: architectural, luxury, minimal, editorial
+      Center-out deep matte charcoal panel expands smoothly to unveil the client
+      logo PNG, center-out accent rule, uppercase wordmark, and clean unboxed CTA.
+  22. `dual-column-endcard` — Dual-Column Manifesto + Logo End Card (3.0s)
+      Source: Project 21 · Roof Grid | Vibes: editorial, rugged, architectural, minimal
+      Balanced 2-column dark mottled charcoal end card pairing a stacked 3-line
+      manifesto on the left against an accent divider and official client logo.
+  23. `arrow-bracket-outro` — Opposing Arrow-Bracket Logo Lockup (3.0s)
+      Source: Project 22 · Dual-Arrow | Vibes: minimal, editorial, luxury, architectural
+      8-ray white asterisk parts horizontally into opposing white arrows (-> <-)
+      bracketing the official client logo, accent hairline, and crisp CTA.
+  24. `checkerboard-to-logo-outro` — 4x4 Checkerboard Cascade -> Logo (3.2s)
+      Source: Projects 15, 21 · Nuptse/WEAVE | Vibes: high-energy, rugged, industrial, direct-response
+      16-cell photo & brand-color mosaic extinguishes in 5 rhythmic stepped waves
+      into a sharp polarity flash unveiling the official client logo and CTA.
+
+--------------------------------------------------------------------------------
+REUSABLE TRANSITION LIBRARY (6 TRANSITIONS)
+--------------------------------------------------------------------------------
+  1. `cut`           (0ms)   — Razor Hard Cut (Universal Editorial)
+  2. `flash`         (180ms) — Polarity Strobe Flash (Projects 15, 18, 19)
+  3. `shutter-pinch` (340ms) — Vertical Shutter Pinch to 0px Slit (Project 22)
+  4. `seven-blade`   (380ms) — 7-Blade Center-Out Architectural Wipe (Project 14)
+  5. `center-slit`   (320ms) — Center-Slit Split Curtain (Projects 03, 16)
+  6. `barbell-wipe`  (380ms) — 180° Barbell Propeller Wipe (Projects 07, 10)
+
+--------------------------------------------------------------------------------
+CONTINUOUS EXPANSION WORKFLOW (IN CURSOR AFTER CLONING FROM GITHUB)
+--------------------------------------------------------------------------------
+Every time you Trio Reverse-Engineer a new video (see root file
+`TRIO_REVERSE_ENGINEERING_METHODOLOGY.txt` for full scripts & commands):
+  1. Build the standalone study in `src/engine/` + `src/audio/` and add it to
+     `STUDIO_LIBRARY` in `src/engine/projects.ts`.
+  2. Extract its signature reusable scenes into:
+       - `src/wardrobe/wardrobeRegistry.ts` (metadata, vibes, bestFor tags)
+       - `src/wardrobe/sceneRenderers.ts` (brand-kit-aware 60fps canvas case)
+       - `src/wardrobe/creativeDirectorBrain.ts` (scoring signals + copy builder)
+  3. Append the new study & wardrobe modules to this `MOTION_ARCHIVE_CATALOG.txt`
+     so your Brain, Wardrobe UI, and documentation always stay 100% in sync!
+
+================================================================================
+END OF CATALOG — 22 STANDALONE STUDIES + 24 WARDROBE MODULES + 6 TRANSITIONS
+================================================================================

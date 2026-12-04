@@ -83,6 +83,7 @@ import { BreakdownMonograph } from './components/BreakdownMonograph';
 import { CanvasStage } from './components/CanvasStage';
 import { ExportModal } from './components/ExportModal';
 import { InspectorPanel } from './components/InspectorPanel';
+import { MixMatchStudio } from './components/MixMatchStudio';
 import { renderFrame as renderAestheticFrame } from './engine/renderer';
 import { renderGoogleFrame } from './engine/googleRenderer';
 import { renderStompFrame } from './engine/stompRenderer';
@@ -266,7 +267,7 @@ import {
   signOutGoogleDrive,
 } from './services/googleDriveBoesman';
 
-type StudioTab = 'recreation' | 'compare';
+type StudioTab = 'recreation' | 'compare' | 'mix-match';
 type AudioSource = 'synth' | 'original' | 'muted';
 
 export default function App() {
@@ -2159,6 +2160,19 @@ export default function App() {
             >
               Side-by-Side
             </button>
+            <button
+              type="button"
+              onClick={() => {
+                setIsPlaying(false);
+                setActiveTab('mix-match');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className={`hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                activeTab === 'mix-match' ? 'text-white' : ''
+              }`}
+            >
+              Mix & Match
+            </button>
             <a href="#breakdown" className="hover:text-white transition-colors whitespace-nowrap shrink-0">
               Breakdown
             </a>
@@ -2168,7 +2182,13 @@ export default function App() {
           <div className="flex items-center gap-3 shrink-0">
             <button
               type="button"
-              onClick={handleOpenExport}
+              onClick={() => {
+                if (activeTab === 'mix-match') {
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else {
+                  handleOpenExport();
+                }
+              }}
               className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-blue-600 hover:bg-blue-500 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
@@ -2180,6 +2200,10 @@ export default function App() {
 
       {/* Main Content Container */}
       <main id="stage" className="flex-1 max-w-[1360px] w-full mx-auto px-6 pt-7 pb-16">
+        {activeTab === 'mix-match' ? (
+          <MixMatchStudio isActive={true} />
+        ) : (
+          <>
         {/* Active Study Sub-header & Mode Switcher (Immediately Above the Fold) */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
           <div>
@@ -2222,6 +2246,16 @@ export default function App() {
                 }`}
               >
                 Side-by-Side Sync
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsPlaying(false);
+                  setActiveTab('mix-match');
+                }}
+                className="px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer text-blue-400 hover:text-blue-300"
+              >
+                Mix & Match Brain
               </button>
             </div>
 
@@ -2962,6 +2996,8 @@ export default function App() {
           activeActId={activeAct.id}
           onJumpToTime={handleJumpToHeroFrame}
         />
+          </>
+        )}
 
         {/* Studio Project Library Switcher Strip */}
         <section id="library" className="mt-14 pt-10 border-t border-zinc-900">
@@ -2978,12 +3014,15 @@ export default function App() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {STUDIO_LIBRARY.map((item) => {
-              const selected = item.id === projectId;
+              const selected = item.id === projectId && activeTab !== 'mix-match';
               return (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => {
+                    if (activeTab === 'mix-match') {
+                      setActiveTab('recreation');
+                    }
                     handleSelectProject(item.id);
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
