@@ -1,0 +1,2115 @@
+============================================================================================
+MOTION ARCHIVE STUDIO — COMPLETE TECHNICAL & CREATIVE CATALOG (PROJECTS 01–22)
+Generated: 2026-12-04T12:32:00.239Z
+Total Templates / Video Studies / Custom Commercials: 22
+============================================================================================
+
+TABLE OF CONTENTS
+--------------------------------------------------------------------------------------------
+PART 1 — STUDIO ARCHITECTURE, CORE COMPONENTS, RENDERING ENGINE & EXPORT PIPELINE
+PART 2 — MASTER INDEX OF ALL 22 VIDEO TEMPLATES & COMMERCIALS
+PART 3 — COMPLETE DEEP-DIVE BREAKDOWN OF EVERY SINGLE PROJECT (01 THROUGH 22)
+         (Concept, Mechanics, Reusable Primitives, Act-by-Act Timestamps, Camera &
+          Easing Curves, Shape/Visual Grammar, Audio Architecture, Color Swatches,
+          Toggleable Render Layers, and Customizable Typography / Media Slots)
+
+============================================================================================
+PART 1 — STUDIO ARCHITECTURE & SHARED SYSTEM COMPONENTS
+============================================================================================
+
+1. CORE APPLICATION SHELL (src/App.tsx)
+   - Master 60fps requestAnimationFrame timeline loop with variable playback speed
+     (0.25x, 0.5x, 1x, 1.5x), frame-stepping (+/- 1 frame @ 60fps), timeline scrubber,
+     and interactive Act Chapter Markers that jump directly to each act start.
+   - Preserves independent per-project LayerFlags, CustomCopy, custom photo overrides,
+     and audio modes when switching between any of the 22 saved projects.
+   - Supports drag-and-drop image & audio file injection directly onto the Canvas Stage
+     for campaign-ready templates (Boesman LC79, Resistance, Krugersdorp Painting suite).
+   - Features a dedicated 3-tab quick campaign switcher (20 Modular / 21 Roof Grid /
+     22 Dual-Arrow) whenever any Krugersdorp Painting Roof Painting commercial is active.
+
+2. LIVE CANVAS STAGE & SIDE-BY-SIDE COMPARE VIEW (src/components/CanvasStage.tsx)
+   - Dual-mode viewport: "Recreation" (pure 60fps Canvas 2D output) and "Compare"
+     (frame-synced side-by-side split view pairing the procedural Canvas 2D render
+     directly against the original uploaded MP4 reference video).
+   - Aspect Ratio Switching: dynamically adapts rendering between 9:16 Vertical
+     (720x1280 / Reels / TikTok / Shorts) and 16:9 Widescreen (1280x720 / YouTube / Web).
+   - High-DPI devicePixelRatio scaling for razor-sharp typography and vector geometry.
+
+3. REAL-TIME RENDER LAYERS & COPY INSPECTOR (src/components/InspectorPanel.tsx)
+   - Project-aware Inspector sidebar allowing live toggling of individual render passes
+     (e.g., bloom, camera motion, film grain, color grading, grids, logo outros).
+   - Live typography, brand name, headline, slogan, and hex color pickers that update
+     the 60fps canvas instantaneously without rebuilding.
+   - Per-project media uploaders (single product cutouts, multi-photo galleries, and
+     Google Drive folder photo sync via src/services/googleDriveBoesman.ts).
+
+4. ACT-BY-ACT MOTION BREAKDOWN MONOGRAPH (src/components/BreakdownMonograph.tsx)
+   - Editorial study below the stage displaying every Act in the active project with
+     its exact timestamp window, camera choreography, easing specification, geometric
+     construction, audio cues, sampled color swatches, and 1-click "Jump to Hero Frame".
+
+5. CLIENT-SIDE 60FPS VIDEO EXPORTER (src/engine/videoExporter.ts & src/components/ExportModal.tsx)
+   - Offline frame-by-frame deterministic renderer capable of exporting full-quality
+     60fps MP4 (H.264 + AAC via WebCodecs & mp4-muxer) or WebM with zero dropped frames,
+     even on complex physics/particle scenes.
+   - Supports 1x–4x seamless loop multipliers, 720p/1080p vertical or widescreen output,
+     and offline audio muxing (either procedural OfflineAudioContext sound engines or
+     user-uploaded WAV/MP3 soundtracks via src/audio/customTrackEngine.ts).
+
+6. PROCEDURAL & REAL-TRACK AUDIO SYSTEM (src/audio/*)
+   - 19 dedicated WebAudio synthesis engines using frame-locked score triggers
+     (setMuted / resetEvents / update) so sound stays locked to scrubs, pauses & loops.
+   - Real-track audio engine (src/audio/customTrackEngine.ts) synchronizing uploaded
+     MP3/WAV soundtracks (such as the 78/156 BPM Stomp Rock WAV for Boesman LC79) to
+     both live HTML5 <audio> playback and offline MP4 video export.
+
+============================================================================================
+PART 2 — MASTER INDEX OF ALL 22 VIDEO TEMPLATES & COMMERCIALS
+============================================================================================
+
+[01] Aesthetic Therapy  |  ID: aesthetic-therapy  |  7.17s (430f @ 60fps)  |  Default: 9:16 (720×1280)  |  Acts: 5
+     Tagline: Kinetic UI prompt box, prism star & orbiting aura
+[02] Made by Google IX  |  ID: made-by-google-ix  |  30.87s (1852f @ 60fps)  |  Default: 16:9 (736×414)  |  Acts: 8
+     Tagline: 3D kinetic typography, Roman countdown & Pixel bezel
+[03] Dynamic Stomp Opener  |  ID: dynamic-stomp-opener  |  39.24s (2354f @ 60fps)  |  Default: 16:9 (736×414)  |  Acts: 8
+     Tagline: 7× center-slit splits, video-knockout type & stomp cuts
+[04] Absolute Offroad  |  ID: absolute-offroad  |  25.00s (1500f @ 60fps)  |  Default: 9:16 (720×1280)  |  Acts: 6
+     Tagline: Boesman LC79 × Extreme LDX-GEN2 Bull Bar commercial
+[05] Skyscanner in Motion  |  ID: skyscanner-motion  |  61.03s (3662f @ 60fps)  |  Default: 16:9 (736×414)  |  Acts: 12
+     Tagline: Emphasised Easing, Elastic Bento-Wall & 3D Parallax
+[06] AutoStore Flow  |  ID: autostore-flow  |  37.33s (2240f @ 60fps)  |  Default: 16:9 (736×414)  |  Acts: 8
+     Tagline: Inline card split, 10-bar crimson morph & 5×5 masonry
+[07] Minimal Kinetic Physics  |  ID: minimal-kinetic  |  49.32s (2959f @ 60fps)  |  Default: 16:9 (1280×720)  |  Acts: 12
+     Tagline: Monochrome particles, barbell wipe, 2D tank & sand hourglass
+[08] Havoline Oil Promo  |  ID: havoline-promo  |  22.00s (1320f @ 60fps)  |  Default: 9:16 (720×1280)  |  Acts: 7
+     Tagline: Stomp opener, macro bottle slam, counter-pans & Caltex endcard
+[09] 1968 Dodge Charger Poster  |  ID: dodge-charger  |  6.00s (360f @ 60fps)  |  Default: 9:16 (720×1280)  |  Acts: 5
+     Tagline: Mustard ↔ paper dissolve, 61° diagonal sun & masked specs
+[10] Winch-In Ad 01: MCC Price Ambush  |  ID: winchin-bullbar  |  17.00s (1020f @ 60fps)  |  Default: 9:16 (720×1280)  |  Acts: 5
+     Tagline: R66,995 → R24,995 barbell wipe, spec slides & R46,485 bundle
+[11] Winch-In Ad 02: Runva IP67 Proof  |  ID: winchin-runva  |  15.00s (900f @ 60fps)  |  Default: 9:16 (720×1280)  |  Acts: 5
+     Tagline: Water forcefield, 3.6× winch slam, warranty bento & R14,495
+[12] Winch-In Ad 03: Built For Africa  |  ID: winchin-overland  |  14.00s (840f @ 60fps)  |  Default: 9:16 (720×1280)  |  Acts: 4
+     Tagline: Prompt launch, H/V split overland cards & archival poster finale
+[13] Winch-In Bumper Turntable  |  ID: winchin-turntable  |  12.07s (724f @ 60fps)  |  Default: 9:16 (720×1280)  |  Acts: 5
+     Tagline: 4-bumper clockwise wheel, shadow swatches & ECG logo reveal
+[14] Winch-In: Runva 13000LBS  |  ID: winchin-runva-13000  |  27.60s (1656f @ 60fps)  |  Default: 9:16 (720×1280)  |  Acts: 8
+     Tagline: "13000lbs?" → Light PNG Kit → Runva Reveal → 7-Blade Wipe → Winch-In
+[15] Runva Kinetic Logo Reveal  |  ID: winchin-runva-logo  |  7.20s (432f @ 60fps)  |  Default: 16:9 (1280×720)  |  Acts: 5
+     Tagline: WEAVE polarity strobes, R monogram slam, slice-glitch & ARDV subline
+[16] Wagtail Multiscreen Opener  |  ID: wagtail-opener  |  49.08s (2945f @ 60fps)  |  Default: 16:9 (1280×720)  |  Acts: 8
+     Tagline: Polarity wipes, 6× MOOD tunnel, 3×2/3×3 grids, MODERN knockout & slit outro
+[17] Boesman LC79: Full House Build  |  ID: boesman-lc79-wagtail  |  49.08s (2945f @ 60fps)  |  Default: 16:9 (1280×720)  |  Acts: 8
+     Tagline: Toyota Land Cruiser 79 · Wagtail kinetic edit, Google Drive photos & AOR outro
+[18] Illuzion × Zephyrtone: Resistance  |  ID: illuzion-resistance  |  22.33s (1340f @ 60fps)  |  Default: 9:16 (720×1280)  |  Acts: 6
+     Tagline: 128 BPM 3-panel triptychs, steel-blue ↔ B&W LUT, 16mm "30" flash & hard-cut type
+[19] Boesman LC79 × Resistance  |  ID: boesman-lc79-resistance  |  28.00s (1680f @ 60fps)  |  Default: 9:16 (720×1280)  |  Acts: 6
+     Tagline: 78/156 BPM Stomp Rock · Fast BOESMAN intro, COMING SOON slam & official AOR outro
+[20] Krugersdorp Painting: Modular Roof  |  ID: krugersdorp-painters  |  15.00s (900f @ 60fps)  |  Default: 16:9 (1280×720)  |  Acts: 5
+     Tagline: Paint-roller intro, PAC ■ NYC modular 4-tile accordion & official KDP outro
+[21] Krugersdorp Painting: Roof Grid (9:16)  |  ID: kdp-roof-nuptse  |  15.00s (900f @ 60fps)  |  Default: 9:16 (720×1280)  |  Acts: 6
+     Tagline: 4-column split grid, Swiss cards, terracotta pillars & checkerboard KDP outro
+[22] Krugersdorp Painting: Dual-Arrow Split  |  ID: kdp-roof-arrows  |  11.00s (660f @ 60fps)  |  Default: 9:16 (720×1280)  |  Acts: 5
+     Tagline: 8-ray asterisk morph, opposing corner arrows & morphing roof split-screens
+
+============================================================================================
+PART 3 — COMPLETE DEEP-DIVE BREAKDOWN OF EVERY PROJECT (01–22)
+============================================================================================
+
+============================================================================================
+PROJECT 01 — AESTHETIC THERAPY
+============================================================================================
+Project ID        : aesthetic-therapy
+Tagline           : Kinetic UI prompt box, prism star & orbiting aura
+Duration & Frames : 7.167 seconds (430 frames @ 60fps)
+Default Aspect    : 9:16 (Native Resolution: 720×1280)
+Renderer Module   : src/engine/renderer.ts
+Audio Engine      : src/audio/soundEngine.ts
+Reference Source  : /assets/aistudio/81ee1e2d394f59bccd18498fe5c91627_720w_13803451.mp4
+
+OVERVIEW & HOW IT WORKS:
+  A 7.17-second vertical After Effects kinetic UI sequence repeated in a seamless loop at 60 fps. Select any act below to jump straight to its hero keyframe.
+
+TOGGLEABLE RENDER LAYERS (Inspector Controls):
+  - ambientLetterbox (default: ON)
+  - outerBloom (default: ON)
+  - coreRim (default: ON)
+  - cameraMotion (default: ON)
+  - typingSpark (default: ON)
+  - wireframeCursor (default: ON)
+  - uiChrome (default: ON)
+  - captionOverlay (default: OFF)
+
+CUSTOMIZABLE COPY, BRANDING & COLOR PARAMETERS (Defaults):
+  - introPhrase: "Don't Skip"
+  - promptPhrase: "Aesthetic Therapy"
+  - captionText: "Download Link Below"
+
+ACT-BY-ACT ANIMATION, CAMERA, EASING, SHAPE & AUDIO BREAKDOWN (5 Acts):
+--------------------------------------------------------------------------------------------
+  ACT 01: Sparkle Prism Ignition  [0.00s – 1.55s]  (Hero Keyframe: 0.64s)
+    What Happens : A hollow four-pointed concave astroid star fades in right-of-center, swells exponentially, then flashes solid through a rapid chromatic spectrum (Crimson → Magenta → Cobalt → Cyan → Emerald) while shrinking on an upward-left arc before settling back into a delicate hollow outline.
+    Camera Rig   : Static locked frame (1.0× zoom, 0° roll) to isolate the star trajectory.
+    Easing Curve : Exponential anticipation surge (easeInExpo) on scale 0.00s–0.62s; cubic ease-out arc flight 0.62s–1.12s.
+    Visual/Shape : 4-point quadratic Bézier astroid (concavity k = 0.13, rounded stroke caps).
+    Audio Design : Low sub-bass swell + airy crystalline harmonic riser peaking at 0.63s.
+    Color Palette: Pure Core (#FFFFFF) · Crimson Flash (#FF1230) · Hyper Magenta (#D91EFF) · Cobalt Arc (#1E6BFF) · Emerald Pin (#26F05C)
+
+  ACT 02: Horizon Beam & Kinetic Type  [1.05s – 2.56s]  (Hero Keyframe: 1.92s)
+    What Happens : A razor-thin indigo baseline and blinking caret emerge. As "Don't Skip" types at ~57ms/glyph, the line ignites into a dual-tone crimson-to-cyan plasma horizon while each newly struck character flickers with electric cyan displacement echoes beneath a dancing star spark.
+    Camera Rig   : 2.5D Dutch roll to -4.2° with gentle push-in (1.00× → 1.14×) tracking the typing head.
+    Easing Curve : Smooth S-curve camera tilt (easeInOutCubic) paired with staccato 57ms stepped character reveals.
+    Visual/Shape : 1.5px linear-gradient beam + anisotropic downward radial spill + jittering glyph strokes.
+    Audio Design : Rhythmic crystalline micro-clicks synced to each letter + high sparkle ping at word end.
+    Color Palette: Idle Line (#232B78) · Scarlet Trail (#FF3B2F) · Plasma Blue (#2979FF) · Electric Spark (#60EFFF)
+
+  ACT 03: Dual-Orbit Pill Button  [2.55s – 4.16s]  (Hero Keyframe: 2.82s)
+    What Happens : The floating blue star plunges into position right of "Don't Skip", snapping open a jet-black stadium pill capsule bordered by counter-orbiting Crimson Red and Electric Blue neon arcs, with micro-sparkle dust bursting off the top-right corner.
+    Camera Rig   : Dynamic roll swing from -4.2° through +5.5° (2.80s) before leveling smoothly back to 0° (3.55s).
+    Easing Curve : Overshoot elastic spring (easeOutBack) on pill pop-in; linear 240°/s conic perimeter orbit.
+    Visual/Shape : 96×42px stadium pill (r = 21px), 3-pass additive conic stroke + centered solid 4-point star.
+    Audio Design : Resonant glass UI pop chime on impact (2.55s) followed by soft pulsing harmonic bed.
+    Color Palette: Pill Core (#040407) · Orbit Crimson (#FF2438) · Orbit Cobalt (#1D5BFF) · Ice Glint (#38BDF8)
+
+  ACT 04: Macro Corner Trace & Pull-Back  [4.15s – 5.45s]  (Hero Keyframe: 4.36s)
+    What Happens : The camera punches in 2.15× onto the top-left corner of the prompt box as a blazing white-hot magenta and warm coral light beam whips up the left edge and curves around the 46px radius, followed by a buttery wide pull-back revealing the full container.
+    Camera Rig   : Macro zoom 2.15× anchored at top-left corner (140, 610) pulling smoothly back to 1.00× center (360, 640).
+    Easing Curve : Quintic/quartic exponential deceleration (easeOutQuart) for authentic After Effects graph-editor feel.
+    Visual/Shape : Arc-length parameterized rounded rectangle (592×264px, r = 46px) with Trim Paths light head.
+    Audio Design : Deep filtered stereo whoosh riser sweeping from 120Hz to 2.4kHz across the zoom-out.
+    Color Palette: White-Hot Core (#FFF5FF) · Laser Magenta (#E879F9) · Neon Pink (#EC4899) · Coral Tip (#FF6B4A)
+
+  ACT 05: Iridescent Prompt Box & Cursor  [4.85s – 7.17s]  (Hero Keyframe: 5.55s)
+    What Happens : Inside the jet-black prompt box, a 4-pass rotating Apple-Intelligence-style spectral aura (Cobalt, Cyan, Lemon-Gold, Magenta, Coral) blooms outward while "Aesthetic Therapy" types with a cyan plasma spark, bottom pills and plus icon fade in, and a hollow wireframe pointer glides smoothly across.
+    Camera Rig   : Settled 1.00× locked framing with micro breathing drift and ambient indigo letterbox reflections.
+    Easing Curve : Continuous linear conic rotation (0.52 rad/s) + smooth cubic Bezier cursor glide.
+    Visual/Shape : Rounded prompt box + outlined paperclip/chevron capsules + thin plus + hollow delta cursor.
+    Audio Design : Delicate crystalline keystrokes (4.95s–5.92s) floating over a serene lush chord shimmer.
+    Color Palette: Cobalt Cloud (#1D4ED8) · Aqua Cyan (#38BDF8) · Lemon Gold (#FDE047) · Orchid Glow (#D946EF) · Warm Peach (#FB7185)
+
+
+============================================================================================
+PROJECT 02 — MADE BY GOOGLE IX
+============================================================================================
+Project ID        : made-by-google-ix
+Tagline           : 3D kinetic typography, Roman countdown & Pixel bezel
+Duration & Frames : 30.867 seconds (1852 frames @ 60fps)
+Default Aspect    : 16:9 (Native Resolution: 736×414)
+Renderer Module   : src/engine/googleRenderer.ts
+Audio Engine      : src/audio/googleSoundEngine.ts
+Reference Source  : /assets/aistudio/559f42f8fe34f271fa39278da3f9f5f2_720w_d3143bce.mp4
+
+OVERVIEW & HOW IT WORKS:
+  A 30.86-second widescreen 3D kinetic typography and Roman-numeral countdown (IX → I) featuring optical spotlight masking, cylindrical echo ribbons, black/white portal inversions, and a Pixel phone rim reveal.
+
+TOGGLEABLE RENDER LAYERS (Inspector Controls):
+  - camera3D (default: ON)
+  - geminiGradients (default: ON)
+  - opticalBlurGlow (default: ON)
+  - polarityFlashes (default: ON)
+  - phoneSilhouette (default: ON)
+
+CUSTOMIZABLE COPY, BRANDING & COLOR PARAMETERS (Defaults):
+  - madeBy: "Made by"
+  - brand: "Google"
+  - aiName: "Gemini"
+  - osName: "Android"
+  - productPrefix: "Google P"
+  - productHighlight: "ix"
+  - productSuffix: "el"
+
+ACT-BY-ACT ANIMATION, CAMERA, EASING, SHAPE & AUDIO BREAKDOWN (8 Acts):
+--------------------------------------------------------------------------------------------
+  ACT 01: 3D Drum-Roll & Hinged Stack  [0.00s – 3.35s]  (Hero Keyframe: 2.45s)
+    What Happens : "Made by" and "Google" share adjacent 90° faces of a horizontal 3D drum—rolling simultaneously up and over each other with true trapezoid perspective—before "Made", "by", and "Google" hinge downward line-by-line from their top edges in a diagonal Gemini gradient.
+    Camera Rig   : True pinhole 3D X-axis drum rotation (r = 92px) transitioning into top-edge hinged unfolds.
+    Easing Curve : Quartic ease-out drum locks with overlapping dual-face handoff at 0.93s and 1.93s.
+    Visual/Shape : 28-strip perspective-projected text sprites yielding true trapezoid foreshortening.
+    Audio Design : Atmospheric synth bass swell + crisp rhythmic pulse opening the 106 BPM groove.
+    Color Palette: Pure Type (#FFFFFF) · Gemini Blue (#5A8BFF) · Orchid Violet (#9E75FF) · Coral Rose (#EC5E7A)
+
+  ACT 02: Ecosystem & P[IX]el Spotlight  [3.35s – 9.55s]  (Hero Keyframe: 8.45s)
+    What Happens : "Gemini", "Android", and "Google Pixel" cycle through subtle chromatic reveals. At 7.30s a soft blue-violet optical blur spotlight dissolves "Google", "P", and "el" away—isolating the glowing "IX" inside "Pixel" and gliding it to dead center.
+    Camera Rig   : Gentle scale drift + horizontal recentering pan locking "IX" to exact origin.
+    Easing Curve : Velvety smoothstep optical blur wipe across word width (7.30s–8.85s).
+    Visual/Shape : Layered sharp + Gaussian-blurred text buffers masked by a sliding spotlight.
+    Audio Design : Minimalist deep pulse building anticipation into the main drum beat drop at 9.55s.
+    Color Palette: Soft Blush (#F4A2C4) · Spotlight Blue (#4F8BFF) · Mist Violet (#8B6EFF) · Isolated Core (#FFFFFF)
+
+  ACT 03: IX Backflip-Snap, VIII & Portal  [9.55s – 12.98s]  (Hero Keyframe: 11.45s)
+    What Happens : "IX" swells on the beat, leans steeply backward to -68° pitch as the "I" recedes, then suddenly snaps forward upright (+6° at 11.00s) and whips over +90° to trigger a 3D domino wave of "VIII" bars—followed by a Z-depth portal fly-through into white.
+    Camera Rig   : Anticipation back-pitch (-68°), violent forward snap (+6° → +92°), and -760px Z fly-through.
+    Easing Curve : Ease-in-out backward anticipation snapping into exponential forward whip.
+    Visual/Shape : True 3D projected Roman polygon vertices with dynamic trapezoid perspective.
+    Audio Design : Punchy downtempo kick/snare drop at 9.55s with bass stabs locking to IX and VIII.
+    Color Palette: Coral Flare (#F2707D) · Periwinkle (#6D9BFF) · Neon Lavender (#B07CFF) · Portal White (#F7F9FF)
+
+  ACT 04: White VII 360° Somersault → VI  [12.98s – 16.28s]  (Hero Keyframe: 13.55s)
+    What Happens : On luminous cloud-white, "VII" swings in from 3D yaw, then executes a full 360° backflip somersault: "V" flips completely upside-down (^ at 14.66s) as the "I" bars kick upward, then completes its flip right-side-up while zooming forward into bold "VI" and shuttering to black.
+    Camera Rig   : Full 0° → 180° → 360° X-axis somersault paired with 1450px Z-depth zoom surge.
+    Easing Curve : Continuous cubic somersault pitch with quartic forward arrival on VI.
+    Visual/Shape : 3D ink-black/burgundy Roman polygons over drifting sky-blue & blush-rose clouds.
+    Audio Design : Syncopated snare & hi-hat groove with warm bright synth chords during white mode.
+    Color Palette: Cloud Canvas (#F8F9FE) · Cobalt VII (#3B6BFF) · Deep Burgundy (#7A1E32) · Ink Black (#111116)
+
+  ACT 05: V Cylindrical Echo Ribbon & IV  [16.28s – 19.86s]  (Hero Keyframe: 17.65s)
+    What Happens : A solo Coral-to-White "V" fans into 8 true 3D echo "V"s on a spinning vertical cylinder—naturally foreshortening edge-on into thin "|" bars mid-spin—before collapsing left behind a monumental frosted-white "IV" whose glyphs separate horizontally.
+    Camera Rig   : Depth-sorted 3D cylindrical Y-orbit (r = 420px) merging into monumental IV.
+    Easing Curve : Smooth 180° cylindrical spin decelerating cleanly into frosted IV.
+    Visual/Shape : Depth-sorted 3D V polygons turning edge-on into vertical slivers at ±90° yaw.
+    Audio Design : Filtered synth sweep matching the spinning echo ribbon into the IV downbeat.
+    Color Palette: Coral V (#EE6374) · Echo Periwinkle (#759BFF) · Mist Indigo (#283882) · Frosted IV (#EAEFFF)
+
+  ACT 06: Barrel-Warped III & Twist Cut  [19.85s – 21.85s]  (Hero Keyframe: 20.42s)
+    What Happens : A second portal fly-through explodes back into white, pulling back across three wide-angle barrel-warped dark bars ("III"). They relax, lean steeply to -16° toward the lens, and twist in 3D Y-yaw so the 3rd bar peels away right into a hard cut to black.
+    Camera Rig   : High-speed Z pull-back with concave lens warp transitioning into a leaning Y-yaw twist.
+    Easing Curve : Ease-out barrel relaxation (20.16s–20.72s) into exponential leaning surge (21.14s–21.84s).
+    Visual/Shape : 12-segment arched 3D polygons simulating wide-angle optical barrel distortion.
+    Audio Design : Rhythmic three-hit accent building tension up to the razor-sharp smash cut at 21.85s.
+    Color Palette: Bright Field (#FAFAFF) · Portal Crimson (#EF4758) · Portal Cobalt (#3B7BFF) · Charcoal III (#15151C)
+
+  ACT 07: II Swing & Pixel 90° Monolith Spin  [21.85s – 27.32s]  (Hero Keyframe: 25.65s)
+    What Happens : Slanted Cobalt "II" catches the exact -15° angle from "III" and swings upright while shifting to Crimson, dissolving into bokeh mist. A lone "I" locks center inside an illuminated Pixel bezel, which concludes by spinning 90° edge-on in 3D before vanishing.
+    Camera Rig   : Matched-angle whip upright (-15° → 0°), bokeh swoop, and 0° → 90° Y-axis monolith spin exit.
+    Easing Curve : Exponential upright settle on II; crisp 220ms 3D edge-on spin-out at 27.08s–27.30s.
+    Visual/Shape : True 3D projected rounded smartphone bezel with orbiting conic specular rim flare.
+    Audio Design : Deep resonant sub-bass pulse + shimmering atmospheric chord under the phone reveal.
+    Color Palette: Electric II (#3B82F6) · Crimson I (#E94E5E) · Bezel Orchid (#C084FC) · Rim Specular (#F8FAFC)
+
+  ACT 08: Closing Made by Google Outro  [27.25s – 30.87s]  (Hero Keyframe: 29.65s)
+    What Happens : Echoing the opening motif, "Made by" and "Google" swing upright in bold white 3D pitch, concluding with the staggered 3-line Gemini-gradient "Made / by / Google" lockup fading gently into pure black.
+    Camera Rig   : Matching 3D X-axis pitch swings resolving into a calm locked outro frame.
+    Easing Curve : Crisp beat-matched pitch locks with a long velvety ease-out fade (29.85s–30.86s).
+    Visual/Shape : Centered 3-line lockup matching Act 01 geometry and diagonal spectral sweep.
+    Audio Design : Final warm sustained synth chord resolving cleanly into silence.
+    Color Palette: Outro White (#FFFFFF) · Gemini Blue (#5A8BFF) · Lavender (#A875F8) · Coral Rose (#EC5E7A)
+
+
+============================================================================================
+PROJECT 03 — DYNAMIC STOMP OPENER
+============================================================================================
+Project ID        : dynamic-stomp-opener
+Tagline           : 7× center-slit splits, video-knockout type & stomp cuts
+Duration & Frames : 39.240 seconds (2354 frames @ 60fps)
+Default Aspect    : 16:9 (Native Resolution: 736×414)
+Renderer Module   : src/engine/stompRenderer.ts + stompPlates.ts
+Audio Engine      : src/audio/stompSoundEngine.ts
+Reference Source  : /assets/aistudio/fd95b261acd604b444882515ecfc9240_60a43b2e.mp4
+
+OVERVIEW & HOW IT WORKS:
+  A 39.24-second percussive stomp-typography promo opener combining video-filled knockout letters, 5-column stair-step polarity wipes, high-velocity marquee flips, 7 horizontal center-slit scene splits, and 15 animated cinema plates.
+
+TOGGLEABLE RENDER LAYERS (Inspector Controls):
+  - cinemaPlates (default: ON)
+  - slitTransitions (default: ON)
+  - knockoutMasks (default: ON)
+  - kineticCamera (default: ON)
+  - filmGrade (default: ON)
+
+CUSTOMIZABLE COPY, BRANDING & COLOR PARAMETERS (Defaults):
+  - opener: "Hello!"
+  - heroWord: "New"
+  - titleCard: "Stomp Opener"
+  - statement: "LOVE THE WORDS."
+  - brandMark: "envato"
+
+ACT-BY-ACT ANIMATION, CAMERA, EASING, SHAPE & AUDIO BREAKDOWN (8 Acts):
+--------------------------------------------------------------------------------------------
+  ACT 01: Hello! & Video-Knockout "New"  [0.00s – 4.20s]  (Hero Keyframe: 2.65s)
+    What Happens : Opens on cool lavender-white (#F3F4FD) as "Hello!" slams down from 4.6× scale, expands to "Hello! Meet up with", gets inverted white by a 5-column rising obsidian curtain (#02010A), then pushes into giant staggered knockout letters ("New") filled with a golden-hour aerial cityscape before a 3-column bottom-up reveal turns the word crisp white.
+    Camera Rig   : 4.6× slam zoom-out · continuous aerial push-in · 3.25× → 0.64× receding text scale
+    Easing Curve : easeOutExpo intro slam · staggered 5-column easeOutCubic curtain wipes
+    Visual/Shape : 5-column obsidian stair-step mask · live source-in video letter knockout ("New")
+    Audio Design : Opening air whoosh → deep wooden foot-stomp (0.28s) → handclap beat lock (2.32s)
+    Color Palette: Lavender Ice (#F3F4FD) · Midnight Obsidian (#02010A) · Golden Haze (#C8A888) · Pure White (#FFFFFF)
+
+  ACT 02: Dynamic Tile, Stomp Card & "LOVE"  [4.20s – 8.42s]  (Hero Keyframe: 5.35s)
+    What Happens : "Dynamic" drops from top and tilts +18° clockwise as anticipation for a huge electric-violet square (#996EFE) counter-rotating (-34° → -6°) over riverside cyclist footage with "Stomp Opener". A clean wipe introduces stacked left-aligned violet "LOVE / THE / WORDS.", which inverts to pure white as a warm close-up portrait rises from the bottom.
+    Camera Rig   : Top-down 3-col matte drop · +18° CW anticipation tilt · -34° → -6° violet square counter-spin
+    Easing Curve : easeInOutCubic anticipation tilt · easeOutExpo rotating card settle
+    Visual/Shape : Rotating #996EFE solid square card · 3-line left-aligned bold display stack
+    Audio Design : Rim accent on "Dynamic" → sub stomp drop on violet card → triple clap on "LOVE / THE / WORDS."
+    Color Palette: Electric Lilac (#996EFE) · Lavender Ice (#F3F4FD) · Portrait Warmth (#D6B196) · Pure White (#FFFFFF)
+
+  ACT 03: Purple Marina Shutters & "VIDEO"  [8.42s – 11.98s]  (Hero Keyframe: 9.65s)
+    What Happens : A purple-duotone skyline opens behind 3 shrinking obsidian shutter bars while "Create your unique" fades in word-by-word and locks onto a fast-sliding black tag bar. Hard cuts slam into colossal obsidian "VIDEO", then into a sunlit travertine plaza with a neon-orange dancer timing "Rythmic. Amazing. Clean." on the clap hits.
+    Camera Rig   : 3-column horizontal shutter aperture · left-entry black bar · hard stomp cuts
+    Easing Curve : Staggered column easeOutCubic · easeOutExpo horizontal tag-bar whip
+    Visual/Shape : 3 obsidian shutter columns · full-width horizontal tag ribbon · 46% height "VIDEO"
+    Audio Design : Shutter air whoosh → rim accent on bar lock → sub drop on "VIDEO" → triple clap cadence
+    Color Palette: Marina Violet (#5B2FA0) · Electric Lilac (#996EFE) · Midnight Obsidian (#02010A) · Neon Tangerine (#FF6418)
+
+  ACT 04: Giant Marquee Ticker & "Attention!"  [11.98s – 15.96s]  (Hero Keyframe: 12.60s)
+    What Happens : Colossal bold white text ("Grab your viewer's") flies right-to-left across obsidian while 3 lavender columns invert it mid-flight, landing on wide-tracked copy that snaps tight while scaling up. "Attention!" then hammers through 3 rapid visual states: solid violet, lavender matte, and a symmetrical neon-X diamond stage.
+    Camera Rig   : Linear high-velocity R→L marquee · 3-column mid-flight polarity inversion · tri-state flash
+    Easing Curve : Linear ticker rush · easeOutCubic word-spacing kerning snap · easeInOutCubic zoom-in
+    Visual/Shape : 44% height marquee typography · glowing warm-gold & neon-magenta X light tubes
+    Audio Design : Sweeping marquee whoosh → snap on kerning lock → triple stomp accents on "Attention!"
+    Color Palette: Midnight Obsidian (#02010A) · Lavender Ice (#F3F4FD) · Electric Lilac (#996EFE) · Neon Rose (#FF68BC)
+
+  ACT 05: Clap-Pulsing "Make awesome" & Slit Chain  [15.96s – 24.72s]  (Hero Keyframe: 21.40s)
+    What Happens : "Make awesome" slowly recedes into obsidian while alternately flashing each word on every stomp hit. At 18.52s, solid violet "Typography" slices horizontally down the center and peels upward and downward—launching a rapid 5-cut center-slit chain through "Just" (roller skaters), "rhythmic" (arcade dancer), "motion" (purple ink plume), "and" (sky climber bars), and obsidian "Music".
+    Camera Rig   : 1.16× → 0.56× receding pulse · 5 consecutive horizontal center-slit scene splits
+    Easing Curve : easeInOutQuart symmetric center-ribbon expansion on every 1.20s bar
+    Visual/Shape : Dual-buffer Y=H/2 literal scene slicer peeling Scene A apart as Scene B expands
+    Audio Design : Syncopated finger-snaps on word flashes → 5 rapid whoosh-into-stomp slit impacts
+    Color Palette: Midnight Obsidian (#02010A) · Electric Lilac (#996EFE) · Plume Orchid (#A974E8) · Cerulean Sky (#2B77C9)
+
+  ACT 06: Neon Club Slit-Pinch & "Fast and Easy"  [24.72s – 29.98s]  (Hero Keyframe: 29.35s)
+    What Happens : A cyan-and-crimson neon club shot drops in typing "So, what about", then gets pinched shut into a razor-thin horizontal line revealing receding "The Future?". After obsidian "CREATE" whips left, ruby-lit retro sunglasses footage types "Fast and Easy" before two sudden stomp scale-jumps explode the typography to 4.45× macro.
+    Camera Rig   : Top-down drop · reverse center-slit pinch · horizontal whip-left · dual scale jumps (2.1× → 4.45×)
+    Easing Curve : easeInOutQuart reverse pinch collapse · discrete beat-locked stomp scale leaps
+    Visual/Shape : Cyan/crimson volumetric club spotlight · retro oval sunglasses · macro cropped display type
+    Audio Design : Quiet finger-snaps under "The Future?" → heavy sub drop on "CREATE" & 4.45× macro jump
+    Color Palette: Electric Cyan (#00A8FF) · Club Crimson (#FF2442) · Lavender Ice (#F3F4FD) · Studio Ruby (#D92038)
+
+  ACT 07: Knockout "Promo" & Courtyard Slot-Roll  [29.98s – 33.12s]  (Hero Keyframe: 30.35s)
+    What Happens : Purple-duotone portrait footage plays strictly inside the typing letters of "P-r-o-m-o" on lavender matte before wiping downward in 2 columns to fill the frame. A glass-facade courtyard dancer then drives crisp vertical slot-roll word swaps ("Modern" → "clean" → "dynamic") right into another horizontal center-slit burst.
+    Camera Rig   : Staggered letter-by-letter knockout · 2-column top-down curtain · vertical slot-roll swaps
+    Easing Curve : easeOutCubic character reveals · easeInOutCubic vertical word-roll crossfades
+    Visual/Shape : Live purple-duotone source-in letter mask ("Promo") · glass curtain-wall architectural grid
+    Audio Design : Clap hits on "Promo" typing → whoosh on curtain drop → crisp clap on each slot-roll swap
+    Color Palette: Lavender Ice (#F3F4FD) · Duotone Violet (#7648D8) · Glass Olive (#252B22) · Pure White (#FFFFFF)
+
+  ACT 08: "Design." Slit, Boardwalk Finale & Endcard  [33.12s – 39.24s]  (Hero Keyframe: 34.00s)
+    What Happens : Electric-violet "Design." bursts open from center and immediately slices apart again to unveil a golden-hour boardwalk with rhythmic guardrail shadows stepping through "buy the best" → "items" → "follow us", finishing on a crisp midnight-obsidian brand lockup.
+    Camera Rig   : Dual horizontal center-slit splits (#6 & #7) · boardwalk shadow drift · gentle endcard settle
+    Easing Curve : easeInOutQuart center-slit splits · subtle 1.06× → 0.96× endcard scale settle
+    Visual/Shape : Diagonal golden-hour boardwalk shadows · custom geometric organic leaf + wordmark lockup
+    Audio Design : Stomp drop on "Design." → boardwalk triple-clap finale → resonant deep bass hit on endcard
+    Color Palette: Electric Lilac (#996EFE) · Coastal Sky (#5B8FD6) · Sunset Plank (#B89A88) · Midnight Obsidian (#02010A)
+
+
+============================================================================================
+PROJECT 04 — ABSOLUTE OFFROAD
+============================================================================================
+Project ID        : absolute-offroad
+Tagline           : Boesman LC79 × Extreme LDX-GEN2 Bull Bar commercial
+Duration & Frames : 25.000 seconds (1500 frames @ 60fps)
+Default Aspect    : 9:16 (Native Resolution: 720×1280)
+Renderer Module   : src/engine/offroadRenderer.ts
+Audio Engine      : src/audio/offroadSoundEngine.ts
+Reference Source  : /assets/aistudio/81ee1e2d394f59bccd18498fe5c91627_720w_13803451.mp4
+
+OVERVIEW & HOW IT WORKS:
+  Custom 25.0-second commercial built for Boesman (dark charcoal LC79 Double Cab) featuring the Onca Extreme LDX-GEN2 Bull Bar: kinetic Aesthetic Therapy intro with circular Send (↑) launch, 6 alternating horizontal & vertical split-open still-photo reveals with tailored dolly/slider motion, and the official "Professionally Built at Absolute Offroad" logo lockup.
+
+TOGGLEABLE RENDER LAYERS (Inspector Controls):
+  - outerBloom (default: ON)
+  - cameraMotion (default: ON)
+  - typingSpark (default: ON)
+  - uiChrome (default: ON)
+  - stompSlits (default: ON)
+  - blueprintPlates (default: ON)
+  - forgePalette (default: ON)
+
+CUSTOMIZABLE COPY, BRANDING & COLOR PARAMETERS (Defaults):
+  - hookPhrase: "Meet Boesman."
+  - brandName: "Absolute Offroad"
+  - servicesCsv: "BOESMAN, EXTREME LDX-GEN2, LASER CUT CNC, WINCH & RECOVERY, FLUSH LED & SPOTS, AIRBAG CERTIFIED"
+  - specsCsv: "Dark Charcoal LC79 Double Cab · Full House Build, Onca 4×4 · 70 Series Bull Bar, CNC Bent Steel · Exact Vehicle Fitment, Winch Ready · Front Tow Hitch · High-Lift Points, Flush Driving Light Cutouts · Reinforced Mounts, Crumple Zone Mounting Bracket System"
+  - ctaText: "BOOK YOUR LC79 BUILD"
+  - subline: "BOESMAN · LC79 DOUBLE CAB · EXTREME LDX-GEN2"
+
+ACT-BY-ACT ANIMATION, CAMERA, EASING, SHAPE & AUDIO BREAKDOWN (6 Acts):
+--------------------------------------------------------------------------------------------
+  ACT 01: 6-Lug Hub & Compass Ignition  [0.00s – 1.55s]  (Hero Keyframe: 0.64s)
+    What Happens : Custom Toyota Land Cruiser 6-lug locking-hub & overland compass reticle ignites from midnight black through forge amber and steel-blue as it arcs up-left.
+    Camera Rig   : Static midnight void · exponential radial swell · quadratic bezier flight arc
+    Easing Curve : easeInExpo ignition swell · easeOutCubic upper-left arc deceleration
+    Visual/Shape : Precision 6-lug LC79 hub ring · 4 cardinal compass ticks · additive forge bloom
+    Audio Design : Crystalline metallic spark chime + warm sub-ember swell
+    Color Palette: Forge Amber (#FF5A1F) · Desert Gold (#FACC15) · Steel Ice (#38BDF8) · Midnight Pitch (#020204)
+
+  ACT 02: Dutch-Roll Horizon & "Meet Boesman."  [1.00s – 2.65s]  (Hero Keyframe: 1.95s)
+    What Happens : A razor titanium horizon fades in while the 2.5D camera banks -4.3° Dutch angle and pushes in as "Meet Boesman." types out with molten amber-white welding sparks.
+    Camera Rig   : 2.5D Dutch roll (-4.3°) · smooth 1.0× → 1.14× camera push-in
+    Easing Curve : easeInOutCubic camera bank · crisp per-character keystroke cadence
+    Visual/Shape : Plasma horizon filament · jittering electric weld-spark glyph echoes
+    Audio Design : Tactile mechanical keystrokes · warm analog low-end pad rise
+    Color Palette: Molten Orange (#FF5A1F) · Spark Gold (#FDE047) · Alloy Cyan (#38BDF8) · Carbon Void (#040407)
+
+  ACT 03: Orbiting LC79 Selector Pill  [2.50s – 4.18s]  (Hero Keyframe: 2.85s)
+    What Happens : The dancing reticle spark dives into an orbiting dual-hemisphere pill badge displaying crisp "LC79" lettering, snapping open while the camera whips across -4.3° → +5.4° → 0°.
+    Camera Rig   : Counter-whip Dutch roll (-4.3° → +5.4° → 0°) · forward tension creep
+    Easing Curve : easeOutBack pill pop-in · easeInExpo pre-punch acceleration
+    Visual/Shape : Rotating ember/steel conic capsule · weld-spark impact ring · crisp LC79 emblem
+    Audio Design : Sub-bass lock thump + metallic switch click + shimmer ring
+    Color Palette: Ember Red (#FF3B1F) · Ice Blue (#38BDF8) · Pure White (#FFFFFF) · Jet Mask (#040407)
+
+  ACT 04: LC79 Configurator & Send Launch  [4.15s – 7.45s]  (Hero Keyframe: 7.26s)
+    What Happens : A 2.38× macro pull-back reveals the glowing LC79 Double Cab & LDX-GEN2 configurator box with AOR mark. "Absolute Offroad" types out with sparks before the hollow cursor clicks the circular Send (↑) button to launch Boesman.
+    Camera Rig   : 2.38× top-left corner macro → buttery easeOutQuart pull-back to 1.0× center
+    Easing Curve : easeOutQuart camera reveal · tactile Send (↑) button press & pulse launch
+    Visual/Shape : Multi-pass conic bloom box · LC79 Double Cab & LDX-GEN2 pills · solid Send button
+    Audio Design : Deep cinematic swell → rapid keystrokes → crisp Send button click at 7.28s
+    Color Palette: Forge Amber (#FF6B1A) · Sand Gold (#FACC15) · Studio Chalk (#F4F3EF) · Velvet Black (#020204)
+
+  ACT 05: Boesman × Extreme LDX-GEN2 (6-Shot Split Reel)  [7.45s – 22.45s]  (Hero Keyframe: 10.95s)
+    What Happens : Six editorial title cards (Boesman, Extreme LDX-GEN2, Laser Cut CNC, Winch & Recovery, Flush LED & Spots, Airbag Certified) physically split open—alternating horizontal & vertical splits—to reveal 100% clean, zero-text phone photographs brought to life with bespoke dolly & slider camera motion.
+    Camera Rig   : Alternating H/V split peels · tailored dolly pull-out, push-in & horizontal slider pans on still photos
+    Easing Curve : easeOutExpo baseline title reveals · easeInOutCubic physical split peels with cast shadows
+    Visual/Shape : Warm-light & obsidian contrast title cards · zero text or overlays over photography
+    Audio Design : Crisp shutter close + editorial pop → smooth split-open whoosh & deep sub-stomp per shot
+    Color Palette: Studio Chalk (#F4F3EF) · Obsidian Ink (#0B0B0E) · Charcoal LC79 (#1F2024) · Warm Slate (#52525B)
+
+  ACT 06: Professionally Built at Absolute Offroad  [22.45s – 25.00s]  (Hero Keyframe: 23.75s)
+    What Happens : A 5-column bottom-up obsidian stair-step curtain sweeps into midnight black—revealing "PROFESSIONALLY BUILT AT", the official AOR · ABSOLUTE OFFROAD logo with brushed-titanium specular glint, Boesman · LC79 Double Cab · Extreme LDX-GEN2 subline, and clean CTA.
+    Camera Rig   : 5-column staggered bottom-up curtain · 1.05× → 1.00× hero logo settle
+    Easing Curve : Staggered easeOutCubic columns · easeOutExpo logo reveal & specular sweep
+    Visual/Shape : Official AOR · ABSOLUTE OFFROAD logo · "PROFESSIONALLY BUILT AT" eyebrow · solid CTA
+    Audio Design : Final sub-bass stomp drop + resonant warm fifth chord tail
+    Color Palette: Midnight Pitch (#050507) · Pure White (#FFFFFF) · Studio Chalk (#F4F3EF) · Forge Accent (#FF5A1F)
+
+
+============================================================================================
+PROJECT 05 — SKYSCANNER IN MOTION
+============================================================================================
+Project ID        : skyscanner-motion
+Tagline           : Emphasised Easing, Elastic Bento-Wall & 3D Parallax
+Duration & Frames : 61.033 seconds (3662 frames @ 60fps)
+Default Aspect    : 16:9 (Native Resolution: 736×414)
+Renderer Module   : src/engine/skyRenderer.ts + skyMotionSystem.ts
+Audio Engine      : src/audio/skySoundEngine.ts
+Reference Source  : /assets/aistudio/6becd1b9eb9881461c5b2c703ded468a_11ceca8a.mp4
+
+OVERVIEW & HOW IT WORKS:
+  A full 61.03-second 12-act procedural study of Skyscanner "Our Brand. In Motion." powered by reusable primitives: exact Newton-Raphson Emphasised Easing cubic-bezier(0.38, 0.00, 0.04, 1.00), Elastic Bento-Wall camera, morphing Responsive Motion Grid, SHIFT vs PUSH grammars, 3D Z-depth parallax planes, and MOGRT toolkit.
+
+TOGGLEABLE RENDER LAYERS (Inspector Controls):
+  - emphasisedEasing (default: ON)
+  - bentoCamera (default: ON)
+  - motionGrids (default: ON)
+  - parallax3D (default: ON)
+  - scenicPlates (default: ON)
+  - deviceFrames (default: ON)
+
+CUSTOMIZABLE COPY, BRANDING & COLOR PARAMETERS (Defaults):
+  - brandName: "Skyscanner"
+  - heroLine1: "OUR BRAND."
+  - heroLine2: "IN MOTION."
+  - manifestoLine1: "Skyscanner is a brand by"
+  - manifestoLine2: "travellers, for travellers."
+  - gridWord: "EXTRAORDINARY"
+  - finaleWord: "JOURNEY BEGINS"
+
+ACT-BY-ACT ANIMATION, CAMERA, EASING, SHAPE & AUDIO BREAKDOWN (12 Acts):
+--------------------------------------------------------------------------------------------
+  ACT 01: Black-Sand Slam & Cut  [0.00s – 4.00s]  (Hero Keyframe: 2.05s)
+    What Happens : Opens from pure black into a moody black-sand shoreline with a solitary silhouette at the tide line. Giant white display type "OUR BRAND. IN MOTION." slams backward in Z-scale (2.6× → 1.0×), then the backdrop hard-cuts to jet black while the title collapses sharply to 0.42×.
+    Camera Rig   : Locked horizon plate + rapid Z-pull typography slam (2.6× → 1.0× → 0.42×).
+    Easing Curve : Signature Emphasised Easing cubic-bezier(0.38, 0.00, 0.04, 1.00) — dynamic out, extended in.
+    Visual/Shape : Tightly tracked (-5%) geometric display sans + 9-ray Skyscanner sunburst lockup.
+    Audio Design : Warm sub-bass swell rising from silence into a crisp downbeat drop at 1.15s.
+    Color Palette: Dark Sky (#000000) · Pure White (#FFFFFF) · Horizon Mist (#9FAAB5) · Wet Basalt (#2B353F)
+
+  ACT 02: Manifesto & OOH PUSH Carousel  [4.00s – 8.55s]  (Hero Keyframe: 7.95s)
+    What Happens : High-contrast editorial serif ("Skyscanner is a brand by travellers, for travellers.") anchors on pure black before a seamless edge-to-edge PUSH carousel slides through urban "FIRE & ICE", concrete station "DESERT DREAMS", and a mirror-floor airport concourse "ICE ADVENTURE" wall.
+    Camera Rig   : Horizontal edge-to-edge PUSH conveyor with zero overlap and 10px black structural gutters.
+    Easing Curve : Emphasised Easing on every container handoff so each billboard locks with silky deceleration.
+    Visual/Shape : Editorial serif bridge (Larken/Fraunces) + architectural OOH screen frames + floor specular reflection.
+    Audio Design : 118 BPM crisp rim-click groove enters with warm Rhodes pad chords on each billboard slide.
+    Color Palette: Dark Sky (#000000) · Glacial Cyan (#4FB4E8) · Desert Sand (#D7B28E) · Concrete Mist (#B8B5B0)
+
+  ACT 03: Elastic Bento-Wall Pt. 1 & Easing Graph  [8.55s – 13.75s]  (Hero Keyframe: 12.65s)
+    What Happens : The signature Elastic Bento-Wall pans continuously while columns dynamically resize: Sky Blue hero banner & "AND RELAX" pool → Logos, Timings (1.00 / 2.00 / 3.00), Colour palette with 6 secondary accent bars, Typography → culminating in the live 50/50 Emphasised Easing bezier curve.
+    Camera Rig   : Simultaneous 2D Bento camera pan + live column-weight morphing separated by 10px black gutters.
+    Easing Curve : Live animated cubic-bezier(0.38, 0.00, 0.04, 1.00) with P1/P2 tangent handles & velocity dot.
+    Visual/Shape : Multi-tile elastic bento matrix + 6-bar accent spectrum + mathematically plotted Bezier curve.
+    Audio Design : Syncopated marimba plucks & soft filtered whooshes locked to each Bento column expansion.
+    Color Palette: Sky Blue (#0962DD) · Charcoal Card (#161616) · Butter Yellow (#FBF087) · Ice Cyan (#A8F4FD) · Coral Flame (#F36F5C)
+
+  ACT 04: Rhythm Dashboard & Morphing Pills  [13.75s – 15.45s]  (Hero Keyframe: 14.55s)
+    What Happens : Punches full-bleed into Sky Blue. Three Ice Cyan horizontal pills glide left and right in staggered 80ms offset cascades, flanked by four crisp hairline blueprint boxes documenting Type, Offsets, Timings, and Easing simultaneously.
+    Camera Rig   : Full-bleed Sky Blue punch-in locking the 3-tier pill choreography dead center.
+    Easing Curve : Emphasised Easing ping-pong oscillations staggered by 0ms, 80ms, and 160ms Offsets.
+    Visual/Shape : 3 Ice Cyan stadium capsules + 4 translucent 1px hairline schematic widgets.
+    Audio Design : Triple staggered crystalline synth ticks echoing the 3 staggered pills.
+    Color Palette: Sky Blue (#0962DD) · Ice Cyan (#A8F4FD) · Blueprint Line (#7FB3F5) · Pure White (#FFFFFF)
+
+  ACT 05: Responsive Motion Grid & 3D Parallax  [15.45s – 24.05s]  (Hero Keyframe: 23.05s)
+    What Happens : A translucent blueprint Motion Grid frames "EXTRAORDINARY" and morphs fluidly from 16:9 → 4:3 → 1:1 → 9:16, cuts to a vertical surfer phone and an airport escalator LED display, wipes with blue gridlines, then tilts into 3D perspective separating 3 floating Z-depth parallax planes.
+    Camera Rig   : Continuous aspect-ratio container morph + isometric 3D yaw tilt (-24° → -42°) separating Z-planes.
+    Easing Curve : Emphasised Easing across each aspect morph step + continuous perspective parallax drift.
+    Visual/Shape : Concentric safe-area blueprint grid + mobile & LED screen frames + 3 sheared 3D Z-depth slabs.
+    Audio Design : Deep resonant sweep across the aspect morphs, rising into an atmospheric shimmer on 3D tilt.
+    Color Palette: Sky Blue (#0962DD) · Grid Tint (#3B88F0) · Sunset Gold (#E4A85B) · Deep Ocean (#1B2D45)
+
+  ACT 06: Bento Pt. 2: Type Scale, SHIFT vs PUSH & Social  [24.05s – 29.95s]  (Hero Keyframe: 25.95s)
+    What Happens : Returns to the Elastic Bento-Wall showcasing DISPLAY 0–4 scale hierarchy, Skyscanner Relative & Larken pairing, city offset list, and live animated SHIFT (overlapping layers) vs PUSH (edge-to-edge) wireframes, flowing into 3 synced TOKYO iPhones and 3 square Instagram cards.
+    Camera Rig   : Elastic Bento-Wall horizontal travel → 3-phone synchronized fan → 3-up square social grid.
+    Easing Curve : Staggered 70ms cascade on DISPLAY 0–4 waterfall; contrasting SHIFT vs PUSH motion loops.
+    Visual/Shape : Dual-font specimen tiles + animated phone wireframes + 3 iPhone mockups + IG card frames.
+    Audio Design : Crisp double-time percussion groove accenting SHIFT/PUSH beats and social card snaps.
+    Color Palette: Sky Blue (#0962DD) · Charcoal Card (#161616) · Pure White (#FFFFFF) · Warm Cream (#F6F3EC)
+
+  ACT 07: Speech Bubbles & Z-Space Location Pins  [29.95s – 36.85s]  (Hero Keyframe: 34.45s)
+    What Happens : Playful rounded speech bubbles ("Bonjour", "Direct flights from £39", bell icon, "'Crocodiles not included") spring onto white alongside a Reykjavik split tile, then hard-cut to black where a pulsing Location pin pulls far back in 3D Z-space surrounded by Madrid, Hong Kong, Vancouver & Sweden before landing on Twilight Tokyo.
+    Camera Rig   : White editorial split-push → exponential Z-pull through floating spatial city markers → Tokyo card.
+    Easing Curve : Overshoot-free Emphasised pop-ins on speech bubbles + smooth exponential Z-depth camera pull-back.
+    Visual/Shape : Rounded vector chat bubbles with corner tails + teardrop map pins + twilight Tokyo Tower plate.
+    Audio Design : Playful vocal-style synth pops on bubbles → cavernous spatial chime & sub-drop in Z-space.
+    Color Palette: Sky Blue (#0962DD) · Deep Navy (#05203C) · Dark Sky (#000000) · Tokyo Dusk (#D97B6C)
+
+  ACT 08: Color-Bordered Framing & Airport Concourse  [36.85s – 43.45s]  (Hero Keyframe: 40.65s)
+    What Happens : A misty Peruvian mountain stairway snaps inside a bold Sky Blue frame ("Peru / EXPLORER"), then pulls back into a sunlit glass-and-steel airport concourse where a massive suspended screen PUSH-carousels across Coral Flame ("ADVENTURE AWAITS") and Crisp White ("WHEN IN ROME").
+    Camera Rig   : Full-bleed reveal → architectural concourse pull-back → horizontal PUSH screen carousel → mobile flick.
+    Easing Curve : Emphasised Easing on border snap-in and concourse billboard sliding handoffs.
+    Visual/Shape : Thick structural color borders (Sky Blue, Coral Flame, White) + perspective concourse trusses.
+    Audio Design : Driving melodic bassline + crisp snare backbeat propelling the concourse billboard switches.
+    Color Palette: Sky Blue (#0962DD) · Coral Flame (#F36F5C) · Pure White (#FFFFFF) · Andes Mist (#687C82)
+
+  ACT 09: Co-Brand Blueprint & Creator Masonry  [43.45s – 47.00s]  (Hero Keyframe: 44.35s)
+    What Happens : Ultra-clean hairline construction crosshairs draw across pure black to lock "Skyscanner | Exceptional ALIEN" with surgical alignment, cutting to a handheld "CITY GUIDES" phone that zooms out rapidly into a moving 3×3 masonry wall of travel creators and destinations.
+    Camera Rig   : Static surgical grid lock → rapid zoom-out (1.85× → 0.68×) into counter-scrolling 3×3 masonry.
+    Easing Curve : Crisp hairline Trim Paths reveal + Emphasised zoom-out revealing multi-column parallax.
+    Visual/Shape : 1px architectural alignment grid + center phone bezel + 9-tile creator masonry collage.
+    Audio Design : Clean precision click on crosshairs → lush full-spectrum chord swell on masonry reveal.
+    Color Palette: Dark Sky (#000000) · Hairline White (#3E424A) · Paper Light (#E6E4DF) · Sky Blue (#0962DD)
+
+  ACT 10: Scalable MOGRT Toolkit & Subway Totem  [47.00s – 52.80s]  (Hero Keyframe: 49.85s)
+    What Happens : Editorial narrative ("A scalable / consistent system / and toolkit.") unfolds alongside a live MOGRT inspector with Vivid Violet parameter pills and color chips, launches a synchronized 5-aspect ribbon (16:9 / 1:1 / 9:16 / 4:5), and lands on a moody subway platform EXPLORE totem as a train blurs past.
+    Camera Rig   : Modular UI panel expansion → rapid horizontal multi-aspect ribbon glide → subtle subway push-in.
+    Easing Curve : Staggered violet pill slide-ins + linear high-speed motion-blurred subway train pass.
+    Visual/Shape : Vivid Violet MOGRT pill UI + 5-aspect synchronized ribbon + backlit steel station lightbox.
+    Audio Design : Tactile UI toggle clicks + filtered rushing train whoosh panning across the stereo field.
+    Color Palette: Vivid Violet (#8937B4) · Sky Blue (#0962DD) · Dark Sky (#000000) · Subway Steel (#4B5059)
+
+  ACT 11: Data Bento, Easing Callback & Logo Grid  [52.80s – 57.10s]  (Hero Keyframe: 55.95s)
+    What Happens : Elastic Bento callback pairs a live Barcelona $910 flight-price phone UI with a clean price card and animated Emphasised Easing graph, then expands into a 3-pane Logo Construction Grid pairing sunburst ray geometry, a lush waterfall vista, and a commanding Sky Blue lockup.
+    Camera Rig   : Bento split-screen transition expanding smoothly into the 3-pane sunburst construction layout.
+    Easing Curve : Emphasised Easing on every panel expansion + live velocity dot tracing the bezier curve.
+    Visual/Shape : Flight price card UI + 9-ray geometric construction grid + waterfall & Sky Blue lockup.
+    Audio Design : Uplifting harmonic turnaround building final emotional momentum toward the bookend.
+    Color Palette: Sky Blue (#0962DD) · Pure White (#FFFFFF) · Waterfall Moss (#2D6B43) · Blueprint Ink (#C6D9F5)
+
+  ACT 12: Concrete Subway Bookend & Sky Blue Finale  [57.10s – 61.03s]  (Hero Keyframe: 57.95s)
+    What Happens : A symmetrical concrete subway corridor frames the exact opening black-sand shoreline inside a wide backlit billboard reading "JOURNEY BEGINS" — closing the visual narrative circle before cutting cleanly to pure Sky Blue with the centered white Skyscanner sunburst mark.
+    Camera Rig   : Gentle dolly push-in along architectural subway corridor → static centered Sky Blue resolve.
+    Easing Curve : Smooth linear architectural push-in + gentle Emphasised ease-out settle on the final mark.
+    Visual/Shape : Perspective concrete subway corridor + recessed black-bezel LED wall + centered brand lockup.
+    Audio Design : Final warm tonic chord drop at 58.65s decaying cleanly into airy silence by 61.03s.
+    Color Palette: Sky Blue (#0962DD) · Concrete Wall (#B9B7B2) · Tactile Yellow (#D8B44B) · Pure White (#FFFFFF)
+
+
+============================================================================================
+PROJECT 06 — AUTOSTORE FLOW
+============================================================================================
+Project ID        : autostore-flow
+Tagline           : Inline card split, 10-bar crimson morph & 5×5 masonry
+Duration & Frames : 37.333 seconds (2240 frames @ 60fps)
+Default Aspect    : 16:9 (Native Resolution: 736×414)
+Renderer Module   : src/engine/autoRenderer.ts + autoPlates.ts
+Audio Engine      : src/audio/autoSoundEngine.ts
+Reference Source  : /assets/aistudio/0ca72f384f78c55954c804e4dbb6ae24_720w_a316a710.mp4
+
+OVERVIEW & HOW IT WORKS:
+  A frame-accurate 37.33-second 8-act recreation of AutoStore "Moving things forward." showcasing conveyor-belt card rails, frosted telemetry UI cards, inline type-splitting media insertions ("We're [3 cards] reimagining"), the 10-bar crimson accordion spectrum morph, 6-module Identity Bento, 3D matte earbuds, and a 5×5 deep-maroon masonry pull-back.
+
+TOGGLEABLE RENDER LAYERS (Inspector Controls):
+  - fluidCurves (default: ON)
+  - conveyorCards (default: ON)
+  - spectrumMorph (default: ON)
+  - telemetryGlass (default: ON)
+  - productObjects (default: ON)
+  - proceduralPlates (default: ON)
+
+CUSTOMIZABLE COPY, BRANDING & COLOR PARAMETERS (Defaults):
+  - brandName: "AutoStore"
+  - openingPhrase: "We're bringing"
+  - heroWord: "flow"
+  - bentoHeadline: "Think Big."
+  - billboardLine1: "Scale up."
+  - billboardLine2: "Speed up."
+  - finaleLine: "Moving things forward."
+
+ACT-BY-ACT ANIMATION, CAMERA, EASING, SHAPE & AUDIO BREAKDOWN (8 Acts):
+--------------------------------------------------------------------------------------------
+  ACT 01: White-to-Conveyor Rail & Red Flow Expand  [0.00s – 4.95s]  (Hero Keyframe: 2.35s)
+    What Happens : Opens crisp on pure white as "We're" pulls "bringing" inward, shrinks into a rounded card on warm sand (#F7F0EB), and glides along a horizontal conveyor rail of AutoStore robot & fulfillment cards before a vivid crimson (#FD252E) "flow" card expands full-bleed to deliver "flow to order fulfillment" → "so that".
+    Camera Rig   : Full-screen shrink-to-card (1.0× → 0.62×) → smooth horizontal conveyor pan → full-bleed red expand.
+    Easing Curve : Custom fluid ease-in-out quintic curves with snappy mechanical settling on each conveyor card.
+    Visual/Shape : Rounded cards (r = 18px) on warm sand + geometric Circular-style medium/bold typography.
+    Audio Design : Crisp electronic plucks and rhythmic synth riser peaking as the crimson "flow" card fills the frame.
+    Color Palette: AutoStore Red (#FD252E) · Warm Sand (#F7F0EB) · Pure White (#FFFFFF) · Carbon Ink (#0E0E10)
+
+  ACT 02: Automated Warehouse Cut Trio  [4.95s – 8.12s]  (Hero Keyframe: 6.65s)
+    What Happens : Three kinetic architectural cuts lock the speed narrative: a roller conveyor carrying a cardboard parcel ("supply can move"), an expansive overhead robotic cube grid with red R5 robots zipping along aluminum rails ("at the speed of"), and a sunlit facility rooftop facing a distant city skyline ("demand.").
+    Camera Rig   : Three architectural tracking shots: lateral conveyor dolly, elevated grid glide, and rooftop pan.
+    Easing Curve : Staggered character fade-dissolve between lines over smooth continuous camera motion.
+    Visual/Shape : Perspective aluminum grid array, red LED-numbered R5 bots, and warm architectural skylights.
+    Audio Design : Deep resonant bass pulse + airy filtered sweep propelling the warehouse sequence.
+    Color Palette: Aluminum Grid (#7A7D82) · Robot Red (#FD252E) · Kraft Parcel (#B89572) · Skyline Dusk (#D8CFC6)
+
+  ACT 03: Spatial Telemetry Wall & Engineering Zoom  [8.12s – 14.35s]  (Hero Keyframe: 9.25s)
+    What Happens : The rooftop shot contracts into a rounded center card on dark charcoal (#19191B), surrounded by floating glass telemetry cards ("Total task percentage 38.72% → 38.83%" and "System uptime" red area chart) plus team cards around "Empowered by our community" — before zooming full-bleed into a technician tuning a precision belt drive ("fostering an ecosystem of innovation").
+    Camera Rig   : Z-pull reveal into floating 2D parallax collage → rapid punch-in zoom into center technician card.
+    Easing Curve : Smooth continuous Z-zoom + live counting tabular numerals (38.72% → 38.83%) and floating drift.
+    Visual/Shape : Frosted dark glass UI cards with live red status dot & glowing crimson area graph + mechanical pulleys.
+    Audio Design : Driving syncopated 120 BPM bassline & crisp rim-snare groove locking into the community montage.
+    Color Palette: Dark Canvas (#19191B) · Glass Card (#2D2C30) · Telemetry Red (#FD252E) · Pure White (#FFFFFF)
+
+  ACT 04: Inline Type-Split Cards & 10-Bar Spectrum Morph  [14.35s – 21.05s]  (Hero Keyframe: 16.55s)
+    What Happens : Two signature Kurppa Hosk kinetic grammar moves back-to-back on pure white: first, three rounded cards bloom directly INSIDE the space between "We're" and "reimagining", physically pushing the words apart; next, the word "visual" in "Our visual expression" morphs into a coral pill that sprouts outward like an accordion into 10 full-height crimson-to-black spectrum stripes.
+    Camera Rig   : Static white studio canvas letting inline layout expansion and radial stripe blooming drive all motion.
+    Easing Curve : Sequential 160ms staggered elastic card blooms + symmetrical outward spectrum bar wave.
+    Visual/Shape : Inline dynamic-gap typography + 10-step exact crimson color ramp (#FFFFFF → #FD252E → #000000).
+    Audio Design : Triple tactile pop hits on each inline card expansion + sweeping harmonic chord on spectrum bloom.
+    Color Palette: Blush Tint (#FEB0B1) · Soft Coral (#FF5D5E) · AutoStore Red (#FD252E) · Deep Maroon (#310000)
+
+  ACT 05: AutoStore Identity Bento Grid  [21.05s – 23.62s]  (Hero Keyframe: 22.35s)
+    What Happens : The full-bleed spectrum stripe zooms neatly into the top-center tile of a 6-card rounded Bento showcase on warm sand (#F7F0EB): AutoStore 6-dot logo tile, live sliding 10-step color ramp, overhead robotic cube grid, warm portrait, tablet UI preview, Circular Std "AaBbCc / 1234" specimen, and deep oxblood (#310000) "Think Big." card.
+    Camera Rig   : Zoom-out snap from color ramp into crisp 3-column architectural rounded Bento matrix.
+    Easing Curve : Elastic spring settle on Bento tiles + staggered line reveal on "Think" → "Big." + sliding color strip.
+    Visual/Shape : 6 rounded Bento modules (r = 16px), 6-dot isometric AutoStore mark, and Circular Std typography tile.
+    Audio Design : Punchy snare accent on Bento lock + rhythmic synth arpeggio across the system showcase.
+    Color Palette: Warm Sand (#F7F0EB) · Deep Maroon (#310000) · Type Grey (#CAC8C6) · AutoStore Red (#FD252E)
+
+  ACT 06: Airport Billboard & "Bigger & Bolder" 3D Earbuds  [23.62s – 27.00s]  (Hero Keyframe: 25.85s)
+    What Happens : Cuts to a sleek architectural escalator billboard ("Scale up. / Speed up.") where matte-black wireless earbuds and a crimson-sole white sneaker animate into rounded pink/white frames — then punches directly inside to "Bigger" (black) & "& Bolder" (red) with sculptural 3D-shaded matte earbuds sweeping smoothly across the type.
+    Camera Rig   : Wide horizontal concourse billboard framing → bold full-bleed typographic macro cut.
+    Easing Curve : Snappy slide-in product reveal on billboard + fluid orbital rotation & float on sculptural earbuds.
+    Visual/Shape : Architectural LED wall frame + 3D-shaded procedural earbuds + athletic crimson-heel sneaker.
+    Audio Design : Crisp double-beat downbeat locking "Scale up / Speed up" → bold bass hit on "Bigger & Bolder".
+    Color Palette: Warm Plaster (#ECE8E4) · AutoStore Red (#FD252E) · Coral Accent (#FF8485) · Matte Onyx (#18181A)
+
+  ACT 07: Coral Card Pull-Back into Deep Maroon 5×5 Masonry  [27.00s – 32.10s]  (Hero Keyframe: 29.85s)
+    What Happens : Full-bleed soft coral (#FF5E67) bursts in with deep-maroon stacked type ("Reimagining / fulfillment from / top to bottom."), then smoothly contracts into a centered rounded square inside a #310000 oxblood void as a massive 5×5 masonry wall of lifestyle, logistics, robotics, and product cards zooms back with alternating column flow.
+    Camera Rig   : Full-screen coral card shrinking smoothly (1.0× → 0.28×) revealing a multi-column kinetic 5×5 wall.
+    Easing Curve : Smooth exponential Z-pull back paired with opposing vertical conveyor column parallax.
+    Visual/Shape : Rounded hero coral tile (r = 14px) centered inside 25 synchronized rounded editorial cards.
+    Audio Design : Expansive stereo chord swell opening up as the 25-card masonry universe reveals itself.
+    Color Palette: Soft Coral (#FF5E67) · Deep Maroon (#310000) · Warm Sand (#F7F0EB) · AutoStore Red (#FD252E)
+
+  ACT 08: AutoStore Dot-Choreography & Crimson Finale  [32.10s – 37.33s]  (Hero Keyframe: 32.95s)
+    What Happens : Clean hard cut to warm off-white (#F4EFEA) where the 6 red dots of the AutoStore mark dance sequentially like cube robots before locking next to "AutoStore". At 33.90s, a crimson red (#FD252E) flash turns the logo dot into the final period as "Moving" → "Moving things" → "Moving things forward." locks cleanly to close.
+    Camera Rig   : Static surgical brand resolve on warm off-white → crisp full-bleed crimson sign-off.
+    Easing Curve : Step-choreographed robot-dot assembly → snappy 100ms word-by-word typographic reveal.
+    Visual/Shape : 6-dot staggered isometric AutoStore logo mark + centered white geometric display tagline.
+    Audio Design : Clean robotic chime on logo lock → warm final chord resolving smoothly into silence.
+    Color Palette: End Off-White (#F4EFEA) · AutoStore Red (#FD252E) · Carbon Ink (#0E0E10) · Pure White (#FFFFFF)
+
+
+============================================================================================
+PROJECT 07 — MINIMAL KINETIC PHYSICS
+============================================================================================
+Project ID        : minimal-kinetic
+Tagline           : Monochrome particles, barbell wipe, 2D tank & sand hourglass
+Duration & Frames : 49.316 seconds (2959 frames @ 60fps)
+Default Aspect    : 16:9 (Native Resolution: 1280×720)
+Renderer Module   : src/engine/minimalRenderer.ts + minimalMotionSystem.ts
+Audio Engine      : src/audio/minimalSoundEngine.ts
+Reference Source  : /assets/aistudio/558ad9f7a5a8a2f053b33235c1e6a5ee_dc91b04d.mp4
+
+OVERVIEW & HOW IT WORKS:
+  A 49.32-second 12-act Swiss monochrome (#E5E5E5 / #3F3E4D) kinetic typography & procedural physics study featuring 195 magnetic perimeter bubbles, a 180° motion-blurred barbell propeller wipe, a 260-dot halftone world map, concentric sunburst mitosis, a deterministic 178-ball rigid-body gravity tank with trapdoor drop, radial forcefield repulsion, 3D warp rays, planetary orbits, and a trim-path sand hourglass.
+
+TOGGLEABLE RENDER LAYERS (Inspector Controls):
+  - physicsParticles (default: ON)
+  - trimPathLines (default: ON)
+  - radialForcefield (default: ON)
+  - orbitalMotion (default: ON)
+  - motionBlurTrails (default: ON)
+  - typographicMasks (default: ON)
+
+CUSTOMIZABLE COPY, BRANDING & COLOR PARAMETERS (Defaults):
+  - greeting: "Hello!"
+  - brandWord: "fiverr"
+  - communityTitle: "Great freelance\ncommunity"
+  - qualityLine1: "We always provide"
+  - qualityLine2: "high quality freelancers"
+  - ctaLine1: "Order this gig for professional projects"
+  - ctaLine2: "Exclusively on fiverr"
+
+ACT-BY-ACT ANIMATION, CAMERA, EASING, SHAPE & AUDIO BREAKDOWN (12 Acts):
+--------------------------------------------------------------------------------------------
+  ACT 01: Bouncing Dot Intro  [0.00s – 3.15s]  (Hero Keyframe: 1.25s)
+    What Happens : A single indigo-charcoal dot (#3F3E4D) arcs into frame with velocity-elongated motion blur, bounces softly above ultra-light geometric type ("Hello!" → "We are"), and snaps into the bold lowercase brand mark.
+    Camera Rig   : Static centered Swiss frame; velocity-stretched dot follows parabolic arc from bottom-left
+    Easing Curve : cubic-bezier(0.16, 1, 0.3, 1) arc-in + damped gravity rebound + 1.35× back-out brand pop
+    Visual/Shape : r = 0.082u dot with directional smear ellipse; 300-weight light sans → 800-weight fiverr®
+    Audio Design : Soft 116 BPM marimba plucks + pitched sine pops synchronized to each dot bounce
+    Color Palette: Silver Paper (#E5E5E5) · Indigo Slate (#3F3E4D) · Graphite Type (#434343) · Orbit Hairline (#8F8E9B)
+
+  ACT 02: Magnetic Bubble Wreath  [3.15s – 5.95s]  (Hero Keyframe: 4.85s)
+    What Happens : The center dot blooms into a large 2.60u #3F3E4D disc ("Great freelance / community") while 223 inverted-scale bubbles (tiny tight circles hugging the core, medium mid-ring, chunky outer circles + blurred stragglers) stream inward and detonate outward.
+    Camera Rig   : Centered 2.60u disc blooms, swells 1.22× on detonation, then collapses cleanly to one dot
+    Easing Curve : Inverted radial size packing + asymmetric staggered gather + fast annular ring blast
+    Visual/Shape : 223 collision-packed circles (tiny inner → large outer) + soft radial blur on late stragglers
+    Audio Design : Low-passed harmonic core swell + filtered band-pass explosion whoosh on blast
+    Color Palette: Silver Paper (#E5E5E5) · Indigo Slate (#3F3E4D) · Graphite Type (#434343) · Orbit Hairline (#8F8E9B)
+
+  ACT 03: Barbell Split & Propeller Wipe  [5.95s – 9.85s]  (Hero Keyframe: 8.38s)
+    What Happens : The center dot splits into a solid 1.8px #3F3E4D barbell; huge 0.68u lines slide up and down out of the centerline while the horizontal bar stays locked between them before spinning 180° with motion blur to angularly erase the text.
+    Camera Rig   : Horizontal center-slit reveal with locked center rule, 180° propeller wipe & vertical dot launch
+    Easing Curve : cubic-bezier(0.65, 0, 0.35, 1) symmetrical 180° rotation with 5-tap angular blur trails
+    Visual/Shape : Persistent 1.8px #3F3E4D barbell + polar-sector clip mask erasing typography behind the bar
+    Audio Design : Main 116 BPM kick/clap groove drops in on text split + sweeping propeller whoosh at 8.16s
+    Color Palette: Silver Paper (#E5E5E5) · Indigo Slate (#3F3E4D) · Graphite Type (#434343) · Orbit Hairline (#8F8E9B)
+
+  ACT 04: Apollonian Globe & DNA Waves  [9.85s – 15.65s]  (Hero Keyframe: 12.20s)
+    What Happens : A dot traces a 360° hairline globe (r = 2.53u) that glides left while Apollonian circle-packed continents pan smoothly right-to-left inside the rotating aperture beside two-tone "We are known throughout the world...", dissolving into intersecting twin sine waves.
+    Camera Rig   : Globe glides left (-3.68u) with rotating horizontal continent pan, exiting into twin DNA waves
+    Easing Curve : Trim-path 360° arc draw + smooth planetary right-to-left pan across circular clip aperture
+    Visual/Shape : 225 Apollonian hierarchical continent circles + two-tone typography + antiphase DNA sine waves
+    Audio Design : Steady indie groove + warm major chord pad on globe reveal + airy wave sweep at 13.85s
+    Color Palette: Silver Paper (#E5E5E5) · Indigo Slate (#3F3E4D) · Graphite Type (#434343) · Orbit Hairline (#8F8E9B)
+
+  ACT 05: Gooey Metaball Sunburst  [15.65s – 20.10s]  (Hero Keyframe: 18.00s)
+    What Happens : Ten large circular petals bud off the 1.81u "We are trusted by millions" core with concave liquid metaball meniscus bridges, splitting outward into 20-dot rings and alternating outer dots & rounded metaball teardrop triangles.
+    Camera Rig   : Centered floral expansion radiating across 4 harmonic rings with slow counter-drift
+    Easing Curve : Staggered ring bloom (10 → 20 → 20 → 10+10 teardrops) with liquid metaball detachment necks
+    Visual/Shape : Concave quadratic metaball tangent bridges + alternating outer dots & organic rounded triangles
+    Audio Design : Full groove lift + stacked major-triad bloom harmonics + inward retraction whoosh
+    Color Palette: Silver Paper (#E5E5E5) · Indigo Slate (#3F3E4D) · Graphite Type (#434343) · Orbit Hairline (#8F8E9B)
+
+  ACT 06: 9-Dot Exponential Curve  [20.10s – 22.70s]  (Hero Keyframe: 21.85s)
+    What Happens : The core stretches horizontally into a 9-lobe overlapping bar, shrinks into 9 crisp equidistant dots above "Always improving the freelance community", then cascades upward into an exponential growth curve.
+    Camera Rig   : Single disc stretches to 9-lobe caterpillar pill, tightens to dots, then rises exponentially
+    Easing Curve : Right-to-left staggered lift following y = x^2.35 exponential power curve
+    Visual/Shape : 9 uniform #3F3E4D dots + left-to-right feathered linear-gradient text mask reveal
+    Audio Design : 9-note ascending exponential marimba scale locked 1:1 to each dot lift (21.02s–21.85s)
+    Color Palette: Silver Paper (#E5E5E5) · Indigo Slate (#3F3E4D) · Graphite Type (#434343) · Orbit Hairline (#8F8E9B)
+
+  ACT 07: Gravity Column & Corner Drain  [22.65s – 26.95s]  (Hero Keyframe: 24.45s)
+    What Happens : 205 uniform rigid-body spheres (r = 0.182u) rain onto the flattened 9-dot curve, stacking all the way to the top edge directly above "And the amount of users" until a bottom-left corner opening funnels the entire column diagonally down.
+    Camera Rig   : Full-height 5.72u ball column flush above 0.63u caption; diagonal funnel avalanche wipes text
+    Easing Curve : Deterministic 60fps Verlet gravity (g = 8.4) + 6-pass rigid circle-circle collision solver
+    Visual/Shape : 205 uniform #3F3E4D spheres + progressive bottom-left corner funnel opening
+    Audio Design : Tactile micro-drop percussion bursts during tank pour + low-mid avalanche whoosh at 25.32s
+    Color Palette: Silver Paper (#E5E5E5) · Indigo Slate (#3F3E4D) · Graphite Type (#434343) · Orbit Hairline (#8F8E9B)
+
+  ACT 08: 10×6 Forcefield Dot Lattice  [26.95s – 31.35s]  (Hero Keyframe: 29.15s)
+    What Happens : Sixty bold varied-radius dots snap onto a clean 10×6 Cartesian grid around "We push the boundaries of the familiar", then an expanding circular shockwave pushes inner dots onto a crisp circular halo while outer columns hold steady.
+    Camera Rig   : Full-viewport 10×6 varied-size lattice displaced radially outward onto expanding circle R(t)
+    Easing Curve : Scattered-to-grid ease-out convergence + cubic ease-in circular halo forcefield push
+    Visual/Shape : 60 varied-radius circles (6.5px–13.5px) riding shockwave rim + feathered caption dissolve
+    Audio Design : Continuous groove + deep low-passed sub-swell synchronized to the circular forcefield push
+    Color Palette: Silver Paper (#E5E5E5) · Indigo Slate (#3F3E4D) · Graphite Type (#434343) · Orbit Hairline (#8F8E9B)
+
+  ACT 09: Hyperspace Warp Horizons  [31.35s – 35.15s]  (Hero Keyframe: 33.10s)
+    What Happens : 112 razor-sharp 3D-projected radial streaks accelerate past the lens (thin at center, bold at edges, zero box mask) while "We strive for new horizons" glides smoothly through Z-space and rockets past camera.
+    Camera Rig   : Forward Z-axis push from vanishing point; headline scales 0.84× → 1.48× → 2.9× with zero halo box
+    Easing Curve : Continuous 1/z perspective acceleration + ease-in fly-past dissolve at 34.15s
+    Visual/Shape : 112 depth-thickening radial lines (0.6px → 4.5px) directly behind clean 0.66u type
+    Audio Design : Peak filter-swept hyperspace riser climaxing right before the orbital breakdown
+    Color Palette: Silver Paper (#E5E5E5) · Indigo Slate (#3F3E4D) · Graphite Type (#434343) · Orbit Hairline (#8F8E9B)
+
+  ACT 10: 2-Orbit Planetary System  [35.15s – 39.75s]  (Hero Keyframe: 37.40s)
+    What Happens : Two concentric hairline rings (inner 3.58u + cropped outer 6.25u) draw around the bold slab-serif fiverr® core as four large satellites ("Quality", "Reliability", "Creative", "Speed") with dark moons orbit before full-bleed swell.
+    Camera Rig   : Centered 2-orbit solar system zooming outward as the 1.25u slab-serif core swells 100% full-bleed
+    Easing Curve : Staggered trim-path ring draw + constant angular velocity orbits + rapid full-bleed iris swell
+    Visual/Shape : 2 concentric 1.5px orbits, 4 big #E5E5E5-masked satellites (0.88u), dark moons & Arvo slab core
+    Audio Design : Airy breakdown with 4 crystalline pentatonic satellite pings + deep core-swell impact
+    Color Palette: Silver Paper (#E5E5E5) · Indigo Slate (#3F3E4D) · Graphite Type (#434343) · Orbit Hairline (#8F8E9B)
+
+  ACT 11: Curved S-Bulb Sand Hourglass  [39.75s – 43.90s]  (Hero Keyframe: 41.85s)
+    What Happens : An open-ended curved S-bulb hairline hourglass draws around 190 packed micro-sand dots funneling in a sinuous falling stream onto 210 micro-dots piled across the full base between two-tone "Save your time" and "and your money".
+    Camera Rig   : Centered curved glass illustration flanked by dark #3F3E4D left copy & muted #6D6C78 right copy
+    Easing Curve : Continuous polyline trim-path walls + concave upper drain + sinuous falling micro-grain stream
+    Visual/Shape : Asymmetric cubic-curve S-bulb hourglass + 442 individual micro-dots (upper, stream & base mound)
+    Audio Design : Uplifting groove return + high-passed delicate micro-grain shaker ticks synced to sand flow
+    Color Palette: Silver Paper (#E5E5E5) · Indigo Slate (#3F3E4D) · Graphite Type (#434343) · Orbit Hairline (#8F8E9B)
+
+  ACT 12: Two-Tone Typographic CTA  [43.90s – 49.32s]  (Hero Keyframe: 45.80s)
+    What Happens : A silky left-to-right feathered mask unveils huge 0.75u Quicksand typography ("Order this gig for professional projects" / dark "Exclusively" + soft-grey "on fiverr") on pure #E5E5E5 before looping seamlessly.
+    Camera Rig   : Locked Swiss negative-space endcard fading cleanly to #E5E5E5 for seamless loop restart
+    Easing Curve : Feathered linear-gradient left-to-right opacity sweep across two stacked 0.75u lines
+    Visual/Shape : Two-tone #3F3E4D / #6D6C78 rounded geometric sans centered in pure silver-paper space
+    Audio Design : Warm major-7th harmonic chord resolution with gentle tail decay to silence at 49.32s
+    Color Palette: Silver Paper (#E5E5E5) · Indigo Slate (#3F3E4D) · Graphite Type (#434343) · Orbit Hairline (#8F8E9B)
+
+
+============================================================================================
+PROJECT 08 — HAVOLINE OIL PROMO
+============================================================================================
+Project ID        : havoline-promo
+Tagline           : Stomp opener, macro bottle slam, counter-pans & Caltex endcard
+Duration & Frames : 22.000 seconds (1320 frames @ 60fps)
+Default Aspect    : 9:16 (Native Resolution: 720×1280)
+Renderer Module   : src/engine/havolineRenderer.ts + havolineMotionSystem.ts
+Audio Engine      : src/audio/havolineSoundEngine.ts
+Reference Source  : /assets/aistudio/736594ffe68c1879c45afdb994444f35_2714af03.mp4
+
+OVERVIEW & HOW IT WORKS:
+  A 22.00-second 9:16 commercial rebuilt from a 3-pass reconciled forensic study (visual cinematography, 550-frame pixel bounding-box tracking, and 25fps audio/transition micro-strips): 125 BPM stomp typography, 3.6× blurred hero bottle slam-out, opposing horizontal slide headlines, golden feature line-icons, counter-panning close-up jugs (-115 px/s left & +88 px/s right), vertical rocket rise, and the Caltex Havoline endcard—with instant switching between the original Havoline 20W-50 bottle and the provided AutoZone 5W-40 PNG.
+
+TOGGLEABLE RENDER LAYERS (Inspector Controls):
+  - studioBacklight (default: ON)
+  - directionalMotionBlur (default: ON)
+  - featureIcons (default: ON)
+  - opposingHeadlineSlides (default: ON)
+  - contactShadow (default: ON)
+  - endcardLockup (default: ON)
+
+CUSTOMIZABLE COPY, BRANDING & COLOR PARAMETERS (Defaults):
+  - bottlePreset: "havoline"
+  - openerWords: "WANT, LONGER, ENGINE, LIFE?"
+  - heroLine1: "GET IT WITH"
+  - heroLine2: "HAVOLINE FORMULA"
+  - heroLine3: "SAE 20W-50"
+  - feat1Line1: "SUPERIOR ENGINE"
+  - feat1Line2: "PROTECTION"
+  - feat2Line1: "SMOOTHER"
+  - feat2Line2: "OIL FLOW"
+  - feat3Line1: "CLEANER"
+  - feat3Line2: "ENGINE"
+  - endBrandTop: "CALTEX"
+  - endBrandMain: "Havoline"
+
+ACT-BY-ACT ANIMATION, CAMERA, EASING, SHAPE & AUDIO BREAKDOWN (7 Acts):
+--------------------------------------------------------------------------------------------
+  ACT 01: Stomp Kinetic Opener  [0.00s – 3.16s]  (Hero Keyframe: 0.55s)
+    What Happens : Pure #FE0000 red canvas. "WANT" slams backward from 4.5× macro blur into center (0.12s–0.40s) and pulls back smoothly, followed by beat-synced hard cuts to "LONGER", "ENGINE", and "LIFE?"—each with a continuous slow dolly pull-out.
+    Camera Rig   : Static flat #FE0000 backdrop with macro slam-out on "WANT" + steady -12% linear pull-back per word
+    Easing Curve : Expo ease-out macro slam (0.12s–0.40s) + constant linear scale creep across each word hold
+    Visual/Shape : Ultra-bold geometric ALL-CAPS white typography dead-centered at y=50%
+    Audio Design : 125 BPM stompy rock-funk intro with vocal "HEY!" hit & heavy kick/clap groove
+    Color Palette: Studio Red (#FE0000) · Peach Halo (#FF6B4B) · Icon Gold (#FFE042) · Caltex Navy (#0A3D56)
+
+  ACT 02: Hero Bottle Slam-Out  [3.16s – 6.28s]  (Hero Keyframe: 4.20s)
+    What Happens : The oil jug blasts backward from a 3.6× motion-blurred label close-up into centered studio framing (3.16s–3.56s) as the warm radial spotlight blooms behind it, then slowly drifts back (-15% scale) beneath the 3-line mixed-weight headline.
+    Camera Rig   : Macro zoom-slam from 3.6× to 1.0× (h=704px) followed by linear pull-out to h=596px
+    Easing Curve : Snappy expo ease-out landing at 3.56s + continuous linear scale decay until 6.24s
+    Visual/Shape : Light-300 "GET IT WITH" stacked above Heavy-900 "HAVOLINE FORMULA" & "SAE 20W-50"
+    Audio Design : Swoosh impact on bottle slam + driving 125 BPM electric guitar & clap groove
+    Color Palette: Studio Red (#FE0000) · Peach Halo (#FF6B4B) · Icon Gold (#FFE042) · Caltex Navy (#0A3D56)
+
+  ACT 03: Superior Engine Protection  [6.28s – 10.00s]  (Hero Keyframe: 7.50s)
+    What Happens : After a 1-frame red reset, "SUPERIOR ENGINE" and "PROTECTION" slide in from opposite sides while the yellow Shield+Gears+Check icon pops elastically. Below, a 1.55× close-up jug whips in from the right and glides linearly right-to-left.
+    Camera Rig   : Locked close-up horizon (cap at y=608px) whipping in from right + linear -115 px/s pan left
+    Easing Curve : Horizontal blur whip-in (6.40s–6.88s) → constant-velocity tracking pan + elastic icon pop
+    Visual/Shape : Golden-yellow (#FFE042) shield outline enclosing twin gears and sharp checkmark
+    Audio Design : Horizontal whip swoosh at 6.40s locked onto bar downbeat of the 125 BPM riff
+    Color Palette: Studio Red (#FE0000) · Peach Halo (#FF6B4B) · Icon Gold (#FFE042) · Caltex Navy (#0A3D56)
+
+  ACT 04: Smoother Oil Flow  [10.00s – 13.68s]  (Hero Keyframe: 11.50s)
+    What Happens : Opposing horizontal slide-in reveals "SMOOTHER / OIL FLOW" above the gold recycling-arrows oil droplet icon while the centered jug pops rapidly up from tiny (14% scale) and continuously creeps closer (+21% zoom-in).
+    Camera Rig   : Centered hero zoom-up from 14% scale (10.04s–10.64s) followed by steady +21% linear push-in
+    Easing Curve : Expo scale-up launch + elastic icon bounce (0→1.10→1.0) + smooth linear dolly-in
+    Visual/Shape : Dual circular gold arrows orbiting a teardrop oil drop with inner specular crescent
+    Audio Design : Bright pop-zoom transient at 10.04s synced to second phrase of the 9.6s guitar loop
+    Color Palette: Studio Red (#FE0000) · Peach Halo (#FF6B4B) · Icon Gold (#FFE042) · Caltex Navy (#0A3D56)
+
+  ACT 05: Cleaner Engine Counter-Pan  [13.68s – 17.40s]  (Hero Keyframe: 15.20s)
+    What Happens : "CLEANER / ENGINE" converges from opposite directions above the gold V-twin piston & crankshaft icon while the zoomed close-up jug whips in from the left and counter-pans steadily left-to-right across the frame.
+    Camera Rig   : Locked close-up horizon (cap at y=656px) whipping in from left + linear +88 px/s pan right
+    Easing Curve : Horizontal blur whip-in (13.72s–14.24s) → constant-velocity counter-pan to 17.36s
+    Visual/Shape : Gold V-twin 45° dual-piston schematic with concentric crankshaft and twin valve rails
+    Audio Design : Directional left-to-right swoosh at 13.72s over full drum-and-guitar rock cadence
+    Color Palette: Studio Red (#FE0000) · Peach Halo (#FF6B4B) · Icon Gold (#FFE042) · Caltex Navy (#0A3D56)
+
+  ACT 06: Clean Hero Bottle Rise  [17.40s – 19.72s]  (Hero Keyframe: 18.50s)
+    What Happens : Typography and icons clear completely. The full studio bottle rockets up from below the bottom edge with crisp vertical motion blur (17.40s–17.92s) and glides smoothly upward through center frame as the peach studio halo follows.
+    Camera Rig   : Locked centered scale (472×720px) rocketing upward from y=1200 to y=480, then -104 px/s rise
+    Easing Curve : Vertical blur rocket launch (0.52s) transitioning seamlessly into steady upward float
+    Visual/Shape : Unobstructed studio product hero framed by warm radial backlight and soft base shadow
+    Audio Design : Upward riser swoosh at 17.40s driving toward the final rock power-chord resolve
+    Color Palette: Studio Red (#FE0000) · Peach Halo (#FF6B4B) · Icon Gold (#FFE042) · Caltex Navy (#0A3D56)
+
+  ACT 07: Caltex Havoline Endcard  [19.72s – 22.00s]  (Hero Keyframe: 20.60s)
+    What Happens : Instant hard cut at 19.72s to pure #FE0000 featuring the iconic white CALTEX geometric wordmark stacked above italic outlined yellow Havoline® beside the split navy/red Caltex Star emblem, gently pulling back into rest.
+    Camera Rig   : Pure flat #FE0000 endcard with subtle continuous -10% dolly pull-out (1.07× → 0.96×)
+    Easing Curve : Hard frame-493 cut into calm linear micro pull-back across the final 2.28s hold
+    Visual/Shape : Chevron-A CALTEX + stroked italic gold Havoline® + circular white-ring Caltex Star
+    Audio Design : Final ringing electric guitar power chord & cymbal decay fading cleanly to silence at 21.0s
+    Color Palette: Studio Red (#FE0000) · Peach Halo (#FF6B4B) · Icon Gold (#FFE042) · Caltex Navy (#0A3D56)
+
+
+============================================================================================
+PROJECT 09 — 1968 DODGE CHARGER POSTER
+============================================================================================
+Project ID        : dodge-charger
+Tagline           : Mustard ↔ paper dissolve, 61° diagonal sun & masked specs
+Duration & Frames : 6.000 seconds (360 frames @ 60fps)
+Default Aspect    : 9:16 (Native Resolution: 720×1280)
+Renderer Module   : src/engine/dodgeRenderer.ts + dodgeMotionSystem.ts
+Audio Engine      : src/audio/dodgeSoundEngine.ts
+Reference Source  : /assets/aistudio/a7c33fb36ad566ad40df66bac68c1b58_387edbfe.mp4
+
+OVERVIEW & HOW IT WORKS:
+  A seamless 6.000-second 9:16 vintage automotive poster loop reconstructed via 3-pass triangulated analysis and Smith-Blinn two-background difference matting: exact 100 ms mustard (#E0AE29) ↔ archival paper (#EFEAE9) dissolve, steep 88% speed-graph Charger vertical whip (+272 px → 0 px), constant-radius (R = 173.3 px) 61° diagonal sun rising behind semi-transparent cabin glass, gliding wide-extended DODGE / CHARGER typography, tire-anchored side-profile pop-up, overflow-masked 1968 | V8 | 375 HP token drop, and 15 fps 16 mm film dust.
+
+TOGGLEABLE RENDER LAYERS (Inspector Controls):
+  - sunDisc (default: ON)
+  - windowTransparency (default: ON)
+  - heroTypography (default: ON)
+  - miniProfileCar (default: ON)
+  - specMaskReveal (default: ON)
+  - vintageFilmDust (default: ON)
+
+CUSTOMIZABLE COPY, BRANDING & COLOR PARAMETERS (Defaults):
+  - brandTitle: "DODGE"
+  - modelSubtitle: "CHARGER"
+  - specLine: "1968 | V8 | 375 HP"
+
+ACT-BY-ACT ANIMATION, CAMERA, EASING, SHAPE & AUDIO BREAKDOWN (5 Acts):
+--------------------------------------------------------------------------------------------
+  ACT 01: Mustard Stage & Anticipation  [0.00s – 0.90s]  (Hero Keyframe: 0.25s)
+    What Happens : The 1968 Dodge Charger rests low on wet studio concrete (+272 px below peak) against a full-bleed mustard-yellow (#E0AE29) backdrop while 16 mm archival dust speckles dance at 15 fps and the hero car begins an imperceptible upward acceleration.
+    Camera Rig   : Locked 9:16 editorial poster camera (720×1280); hero Charger anchored at dy = +272 px.
+    Easing Curve : Gradual AE 88% speed-graph lead-in (+272 px → +216 px across 0.00s–0.90s).
+    Visual/Shape : Smith-Blinn difference-matted 1968 Charger + wet concrete floor & 15 fps procedural 16 mm dust.
+    Audio Design : Silent archival poster reference (-120 dB); optional understated synth foley available on Sound toggle.
+    Color Palette: Mustard Stage (#E0AE29) · Charger Green (#284C26) · Wet Concrete (#5E6061) · 16mm Dust (#2A2620)
+
+  ACT 02: Paper Dissolve, Car Whip & Diagonal Sun  [0.90s – 1.90s]  (Hero Keyframe: 1.38s)
+    What Happens : At peak upward velocity (0.90s–1.00s), the backdrop snaps via a crisp 3-frame dissolve from mustard yellow to archival paper (#EFEAE9). A constant-radius (R = 173.3 px) yellow sun disc rises diagonally at 61° behind the rear quarter panel—visible right through the Charger’s side glass—while DODGE and flush-right CHARGER glide left-to-right into place.
+    Camera Rig   : Vertical hero whip (+272 px → 0 px) revealing 360 px of reflective wet studio concrete.
+    Easing Curve : 100 ms linear backdrop dissolve (0.90s–1.00s) + monotone Hermite car whip peaking at 1.02s + right-to-left glyph glide (+32 px → 0).
+    Visual/Shape : Constant-radius sun disc (R = 173.3 px, 61° diagonal cx -25→87, cy 945→738) behind semi-transparent cabin glass; wide extended DODGE / CHARGER.
+    Audio Design : Optional warm analog sub-swell + linen paper whoosh locked to the 0.96s whip apex.
+    Color Palette: Archival Paper (#EFEAE9) · Mustard Sun (#E0AE29) · Forest Ink (#436040) · Model Ink (#4B6447)
+
+  ACT 03: Profile Pop-Up & Masked Spec Drop  [1.90s – 3.05s]  (Hero Keyframe: 2.55s)
+    What Happens : A side-profile 1968 Dodge Charger scales upward from its tire ground-line anchor (cx = 355, y = 208) with a soft contact shadow, followed by 1968 | V8 | 375 HP dropping token-by-token downward out of an invisible horizontal overflow track matte.
+    Camera Rig   : Static hero frame; top editorial header builds cleanly in upper third (y = 119–259 px).
+    Easing Curve : Steep bottom-anchored S-curve scale pop (0 → 1.0, peak velocity 2.30s) + cubic ease-out masked downward slide (dy -31 px → 0).
+    Visual/Shape : Difference-matted side-profile Charger with alpha contact shadow & glass; horizontal clip matte (y ≥ 235 px) revealing 6 space-delimited tokens.
+    Audio Design : Optional soft triangle pop at 2.26s + four crisp mechanical letterpress micro-clicks.
+    Color Palette: Archival Paper (#EFEAE9) · Forest Spec (#4B6447) · Profile Shadow (#2B3428) · Mustard Sun (#E0AE29)
+
+  ACT 04: Archival Poster Hold  [3.05s – 3.76s]  (Hero Keyframe: 3.35s)
+    What Happens : The complete vertical automotive poster holds in serene typographic balance—side profile, specs, wide extended forest-green DODGE / CHARGER lockup, mustard sun behind glass, and wet studio floor—kept alive solely by subtle 16 mm dust.
+    Camera Rig   : Zero-drift archival print hold so the metallic green bodywork and concrete reflections breathe.
+    Easing Curve : Full 1.0 plateau hold across hero car, diagonal sun, typography, and top profile header.
+    Visual/Shape : Balanced 9:16 poster grid centered at x = 356 with CHARGER flush-right to E at x = 623.
+    Audio Design : Quiet editorial pause before the mirrored sunset return.
+    Color Palette: Archival Paper (#EFEAE9) · Forest Ink (#436040) · Mustard Sun (#E0AE29) · Wet Concrete (#5E6061)
+
+  ACT 05: Sunset, Yellow Return & Seamless Reset  [3.76s – 6.00s]  (Hero Keyframe: 4.85s)
+    What Happens : The yellow sun sets back down its exact 61° diagonal behind the rear fender as the Charger whips back down (+272 px). DODGE / CHARGER fades in unison while the backdrop dissolves back to mustard yellow (4.40s–4.50s); the top profile car and 1968 | V8 | 375 HP linger on yellow before retracting up into their mask and shrinking back to zero for a seamless 6.000s loop.
+    Camera Rig   : Mirrored downward whip (0 px → +272 px) returning frame 360 to exact frame 0 pixel identity.
+    Easing Curve : 61° diagonal sunset (3.76s–4.40s), unified 200 ms title fade (4.33s–4.53s), 100 ms paper → mustard dissolve (4.40s–4.50s), delayed reverse top-unit exit (5.18s–5.65s).
+    Visual/Shape : Top profile Charger & spec strip composite cleanly on #E0AE29 mustard before reverse right-to-left upward mask retract & scale-down to 0.
+    Audio Design : Optional descending sub-swell at 4.42s + soft downward pop at 5.42s closing the 6.000s loop.
+    Color Palette: Mustard Return (#E0AE29) · Archival Paper (#EFEAE9) · Forest Ink (#436040) · 16mm Dust (#2A2620)
+
+
+============================================================================================
+PROJECT 10 — WINCH-IN AD 01: MCC PRICE AMBUSH
+============================================================================================
+Project ID        : winchin-bullbar
+Tagline           : R66,995 → R24,995 barbell wipe, spec slides & R46,485 bundle
+Duration & Frames : 17.000 seconds (1020 frames @ 60fps)
+Default Aspect    : 9:16 (Native Resolution: 720×1280)
+Renderer Module   : src/engine/winchinAd1Renderer.ts + winchinShared.ts
+Audio Engine      : src/audio/winchinSoundEngine.ts
+Reference Source  : /assets/aistudio/736594ffe68c1879c45afdb994444f35_2714af03.mp4
+
+OVERVIEW & HOW IT WORKS:
+  17.0-second 9:16 direct-response commercial for Winch-In (Sole SA Importer of MCC 4x4): 125 BPM price-ambush stomp opener ("WHY PAY R66,995 FOR A BARE BULLBAR?"), 180° motion-blurred barbell wipe into a rolling R66,995 → R24,995 telemetry counter, opposing slide spec cards (ADR69, Lights + 3× Bash Plates, 12,000 lb Winch Cradle), AutoStore inline card-split R46,485 Full Front-End Bundle, and 10-bar yellow/crimson accordion morph into the official Winch-In steel badge.
+
+TOGGLEABLE RENDER LAYERS (Inspector Controls):
+  - stompHook (default: ON)
+  - barbellWipe (default: ON)
+  - telemetryCounter (default: ON)
+  - specIcons (default: ON)
+  - inlineBundleSplit (default: ON)
+  - spectrumEndcard (default: ON)
+
+CUSTOMIZABLE COPY, BRANDING & COLOR PARAMETERS (Defaults):
+  - rivalPrice: "R66,995"
+  - mccPrice: "R24,995"
+  - savingsBadge: "SAVE R41,000+"
+  - vehiclesLine: "HILUX GD-6 · TRAVO · LC79 · RANGER T9"
+  - bundleTotal: "R46,485"
+  - ctaText: "WHATSAPP FOR FITTED QUOTE"
+
+ACT-BY-ACT ANIMATION, CAMERA, EASING, SHAPE & AUDIO BREAKDOWN (5 Acts):
+--------------------------------------------------------------------------------------------
+  ACT 01: 125 BPM Price-Ambush Stomp  [0.00s – 2.40s]  (Hero Keyframe: 0.85s)
+    What Happens : High-impact 125 BPM matte-black and safety-yellow kinetic stomp cuts confront South African bakkie owners immediately: "WHY PAY" → "R66,995" → "FOR A BARE" → "BULLBAR?"
+    Camera Rig   : 4× percussive slam-zooms (1.32× → 1.00×) with 100 ms polarity flash on the R66,995 figure.
+    Easing Curve : Emphasised Easing cubic-bezier(0.38, 0.00, 0.04, 1.00) on every stomp beat.
+    Visual/Shape : Bold Archivo ExtraBold uppercase lockups framed by crimson hazard rules.
+    Audio Design : 125 BPM kick-stomp & anvil impact hits locked to each cut.
+    Color Palette: Matte Black (#0A0A0C) · Safety Yellow (#F5E600) · MCC Crimson (#D91E24)
+
+  ACT 02: 180° Barbell Wipe & Price Roll  [2.40s – 5.40s]  (Hero Keyframe: 4.15s)
+    What Happens : A 180° motion-blurred barbell propeller wipe slices the R66,995 rival bar into clean archival paper, revealing the MCC Post Type Steel Bullbar and a frosted telemetry counter rolling R66,995 down to R24,995.
+    Camera Rig   : Full-frame angular polar wipe into calm studio hero composition.
+    Easing Curve : 5-tap motion-blurred rotational sweep (2.40s–3.15s) + decelerating odometer price roll.
+    Visual/Shape : Studio-shaded MCC Post Type triple-hoop steel bullbar (or uploaded photo) + frosted glass savings readout.
+    Audio Design : Propeller whoosh sweep into crisp digital counter ratchet & low lock chime.
+    Color Palette: Archival Paper (#F3F0EC) · Safety Yellow (#F5E600) · Steel Ink (#121316)
+
+  ACT 03: What’s In The Box Opposing Slides  [5.40s – 10.60s]  (Hero Keyframe: 7.10s)
+    What Happens : Exposes rival hidden extras using opposing horizontal slide headlines paired with animated vector engineering icons: ADR69 Airbag Tested, Bumper Lights & 3× Bash Plates Included, and 12,000 lb Winch Cradle Built In.
+    Camera Rig   : Three crisp 1.73s feature plates with alternating dark/paper polarity and opposing slide vectors.
+    Easing Curve : Line 1 slides from right (+160 px → 0), Line 2 slides from left (-160 px → 0) on Emphasised Easing.
+    Visual/Shape : Precision line-art shield, twin LED pod + skidplate, and heavy-duty winch cradle technical icons.
+    Audio Design : Synced steel-shutter ticks and crisp low-mid punch on each spec reveal.
+    Color Palette: Charcoal Steel (#16171B) · Safety Yellow (#F5E600) · MCC Crimson (#D91E24)
+
+  ACT 04: Inline Card-Split Front-End Bundle  [10.60s – 13.80s]  (Hero Keyframe: 12.20s)
+    What Happens : AutoStore-style inline typography splits apart horizontally to drop in three hardware cards—MCC Bar (R25,995) + Runva 11XPS (R14,495) + 9" W-Spotties (R5,995) = R46,485—still R20,510 cheaper than ONE bare ARB Summit bar.
+    Camera Rig   : Horizontal card-rail expansion with crisp vertical rhythm.
+    Easing Curve : Fluid mechanical ease cubic-bezier(0.22, 1, 0.36, 1) parting headline and expanding 3 cards.
+    Visual/Shape : Three chamfered steel product cards + bold crimson comparison callout bar.
+    Audio Design : Three ascending card-snap transients into warm harmonic chord.
+    Color Palette: Archival Paper (#F3F0EC) · MCC Crimson (#D91E24) · Safety Yellow (#F5E600)
+
+  ACT 05: 10-Bar Spectrum Wipe & Official Badge  [13.80s – 17.00s]  (Hero Keyframe: 15.60s)
+    What Happens : A 10-bar safety-yellow and crimson accordion spectrum morph sweeps cleanly into matte black, unveiling the official Winch-In / MCC / Runva steel badge, Sole SA Importer credentials, and WhatsApp Quote CTA.
+    Camera Rig   : Radial accordion transition into locked brand endcard with subtle metallic sheen sweep.
+    Easing Curve : Staggered 10-column accordion expand + crisp badge scale-settle (1.08× → 1.00×).
+    Visual/Shape : Official Winch-In steel emblem PNG, Alrode warehouse authority bar & high-contrast CTA pill.
+    Audio Design : Full accordion swell resolving into deep sub-bass brand impact.
+    Color Palette: Matte Black (#0A0A0C) · Safety Yellow (#F5E600) · Brushed Silver (#C6C9CC)
+
+
+============================================================================================
+PROJECT 11 — WINCH-IN AD 02: RUNVA IP67 PROOF
+============================================================================================
+Project ID        : winchin-runva
+Tagline           : Water forcefield, 3.6× winch slam, warranty bento & R14,495
+Duration & Frames : 15.000 seconds (900 frames @ 60fps)
+Default Aspect    : 9:16 (Native Resolution: 720×1280)
+Renderer Module   : src/engine/winchinAd2Renderer.ts + winchinShared.ts
+Audio Engine      : src/audio/winchinSoundEngine.ts
+Reference Source  : /assets/aistudio/736594ffe68c1879c45afdb994444f35_2714af03.mp4
+
+OVERVIEW & HOW IT WORKS:
+  15.0-second 9:16 engineering trust commercial for Runva Adventure Series 11XPS: 180-particle IP67 water-ingress radial forcefield shockwave, 3.6× motion-blurred macro slam-out onto the Runva 11XPS, counter-panning in-box kit glides (11,000 lb synthetic rope, USB-C torch remote, snatch block & isolator), Skyscanner elastic 3-tile warranty bento wall (Lifetime Mechanical, 5-Year Electrical Water Covered, Alrode Spares), and polarity-flash R14,495 reveal saving R10,000 vs Warn VR EVO.
+
+TOGGLEABLE RENDER LAYERS (Inspector Controls):
+  - waterForcefield (default: ON)
+  - macroSlamBlur (default: ON)
+  - counterPanDetails (default: ON)
+  - elasticBentoWall (default: ON)
+  - polarityFlash (default: ON)
+  - badgeEndcard (default: ON)
+
+CUSTOMIZABLE COPY, BRANDING & COLOR PARAMETERS (Defaults):
+  - hookLine1: "WATER KILLS MOST WINCHES."
+  - hookLine2: "NOT RUNVA."
+  - modelName: "RUNVA 11XPS ADVENTURE"
+  - priceTag: "R14,495"
+  - savingsSub: "SAVE R10,000 VS WARN VR EVO 12S"
+  - ctaText: "ORDER DIRECT · WINCH-IN.CO.ZA"
+
+ACT-BY-ACT ANIMATION, CAMERA, EASING, SHAPE & AUDIO BREAKDOWN (5 Acts):
+--------------------------------------------------------------------------------------------
+  ACT 01: IP67 Water-Ingress Forcefield  [0.00s – 3.00s]  (Hero Keyframe: 1.55s)
+    What Happens : 180 turbulent water droplets surge across a dark steel stage and violently deflect off an expanding safety-yellow IP67 1M DEPTH radial forcefield shockwave: "WATER KILLS MOST WINCHES." → "NOT RUNVA."
+    Camera Rig   : Locked dark industrial stage with radial shockwave ripple.
+    Easing Curve : Deterministic physics repulsion forcefield + crisp kinetic type snap.
+    Visual/Shape : 180 water particles, double-ring yellow IP67 seal gauge & bold uppercase display type.
+    Audio Design : Filtered water-rush noise cut dead by a heavy sub-bass forcefield thud.
+    Color Palette: Matte Black (#0A0A0C) · IP67 Water (#25B8E8) · Safety Yellow (#F5E600)
+
+  ACT 02: 3.6× Macro Winch Slam-Out  [3.00s – 5.80s]  (Hero Keyframe: 4.35s)
+    What Happens : Havoline-inspired 3.6× motion-blurred macro slam-out locks cleanly onto the Runva Adventure Series 11XPS synthetic winch backlit by a warm golden-yellow studio halo.
+    Camera Rig   : High-velocity 3.6× → 1.0× optical pull-back with 7-tap radial motion smear.
+    Easing Curve : Exponential deceleration slam (3.00s–3.45s) into subtle 3% macro float.
+    Visual/Shape : Precision-rendered Runva 11XPS drum, yellow synthetic rope & hawse fairlead (or uploaded PNG).
+    Audio Design : Heavy hydraulic slam-in with metallic clutch click.
+    Color Palette: Charcoal Steel (#16171B) · Safety Yellow (#F5E600) · Runva Crimson (#8E1B1F)
+
+  ACT 03: Counter-Panning In-Box Kit Glides  [5.80s – 8.80s]  (Hero Keyframe: 7.20s)
+    What Happens : Opposing -115 px/s left and +88 px/s right close-up detail bands showcase everything included in the box: 11,000 lb Synthetic Rope, USB-C Torch Wireless Remote, Snatch Block & Battery Isolator Switch.
+    Camera Rig   : Continuous counter-panning macro strips with crisp typographic labels.
+    Easing Curve : Constant-velocity opposing parallax sweeps with Emphasised Easing entry/exit.
+    Visual/Shape : Three architectural hardware detail plates with crimson & yellow telemetry callouts.
+    Audio Design : Rhythmic mechanical clicks synced to each kit callout.
+    Color Palette: Archival Paper (#F3F0EC) · Matte Black (#0A0A0C) · Safety Yellow (#F5E600)
+
+  ACT 04: Elastic 3-Tile Warranty Bento Wall  [8.80s – 12.00s]  (Hero Keyframe: 10.10s)
+    What Happens : A Skyscanner-inspired elastic bento grid dynamically expands each column weight in sequence to prove Winch-In’s three trust moats: Lifetime Mechanical, 5-Year Electrical (Water Covered), and Alrode Spares Shelf.
+    Camera Rig   : Live elastic bento layout morphing across 3 vertical proof tiles.
+    Easing Curve : Emphasised Easing column-weight transfers every 1.05s.
+    Visual/Shape : High-contrast black, yellow, and crimson bento modules with live animated line icons.
+    Audio Design : Three taut elastic synth pulses locked to each tile expansion.
+    Color Palette: Safety Yellow (#F5E600) · MCC Crimson (#D91E24) · Charcoal Steel (#16171B)
+
+  ACT 05: Polarity Flash Price & Winch-In Badge  [12.00s – 15.00s]  (Hero Keyframe: 13.60s)
+    What Happens : A crisp black ↔ white optical polarity flash punches R14,495 INCL. VAT (Save R10,000 vs Warn VR EVO 12S) before rising cleanly into the official Winch-In / MCC / Runva steel badge.
+    Camera Rig   : 120 ms polarity invert into locked endcard with specular badge sweep.
+    Easing Curve : Vertical rocket rise into damped brand hold.
+    Visual/Shape : Giant tabular ZAR price lockup + official Winch-In steel emblem PNG.
+    Audio Design : Stomp polarity flash hit resolving into resonant bass tail.
+    Color Palette: Matte Black (#0A0A0C) · Pure White (#FFFFFF) · Safety Yellow (#F5E600)
+
+
+============================================================================================
+PROJECT 12 — WINCH-IN AD 03: BUILT FOR AFRICA
+============================================================================================
+Project ID        : winchin-overland
+Tagline           : Prompt launch, H/V split overland cards & archival poster finale
+Duration & Frames : 14.000 seconds (840 frames @ 60fps)
+Default Aspect    : 9:16 (Native Resolution: 720×1280)
+Renderer Module   : src/engine/winchinAd3Renderer.ts + winchinShared.ts
+Audio Engine      : src/audio/winchinSoundEngine.ts
+Reference Source  : /assets/aistudio/a7c33fb36ad566ad40df66bac68c1b58_387edbfe.mp4
+
+OVERVIEW & HOW IT WORKS:
+  14.0-second 9:16 flagship brand & overlanding showcase for Winch-In: 2.5D glowing prompt-box search ("60-second camp setup SA") with Send (↑) click, 3 alternating horizontal/vertical split-open editorial cards (Wild Land Desert Cruiser 140 RTT R35,995, Flex KID75 -20°C Dual Fridge R9,999, Predator Roof Racks), and a 1968-poster-inspired archival finale with 100 ms yellow→paper dissolve, 88% speed-graph bakkie whip, 61° diagonal sun, wide WINCH-IN / BUILT FOR AFRICA typography, masked ADR69 | IP67 | ALRODE specs, and 15 fps 16 mm dust.
+
+TOGGLEABLE RENDER LAYERS (Inspector Controls):
+  - promptBoxIntro (default: ON)
+  - splitOpenCards (default: ON)
+  - posterDissolveSun (default: ON)
+  - wideGlidingType (default: ON)
+  - maskedSpecStrip (default: ON)
+  - vintageFilmDust (default: ON)
+
+CUSTOMIZABLE COPY, BRANDING & COLOR PARAMETERS (Defaults):
+  - searchPrompt: "60-second camp setup SA"
+  - posterTitle: "WINCH-IN"
+  - posterSub: "BUILT FOR AFRICA"
+  - specStrip: "ADR69 | IP67 | ALRODE"
+  - ctaText: "ONE-STOP OVERLANDING · RENT-TO-BUY"
+
+ACT-BY-ACT ANIMATION, CAMERA, EASING, SHAPE & AUDIO BREAKDOWN (4 Acts):
+--------------------------------------------------------------------------------------------
+  ACT 01: 2.5D Prompt Box & Send Launch  [0.00s – 3.10s]  (Hero Keyframe: 1.85s)
+    What Happens : Opens on the glowing 2.5D glassmorphic prompt bar infused with Winch-In safety-yellow and crimson orbiting bloom, typing "60-second camp setup SA" as the custom vector pointer glides in and clicks Send (↑).
+    Camera Rig   : 2.5D subtle Dutch-roll push-in (1.00× → 1.12×) snapping forward on click.
+    Easing Curve : Stepped organic keystroke typing + Bézier cursor spline + crisp 180 ms button press.
+    Visual/Shape : Dark obsidian prompt bar, orbiting safety-yellow/crimson aura, circular yellow Send (↑) button.
+    Audio Design : Crisp tactile mechanical keystrokes + warm click launch sweep.
+    Color Palette: Matte Black (#0A0A0C) · Safety Yellow (#F5E600) · MCC Crimson (#D91E24)
+
+  ACT 02: Alternating H/V Split-Open Overland Cards  [3.10s – 8.30s]  (Hero Keyframe: 4.75s)
+    What Happens : Three bold archival-paper typography cards split cleanly open (Horizontal → Vertical → Horizontal) to reveal Winch-In’s overlanding range: Wild Land Desert Cruiser 140 RTT (R35,995), Flex KID75 Dual-Zone -20°C Fridge (R9,999), and Predator Roof Racks.
+    Camera Rig   : Full-bleed split-open shutter reveals with subtle dolly drift on each studio plate.
+    Easing Curve : Emphasised Easing split doors revealing animated RTT gas struts & live -20°C dual readout.
+    Visual/Shape : Clean paper title plates splitting onto dark studio overlanding hardware renders (or uploaded photos).
+    Audio Design : Alternating crisp shutter splits & rhythmic groove pulses.
+    Color Palette: Archival Paper (#F3F0EC) · Safety Yellow (#F5E600) · Charcoal Steel (#16171B)
+
+  ACT 03: Mustard → Paper Dissolve & Bakkie Whip  [8.30s – 10.60s]  (Hero Keyframe: 9.45s)
+    What Happens : Channeling our 1968 Charger study into Winch-In’s world: a crisp 100 ms yellow → archival paper dissolve locks to an 88% speed-graph vertical whip of a kitted overland bakkie, while a constant-radius 61° diagonal yellow sun rises behind the canopy.
+    Camera Rig   : Vertical hero whip (+250 px → 0 px) revealing reflective studio concrete.
+    Easing Curve : 100 ms linear yellow → paper dissolve + monotone Hermite whip + diagonal sun ascent.
+    Visual/Shape : Kitted dark-charcoal overland bakkie with MCC bar & RTT, 172 px mustard sun disc & 15 fps 16 mm dust.
+    Audio Design : Warm analog sub-swell + linen paper whoosh locked to the whip apex.
+    Color Palette: Mustard Gold (#E5B81A) · Archival Paper (#F3F0EC) · Steel Ink (#121316)
+
+  ACT 04: Gliding Poster Type, Masked Specs & Badge  [10.60s – 14.00s]  (Hero Keyframe: 12.25s)
+    What Happens : Wide-extended WINCH-IN and flush-right BUILT FOR AFRICA glide right-to-left while the tire-anchored side-profile overland rig pops up above overflow-masked ADR69 | IP67 | ALRODE specs and the official Winch-In steel badge.
+    Camera Rig   : Balanced 9:16 editorial poster lockup alive with 15 fps 16 mm archival film dust.
+    Easing Curve : Per-character tracking glide (+32 px → 0), bottom-anchored S-curve scale pop & masked downward token drop.
+    Visual/Shape : Wide extended display typography, masked spec bar, and official Winch-In / MCC / Runva emblem PNG.
+    Audio Design : Crisp letterpress spec clicks into warm archival brand resolution.
+    Color Palette: Archival Paper (#F3F0EC) · Safety Yellow (#F5E600) · MCC Crimson (#D91E24)
+
+
+============================================================================================
+PROJECT 13 — WINCH-IN BUMPER TURNTABLE
+============================================================================================
+Project ID        : winchin-turntable
+Tagline           : 4-bumper clockwise wheel, shadow swatches & ECG logo reveal
+Duration & Frames : 12.067 seconds (724 frames @ 60fps)
+Default Aspect    : 9:16 (Native Resolution: 720×1280)
+Renderer Module   : src/engine/turntableRenderer.ts
+Audio Engine      : src/audio/turntableSoundEngine.ts
+Reference Source  : /assets/aistudio/6be894536f983a643968951b6c3dee4d_03e101a5.mp4
+
+OVERVIEW & HOW IT WORKS:
+  Exact 12.067-second 9:16 adaptation of the Oxygo minimalist turntable showcase built for Winch-In 4x4 bumpers: concentric #CCCCC9 left disc (cx=69.2, cy=644.1, R=343), 4-spoke clockwise turntable pivoted at (71, 639) with exact cubic-bezier(0.61, 0, 0.39, 1) Easy Ease, 40-frame linear matte background crossfades, 4 static shadow-sinking color swatches, 4 clean placeholder mounts ready for transparent bumper PNGs, 16-frame fade to black, 4 staggered QRS pulse laser sweeps, and a 25fps-paced dual-pass trim-path WINCH-IN + expanding WINCH-IN.CO.ZA pill endcard.
+
+TOGGLEABLE RENDER LAYERS (Inspector Controls):
+  - greyDisc (default: ON)
+  - colorSwatches (default: ON)
+  - cornerBrandMark (default: ON)
+  - placeholderGuides (default: ON)
+  - ecgPulseSweeps (default: ON)
+  - endcardLogoPill (default: ON)
+
+CUSTOMIZABLE COPY, BRANDING & COLOR PARAMETERS (Defaults):
+  - brandWord: "WINCH-IN"
+  - tagline: "MCC 4X4 · RUNVA SA"
+  - websitePill: "WINCH-IN.CO.ZA"
+  - slot1Label: "MCC POST TYPE"
+  - slot2Label: "MCC ROCKER BAR"
+  - slot3Label: "MCC PHOENIX BAR"
+  - slot4Label: "MCC FALCON BAR"
+  - useBadgeOnEndcard: false
+
+ACT-BY-ACT ANIMATION, CAMERA, EASING, SHAPE & AUDIO BREAKDOWN (5 Acts):
+--------------------------------------------------------------------------------------------
+  ACT 01: Bumper 01 Hold → CW Spin 01  [0.00s – 2.67s]  (Hero Keyframe: 0.50s)
+    What Happens : Opens on Bumper 01 locked horizontally at 3 o’clock over the fixed #CCCCC9 left disc on matte MCC Crimson (#89090D), with Bumper 02 perched at 12 o’clock and Bumper 04 at 6 o’clock. At 1.333s the background linearly crossfades over 40 frames while the concentric turntable rotates +90° clockwise.
+    Camera Rig   : Static 720×1280 editorial framing; concentric turntable pivoted at (71, 639).
+    Easing Curve : Wheel: exact cubic-bezier(0.61, 0.00, 0.39, 1.00) over 1.200s (45° @ 2.000s). BG: 1.333s linear RGB crossfade.
+    Visual/Shape : Fixed #CCCCC9 disc (cx=69.2, cy=644.1, R=343) + 4 static bottom-right swatches (d=48px) with soft drop shadows.
+    Audio Design : Crystalline metallic chime swell (1.51s – 2.03s, harmonics at 2100/4200/5300/6600 Hz).
+    Color Palette: MCC Crimson (#89090D) · Studio Disc (#CCCCC9) · Bushveld Olive (#696D55)
+
+  ACT 02: Bumper 02 Hold → CW Spin 02  [2.67s – 4.67s]  (Hero Keyframe: 3.00s)
+    What Happens : Holds cleanly on Bumper 02 against Bushveld Olive (#696D55) as Swatch 02 sinks optically into the matching backdrop leaving only its shadow edge. At 3.333s the turntable executes its second +90° clockwise rotation into Bumper 03.
+    Camera Rig   : Rigid 4-spoke wheel rotation with baked shadow orientation locked to each bumper.
+    Easing Curve : Symmetric Easy Ease (61% influence) hitting exact 45° midpoint at 4.000s.
+    Visual/Shape : Slot 02 rotates down to 6 o’clock as Slot 03 swings from 12 o’clock into horizontal hero lock.
+    Audio Design : Crystalline metallic chime swell (3.65s – 4.17s).
+    Color Palette: Bushveld Olive (#696D55) · Gunmetal Slate (#5E6266) · Studio Disc (#CCCCC9)
+
+  ACT 03: Bumper 03 Hold → CW Spin 03  [4.67s – 6.67s]  (Hero Keyframe: 5.00s)
+    What Happens : Holds on Bumper 03 over matte Gunmetal Slate (#5E6266) while Swatch 03 blends seamlessly into the background. At 5.333s the final +90° clockwise spin rotates Bumper 04 into hero position over Kalahari Ochre (#9A7B3E).
+    Camera Rig   : Concentric turntable spin locked to exact 2.000s rhythmic peaks (2.0s / 4.0s / 6.0s).
+    Easing Curve : Exact 1.200s cubic-bezier(0.61, 0, 0.39, 1) wheel ease inside 1.333s linear color crossfade.
+    Visual/Shape : Four 90°-spaced bumper mounts maintaining constant radial clearance from (71, 639).
+    Audio Design : Crystalline metallic chime swell (5.48s – 5.99s).
+    Color Palette: Gunmetal Slate (#5E6266) · Kalahari Ochre (#9A7B3E) · Studio Disc (#CCCCC9)
+
+  ACT 04: Bumper 04 Hold, Fade & 4× ECG Sweeps  [6.67s – 8.83s]  (Hero Keyframe: 7.85s)
+    What Happens : Bumper 04 holds cleanly until 7.500s, then linearly fades to pure #000000 over 16 frames (0.533s). Cutting across the fade, four staggered horizontal QRS pulse lines sweep left-to-right: glowing Safety Yellow, glowing Crimson, glowing Steel Cyan, and razor-sharp flat White.
+    Camera Rig   : Centered horizontal pulse beam sweep across dark stage.
+    Easing Curve : Strict 16-frame linear fade-to-black (7.500s–8.033s) + constant-velocity pulse travel.
+    Visual/Shape : Classic Q-dip / R-spike / S-return heartbeat waveform with soft optical bloom on passes 1–3 and sharp flat vector on pass 4.
+    Audio Design : Clean digital silence matching the restrained minimal outro.
+    Color Palette: Pure Black (#000000) · Safety Yellow (#F5E600) · MCC Crimson (#D91E24)
+
+  ACT 05: Dual-Pass Trim-Path Brand & Pill Hold  [8.83s – 12.07s]  (Hero Keyframe: 10.60s)
+    What Happens : Paced with the original 25 fps European pre-comp cadence: three white baseline dashes expand, followed by a dual-pass Safety Yellow → White trim-path reveal of WINCH-IN, left-to-right MCC 4X4 · RUNVA SA reveal, and an expanding yellow dot-to-pill revealing WINCH-IN.CO.ZA.
+    Camera Rig   : Centered editorial brand lockup holding cleanly on pure #000000 through 12.067s.
+    Easing Curve : Staggered trim-path reveal (8.83s–10.37s) + horizontal pill expansion (9.80s–10.33s).
+    Visual/Shape : Bold geometric architectural wordmark + #F5E600 rounded capsule pill (h=35px, r=17.5px).
+    Audio Design : Silent architectural hold.
+    Color Palette: Pure Black (#000000) · Pure White (#FFFFFF) · Safety Yellow (#F5E600)
+
+
+============================================================================================
+PROJECT 14 — WINCH-IN: RUNVA 13000LBS
+============================================================================================
+Project ID        : winchin-runva-13000
+Tagline           : "13000lbs?" → Light PNG Kit → Runva Reveal → 7-Blade Wipe → Winch-In
+Duration & Frames : 27.600 seconds (1656 frames @ 60fps)
+Default Aspect    : 9:16 (Native Resolution: 720×1280)
+Renderer Module   : src/engine/runva13kRenderer.ts
+Audio Engine      : src/audio/runva13kSoundEngine.ts
+Reference Source  : /assets/aistudio/81ee1e2d394f59bccd18498fe5c91627_720w_13803451.mp4
+
+OVERVIEW & HOW IT WORKS:
+  27.6-second 9:16 flagship commercial for the Runva Adventure Series 13,000LBS Synthetic Rope Winch (R15,995): pure-black Aesthetic Therapy search opener ("Looking for a Winch?" → "13000lbs?" → Send ↑ click), horizontal split onto the real hero winch, vertical split into a cohesive 4-part light-studio "What's Included" cycle (Billet Hook, Hawse Fairlead, IP67 Control Box, Free-Spool Clutch), seamless flash into the WEAVE+ARDV Runva Kinetic Logo Reveal, authentic WEAVE reverse slice-collapse & R camera rush breaking into 7 symmetrical center-out architectural chalk blades, and a flat light "AVAILABLE AT" Winch-In steel badge & contact details lockup.
+
+TOGGLEABLE RENDER LAYERS (Inspector Controls):
+  - outerBloom (default: ON)
+  - coreRim (default: ON)
+  - cameraMotion (default: ON)
+  - typingSpark (default: ON)
+  - uiChrome (default: ON)
+  - wireframeCursor (default: ON)
+  - splitTransitions (default: ON)
+  - studioShadows (default: ON)
+
+CUSTOMIZABLE COPY, BRANDING & COLOR PARAMETERS (Defaults):
+  - introPhrase: "Looking for a Winch?"
+  - promptPhrase: "13000lbs?"
+  - heroTitle: "13,000 LBS"
+  - heroSubline: "5,897 KG  ·  IP67"
+  - priceText: "R15,995"
+  - ctaUrl: "WINCH-IN.CO.ZA"
+  - contactPhone: "+27 82 375 6051"
+  - footerLine: "4 COMBRINCK ST  ·  ALRODE, ALBERTON"
+
+ACT-BY-ACT ANIMATION, CAMERA, EASING, SHAPE & AUDIO BREAKDOWN (8 Acts):
+--------------------------------------------------------------------------------------------
+  ACT 01: Reticle Prism Ignition  [0.00s – 1.55s]  (Hero Keyframe: 0.64s)
+    What Happens : A machined octagonal recovery reticle swells exponentially on pure black, flashes through the full chromatic prism (Crimson → Magenta → Cobalt → Cyan → Emerald), and arcs up-left into a crisp resting outline.
+    Camera Rig   : Static locked 1.00× studio frame isolating the prism trajectory.
+    Easing Curve : easeInExpo anticipation surge (0.00–0.62s) into easeOutCubic quadratic arc flight (0.62–1.12s).
+    Visual/Shape : Chamfered octagonal recovery ring with cardinal precision ticks and additive bloom.
+    Audio Design : Low sine riser + crystalline flash chime at 0.62s.
+    Color Palette: Pure White (#FFFFFF) · Runva Crimson (#FF1230) · Cobalt Arc (#1E6BFF) · Emerald Pin (#26F05C)
+
+  ACT 02: "Looking for a Winch?" + Search Pill  [1.05s – 4.16s]  (Hero Keyframe: 2.85s)
+    What Happens : A blinking caret on the indigo baseline ignites a dual-tone crimson-to-cyan plasma horizon as "Looking for a Winch?" types out in mobile-first scale under a 2.5D Dutch roll (-4.3° → +5.4° → 0°), snapping open the orbiting neon search pill.
+    Camera Rig   : 2.5D Dutch roll -4.3° with 1.13× push-in, swinging through +5.4° on pill ignition.
+    Easing Curve : easeInOutCubic camera tilt + easeOutBack elastic pill spring.
+    Visual/Shape : 1.6px plasma horizon beam + 92×46px stadium pill with search lens icon.
+    Audio Design : Crystalline typing micro-clicks + dual-harmonic glass pill ignition chime at 2.55s.
+    Color Palette: Crimson Trail (#FF2438) · Plasma Blue (#1D5BFF) · Ice Spark (#60EFFF) · Jet Core (#040407)
+
+  ACT 03: Search Bar: "13000lbs?" & Send Launch  [4.15s – 7.45s]  (Hero Keyframe: 5.85s)
+    What Happens : Macro corner sweep pulls smoothly back on a full-frame pure black backdrop into a sleek stadium search bar with 4-pass iridescent aura. "13000lbs?" types beside the search icon before the wireframe cursor glides to Send (↑) and clicks at 7.18s.
+    Camera Rig   : 2.28× → 1.00× easeOutQuart cinema pull-back anchored on the rounded top-left corner.
+    Easing Curve : easeOutQuart pull-back + continuous 0.56 rad/s rotating spectral conic aura.
+    Visual/Shape : 612×114px stadium search bar (r = 56px) on pure #000000 black with search lens & Send (↑).
+    Audio Design : Filtered stereo whoosh riser + major-9th shimmer pad + tactile Send click pop at 7.18s.
+    Color Palette: Pure Black (#000000) · Cobalt Cloud (#1D4ED8) · Aqua Cyan (#38BDF8) · Lemon Gold (#FDE047)
+
+  ACT 04: Hero Reveal: Runva Adventure 13,000LBS  [7.45s – 11.20s]  (Hero Keyframe: 8.65s)
+    What Happens : A crisp horizontal center-slit splits the black search bar open onto a warm architectural chalk studio stage (#F4F3EF). Bold mobile-sized typography frames the real Runva Adventure 13,000LBS synthetic-rope winch cutout.
+    Camera Rig   : Horizontal center-slit split (0.44s) followed by whisper-smooth 1.00× → 1.055× cinema push-in.
+    Easing Curve : easeInOutCubic center split + 88% speed-graph landing curve on the hero winch cutout.
+    Visual/Shape : 1174×538 real transparent PNG + multi-layer elliptical floor shadow + clean bold spec lockup.
+    Audio Design : Punchy studio split impact + warm low-end sub thump on winch touchdown.
+    Color Palette: Studio Chalk (#F4F3EF) · Obsidian Ink (#0B0B0E) · Runva Red (#C8102E) · Steel Muted (#52525B)
+
+  ACT 05: What's Included — 4-Part Light Studio Cycle  [11.20s – 18.60s]  (Hero Keyframe: 15.60s)
+    What Happens : Seamless Emphasised-Easing carousel cycling through all 4 real cutout components on cohesive bright matte gallery backdrops: Billet Hook (#EFECE6), Hawse Fairlead (#D8DBE0), IP67 Control Box (#EFECE6), and Free-Spool Clutch (#D8DBE0).
+    Camera Rig   : Horizontal Emphasised-Easing conveyor glide (0.50s) + subtle 1.00× → 1.045× breathing hold per item.
+    Easing Curve : Exact cubic-bezier(0.38, 0.00, 0.04, 1.00) product glide + 0.44s linear matte backdrop crossfades.
+    Visual/Shape : 4 real transparent PNGs, grounded studio shadows, clean light loupe card & 4-dot swatch rail.
+    Audio Design : 4 crisp metallic crystalline chime transitions synced to each component arrival.
+    Color Palette: Warm Chalk (#EFECE6) · Studio Stone (#D8DBE0) · Runva Red (#C8102E) · Obsidian Ink (#18181B)
+
+  ACT 06: Runva Kinetic Logo Reveal (WEAVE + ARDV)  [18.60s – 23.60s]  (Hero Keyframe: 22.45s)
+    What Happens : 1-frame bright flash cuts directly into the Runva kinetic logo reveal: -25° shrinking tile, diagonal plunge, double polarity-invert strobes slamming in the stencil-notched R monogram, laser strike, and 7-band per-glyph slice-glitch assembling "Runva" + ARDV center-out subline.
+    Camera Rig   : Frame-locked 2-frame invert cuts with subtle background watermark parallax & 1px wireframe trails.
+    Easing Curve : Ease-Out Expo tile shrink → Ease-In Expo laser strike → 24fps stepped slice-glitch assembly.
+    Visual/Shape : Real 3006×708 Runva PNG split into R·u·n·v·a glyphs with auto-extracted alpha-edge wireframes.
+    Audio Design : Sub-booms, diagonal air whooshes, crunchy glitch slices, and resonant harmonic lock chord.
+    Color Palette: Petrol Obsidian (#0C161A) · WEAVE Ice Steel (#D4EDF8) · Accent Vector (#9FD4EC)
+
+  ACT 07: WEAVE Collapse & Center-Out Blade Reveal  [23.60s – 24.66s]  (Hero Keyframe: 24.36s)
+    What Happens : Runva executes its signature 7-band horizontal slice-glitch collapse into the centered R monogram and punches rapidly toward camera into a crisp bright flash—triggering 7 symmetrical center-out AutoStore/ARDV architectural blades with Winch-In yellow leading edges that unveil the flat light stage.
+    Camera Rig   : Aggressive 5.4× R camera rush colliding cleanly into a symmetrical 7-column center-out wipe.
+    Easing Curve : WEAVE reverse slice collapse (0.30s) → Ease-In Expo R rush (0.28s) → Emphasised-Easing 7-blade fan-out (0.48s).
+    Visual/Shape : Collapsing 7-band Runva strips → zooming R monogram → 7 symmetrical #F4F3EF chalk blades with 2px #F5E600 seams.
+    Audio Design : Reverse glitch crunch → rising zoom air → crisp polarity snap & expanding studio chord.
+    Color Palette: Petrol Obsidian (#0C161A) · Flat Chalk BG (#F4F3EF) · Winch-In Yellow (#F5E600)
+
+  ACT 08: "Available At" Winch-In Light Endcard & Contact  [24.18s – 27.60s]  (Hero Keyframe: 26.00s)
+    What Happens : Unveiled cleanly by the center-out chalk blades on a pure flat matte light canvas (#F4F3EF, zero radial gradients): "AVAILABLE AT" eyebrow, official Winch-In steel badge with metallic sheen sweep, R15,995 pricing, expanding WINCH-IN.CO.ZA CTA pill, and Alrode contact details.
+    Camera Rig   : Clean static flat architectural gallery lockup emerging symmetrically from center outward.
+    Easing Curve : Overflow-clipped typography slide-up + Oxygo circle-to-pill CTA expansion.
+    Visual/Shape : Official Winch-In steel badge PNG + jet-black/yellow CTA pill + phone & Alrode address lockup.
+    Audio Design : Warm bright architectural lockup chord settling smoothly to loop seam.
+    Color Palette: Flat Chalk BG (#F4F3EF) · Obsidian Ink (#0B0B0E) · Winch-In Yellow (#F5E600) · Runva Crimson (#C8102E)
+
+
+============================================================================================
+PROJECT 15 — RUNVA KINETIC LOGO REVEAL
+============================================================================================
+Project ID        : winchin-runva-logo
+Tagline           : WEAVE polarity strobes, R monogram slam, slice-glitch & ARDV subline
+Duration & Frames : 7.200 seconds (432 frames @ 60fps)
+Default Aspect    : 16:9 (Native Resolution: 1280×720)
+Renderer Module   : src/engine/runvaLogoRenderer.ts
+Audio Engine      : src/audio/runvaLogoSoundEngine.ts
+Reference Source  : /assets/aistudio/01bc822ebf672283ac458819195bc73e_720w_2e8c4098.mp4
+
+OVERVIEW & HOW IT WORKS:
+  7.20-second seamless kinetic logo reveal fusing the dark WEAVE morph/strobe/slice-glitch architecture with the real 3006×708 Runva wordmark PNG and ARDV center-out architectural subline polish: -26° canted tile shrink & diagonal speed-line plunge, double 2-frame polarity-invert strobes slamming in the stencil-notched Runva "R" monogram with 1px alpha-edge wireframe ghosts, horizontal projectile strike, 7-band per-glyph kinetic slice-glitch reassembly into "Runva" + "WINCH INDUSTRIES · SINCE 1989", and a punchy reverse collapse loop seam—with 5 instant color themes & custom hex tinting.
+
+TOGGLEABLE RENDER LAYERS (Inspector Controls):
+  - invertFlashes (default: ON)
+  - ghostWireframes (default: ON)
+  - watermarkParallax (default: ON)
+  - sliceGlitch (default: ON)
+  - speedLines (default: ON)
+  - ardvSubline (default: ON)
+  - microSparks (default: ON)
+
+CUSTOMIZABLE COPY, BRANDING & COLOR PARAMETERS (Defaults):
+  - themeId: "weave-ice"
+  - customFgHex: ""
+  - sublineText: "WINCH INDUSTRIES  ·  SINCE 1989"
+
+ACT-BY-ACT ANIMATION, CAMERA, EASING, SHAPE & AUDIO BREAKDOWN (5 Acts):
+--------------------------------------------------------------------------------------------
+  ACT 01: Flash Entry, Shrinking Tile & Diagonal Plunge  [0.00s – 1.40s]  (Hero Keyframe: 0.35s)
+    What Happens : 1-frame full polarity flash (#D4EDF8) snaps into a -25.2° canted rounded tile shrinking rapidly with trailing 1px wireframe ghosts, stretching into an upper-right anchor before plunging downward with 3 parallel diagonal speed-lines.
+    Camera Rig   : Static locked frame · oversized matte R watermark drifting in background parallax
+    Easing Curve : Ease-Out Expo shrink (0.04–0.68s) → Ease-Out Expo snap (0.68–0.86s) → Ease-In Expo plunge (1.22–1.40s)
+    Visual/Shape : Rounded square tile (330→112px @ -25.2°) + 2 lagging 1.5px wireframe trails + 3 parallel razor speed-lines
+    Audio Design : 2.9 kHz flash click (0.00s), 138→38 Hz sub-boom (0.56s), rising 340→2400 Hz diagonal air whoosh (1.16–1.40s)
+    Color Palette: Petrol Obsidian (#0C161A) · WEAVE Ice Steel (#D4EDF8) · Watermark Slate (#122128)
+
+  ACT 02: Polarity-Invert Strobes & Runva R Monogram  [1.40s – 2.20s]  (Hero Keyframe: 1.48s)
+    What Happens : Double 2-frame polarity-invert strobes (1.40s & 1.53s) slam in the authentic stencil-notched Runva "R" monogram, alternating isolated vertical stem & diagonal notched leg pieces against 1px auto-extracted alpha-edge wireframes.
+    Camera Rig   : 1.16× → 1.00× impact punch-in with rapid left/right piece-flicker & micro pixel sparks
+    Easing Curve : Frame-locked 2-frame invert cuts (30fps cadence) + Ease-Out Cubic ghost echo settle (1.80–2.02s)
+    Visual/Shape : Real cropped Runva R glyph (672×692px @ 2×) + 8-neighbor alpha-edge wireframe silhouette
+    Audio Design : 150→34 Hz strobe slam (1.40s), crunchy 1.18–1.62 kHz sawtooth glitch slices (1.47s & 1.53s), crisp clicks
+    Color Palette: Invert Flash BG (#D4EDF8) · Invert Navy Ink (#0B232F) · Accent Vector (#9FD4EC)
+
+  ACT 03: Monogram Settle & Horizontal Projectile Strike  [2.20s – 3.13s]  (Hero Keyframe: 2.68s)
+    What Happens : Giant R snaps down cleanly to center scale at 2.20s into a deliberate audio silence pocket while a small satellite rounded tile glides from far left, elongates into a 290px horizontal laser streak, and slams the R at 3.133s.
+    Camera Rig   : Center lock with subtle pre-impact squash-compression (scaleX 0.92 / scaleY 1.05) at 3.04–3.13s
+    Easing Curve : Ease-Out Expo scale-down (2.20–2.44s) · Ease-Out Cubic glide (2.34–2.90s) · Ease-In Expo laser strike (2.90–3.13s)
+    Visual/Shape : Medium R monogram + 24px rounded projectile stretching into 290×9px streak with dual laser wake lines
+    Audio Design : Crisp snap-down (2.14s) → deliberate silence pocket (2.45–2.90s) → 300→3200 Hz horizontal streak ramp (2.92s)
+    Color Palette: Matte Stage (#0C161A) · Projectile Core (#D4EDF8) · Ghost Wireframe (#9FD4EC)
+
+  ACT 04: Slice-Glitch Assembly, Runva Hold & ARDV Subline  [3.13s – 6.08s]  (Hero Keyframe: 4.45s)
+    What Happens : Impact invert flash triggers 7-band horizontal strip-sliced kinetic reassembly across all 5 real Runva glyphs (R·u·n·v·a), locking on a 2-frame invert flash (3.57s) into a 2.4s hero hold with an ARDV-style center-out hairline & wide-tracked subline.
+    Camera Rig   : Micro-breathing 1.000→1.015× cinema drift across 2.3s hero hold with 1-frame micro-spark warnings at 5.50s & 5.95s
+    Easing Curve : 24fps stepped slice seeds (3.13–3.57s) → 2-frame invert lock → Ease-Out Expo ARDV center-out reveal (3.66–4.12s)
+    Visual/Shape : 3006×708 Runva PNG split into 5 exact glyph bounds × 7 horizontal bands + center-out 1.5px hairline & tracked type
+    Audio Design : Peak track hit 165→32 Hz + glitch bursts (3.13–3.43s) → 3.57s lock boom & A-major harmonic tail → 6 kHz sparks
+    Color Palette: Ice Steel Default (#D4EDF8) · Runva Crimson (#E31E3A) · Winch-In Yellow (#F5E600)
+
+  ACT 05: Reverse Slice Collapse, R Zoom & Strobe Seam  [6.08s – 7.20s]  (Hero Keyframe: 6.55s)
+    What Happens : High-frequency micro sparks ignite a horizontal slice collapse back into the centered R monogram (6.40s), rushing aggressively 5.4× toward camera through twin polarity-invert strobes (6.77s & 6.90s) to a seamless dark loop cut.
+    Camera Rig   : Aggressive 1.0× → 5.4× camera rush into R monogram with trailing ghost wireframe & twin flash cuts
+    Easing Curve : Ease-In-Out Quart slice collapse (6.08–6.40s) → Ease-In Expo 5.4× camera rush (6.40–6.94s)
+    Visual/Shape : Collapsing 7-band Runva strips → zooming R monogram with right-leg flicker & horizontal edge speed-lines
+    Audio Design : 2.1 kHz collapse glitches (6.10–6.32s), sub-thump (6.39s), rising zoom air (6.48s), final twin clicks & bass cut (6.90s)
+    Color Palette: Strobe Flash (#D4EDF8) · Loop Cut Dark (#0C161A) · Forge Accent (#E31E3A)
+
+
+============================================================================================
+PROJECT 16 — WAGTAIL MULTISCREEN OPENER
+============================================================================================
+Project ID        : wagtail-opener
+Tagline           : Polarity wipes, 6× MOOD tunnel, 3×2/3×3 grids, MODERN knockout & slit outro
+Duration & Frames : 49.080 seconds (2945 frames @ 60fps)
+Default Aspect    : 16:9 (Native Resolution: 1280×720)
+Renderer Module   : src/engine/wagtailRenderer.ts
+Audio Engine      : src/audio/wagtailSoundEngine.ts + customTrackEngine.ts
+Reference Source  : /assets/aistudio/c2cf4f7db785de2995003fce2e7a1a41_91d1170a.mp4
+
+OVERVIEW & HOW IT WORKS:
+  49.08-second 16:9 Trio-analyzed recreation of the WAGTAIL Multiscreen Opener powered by 38 clean extracted editorial plates, exact sampled Swiss Vermilion (#F91908) / Midnight Obsidian (#00050B) / Gallery White (#FAFAFA) polarity wipes, per-character baseline clip-mask reveals, counter-scrolling AWESOME marquees, 6-layer concentric MOOD. optical tunnel, 3×2 & 3×3 live multiscreen camera pull-backs, offscreen destination-in live photo-knockout MODERN typography, center-slit split transitions, and a 112 BPM future-bass procedural audio engine.
+
+TOGGLEABLE RENDER LAYERS (Inspector Controls):
+  - editorialPlates (default: ON)
+  - polarityWipes (default: ON)
+  - marqueeRibbons (default: ON)
+  - concentricTunnel (default: ON)
+  - multiscreenGrids (default: ON)
+  - knockoutType (default: ON)
+  - centerSlitSplits (default: ON)
+  - filmGrain (default: ON)
+
+CUSTOMIZABLE COPY, BRANDING & COLOR PARAMETERS (Defaults):
+  - dateLabel: "MARCH 2022"
+  - mainTitle: "WAGTAIL"
+  - badgeText: "NEW OPENER"
+  - yearTag: "2022"
+  - marqueeWord: "AWESOME"
+  - moodWord: "MOOD."
+  - gridWord: "MULTISCREEN"
+  - hashtagWord: "#INSPIRATION"
+  - inspirationSub: "COME TOGETHER WITH THE MAKERS,\nCREATORS, AND VISIONARIES."
+  - createWord: "CREATE"
+  - flashWord: "NEW"
+  - typographyWord: "TYPOGRAPHY"
+  - dynamicWord: "DYNAMIC"
+  - showreelWord: "SHOWREEL"
+  - modernWord: "MODERN"
+  - modernSub: "ONLY ON ENVATO"
+  - designWord: "DESIGN"
+  - premiumWord: "PREMIUM QUALITY"
+  - bestWord: "BEST"
+  - creditTop: "MUSIC BY"
+  - creditFirst: "MIKE"
+  - creditLast: "GREEN"
+  - creditUrl: "WWW.ENVATO.COM"
+  - ctaWord: "FOLLOW US"
+  - endBrand: "envato"
+  - accentHex: "#F91908"
+
+ACT-BY-ACT ANIMATION, CAMERA, EASING, SHAPE & AUDIO BREAKDOWN (8 Acts):
+--------------------------------------------------------------------------------------------
+  ACT 01: WAGTAIL Title & Polarity Matte Sweep  [0.00s – 2.12s]  (Hero Keyframe: 0.84s)
+    What Happens : Opens on looking-up skyscraper canyon as WAGTAIL and MARCH 2022 rise per-character from invisible baselines over a #F91908 NEW OPENER bar, before a crisp #FAFAFA matte sweeps left-to-right inverting all typography to cool obsidian #00050B.
+    Camera Rig   : 1.00× → 1.07× vertical architectural drift + rapid left/upward exit push at 1.92–2.12s
+    Easing Curve : Per-glyph Expo-Out baseline rise (38ms stagger) + Cubic-In-Out matte polarity sweep (0.65–1.02s)
+    Visual/Shape : Full-frame polarity clip split + #F91908 centered pill-free editorial bar (360×68px)
+    Audio Design : Opening chord bloom + crisp matte sweep whoosh (0.68s) + dark transition punch (2.05s)
+    Color Palette: Vermilion Red (#F91908) · Gallery White (#FAFAFA) · Midnight Obsidian (#00050B)
+
+  ACT 02: 2022 Portrait, AWESOME Marquee & MOOD Tunnel  [2.12s – 7.58s]  (Hero Keyframe: 6.85s)
+    What Happens : Square blazer portrait snaps onto #00050B flanked by twin 2022 counters, then expands into counter-scrolling AWESOME ribbons, a 3-tile horizontal photo rail with 1px hollow AWESOME outline, a full-bleed MOOD. snap, and a 6-layer concentric optical tunnel zoom-out.
+    Camera Rig   : Square zoom-in → 3-panel conveyor glide → vertical full-bleed snap (5.18s) → 6× nested echo zoom-out (6.35–7.45s)
+    Easing Curve : Expo-Out portrait scale + constant-velocity opposing marquee bands + stepped 75ms concentric frame echoes
+    Visual/Shape : 380×380 center square + opposing solid/outlined 128px type rails + 6 nested aspect-locked tunnel rectangles
+    Audio Design : Beat drop kicks in at 5.38s (112 BPM future-bass groove) synced to MOOD. snap & stepped echo tail
+    Color Palette: Midnight Obsidian (#00050B) · Crisp White (#FFFFFF) · Tangerine Accent (#F97316)
+
+  ACT 03: 3×2 MULTISCREEN Pull-Back & Red Expansion  [7.58s – 12.32s]  (Hero Keyframe: 10.25s)
+    What Happens : Full-bleed bridge shadow shot zooms smoothly backward into a live 3×2 6-panel sliding grid, interrupted by a #F91908 center ribbon carrying white MULTISCREEN that expands to 100% red before a #FAFAFA white matte sweeps downward inverting the headline to obsidian.
+    Camera Rig   : Full-frame bridge → 0.33× smooth multiscreen pull-out (8.35–9.05s) + horizontal rail shift across rows
+    Easing Curve : Quart-In-Out camera zoom-out + Expo-Out ribbon expansion (9.80–10.25s) + vertical polarity inversion (11.20–11.68s)
+    Visual/Shape : 3×2 edge-to-edge editorial matrix + expanding #F91908 band (34% → 100% height) + top-down white curtain
+    Audio Design : Grid pull-out whoosh (8.40s) + vermilion band slam (9.82s) + bright polarity shimmer (11.25s)
+    Color Palette: Vermilion Red (#F91908) · Gallery White (#FAFAFA) · Midnight Obsidian (#00050B)
+
+  ACT 04: #INSPIRATION Split, CREATE Frame & NEW Slam  [12.32s – 17.78s]  (Hero Keyframe: 15.65s)
+    What Happens : Split-screen macro wire-glasses portrait over obsidian #INSPIRATION lower third with date & manifesto copy, punching back into a centered letterbox spanned by oversized CREATE, then hard-cutting to a scaling black NEW box on white and a colossal full-red NEW slam.
+    Camera Rig   : 62/38 horizontal split → full portrait expand → 0.62× letterbox pull-back (15.10s) → 2× hard smash cuts
+    Easing Curve : Per-letter baseline rise on #INSPIRATION & CREATE + linear creeping zoom on NEW box (16.38–17.18s)
+    Visual/Shape : 760×430 centered editorial matte + 480×220 obsidian NEW plaque + full-bleed #F91908 poster slam
+    Audio Design : Sub-bass hit on CREATE (15.25s) + dual percussion smash cuts on black NEW (16.38s) & red NEW (17.20s)
+    Color Palette: Midnight Obsidian (#00050B) · Gallery White (#FAFAFA) · Vermilion Red (#F91908)
+
+  ACT 05: Center-Slit TYPOGRAPHY, 4-Col Strip & DYNAMIC  [17.78s – 24.18s]  (Hero Keyframe: 18.75s)
+    What Happens : Colossal red NEW splits open from dead center (y=50%) revealing a dancer, TYPOGRAPHY, and top/bottom #INSPIRATION white ticker strips, sliding into a 4-column portrait gallery, then a 3-column vertical hollow DYNA/MIC conveyor, finishing with an expanding red DYNAMIC plaque.
+    Camera Rig   : Center-out horizontal split-reveal → 4-col lateral carousel → 3-col vertical scroll → full-bleed dark suit lock
+    Easing Curve : Quart-In-Out center slit (17.78–18.22s) + smooth lateral conveyor + horizontal center-out red bar expand (22.55–23.05s)
+    Visual/Shape : Dual 34px white ticker bars + 4×320px portrait slices + 1px hollow stacked DYNA/MIC outlines + 580×156 red badge
+    Audio Design : Zipper slit sweep (17.80s) + rhythmic 4-column ticks + vermilion DYNAMIC bar impact (22.65s)
+    Color Palette: Vermilion Red (#F91908) · Gallery White (#FAFAFA) · Midnight Obsidian (#00050B)
+
+  ACT 06: SHOWREEL Canal, #HASHTAG Strip & Skyscraper Rush  [24.18s – 30.38s]  (Hero Keyframe: 27.25s)
+    What Happens : Canal BMX cyclist sweeps full-bleed beneath rising white SHOWREEL typography, pushing into an obsidian cinema frame with 4 corner #HASHTAG anchors framing a 5-photo horizontal filmstrip that glides smoothly into a zooming full-bleed urban skyscraper canyon.
+    Camera Rig   : Full-bleed lateral wipe → obsidian letterbox filmstrip glide (26.35–28.85s) → full-screen skyscraper scale-up
+    Easing Curve : Expo-Out horizontal push + velvety Ease-In-Out continuous strip velocity + Expo-Out full-frame expand
+    Visual/Shape : 44%-height continuous horizontal filmstrip (5 square editorial frames) + 4 symmetric corner #HASHTAG micro-tags
+    Audio Design : Canal wipe whoosh (24.20s) + filmstrip mechanical clicks + skyscraper upward swell (28.95s)
+    Color Palette: Midnight Obsidian (#00050B) · Crisp White (#FFFFFF) · Urban Slate (#334155)
+
+  ACT 07: MODERN Photo-Knockout, 3×3 Masonry & DESIGN  [30.38s – 35.55s]  (Hero Keyframe: 30.82s)
+    What Happens : Pure #FAFAFA white canvas reveals MODERN filled with the live cobalt-suit fashion photograph via canvas destination-in knockout masking; the photo wipes upward flipping MODERN + ONLY ON ENVATO to crisp white, zooms out into a 3×3 9-tile masonry grid, and dives into the balcony sunset DESIGN shot.
+    Camera Rig   : White wipe up → photo curtain reveal → 0.33× 3×3 masonry zoom-out (32.35–33.65s) → bottom-right tile dive (33.75–34.25s)
+    Easing Curve : Per-letter knockout rise (30.45–30.92s) + seamless vertical curtain flip + Quart-In-Out 3×3 matrix camera
+    Visual/Shape : Offscreen live-photo text mask + 3×3 edge-to-edge 9-tile photo wall + centered DESIGN typographic lockup
+    Audio Design : Knockout chime + fashion reveal drop (30.95s) + 3×3 grid pullback whoosh (32.40s) + balcony dive (33.85s)
+    Color Palette: Gallery White (#FAFAFA) · Cobalt Suit (#1D4ED8) · Sunset Amber (#D97706)
+
+  ACT 08: PREMIUM/BEST Stack, MIKE GREEN, FOLLOW US & Split Outro  [35.55s – 49.08s]  (Hero Keyframe: 45.45s)
+    What Happens : White 3-tier vertical wide-banner stack cycles PREMIUM QUALITY and BEST, slams to red MUSIC BY, collapses into square MIKE | portrait | GREEN on white then obsidian dark, whips through 3 fast outdoor vistas, expands red FOLLOW US, and splits from dead center to unveil the obsidian brand endcard.
+    Camera Rig   : Vertical 3-strip carousel → square portrait split → 3× whip-pan vistas (42.85–44.20s) → center-out slit outro (45.10–45.75s)
+    Easing Curve : Expo-Out horizontal ribbon wipe + symmetrical split push + sharp center-slit reveal into calm 3.3s brand hold
+    Visual/Shape : 1060×260 wide cinema strips + 370×420 square portrait + #F91908 FOLLOW US banner splitting vertically from y=50%
+    Audio Design : Music credit red slam (39.38s) + 3 fast whip pans (42.9/43.45/43.85s) + center-slit finale chord & fade-out (45.20s)
+    Color Palette: Vermilion Red (#F91908) · Midnight Obsidian (#00050B) · Gallery White (#FAFAFA)
+
+
+============================================================================================
+PROJECT 17 — BOESMAN LC79: FULL HOUSE BUILD
+============================================================================================
+Project ID        : boesman-lc79-wagtail
+Tagline           : Toyota Land Cruiser 79 · Wagtail kinetic edit, Google Drive photos & AOR outro
+Duration & Frames : 49.080 seconds (2945 frames @ 60fps)
+Default Aspect    : 16:9 (Native Resolution: 1280×720)
+Renderer Module   : src/engine/wagtailRenderer.ts (Boesman mode)
+Audio Engine      : src/audio/boesmanSoundEngine.ts + customTrackEngine.ts
+Reference Source  : /assets/aistudio/c2cf4f7db785de2995003fce2e7a1a41_91d1170a.mp4
+
+OVERVIEW & HOW IT WORKS:
+  49.08-second 16:9 full-house showcase for the Boesman Toyota Land Cruiser 79 Double Cab built by Absolute Offroad: engineered on the calibrated Wagtail multiscreen engine with aspect-aware Google Drive photo injection across all 8 acts, TOYOTA LC79 / BOESMAN polarity wipe opener, 6-shell BUILT. tunnel, 3×2 LAND CRUISER & 3×3 masonry walls, TOUGH photo-knockout typography, and a center-slit obsidian outro unveiling the crisp white AOR · ABSOLUTE OFFROAD logo.
+
+TOGGLEABLE RENDER LAYERS (Inspector Controls):
+  - editorialPlates (default: ON)
+  - polarityWipes (default: ON)
+  - marqueeRibbons (default: ON)
+  - concentricTunnel (default: ON)
+  - multiscreenGrids (default: ON)
+  - knockoutType (default: ON)
+  - centerSlitSplits (default: ON)
+  - filmGrain (default: ON)
+
+CUSTOMIZABLE COPY, BRANDING & COLOR PARAMETERS (Defaults):
+  - dateLabel: "TOYOTA LC79"
+  - mainTitle: "BOESMAN"
+  - badgeText: "FULL HOUSE BUILD"
+  - yearTag: "LC79"
+  - marqueeWord: "ONCA BUMPER"
+  - moodWord: "HELLA"
+  - gridWord: "FUEL MAGS"
+  - hashtagWord: "#LANDCRUISER"
+  - inspirationSub: "ONCA ARMOUR · HELLA LIGHTS\nFUEL MAGS · MAXXIS RAZR."
+  - createWord: "MAXXIS RAZR"
+  - flashWord: "4X4"
+  - typographyWord: "ONCA RACK"
+  - dynamicWord: "AOR STORAGE"
+  - showreelWord: "ONCA REAR"
+  - modernWord: "LIFTED"
+  - modernSub: "35\" MAXXIS · FUEL MAGS"
+  - designWord: "ARMOUR"
+  - premiumWord: "STORAGE BOXES"
+  - bestWord: "V8"
+  - creditTop: "BUILT BY"
+  - creditFirst: "ABSOLUTE"
+  - creditLast: "OFFROAD"
+  - creditUrl: "ABSOLUTEOFFROAD.CO.ZA"
+  - ctaWord: "FULL HOUSE"
+  - endBrand: "absolute offroad"
+  - accentHex: "#F91908"
+
+ACT-BY-ACT ANIMATION, CAMERA, EASING, SHAPE & AUDIO BREAKDOWN (8 Acts):
+--------------------------------------------------------------------------------------------
+  ACT 01: BOESMAN Title & Polarity Matte Sweep  [0.00s – 2.12s]  (Hero Keyframe: 0.84s)
+    What Happens : Opens on the dead-centre front hero shot (#05) as TOYOTA LC79 and BOESMAN rise per-character above a vermilion FULL HOUSE BUILD bar, before a crisp #FAFAFA white matte sweeps left-to-right inverting typography to midnight obsidian #00050B.
+    Camera Rig   : 1.00× → 1.07× symmetrical front push-in + rapid left exit push at 1.88–2.12s
+    Easing Curve : Per-glyph Expo-Out baseline rise (35ms stagger) + Quart-In-Out polarity sweep (0.64–1.00s)
+    Visual/Shape : Full-frame polarity clip split + #F91908 editorial bar (448×86px)
+    Audio Design : Original reference soundtrack synced to matte sweep (0.68s) & dark cut (2.08s)
+    Color Palette: Vermilion Red (#F91908) · Gallery White (#FAFAFA) · Midnight Obsidian (#00050B)
+
+  ACT 02: ONCA Front Bumper Marquee & HELLA Spotlights Tunnel  [2.12s – 7.58s]  (Hero Keyframe: 6.85s)
+    What Happens : Centered ground-level LC79 front 3/4 (#14) flanked by twin LC79 tags expands into opposing ONCA BUMPER marquee rails across 4 bumper angles (#05, #14, #12, #34), snapping into a full-bleed HELLA spotlights close-up (#12) and a 6-shell concentric optical tunnel zoom-out.
+    Camera Rig   : Square scale-in → 4-panel bumper rail glide → full-bleed HELLA drop (5.34s) → 6× nested tunnel zoom-out
+    Easing Curve : Expo-Out portrait reveal + constant-velocity opposing marquees + stepped 85ms tunnel echoes
+    Visual/Shape : 514×514 center square + opposing 168px ONCA BUMPER rails + 6 nested aspect-locked tunnel shells
+    Audio Design : Beat drop synced at 5.36s onto HELLA spotlights close-up & 6-layer echo tail
+    Color Palette: Midnight Obsidian (#00050B) · Crisp White (#FFFFFF) · Vermilion Red (#F91908)
+
+  ACT 03: 3×2 FUEL MAGS Pull-Back & Red Expansion  [7.58s – 12.32s]  (Hero Keyframe: 10.25s)
+    What Happens : Pure side-profile Fuel Mags & Safari Armax shot (#16) zooms smoothly back into a 3×2 6-panel wheel and stance showcase (#20, #16, #07, #06, #15, #02), slammed by an expanding #F91908 FUEL MAGS banner before a #FAFAFA white curtain drops downward inverting the headline.
+    Camera Rig   : 3.0× side profile → 1.52× 2×2 view → 1.0× 3×2 wheel matrix with opposing row parallax
+    Easing Curve : Quart-In-Out camera pull-back + Expo-Out red ribbon expansion + vertical polarity invert
+    Visual/Shape : 3×2 edge-to-edge wheel & stance grid + expanding #F91908 FUEL MAGS band (39% → 100%)
+    Audio Design : Grid pull-out whoosh (8.40s) + vermilion FUEL MAGS slam (9.82s) + polarity drop (11.24s)
+    Color Palette: Vermilion Red (#F91908) · Gallery White (#FAFAFA) · Midnight Obsidian (#00050B)
+
+  ACT 04: #LANDCRUISER Split, MAXXIS RAZR Macro & 4X4 Slam  [12.32s – 17.78s]  (Hero Keyframe: 15.65s)
+    What Happens : 62/38 split pairs the macro Maxxis RAZR MT 35×12.50R17 tread & Fuel beadlock shot (#20) over obsidian #LANDCRUISER build specs, punching into a 640×360 letterbox spanned by oversized MAXXIS RAZR, then double smash-cutting to black and colossal full-red 4X4.
+    Camera Rig   : 62/38 editorial split → full macro expand → 0.50× letterbox pull-back → 2× hard smash cuts
+    Easing Curve : Per-letter baseline rise on #LANDCRUISER & MAXXIS RAZR + creeping zoom on black 4X4 plaque
+    Visual/Shape : 640×360 centered letterbox + 690×266 obsidian 4X4 box + full-bleed #F91908 slam
+    Audio Design : Heavy downbeat on MAXXIS RAZR (15.18s) + dual smash hits on black & red 4X4 (16.38s/17.18s)
+    Color Palette: Midnight Obsidian (#00050B) · Gallery White (#FAFAFA) · Vermilion Red (#F91908)
+
+  ACT 05: ONCA Roof Rack Slit, 4-Col Detail & AOR Storage Boxes  [17.78s – 24.18s]  (Hero Keyframe: 18.75s)
+    What Happens : Colossal red 4X4 splits open from center revealing ONCA RACK over the upward roof rack & snorkel hero (#10), sliding through a 4-column detail gallery (#31, #09, #29, #32), a 3-column vertical AOR/STORAGE conveyor (#21, #22, #28), and an expanding red AOR STORAGE plaque.
+    Camera Rig   : Center-out horizontal slit → 4-col portrait detail strip → 3-col vertical storage conveyor → full-bleed lock
+    Easing Curve : Quart-In-Out center slit (17.78–18.28s) + smooth lateral carousel + center-out red bar expand
+    Visual/Shape : Dual 32px inset white tickers + 4×320px portrait columns + hollow AOR/STORAGE rails + 716×194 red plaque
+    Audio Design : Center-slit drop (17.80s) + rhythmic gallery steps + vermilion AOR STORAGE slam (22.58s)
+    Color Palette: Vermilion Red (#F91908) · Gallery White (#FAFAFA) · Midnight Obsidian (#00050B)
+
+  ACT 06: ONCA Rear Bumper Sweep, 360° Strip & Stance Rush  [24.18s – 30.38s]  (Hero Keyframe: 27.25s)
+    What Happens : Low rear hero (#23) showing the Onca Rear Bumper, swing-away spare & red shackle sweeps under ONCA REAR, pushing into an obsidian cinema filmstrip of rear & underbody shots (#25, #26, #27, #08, #36) before zooming into the ground-level front axle stance (#13).
+    Camera Rig   : Full-bleed lateral push → obsidian 5-tile filmstrip glide (26.36–28.68s) → full-screen ground-level rush
+    Easing Curve : Expo-Out horizontal push + Cubic-In-Out continuous strip velocity + Quart-In-Out expand
+    Visual/Shape : 274px continuous horizontal filmstrip (372px rear/armour tiles) + 4 symmetric #LANDCRUISER corner tags
+    Audio Design : Rear hero sweep (24.20s) + filmstrip groove + ground-level lift swell (28.95s)
+    Color Palette: Midnight Obsidian (#00050B) · Crisp White (#FFFFFF) · Charcoal Steel (#334155)
+
+  ACT 07: LIFTED Photo-Knockout, 3×3 Build Wall & ARMOUR  [30.38s – 35.55s]  (Hero Keyframe: 30.82s)
+    What Happens : Pure #FAFAFA canvas reveals LIFTED filled live with the ground-level suspension hero (#13) via destination-in knockout masking; the photo wipes upward flipping LIFTED + 35" MAXXIS · FUEL MAGS to crisp white, pulls out to a 9-tile 3×3 LC79 wall, and dives into ARMOUR (#15).
+    Camera Rig   : White rise → photo curtain reveal → 0.33× 3×3 masonry pull-out → bottom-right tile dive
+    Easing Curve : Per-letter knockout rise + seamless vertical curtain flip + Quart-In-Out 3×3 matrix camera
+    Visual/Shape : Offscreen live-photo text mask + 3×3 edge-to-edge 9-tile build wall + centered ARMOUR lockup
+    Audio Design : Knockout chime + reveal drop (30.92s) + 3×3 grid pullback (32.35s) + front 3/4 dive (33.82s)
+    Color Palette: Gallery White (#FAFAFA) · Vermilion Red (#F91908) · Midnight Obsidian (#00050B)
+
+  ACT 08: STORAGE BOXES / V8 Stack, ABSOLUTE OFFROAD & AOR Outro  [35.55s – 49.08s]  (Hero Keyframe: 45.45s)
+    What Happens : White 3-tier wide-banner stack cycles STORAGE BOXES and V8 across the AOR bed rack, dual boxes & Brown Davis underbody guard (#21, #28, #35), slams to red BUILT BY, frames the AOR bracket (#21) between ABSOLUTE | OFFROAD, whips through 3 hero angles (#03, #26, #05), and splits to the white AOR logo.
+    Camera Rig   : Vertical 3-strip carousel → square AOR bracket split → 3× whip-pan angles → center-slit logo outro
+    Easing Curve : Expo-Out wide ribbon wipe + symmetrical credit spread + sharp center-slit reveal into 3.3s AOR logo hold
+    Visual/Shape : 1140×316 cinema strips + 384×432 AOR bracket portrait + #F91908 FULL HOUSE slit unveiling white AOR logo
+    Audio Design : Red credit slam (39.38s) + 3 fast whip pans (42.88/43.42/43.84s) + center-slit finale chord & fade
+    Color Palette: Vermilion Red (#F91908) · Midnight Obsidian (#00050B) · Gallery White (#FAFAFA)
+
+
+============================================================================================
+PROJECT 18 — ILLUZION × ZEPHYRTONE: RESISTANCE
+============================================================================================
+Project ID        : illuzion-resistance
+Tagline           : 128 BPM 3-panel triptychs, steel-blue ↔ B&W LUT, 16mm "30" flash & hard-cut type
+Duration & Frames : 22.333 seconds (1340 frames @ 60fps)
+Default Aspect    : 9:16 (Native Resolution: 720×1280)
+Renderer Module   : src/engine/resistanceRenderer.ts
+Audio Engine      : src/audio/resistanceSoundEngine.ts + customTrackEngine.ts
+Reference Source  : /assets/aistudio/60344bd31ba02add5ee5955e8a77656b_ef0e248a.mp4
+
+OVERVIEW & HOW IT WORKS:
+  Exact 22.33-second 9:16 frame-verified recreation of the Illuzion Club & Kitchen "RESISTANCE" featuring Zephyrtone promo reel: 35 clean neutral plates dynamically graded through Electric-Ice Steel-Blue → 100% Pure B&W → Midnight Steel-Blue duotone, 6 stacked 3-panel filmstrip triptychs, the 16mm rotated "30" punch-hole double-flash bridge, continuous dashed splice lines & film hairs, hard 1-frame snap typography, persistent double-exposure ILLUZION watermark, and the sole chromatic red (#DF1827) bookmyshow ticket payoff.
+
+TOGGLEABLE RENDER LAYERS (Inspector Controls):
+  - footagePlates (default: ON)
+  - triptychSplits (default: ON)
+  - colorGrading (default: ON)
+  - strobeFlashes (default: ON)
+  - analogFilmDamage (default: ON)
+  - kineticTypography (default: ON)
+  - brandBadges (default: ON)
+  - cameraRamps (default: ON)
+
+CUSTOMIZABLE COPY, BRANDING & COLOR PARAMETERS (Defaults):
+  - watermarkTitle: "ILLUZION"
+  - watermarkSub: "CLUB & KITCHEN"
+  - openerTitle: "RESISTANCE"
+  - featuringLabel: "FEATURING"
+  - artistTitle: "ZEPHYRTONE"
+  - dateLine1: "Saturday"
+  - dateLine2: "06/07"
+  - timeLine1: "8PM"
+  - timeLine2: "ONWARDS"
+  - infoLine1: "For Table Reservation:"
+  - infoLine2: "+91 9133343305, +91 9133343306"
+  - infoLine3: "Road no 10, Jubilee Hills, Hyderabad:"
+  - partnerName: "incognito"
+  - ctaKicker: "GET TICKETS ONLY ON"
+  - ctaBrandLeft: "book"
+  - ctaBrandMid: "my"
+  - ctaBrandRight: "show"
+  - ctaAccentHex: "#DF1827"
+  - gradeTintHex: "#6F98DC"
+
+ACT-BY-ACT ANIMATION, CAMERA, EASING, SHAPE & AUDIO BREAKDOWN (6 Acts):
+--------------------------------------------------------------------------------------------
+  ACT 01: RESISTANCE Strobe Teaser  [0.00s – 3.17s]  (Hero Keyframe: 0.65s)
+    What Happens : Opens in heavy Electric-Ice Steel-Blue duotone (B−R up to +87) as condensed white RESISTANCE snaps in hard at frame 5 (0.17s) across 9 rapid concert/DJ/crowd strobe cuts (0.17s–0.35s each) punctuated by 1-frame overexposure flashes at 1.73s, 1.90s, and 2.17s.
+    Camera Rig   : Rapid whip-zoom opener → 0.20s DJ/phone/runway montage → 0.57s blinding overhead beam hold
+    Easing Curve : Hard 1-frame snap-in typography (0.17s) & snap-off (2.77s) — zero soft opacity fades
+    Visual/Shape : Full 9:16 vertical frame + persistent top-right ILLUZION double-exposure ghost watermark
+    Audio Design : Punchy synth swell & bass pulses building to -7.3 dB riser impact at 2.60s–2.80s
+    Color Palette: Ice Blue Highlight (#C2DCFF) · Periwinkle Mid (#5C78A8) · Midnight Navy (#0C1220)
+
+  ACT 02: Pure B&W Triptych Build & ZEPHYRTONE  [3.17s – 6.30s]  (Hero Keyframe: 4.65s)
+    What Happens : Strips saturation sharply to muted slate (3.17s) and then 100% mathematical grayscale B&W (4.07s–6.27s, R=G=B) while cutting into claustrophobic 3-panel stacked horizontal filmstrip triptychs; FEATURING ZEPHYRTONE snaps in 1 frame ahead of the 4.43s cut and bridges out through a double 16mm "30" film-leader flash (6.13s & 6.27s).
+    Camera Rig   : 3-panel stacked crowd & kneeling runway strips → 12fps motion-blurred whip pans → double 30 leader flash
+    Easing Curve : Pre-lap 1-frame title snap at 4.40s + 15fps/12fps analog stutter cadence in triptych bands
+    Visual/Shape : 3 equal 426px horizontal bands separated by 3px black film-gate dividers + sideways rotated "30" punch-hole flash
+    Audio Design : Momentary -20 dB drop-out (3.2s) launching crowd roar & rising pre-drop tension
+    Color Palette: Silver Highlight (#E8E8E8) · Mid Neutral Gray (#6A6A6A) · Crushed Black (#080808)
+
+  ACT 03: 128 BPM Main Drop & Beat-Locked Cuts  [6.30s – 10.63s]  (Hero Keyframe: 6.27s)
+    What Happens : Blasts back into Midnight Steel-Blue duotone on frame 189 (6.30s) through runway spin and barricade hype shots right into the 7.88s 128 BPM main drop, alternating full-frame hero angles, an overhead smoke 3-panel triptych (8.87s), and quarter-note beat-locked cuts before ZEPHYRTONE snaps off at 9.73s.
+    Camera Rig   : Runway spin → barricade hype → drop wide crowd → rear truss hero → 3-panel smoke → vertical rig whip
+    Easing Curve : Exact 128 BPM (468.75ms/beat) editorial cut rhythm with 1-frame snap-off at 9.73s
+    Visual/Shape : Wide-tracked FEATURING micro-header over calligraphic heavy italic ZEPHYRTONE serif display
+    Audio Design : Vocal hype shout into 7.88s 128 BPM 4-on-the-floor kick & bright electro-house lead (-9 dB)
+    Color Palette: Cyan-Ice Bloom (#CBE0FF) · Cool Steel Slate (#5A6E8C) · Deep Charcoal Blue (#111722)
+
+  ACT 04: Split Date/Time & Table Reservation Holds  [10.63s – 16.63s]  (Hero Keyframe: 14.55s)
+    What Happens : Opens with a 3-panel triptych burst as split-column Saturday 06/07 | 8PM ONWARDS snaps onto the left and right margins (framing the performer in the center gap), then deliberately slows into 1.0s–1.7s uncluttered runway & DJ tracking holds so viewers can cleanly read the 3-line Table Reservation & Hyderabad venue block.
+    Camera Rig   : Multi-cut 3-panel burst (10.63–11.57s) → calm 1.73s backlit runway follow + 1.03s Pioneer DJ side hold
+    Easing Curve : Hard 1-frame snap cuts: Date/Time (11.17s–13.13s) and Reservation block (14.17s–16.27s)
+    Visual/Shape : Asymmetric left/right split margins around center silhouette + centered 3-line geometric sans stack
+    Audio Design : Steady 128 BPM chorus drive supporting high-readability editorial pacing
+    Color Palette: Pure Type White (#FFFFFF) · Backlit Blue Haze (#A4C3F0) · Stage Shadow (#182233)
+
+  ACT 05: Incognito Partner Triptych & Strobe Climax  [16.63s – 20.27s]  (Hero Keyframe: 16.85s)
+    What Happens : Pre-laps the geometric ∞ incognito partner lockup 1 frame ahead of the cheering crowd 3-panel triptych (16.60s), cuts through dark stage performance chops synced to audio drop-outs (17.8s & 18.8s), and explodes in a beat-strobed 3-panel crowd climax (18.53s, 18.83s, 19.03s, 19.37s).
+    Camera Rig   : 3-panel crowd wave → dark silhouette → front-on vibe hold → 4-hit strobed 3-panel crowd → wide stage duo
+    Easing Curve : Syncopated 1-frame strobe lifts locked to audio drop-outs & re-entry slams
+    Visual/Shape : Continuous global 16mm dashed white splice lines, curved film hairs & dust bridging all 3 panels
+    Audio Design : Dramatic -18 dB rhythmic silence chops at 17.80s & 18.80s slamming back into -8.8 dB peaks
+    Color Palette: Strobe Flash White (#EDF4FF) · Midnight Crowd Blue (#3D5170) · Deep Club Black (#0A0E16)
+
+  ACT 06: Triumphant V-Pose & BookMyShow Red Payoff  [20.27s – 22.33s]  (Hero Keyframe: 21.35s)
+    What Happens : Orbits up as the vocalist raises one arm and throws both arms wide in a triumphant V-pose smiling straight into camera at 21.00s—the exact frame — GET TICKETS ONLY ON — and the crisp white bookmyshow pill snap in, unleashing the sole burst of vibrant red (#DF1827) in the entire video before a smooth fade to black.
+    Camera Rig   : Low-angle arm-raise orbit → centered V-pose hero hold → 0.48s smooth luminance fade to #000000
+    Easing Curve : Instant 1-frame CTA reveal at 21.00s (n=630) + linear background fade-out (21.85s–22.33s)
+    Visual/Shape : Flanked hairline kicker over rounded white capsule containing red tilted perforated ticket stub
+    Audio Design : Final kick impact at 21.20s dissolving into clean atmospheric reverb tail to silence
+    Color Palette: Ticket Red Pop (#DF1827) · Capsule White (#FFFFFF) · Final Steel Fade (#28364C)
+
+
+============================================================================================
+PROJECT 19 — BOESMAN LC79 × RESISTANCE
+============================================================================================
+Project ID        : boesman-lc79-resistance
+Tagline           : 78/156 BPM Stomp Rock · Fast BOESMAN intro, COMING SOON slam & official AOR outro
+Duration & Frames : 28.000 seconds (1680 frames @ 60fps)
+Default Aspect    : 9:16 (Native Resolution: 720×1280)
+Renderer Module   : src/engine/resistanceRenderer.ts (Boesman LC79 78/156 BPM mode)
+Audio Engine      : src/audio/customTrackEngine.ts (78/156 BPM Stomp Rock WAV)
+Reference Source  : /assets/aistudio/60344bd31ba02add5ee5955e8a77656b_ef0e248a.mp4
+
+OVERVIEW & HOW IT WORKS:
+  Custom 28.00-second 9:16 full-color commercial for the Boesman Toyota Land Cruiser 79 built by Absolute Offroad, beat-locked to the 78/156 BPM Upbeat Stomp Rock soundtrack: reverse-cymbal swell into a 0.77s BOESMAN stomp impact, Bar 2 italic COMING SOON kinetic slam, breathable 1.54s half-bar showcases & 3-panel triptychs with zero middle text, and a 25.39s final crash into the official Absolute Offroad logo outro.
+
+TOGGLEABLE RENDER LAYERS (Inspector Controls):
+  - footagePlates (default: ON)
+  - triptychSplits (default: ON)
+  - colorGrading (default: ON)
+  - strobeFlashes (default: ON)
+  - analogFilmDamage (default: ON)
+  - kineticTypography (default: ON)
+  - brandBadges (default: ON)
+  - cameraRamps (default: ON)
+
+CUSTOMIZABLE COPY, BRANDING & COLOR PARAMETERS (Defaults):
+  - watermarkTitle: "AOR"
+  - watermarkSub: "ABSOLUTE OFFROAD"
+  - openerTitle: "BOESMAN"
+  - featuringLabel: ""
+  - artistTitle: "COMING SOON"
+  - dateLine1: ""
+  - dateLine2: ""
+  - timeLine1: ""
+  - timeLine2: ""
+  - infoLine1: ""
+  - infoLine2: ""
+  - infoLine3: ""
+  - partnerName: ""
+  - ctaKicker: "PROFESSIONALLY BUILT AT"
+  - ctaBrandLeft: ""
+  - ctaBrandMid: "AOR"
+  - ctaBrandRight: ""
+  - ctaAccentHex: "#DF1827"
+  - gradeTintHex: "#FFFFFF"
+
+ACT-BY-ACT ANIMATION, CAMERA, EASING, SHAPE & AUDIO BREAKDOWN (6 Acts):
+--------------------------------------------------------------------------------------------
+  ACT 01: Swoosh & Fast BOESMAN Intro  [0.00s – 3.85s]  (Hero Keyframe: 0.95s)
+    What Happens : Opens on the track’s 0.77s reverse-cymbal swell into a massive Bar 1 stomp impact where BOESMAN snaps in, driving 8 rapid full-color detail cuts synced to the 156 BPM double-time stomp-rock grid.
+    Camera Rig   : 0.77s swell push-in → 8 rapid 0.38s stomp-locked cuts across bullbar, shackles & LEDs
+    Easing Curve : Hard 1-frame snap-in BOESMAN title right on the 0.77s downbeat stomp (off at 3.80s)
+    Visual/Shape : Full 9:16 vertical frame + crisp official white AOR Absolute Offroad top-right logo
+    Audio Design : 78/156 BPM Stomp Rock reverse-cymbal swell → Bar 1 guitar riff & half-bar clap slam
+    Color Palette: Raptor Charcoal (#2B2F34) · Recovery Red (#DF1827) · Pure Logo White (#FFFFFF)
+
+  ACT 02: COMING SOON Slam & Triptych Stance  [3.85s – 6.92s]  (Hero Keyframe: 4.35s)
+    What Happens : Lands right on the Bar 2 stomp (3.85s) with a kinetic italic Playfair Display "COMING SOON" slam featuring crimson echo trails, metallic glint sweep, and smooth drift fade-out over two 1.54s full-color 3-panel triptychs.
+    Camera Rig   : 2 breathable half-bar (1.54s) 3-panel triptychs: side profile (#16) & 35" RAZR MT (#20)
+    Easing Curve : Ease-out quint scale slam (1.28×→1.00×) at 3.85s, smooth drift fade-out by 6.15s
+    Visual/Shape : 3 equal 426px full-color horizontal bands with crisp 3px matte dividers
+    Audio Design : Bar 2 heavy stomp downbeat (3.85s) → half-bar clap cut (5.39s)
+    Color Palette: Natural Sky Blue (#7FA9D6) · Mud-Terrain Rubber (#1E2022) · Matte Divider Black (#000000)
+
+  ACT 03: Stomp-Rock Main Hero Showcase  [6.92s – 13.08s]  (Hero Keyframe: 8.95s)
+    What Happens : Pure full-color visuals with zero middle text—4 deliberate 1.54s half-bar hero cuts locked directly to Bars 3 & 4 kicks and claps: low front 3/4 (#02), Safari snorkel triptych (#10), towering street stance (#01), and dead-centre front hero (#05).
+    Camera Rig   : 4 unhurried 1.54s full-color hero holds with smooth 1.02×→1.10× push-ins
+    Easing Curve : Exact 2-stomp (1.538s) rock cadence — every cut lands on a real kick or clap transient
+    Visual/Shape : Full 9:16 vertical framing alternating with focal-locked 3-panel snorkel triptych
+    Audio Design : Bars 3–4 full-throttle stomp-rock guitar riff & heavy snare claps
+    Color Palette: Metallic Charcoal (#383E46) · Chrome Badge Silver (#D8DEE6) · Asphalt Shadow (#16181C)
+
+  ACT 04: Armour, Underbody & Storage Detail  [13.08s – 19.23s]  (Hero Keyframe: 15.10s)
+    What Happens : Unhurried 1.54s craftsmanship showcases across Bars 5 & 6 in rich natural color: low rear sky hero (#23), 3-panel dual storage rack (#28), Onca bullbar & Hella spots (#12), and 3-panel Brown Davis skid plate (#35).
+    Camera Rig   : 4 clean half-bar (1.54s) detail showcases with smooth linear camera push-in
+    Easing Curve : Locked to exact 13.08s, 14.62s, 16.16s, and 17.70s stomp transients
+    Visual/Shape : Full-frame macro plates alternating cleanly with 3-panel horizontal triptychs
+    Audio Design : Bars 5–6 peak guitar drive with punchy 14.62s & 17.70s stomp accents
+    Color Palette: Skid Plate Alloy (#A5ABB2) · Onca Matte Black (#141619) · Brass Lock Gold (#C6A352)
+
+  ACT 05: Rear Load Bay & AOR Build Climax  [19.23s – 23.85s]  (Hero Keyframe: 21.20s)
+    What Happens : Driving Bars 7–8 finale showcase across the lockable Onca storage box (#22), 3-panel rear 3/4 load bay (#08), and close-up AOR Absolute Offroad branded rack bracket (#21).
+    Camera Rig   : 3 bold 1.54s alternating full-frame & 3-panel climax cuts
+    Easing Curve : Locked to exact 19.23s, 20.77s, and 22.31s climax stomps
+    Visual/Shape : Continuous top-right white AOR logo watermark & subtle optional 16mm film texture
+    Audio Design : Bars 7–8 high-energy rock climax building into the final turnaround
+    Color Palette: Shackle Crimson (#DF1827) · Gunmetal Body (#3A3F45) · Deep Tyre Black (#0D0E10)
+
+  ACT 06: Final Hit & Official AOR Logo Outro  [23.85s – 28.00s]  (Hero Keyframe: 26.20s)
+    What Happens : Holds on the wide rear spare-carrier stance (#25) from the 23.85s stomp, then flashes cleanly on the track’s final guitar/cymbal crash (25.39s) into the obsidian studio endcard featuring the official white AOR · ABSOLUTE OFFROAD logo through the natural cymbal ring-out.
+    Camera Rig   : Wide stance push-in (23.85s–25.39s) → crisp flash → official AOR logo settle (0.93×→1.00×)
+    Easing Curve : Exact 25.39s button-hit transition into smooth ease-out cubic logo reveal & 28.00s fade
+    Visual/Shape : Full-width official AOR logo lockup + crimson hairline accent over pure #050507
+    Audio Design : Final 25.39s guitar/cymbal crash decaying naturally to silence at 28.00s
+    Color Palette: Pure Logo White (#FFFFFF) · AOR Accent Red (#DF1827) · Studio Obsidian (#050507)
+
+
+============================================================================================
+PROJECT 20 — KRUGERSDORP PAINTING: MODULAR ROOF
+============================================================================================
+Project ID        : krugersdorp-painters
+Tagline           : Paint-roller intro, PAC ■ NYC modular 4-tile accordion & official KDP outro
+Duration & Frames : 15.000 seconds (900 frames @ 60fps)
+Default Aspect    : 16:9 (Native Resolution: 1280×720)
+Renderer Module   : src/engine/kdpRenderer.ts
+Audio Engine      : src/audio/kdpSoundEngine.ts
+Reference Source  : /assets/aistudio/de4d7767b9025a3d8485571acc282638_3e71f51f.mp4
+
+OVERVIEW & HOW IT WORKS:
+  15.00-second 60fps architectural commercial for Krugersdorp Painting (Roof Painting) triple reverse-engineered from the PAC ■ NYC modular identity: opens with a paint-roller curtain wipe rolling archival linen (#EBEADD) across roof charcoal (#14171A), expands the exact cubic-bezier(0.76, 0, 0.16, 1) KDP ■ ROOF portal into full-bleed Highveld roof & airless spray-gun craftsmanship, staggers open the 4-tile asymmetric showcase (hydro-cleaning, roller coat, wet sheen, finished home), and closes into a charcoal studio curtain unveiling the official Krugersdorp Painting logo.
+
+TOGGLEABLE RENDER LAYERS (Inspector Controls):
+  - rollerIntro (default: ON)
+  - modularPortals (default: ON)
+  - flankingType (default: ON)
+  - fourTileAccordion (default: ON)
+  - photoPlates (default: ON)
+  - paperGrain (default: ON)
+  - outroLogo (default: ON)
+
+CUSTOMIZABLE COPY, BRANDING & COLOR PARAMETERS (Defaults):
+  - introHeadline: "ROOF PAINTING"
+  - introSubline: "KRUGERSDORP · WEST RAND"
+  - flankLeft: "KDP"
+  - flankRight: "ROOF"
+  - outroBrand: "KRUGERSDORP PAINTING"
+  - outroServices: "ROOF PAINTING · WATERPROOFING · RESTORATION"
+  - outroContact: "FREE ON-SITE QUOTES · WEST RAND"
+  - canvasHex: "#EBEADD"
+  - inkHex: "#14171A"
+  - accentHex: "#C85A32"
+
+ACT-BY-ACT ANIMATION, CAMERA, EASING, SHAPE & AUDIO BREAKDOWN (5 Acts):
+--------------------------------------------------------------------------------------------
+  ACT 01: Paint-Roller Curtain & Masked Intro  [0.00s – 2.70s]  (Hero Keyframe: 0.85s)
+    What Happens : Opens on deep roof charcoal (#14171A) as the official Krugersdorp Painting roller mark sweeps left-to-right, rolling a fresh coat of warm PAC-NYC linen (#EBEADD) across the frame to unveil masked ROOF PAINTING typography that collapses cleanly into the KDP ■ ROOF caliper lockup.
+    Camera Rig   : Horizontal roller wipe (0.15s–1.25s) → masked baseline reveal → caliper settle
+    Easing Curve : Emphasised cubic-bezier(0.76, 0, 0.16, 1) roller glide & crisp clip-mask snap
+    Visual/Shape : Archival linen paint field (#EBEADD), terracotta hairline (#C85A32) & resting 37×35 square
+    Audio Design : Soft roller brush sweep into crisp acoustic percussive lock at 2.40s
+    Color Palette: PAC Gallery Linen (#EBEADD) · Roof Charcoal Ink (#14171A) · Terracotta Coat (#C85A32)
+
+  ACT 02: Modular Portal Expansion  [2.70s – 4.75s]  (Hero Keyframe: 3.95s)
+    What Happens : Reproduces the exact PAC ■ NYC Gretel expansion curve: the solid charcoal square springs open to 74% viewport height with razor-sharp 0px corners and 8px gutters, physically pushing KDP and ROOF apart to frame a freshly painted Highveld charcoal tiled roof.
+    Camera Rig   : Resting square (37px) → steep emphasised bloom to 74% height square with gentle zoom
+    Easing Curve : Exact PAC ■ NYC cubic-bezier(0.76, 0.00, 0.16, 1.00) caliper expansion
+    Visual/Shape : Zero-radius architectural aperture strictly equidistant between KDP and ROOF
+    Audio Design : Warm bass swell + crisp woodblock click as portal locks open at 3.85s
+    Color Palette: Gallery Linen (#EBEADD) · Anthracite Tile (#282E36) · Highveld Gold (#D8B478)
+
+  ACT 03: Full-Bleed Immersion & Spray Macro  [4.75s – 7.45s]  (Hero Keyframe: 6.45s)
+    What Happens : Accelerates out of the framed square into 100% edge-to-edge cinema—pushing KDP and ROOF off the canvas edges—holding on the sunlit newly coated roof before hard-cutting at 6.15s to a backlit airless spray gun laying matte charcoal coating across corrugated sheets.
+    Camera Rig   : Steep exponential dive to 100% full-bleed → slow dolly → crisp 6.15s macro hard cut
+    Easing Curve : High-velocity ease-in-out plunge mirroring PAC ■ NYC’s full-frame stage dive
+    Visual/Shape : Uninterrupted edge-to-edge architectural & craftsmanship photography
+    Audio Design : Deep sub-drop on immersion lock + sharp transient snap on the 6.15s spray cut
+    Color Palette: IBR Steel Charcoal (#1F242A) · Backlit Mist (#E3B980) · Spray Gun Red (#A4362C)
+
+  ACT 04: 4-Tile Asymmetric Roof Showcase  [7.45s – 11.45s]  (Hero Keyframe: 9.45s)
+    What Happens : Pulls back to a centered square and staggers open 4 exact PAC ■ NYC proportioned windows side-by-side between KDP and ROOF: 1:1 high-pressure hydro-cleaning, 4:5 master roller application, 1:1 micro wet-coat sheen, and 4:5 finished Krugersdorp home—before cascading shut right-to-left.
+    Camera Rig   : Pull-back → 4-stage left-to-right accordion open → breath hold → reverse cascade close
+    Easing Curve : 110ms staggered architectural springs with exact 90:174:55:138 horizontal width rhythm
+    Visual/Shape : 4 distinct midline-centered razor apertures (1:1, 4:5, 1:1 micro, 4:5) with 8px gutters
+    Audio Design : 4 ascending tactile clicks on stagger open & 3 descending clicks on cascade close
+    Color Palette: Prep Water Mist (#DCE5EC) · Clay Tile Undercoat (#9D523A) · Fresh Slate Coat (#2B3038)
+
+  ACT 05: Charcoal Curtain & Official KDP Outro  [11.45s – 15.00s]  (Hero Keyframe: 13.25s)
+    What Happens : The reunited ■ square expands smoothly into a deep matte charcoal architectural panel (#14171A), revealing the authentic warm-linen Krugersdorp Painting paint-roller logo, a center-out terracotta rule, and crisp service typography.
+    Camera Rig   : Center-out charcoal panel expansion → masked logo settle (0.94×→1.00×) → poised hold
+    Easing Curve : Cubic ease-out architectural settle with center-out hairline draw
+    Visual/Shape : Official KDP paint-roller PNG (#E1D5CE) centered over deep roof charcoal (#14171A)
+    Audio Design : Warm acoustic chord bloom + clean final percussive button
+    Color Palette: Studio Charcoal (#14171A) · Official KDP Linen (#E1D5CE) · Terracotta Accent (#C85A32)
+
+
+============================================================================================
+PROJECT 21 — KRUGERSDORP PAINTING: ROOF GRID (9:16)
+============================================================================================
+Project ID        : kdp-roof-nuptse
+Tagline           : 4-column split grid, Swiss cards, terracotta pillars & checkerboard KDP outro
+Duration & Frames : 15.000 seconds (900 frames @ 60fps)
+Default Aspect    : 9:16 (Native Resolution: 720×1280)
+Renderer Module   : src/engine/kdpNuptseRenderer.ts
+Audio Engine      : src/audio/kdpNuptseSoundEngine.ts
+Reference Source  : /assets/aistudio/d1dd0fad6df9c22a790f8397339f9a72_7688d15d.mp4
+
+OVERVIEW & HOW IT WORKS:
+  15.00-second 9:16 vertical commercial for Krugersdorp Painting (Roof Painting) triple reverse-engineered from the North Face Nuptse campaign: strict 4-column × 4-row modular aperture opener, bold grotesque statement cards (SEALED. / PROTECTED. / FOREVER.) over mottled charcoal grain, horizontal center-band punch-ins, terracotta color-block vertical pillars, extreme wet tile sheen macro, 5-wave 4×4 checkerboard deconstruction, and a dual-column official Krugersdorp Painting logo outro.
+
+TOGGLEABLE RENDER LAYERS (Inspector Controls):
+  - gridSlices (default: ON)
+  - titleCards (default: ON)
+  - colorBlocks (default: ON)
+  - photoPlates (default: ON)
+  - charcoalGrain (default: ON)
+  - checkerboardCascade (default: ON)
+  - outroLockup (default: ON)
+
+CUSTOMIZABLE COPY, BRANDING & COLOR PARAMETERS (Defaults):
+  - cardOne: "SEALED."
+  - cardTwo: "PROTECTED."
+  - cardThree: "FOREVER."
+  - outroSloganTop: "ROOF"
+  - outroSloganMid: "PAINTING"
+  - outroSloganBot: "BUILT TO LAST."
+  - outroBrand: "KRUGERSDORP PAINTING"
+  - darkHex: "#0E1012"
+  - accentHex: "#C85A32"
+  - lightHex: "#F4F3EE"
+
+ACT-BY-ACT ANIMATION, CAMERA, EASING, SHAPE & AUDIO BREAKDOWN (6 Acts):
+--------------------------------------------------------------------------------------------
+  ACT 01: 4-Column Modular Grid Opener  [0.00s – 1.87s]  (Hero Keyframe: 1.05s)
+    What Happens : Exact 4-column × 4-row vertical architecture: opens on mottled roof charcoal (#0E1012), snaps open a single weathered-roof slot (0.13s), snaps a freshly painted matte charcoal roof beside it (0.50s), expands 3 full-height vertical columns (0.87s), and locks edge-to-edge across all 4 columns (1.37s).
+    Camera Rig   : 4 hard rhythmic grid pops (0.13s → 0.50s → 0.87s → 1.37s) on strict 25% column seams
+    Easing Curve : Zero-ease architectural hard cuts synced to crisp mechanical percussion snaps
+    Visual/Shape : Strict 4×4 modular aperture grid over organic matte charcoal grain canvas
+    Audio Design : Atmospheric ambient swell + 4 tight percussive snaps into the 1.87s sub-drop
+    Color Palette: Mottled Charcoal (#0E1012) · Weathered Terracotta (#A4644B) · Fresh Anthracite (#282E36)
+
+  ACT 02: SEALED. & Center-Band Slice  [1.87s – 3.94s]  (Hero Keyframe: 3.35s)
+    What Happens : Drops onto a stark full-screen charcoal card stamped with bold grotesque SEALED. (1.87s), hard-cuts to a full-bleed Highveld roof craftsman portrait (2.77s), slices a contrasting horizontal center-band punch-in across rows 2–3 (3.17s), then blacks out top and bottom bands for an 8-frame punctuation hit (3.67s).
+    Camera Rig   : Full title card → full-bleed wide → horizontal 50% band cut-in → isolated center strip
+    Easing Curve : Frame-accurate hard cuts mirroring The North Face Nuptse 3-beat horizontal rhythm
+    Visual/Shape : Horizontal band mask (y: 25%–75%) carving clean Swiss typography & photographic layers
+    Audio Design : Deep 808 bass drop at 1.90s + punchy kick/snare hits on 2.77s, 3.17s & 3.67s
+    Color Palette: Studio Ink (#0E1012) · Pure Swiss White (#F7F7F7) · Highveld Gold (#D8B478)
+
+  ACT 03: PROTECTED. & Color-Block Pillar  [3.94s – 7.11s]  (Hero Keyframe: 5.65s)
+    What Happens : Cuts to PROTECTED. (3.94s), snaps in a lower half split with solid Highveld Terracotta (#C85A32) and hydro-wash preparation (4.87s), frames a central vertical roller-craft hero pillar between alternating terracotta and charcoal side columns (5.11s), flips sidebar polarity (6.11s), and snaps into a full-width horizon split (6.64s).
+    Camera Rig   : Lower-half reveal → centered 50% vertical pillar → left/right color polarity flip → horizon split
+    Easing Curve : Crisp grid-locked column snaps on every downbeat with subtle 2% photographic drift
+    Visual/Shape : 25% flank columns alternating #C85A32 terracotta and #0E1012 charcoal framing 50% hero pillar
+    Audio Design : Rolling trap hi-hat pocket + deep sub pulse + sharp snare cracks on column swaps
+    Color Palette: Highveld Terracotta (#C85A32) · Roof Charcoal (#0E1012) · Hydro-Clean Slate (#38414C)
+
+  ACT 04: Tile Sheen Macro & Beat Montage  [7.11s – 9.61s]  (Hero Keyframe: 7.72s)
+    What Happens : Accelerates into rapid tactile proof: a sky-to-roof horizon cut (7.11s), an extreme full-bleed macro of freshly coated glistening charcoal roof tiles (7.51s), backlit airless IBR spray misting (7.94s), and 4 rapid quarter-bar match cuts (8.51s, 8.78s, 9.01s, 9.31s) cycling hydro-wash, roller finish, spray wand, and restored residence.
+    Camera Rig   : Full-bleed tile macro → spray-gun punch-in → 4 rapid rhythmic match cuts
+    Easing Curve : Staccato quarter-beat editorial cuts locked to snare and kick transients
+    Visual/Shape : Full-bleed tactile macro alternating with horizontal mid-band contrast overlays
+    Audio Design : Double-time snare fills & tight bass stabs accelerating toward the 9.61s climax card
+    Color Palette: Wet Acrylic Sheen (#21262D) · Sunlit Mist (#E3B980) · IBR Steel Grey (#7A8694)
+
+  ACT 05: FOREVER. & 4×4 Grid Deconstruction  [9.61s – 11.54s]  (Hero Keyframe: 11.10s)
+    What Happens : Lands on the third Swiss statement card FOREVER. (9.61s), then detonates into a full 16-cell (4×4) mosaic of roof textures, crisp plaster-white architectural squares (#F4F3EE), and terracotta accent blocks (10.88s) that snap off to charcoal in 5 rapid stepped waves until the screen clears to pure black (11.54s).
+    Camera Rig   : Full-screen statement hold → 16-cell mosaic flash → 5-wave checkerboard blackout cascade
+    Easing Curve : Stepped 4-frame (133ms) architectural cell extinction cadence
+    Visual/Shape : Exact 4×4 checkered grid balancing photography, #F4F3EE white & #C85A32 terracotta blocks
+    Audio Design : Heavy bass boom on FOREVER. + 5 descending percussive clicks clearing the grid
+    Color Palette: Plaster White (#F4F3EE) · Highveld Terracotta (#C85A32) · Mottled Charcoal (#0E1012)
+
+  ACT 06: Dual-Column Official KDP Outro  [11.54s – 15.00s]  (Hero Keyframe: 12.85s)
+    What Happens : Holds a dramatic 0.64s charcoal breath before unveiling the signature split dual-column end card (12.18s): left-aligned stacked manifesto (ROOF / PAINTING / BUILT TO LAST.) balanced cleanly against the official warm-linen Krugersdorp Painting paint-roller logo on the right, fading smoothly to dark charcoal.
+    Camera Rig   : 0.64s black breath → crisp dual-column end card hold (12.18s–13.80s) → velvet fade out
+    Easing Curve : Clean opacity fade-in (180ms) & smooth reverberant fade-out matching reference tail
+    Visual/Shape : Balanced 2-column horizontal lockup over mottled charcoal grain with official KDP PNG
+    Audio Design : Final deep sub impact at 12.00s ringing out into a clean ambient reverb tail
+    Color Palette: Official KDP Linen (#E1D5CE) · Mottled Charcoal (#0E1012) · Terracotta Rule (#C85A32)
+
+
+============================================================================================
+PROJECT 22 — KRUGERSDORP PAINTING: DUAL-ARROW SPLIT
+============================================================================================
+Project ID        : kdp-roof-arrows
+Tagline           : 8-ray asterisk morph, opposing corner arrows & morphing roof split-screens
+Duration & Frames : 11.000 seconds (660 frames @ 60fps)
+Default Aspect    : 9:16 (Native Resolution: 720×1280)
+Renderer Module   : src/engine/kdpArrowsRenderer.ts
+Audio Engine      : src/audio/kdpArrowsSoundEngine.ts
+Reference Source  : /assets/aistudio/465db2ac687233aaee9bc481f38ec042_720w_5878780d.mp4
+
+OVERVIEW & HOW IT WORKS:
+  11.00-second 60fps editorial commercial for Krugersdorp Painting (Roof Painting) triple reverse-engineered from the Asterisk / Dual-Arrow Split-Frame reference: opens with an 8-ray white asterisk splitting into opposing diagonal corner arrows (→ ←), alternates polarity on every razor 0px vertical shutter pinch across a hero roof square, weathered-vs-coated before/after split, hydro-wash/airless-spray split, and narrowed portrait pillar before re-fusing into the asterisk and bracketing the official Krugersdorp Painting logo.
+
+TOGGLEABLE RENDER LAYERS (Inspector Controls):
+  - asteriskMorph (default: ON)
+  - cornerArrows (default: ON)
+  - splitFrames (default: ON)
+  - photoPlates (default: ON)
+  - microLabels (default: OFF)
+  - outroLockup (default: ON)
+
+CUSTOMIZABLE COPY, BRANDING & COLOR PARAMETERS (Defaults):
+  - outroBrand: "KRUGERSDORP PAINTING"
+  - outroServices: "ROOF PAINTING · WATERPROOFING"
+  - outroCta: "FREE QUOTES · WEST RAND"
+  - bgHex: "#000000"
+  - markHex: "#FFFFFF"
+  - accentHex: "#C85A32"
+
+ACT-BY-ACT ANIMATION, CAMERA, EASING, SHAPE & AUDIO BREAKDOWN (5 Acts):
+--------------------------------------------------------------------------------------------
+  ACT 01: Asterisk Morph & Hero Square  [0.00s – 2.43s]  (Hero Keyframe: 1.45s)
+    What Happens : Opens on pitch black (#000000) with a crisp 8-ray white asterisk (*) that splits at 0.53s into opposing horizontal arrows (→ ←) at Top-Left & Bottom-Right, springing open a square portal showcasing a freshly painted matte charcoal Highveld roof before vertically pinching to a 0px horizon line at 2.43s.
+    Camera Rig   : Static 96px asterisk (0–0.53s) → 2D spring bloom (0.83–1.20s) → vertical shutter pinch (2.13–2.43s)
+    Easing Curve : Emphasised spring bloom cubic-bezier(0.22, 1, 0.36, 1) & symmetric shutter pinch
+    Visual/Shape : 8-ray asterisk splitting into 2 opposing diagonal corner arrows framing 1:1 roof hero
+    Audio Design : Mechanical dial click on asterisk split + crisp hydraulic whoosh on 2.43s pinch
+    Color Palette: Pitch Black Stage (#000000) · Pure Vector White (#FFFFFF) · Anthracite Roof (#282E36)
+
+  ACT 02: Before / After Roof Split  [2.43s – 4.03s]  (Hero Keyframe: 3.15s)
+    What Happens : At the exact 2.43s zero-height pinch, the corner arrows flip diagonal polarity to Top-Right (←) and Bottom-Left (→), springing open a razor 50/50 horizontal split comparing weathered, lichen-faded roof tiles on top against glistening freshly coated anthracite tiles below.
+    Camera Rig   : Polarity flip at 2.43s → vertical 50/50 split open (2.43–2.87s) → hold → pinch shut (3.73–4.03s)
+    Easing Curve : Snappy exponential out-in shutter cadence matching 30fps reference frame-for-frame
+    Visual/Shape : Split-frame 1:1 square bracketed by TR (←) and BL (→) diagonal arrows
+    Audio Design : Tactile woodblock click on polarity flip + soft breathy riser into 4.03s pinch
+    Color Palette: Weathered Tile (#A4644B) · Fresh Wet Sheen (#21262D) · Pure Vector White (#FFFFFF)
+
+  ACT 03: Hydro-Wash & Airless Spray Split  [4.03s – 5.63s]  (Hero Keyframe: 4.75s)
+    What Happens : Flips arrow polarity back to Top-Left (→) and Bottom-Right (←) at 4.03s, revealing a 50/50 roof preparation and coating diptych (high-pressure hydro-cleaning above, backlit IBR corrugated airless spraying below) before pinching shut while simultaneously compressing width from square to portrait pillar.
+    Camera Rig   : Polarity flip (4.03s) → 50/50 split open → compound height + width squeeze (5.33–5.63s)
+    Easing Curve : Coupled Y-shutter collapse & X-width narrowing (75% → 50.5% viewport width)
+    Visual/Shape : Dynamic aspect morphing container transitioning seamlessly from 1:1 square to 2:3 portrait
+    Audio Design : Double-tick aperture click + pitched mechanical slide during width narrowing
+    Color Palette: Hydro Mist (#DCE5EC) · IBR Steel Coat (#262C34) · Sunlit Spray (#E3B980)
+
+  ACT 04: Portrait Pillar & Asterisk Re-Fusion  [5.63s – 7.67s]  (Hero Keyframe: 6.35s)
+    What Happens : Opens in the sleek narrow portrait aspect ratio (TR ← / BL →) pairing our South African roof craftsman standing on the charcoal ridge above with the restored suburban Krugersdorp home below, then implodes smoothly in both axes back into the exact 8-ray white asterisk at 7.67s.
+    Camera Rig   : Portrait split bloom (5.63–6.07s) → poised editorial hold → full 2D implosion to asterisk (6.93–7.67s)
+    Easing Curve : Silky cubic deceleration pulling opposing arrows back into central 8-ray asterisk fusion
+    Visual/Shape : 2:3 vertical stacked diptych collapsing into 96px center geometric asterisk (*)
+    Audio Design : Warm sub-bass pulse on portrait reveal + crisp precision click on 7.67s asterisk lock
+    Color Palette: Highveld Golden Sky (#D8B478) · Restored Slate Roof (#282E36) · Pure Vector White (#FFFFFF)
+
+  ACT 05: Arrow-Bracket Official KDP Outro  [7.67s – 11.00s]  (Hero Keyframe: 9.25s)
+    What Happens : The reunited asterisk spins 45° and parts horizontally into opposing white arrows that bracket the official Krugersdorp Painting paint-roller logo, a Highveld terracotta accent hairline, and clean service typography before smoothly pinching back to the asterisk for an infinite seamless loop.
+    Camera Rig   : Asterisk breath → horizontal bracket expand (8.10–8.65s) → hold → loop-ready close (10.35–10.80s)
+    Easing Curve : Emphasised architectural spring with center-out terracotta hairline draw
+    Visual/Shape : Official KDP warm-linen PNG (#E1D5CE) framed cleanly between opposing horizontal white arrows
+    Audio Design : Warm acoustic chord resolve + gentle mechanical return click at loop boundary
+    Color Palette: Official KDP Linen (#E1D5CE) · Highveld Terracotta (#C85A32) · Pitch Black Stage (#000000)
+
+============================================================================================
+END OF MOTION ARCHIVE STUDIO COMPLETE CATALOG (22 PROJECTS)
+============================================================================================

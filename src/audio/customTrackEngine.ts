@@ -7,6 +7,9 @@
  */
 
 export const BOESMAN_ORIGINAL_AUDIO_URL = '/assets/boesman-original-track.mp3';
+export const RESISTANCE_ORIGINAL_AUDIO_URL = '/assets/resistance-original-track.mp3';
+export const BOESMAN_STOMP_ROCK_AUDIO_URL =
+  '/assets/aistudio/Stylish_Upbeat_Stomp_Rock__30_Sec_Edit__7e859d8f.wav';
 
 export async function renderAudioTrackOfflineBuffer(
   trackUrl: string,

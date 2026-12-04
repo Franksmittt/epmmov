@@ -62,8 +62,23 @@ import {
 } from './audio/boesmanSoundEngine';
 import {
   BOESMAN_ORIGINAL_AUDIO_URL,
+  BOESMAN_STOMP_ROCK_AUDIO_URL,
+  RESISTANCE_ORIGINAL_AUDIO_URL,
   renderAudioTrackOfflineBuffer,
 } from './audio/customTrackEngine';
+import {
+  ResistanceSoundEngine,
+  renderResistanceOfflineAudioBuffer,
+} from './audio/resistanceSoundEngine';
+import { KdpSoundEngine, renderKdpOfflineAudioBuffer } from './audio/kdpSoundEngine';
+import {
+  KdpNuptseSoundEngine,
+  renderKdpNuptseOfflineAudioBuffer,
+} from './audio/kdpNuptseSoundEngine';
+import {
+  KdpArrowsSoundEngine,
+  renderKdpArrowsOfflineAudioBuffer,
+} from './audio/kdpArrowsSoundEngine';
 import { BreakdownMonograph } from './components/BreakdownMonograph';
 import { CanvasStage } from './components/CanvasStage';
 import { ExportModal } from './components/ExportModal';
@@ -84,6 +99,10 @@ import { renderTurntableFrame } from './engine/turntableRenderer';
 import { renderRunva13kFrame } from './engine/runva13kRenderer';
 import { renderRunvaLogoFrame } from './engine/runvaLogoRenderer';
 import { renderWagtailFrame } from './engine/wagtailRenderer';
+import { renderResistanceFrame } from './engine/resistanceRenderer';
+import { renderKdpFrame } from './engine/kdpRenderer';
+import { renderKdpNuptseFrame } from './engine/kdpNuptseRenderer';
+import { renderKdpArrowsFrame } from './engine/kdpArrowsRenderer';
 import {
   AspectMode,
   CustomCopy,
@@ -206,6 +225,36 @@ import {
   getActiveBoesmanWagtailAct,
   getActiveWagtailAct,
 } from './engine/wagtailTimeline';
+import {
+  BOESMAN_RESISTANCE_COPY,
+  DEFAULT_RESISTANCE_COPY,
+  DEFAULT_RESISTANCE_LAYERS,
+  ResistanceCustomCopy,
+  ResistanceLayerFlags,
+  getActiveBoesmanResistanceAct,
+  getActiveResistanceAct,
+} from './engine/resistanceTimeline';
+import {
+  DEFAULT_KDP_COPY,
+  DEFAULT_KDP_LAYERS,
+  KdpCustomCopy,
+  KdpLayerFlags,
+  getActiveKdpAct,
+} from './engine/kdpTimeline';
+import {
+  DEFAULT_KDP_NUPTSE_COPY,
+  DEFAULT_KDP_NUPTSE_LAYERS,
+  KdpNuptseCustomCopy,
+  KdpNuptseLayerFlags,
+  getActiveKdpNuptseAct,
+} from './engine/kdpNuptseTimeline';
+import {
+  DEFAULT_KDP_ARROWS_COPY,
+  DEFAULT_KDP_ARROWS_LAYERS,
+  KdpArrowsCustomCopy,
+  KdpArrowsLayerFlags,
+  getActiveKdpArrowsAct,
+} from './engine/kdpArrowsTimeline';
 import { getProjectById, ProjectId, STUDIO_LIBRARY } from './engine/projects';
 import {
   BOESMAN_DEFAULT_FOLDER_URL,
@@ -221,10 +270,10 @@ type StudioTab = 'recreation' | 'compare';
 type AudioSource = 'synth' | 'original' | 'muted';
 
 export default function App() {
-  // Default to Project 17 ("Boesman LC79: Full House Build", native 16:9), preserving Projects 01–16 intact
-  const [projectId, setProjectId] = useState<ProjectId>('boesman-lc79-wagtail');
+  // Default to Project 21 ("Krugersdorp Painting: Roof Grid (9:16)"), preserving Projects 01–20 & 22 intact
+  const [projectId, setProjectId] = useState<ProjectId>('kdp-roof-nuptse');
   const [activeTab, setActiveTab] = useState<StudioTab>('recreation');
-  const [aspectMode, setAspectMode] = useState<AspectMode>('16:9');
+  const [aspectMode, setAspectMode] = useState<AspectMode>('9:16');
   const [isPlaying, setIsPlaying] = useState(true);
   const [speed, setSpeed] = useState<number>(1);
   const [currentTime, setCurrentTime] = useState<number>(0);
@@ -337,6 +386,73 @@ export default function App() {
   const realAudioRef = useRef<HTMLAudioElement | null>(null);
   const [wagtailDrivePhotos, setWagtailDrivePhotos] = useState<LoadedDrivePhoto[]>([]);
   const wagtailDrivePhotosRef = useRef<LoadedDrivePhoto[]>([]);
+  // Project 18: Illuzion × Zephyrtone: Resistance
+  const [resistanceLayers, setResistanceLayers] = useState<ResistanceLayerFlags>(
+    DEFAULT_RESISTANCE_LAYERS
+  );
+  const [resistanceCopy, setResistanceCopy] = useState<ResistanceCustomCopy>(
+    DEFAULT_RESISTANCE_COPY
+  );
+  const [resistancePhotos, setResistancePhotos] = useState<LoadedDrivePhoto[]>([]);
+  const resistancePhotosRef = useRef<LoadedDrivePhoto[]>([]);
+
+  // Project 19: Boesman LC79 × Resistance
+  const [boesmanResistanceLayers, setBoesmanResistanceLayers] = useState<ResistanceLayerFlags>(
+    DEFAULT_RESISTANCE_LAYERS
+  );
+  const [boesmanResistanceCopy, setBoesmanResistanceCopy] = useState<ResistanceCustomCopy>(
+    BOESMAN_RESISTANCE_COPY
+  );
+  const [boesmanResistancePhotos, setBoesmanResistancePhotos] = useState<LoadedDrivePhoto[]>([]);
+  const boesmanResistancePhotosRef = useRef<LoadedDrivePhoto[]>([]);
+
+  // Projects 20–22: Krugersdorp Painting — Roof Painting Suite
+  const [kdpLayers, setKdpLayers] = useState<KdpLayerFlags>(DEFAULT_KDP_LAYERS);
+  const [kdpCopy, setKdpCopy] = useState<KdpCustomCopy>(DEFAULT_KDP_COPY);
+  const [kdpNuptseLayers, setKdpNuptseLayers] =
+    useState<KdpNuptseLayerFlags>(DEFAULT_KDP_NUPTSE_LAYERS);
+  const [kdpNuptseCopy, setKdpNuptseCopy] = useState<KdpNuptseCustomCopy>(DEFAULT_KDP_NUPTSE_COPY);
+  const [kdpArrowsLayers, setKdpArrowsLayers] =
+    useState<KdpArrowsLayerFlags>(DEFAULT_KDP_ARROWS_LAYERS);
+  const [kdpArrowsCopy, setKdpArrowsCopy] = useState<KdpArrowsCustomCopy>(DEFAULT_KDP_ARROWS_COPY);
+  const [kdpPhotos, setKdpPhotos] = useState<LoadedDrivePhoto[]>([]);
+  const kdpPhotosRef = useRef<LoadedDrivePhoto[]>([]);
+
+  const replaceResistancePhotos = useCallback((nextPhotos: LoadedDrivePhoto[]) => {
+    setResistancePhotos((prev) => {
+      for (const old of prev) {
+        if (!nextPhotos.some((n) => n.objectUrl === old.objectUrl)) {
+          URL.revokeObjectURL(old.objectUrl);
+        }
+      }
+      resistancePhotosRef.current = nextPhotos;
+      return nextPhotos;
+    });
+  }, []);
+
+  const replaceBoesmanResistancePhotos = useCallback((nextPhotos: LoadedDrivePhoto[]) => {
+    setBoesmanResistancePhotos((prev) => {
+      for (const old of prev) {
+        if (!nextPhotos.some((n) => n.objectUrl === old.objectUrl)) {
+          URL.revokeObjectURL(old.objectUrl);
+        }
+      }
+      boesmanResistancePhotosRef.current = nextPhotos;
+      return nextPhotos;
+    });
+  }, []);
+
+  const replaceKdpPhotos = useCallback((nextPhotos: LoadedDrivePhoto[]) => {
+    setKdpPhotos((prev) => {
+      for (const old of prev) {
+        if (!nextPhotos.some((n) => n.objectUrl === old.objectUrl)) {
+          URL.revokeObjectURL(old.objectUrl);
+        }
+      }
+      kdpPhotosRef.current = nextPhotos;
+      return nextPhotos;
+    });
+  }, []);
 
   const replaceWagtailPhotos = useCallback((nextPhotos: LoadedDrivePhoto[]) => {
     setWagtailDrivePhotos((prev) => {
@@ -364,6 +480,15 @@ export default function App() {
       for (const item of wagtailDrivePhotosRef.current) {
         URL.revokeObjectURL(item.objectUrl);
       }
+      for (const item of resistancePhotosRef.current) {
+        URL.revokeObjectURL(item.objectUrl);
+      }
+      for (const item of boesmanResistancePhotosRef.current) {
+        URL.revokeObjectURL(item.objectUrl);
+      }
+      for (const item of kdpPhotosRef.current) {
+        URL.revokeObjectURL(item.objectUrl);
+      }
       if (customAudioUrlRef.current) {
         URL.revokeObjectURL(customAudioUrlRef.current);
       }
@@ -388,6 +513,10 @@ export default function App() {
   const runvaLogoSoundRef = useRef<RunvaLogoSoundEngine | null>(null);
   const wagtailSoundRef = useRef<WagtailSoundEngine | null>(null);
   const boesmanSoundRef = useRef<BoesmanSoundEngine | null>(null);
+  const resistanceSoundRef = useRef<ResistanceSoundEngine | null>(null);
+  const kdpSoundRef = useRef<KdpSoundEngine | null>(null);
+  const kdpNuptseSoundRef = useRef<KdpNuptseSoundEngine | null>(null);
+  const kdpArrowsSoundRef = useRef<KdpArrowsSoundEngine | null>(null);
   const rafRef = useRef<number | null>(null);
   const lastFrameRef = useRef<number | null>(null);
   const timeRef = useRef<number>(0);
@@ -411,6 +540,10 @@ export default function App() {
   if (!runvaLogoSoundRef.current) runvaLogoSoundRef.current = new RunvaLogoSoundEngine();
   if (!wagtailSoundRef.current) wagtailSoundRef.current = new WagtailSoundEngine();
   if (!boesmanSoundRef.current) boesmanSoundRef.current = new BoesmanSoundEngine();
+  if (!resistanceSoundRef.current) resistanceSoundRef.current = new ResistanceSoundEngine();
+  if (!kdpSoundRef.current) kdpSoundRef.current = new KdpSoundEngine();
+  if (!kdpNuptseSoundRef.current) kdpNuptseSoundRef.current = new KdpNuptseSoundEngine();
+  if (!kdpArrowsSoundRef.current) kdpArrowsSoundRef.current = new KdpArrowsSoundEngine();
 
   // Sync synth mute states across all sound engines
   useEffect(() => {
@@ -431,6 +564,12 @@ export default function App() {
     const playRunvaLogo = audioSource === 'synth' && projectId === 'winchin-runva-logo';
     const playWagtail = audioSource === 'synth' && projectId === 'wagtail-opener';
     const playBoesman = audioSource === 'synth' && projectId === 'boesman-lc79-wagtail';
+    const playResistance =
+      audioSource === 'synth' &&
+      (projectId === 'illuzion-resistance' || projectId === 'boesman-lc79-resistance');
+    const playKdp = audioSource === 'synth' && projectId === 'krugersdorp-painters';
+    const playKdpNuptse = audioSource === 'synth' && projectId === 'kdp-roof-nuptse';
+    const playKdpArrows = audioSource === 'synth' && projectId === 'kdp-roof-arrows';
     aestheticSoundRef.current?.setMuted(!playAesthetic);
     googleSoundRef.current?.setMuted(!playGoogle);
     stompSoundRef.current?.setMuted(!playStomp);
@@ -448,6 +587,10 @@ export default function App() {
     runvaLogoSoundRef.current?.setMuted(!playRunvaLogo);
     wagtailSoundRef.current?.setMuted(!playWagtail);
     boesmanSoundRef.current?.setMuted(!playBoesman);
+    resistanceSoundRef.current?.setMuted(!playResistance);
+    kdpSoundRef.current?.setMuted(!playKdp);
+    kdpNuptseSoundRef.current?.setMuted(!playKdpNuptse);
+    kdpArrowsSoundRef.current?.setMuted(!playKdpArrows);
   }, [audioSource, projectId]);
 
   // Switch projects cleanly while preserving each project's independent state
@@ -475,6 +618,10 @@ export default function App() {
     runvaLogoSoundRef.current?.resetEvents();
     wagtailSoundRef.current?.resetEvents();
     boesmanSoundRef.current?.resetEvents();
+    resistanceSoundRef.current?.resetEvents();
+    kdpSoundRef.current?.resetEvents();
+    kdpNuptseSoundRef.current?.resetEvents();
+    kdpArrowsSoundRef.current?.resetEvents();
   }, []);
 
   // 60fps Master Playback Loop
@@ -532,8 +679,16 @@ export default function App() {
         runvaLogoSoundRef.current?.update(nextT, true);
       } else if (projectId === 'wagtail-opener') {
         wagtailSoundRef.current?.update(nextT, true);
-      } else {
+      } else if (projectId === 'boesman-lc79-wagtail') {
         boesmanSoundRef.current?.update(nextT, true);
+      } else if (projectId === 'krugersdorp-painters') {
+        kdpSoundRef.current?.update(nextT, true);
+      } else if (projectId === 'kdp-roof-nuptse') {
+        kdpNuptseSoundRef.current?.update(nextT, true);
+      } else if (projectId === 'kdp-roof-arrows') {
+        kdpArrowsSoundRef.current?.update(nextT, true);
+      } else {
+        resistanceSoundRef.current?.update(nextT, true);
       }
 
       rafRef.current = requestAnimationFrame(tick);
@@ -569,6 +724,10 @@ export default function App() {
       runvaLogoSoundRef.current?.resetEvents();
       wagtailSoundRef.current?.resetEvents();
       boesmanSoundRef.current?.reset(wrapped);
+      resistanceSoundRef.current?.resetEvents();
+      kdpSoundRef.current?.resetEvents();
+      kdpNuptseSoundRef.current?.resetEvents();
+      kdpArrowsSoundRef.current?.resetEvents();
       if (realAudioRef.current) {
         const durAudio = realAudioRef.current.duration;
         realAudioRef.current.currentTime =
@@ -955,14 +1114,40 @@ export default function App() {
     } else if (projectId === 'wagtail-opener') {
       setWagtailLayers(DEFAULT_WAGTAIL_LAYERS);
       setWagtailCopy(DEFAULT_WAGTAIL_COPY);
-    } else {
+    } else if (projectId === 'boesman-lc79-wagtail') {
       setBoesmanWagtailLayers(DEFAULT_WAGTAIL_LAYERS);
       setBoesmanWagtailCopy(BOESMAN_WAGTAIL_COPY);
       setWagtailPreset('boesman');
       replaceWagtailPhotos([]);
       setDriveError(null);
+    } else if (projectId === 'boesman-lc79-resistance') {
+      setBoesmanResistanceLayers(DEFAULT_RESISTANCE_LAYERS);
+      setBoesmanResistanceCopy(BOESMAN_RESISTANCE_COPY);
+      replaceBoesmanResistancePhotos([]);
+    } else if (projectId === 'krugersdorp-painters') {
+      setKdpLayers(DEFAULT_KDP_LAYERS);
+      setKdpCopy(DEFAULT_KDP_COPY);
+      replaceKdpPhotos([]);
+    } else if (projectId === 'kdp-roof-nuptse') {
+      setKdpNuptseLayers(DEFAULT_KDP_NUPTSE_LAYERS);
+      setKdpNuptseCopy(DEFAULT_KDP_NUPTSE_COPY);
+      replaceKdpPhotos([]);
+    } else if (projectId === 'kdp-roof-arrows') {
+      setKdpArrowsLayers(DEFAULT_KDP_ARROWS_LAYERS);
+      setKdpArrowsCopy(DEFAULT_KDP_ARROWS_COPY);
+      replaceKdpPhotos([]);
+    } else {
+      setResistanceLayers(DEFAULT_RESISTANCE_LAYERS);
+      setResistanceCopy(DEFAULT_RESISTANCE_COPY);
+      replaceResistancePhotos([]);
     }
-  }, [projectId, replaceWagtailPhotos]);
+  }, [
+    projectId,
+    replaceWagtailPhotos,
+    replaceResistancePhotos,
+    replaceBoesmanResistancePhotos,
+    replaceKdpPhotos,
+  ]);
 
   const handleToggleTurntableLayer = useCallback((key: keyof TurntableLayerFlags) => {
     setTurntableLayers((prev) => ({ ...prev, [key]: !prev[key] }));
@@ -1181,6 +1366,152 @@ export default function App() {
     [wagtailDrivePhotos]
   );
 
+  const handleToggleResistanceLayer = useCallback(
+    (key: keyof ResistanceLayerFlags) => {
+      if (projectId === 'boesman-lc79-resistance') {
+        setBoesmanResistanceLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+      } else {
+        setResistanceLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+      }
+    },
+    [projectId]
+  );
+
+  const handleChangeResistanceCopy = useCallback(
+    (patch: Partial<ResistanceCustomCopy>) => {
+      if (projectId === 'boesman-lc79-resistance') {
+        setBoesmanResistanceCopy((prev) => ({ ...prev, ...patch }));
+      } else {
+        setResistanceCopy((prev) => ({ ...prev, ...patch }));
+      }
+    },
+    [projectId]
+  );
+
+  const handleUploadResistancePhotos = useCallback(
+    async (files: FileList) => {
+      const fileArr = Array.from(files).filter((f) => f.type.startsWith('image/')).slice(0, 45);
+      if (fileArr.length === 0) return;
+      const loaded: LoadedDrivePhoto[] = [];
+      for (const file of fileArr) {
+        const objectUrl = URL.createObjectURL(file);
+        const img = await new Promise<HTMLImageElement | null>((resolve) => {
+          const el = new Image();
+          el.decoding = 'async';
+          el.onload = () => resolve(el);
+          el.onerror = () => {
+            URL.revokeObjectURL(objectUrl);
+            resolve(null);
+          };
+          el.src = objectUrl;
+        });
+        if (img) {
+          loaded.push({
+            id: `res-${file.name}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+            name: file.name,
+            objectUrl,
+            image: img,
+          });
+        }
+      }
+      if (loaded.length > 0) {
+        if (projectId === 'boesman-lc79-resistance') {
+          replaceBoesmanResistancePhotos(
+            [...boesmanResistancePhotosRef.current, ...loaded].slice(0, 45)
+          );
+        } else {
+          replaceResistancePhotos([...resistancePhotosRef.current, ...loaded].slice(0, 45));
+        }
+        seekTo(0);
+        setIsPlaying(true);
+      }
+    },
+    [projectId, replaceResistancePhotos, replaceBoesmanResistancePhotos, seekTo]
+  );
+
+  const handleClearResistancePhotos = useCallback(() => {
+    if (projectId === 'boesman-lc79-resistance') {
+      replaceBoesmanResistancePhotos([]);
+    } else {
+      replaceResistancePhotos([]);
+    }
+  }, [projectId, replaceResistancePhotos, replaceBoesmanResistancePhotos]);
+
+  const handleToggleKdpLayer = useCallback((key: keyof KdpLayerFlags) => {
+    setKdpLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+  }, []);
+
+  const handleChangeKdpCopy = useCallback((patch: Partial<KdpCustomCopy>) => {
+    setKdpCopy((prev) => ({ ...prev, ...patch }));
+  }, []);
+
+  const handleToggleKdpNuptseLayer = useCallback((key: keyof KdpNuptseLayerFlags) => {
+    setKdpNuptseLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+  }, []);
+
+  const handleChangeKdpNuptseCopy = useCallback((patch: Partial<KdpNuptseCustomCopy>) => {
+    setKdpNuptseCopy((prev) => ({ ...prev, ...patch }));
+  }, []);
+
+  const handleToggleKdpArrowsLayer = useCallback((key: keyof KdpArrowsLayerFlags) => {
+    setKdpArrowsLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+  }, []);
+
+  const handleChangeKdpArrowsCopy = useCallback((patch: Partial<KdpArrowsCustomCopy>) => {
+    setKdpArrowsCopy((prev) => ({ ...prev, ...patch }));
+  }, []);
+
+  const handleUploadKdpPhotos = useCallback(
+    async (files: FileList) => {
+      const fileArr = Array.from(files).filter((f) => f.type.startsWith('image/')).slice(0, 12);
+      if (fileArr.length === 0) return;
+      const loaded: LoadedDrivePhoto[] = [];
+      for (const file of fileArr) {
+        const objectUrl = URL.createObjectURL(file);
+        const img = await new Promise<HTMLImageElement | null>((resolve) => {
+          const el = new Image();
+          el.decoding = 'async';
+          el.onload = () => resolve(el);
+          el.onerror = () => {
+            URL.revokeObjectURL(objectUrl);
+            resolve(null);
+          };
+          el.src = objectUrl;
+        });
+        if (img) {
+          loaded.push({
+            id: `kdp-${file.name}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+            name: file.name,
+            objectUrl,
+            image: img,
+          });
+        }
+      }
+      if (loaded.length > 0) {
+        replaceKdpPhotos([...kdpPhotosRef.current, ...loaded].slice(0, 12));
+        seekTo(0);
+        setIsPlaying(true);
+      }
+    },
+    [replaceKdpPhotos, seekTo]
+  );
+
+  const handleClearKdpPhotos = useCallback(() => {
+    replaceKdpPhotos([]);
+  }, [replaceKdpPhotos]);
+
+  const kdpCustomImages = useMemo(() => kdpPhotos.map((p) => p.image), [kdpPhotos]);
+
+  const resistanceCustomImages = useMemo(
+    () => resistancePhotos.map((p) => p.image),
+    [resistancePhotos]
+  );
+
+  const boesmanResistanceCustomImages = useMemo(
+    () => boesmanResistancePhotos.map((p) => p.image),
+    [boesmanResistancePhotos]
+  );
+
   const handleUploadRunva13kPhoto = useCallback(
     (slotIndex: Runva13kSlotIndex, file: File) => {
       const reader = new FileReader();
@@ -1229,9 +1560,24 @@ export default function App() {
     [seekTo]
   );
 
+  const isKdpCampaign =
+    projectId === 'krugersdorp-painters' ||
+    projectId === 'kdp-roof-nuptse' ||
+    projectId === 'kdp-roof-arrows';
+
   const usesRealTrackPlayer =
-    projectId === 'boesman-lc79-wagtail' || projectId === 'wagtail-opener';
-  const activeRealTrackUrl = customAudioUrl ?? BOESMAN_ORIGINAL_AUDIO_URL;
+    projectId === 'boesman-lc79-wagtail' ||
+    projectId === 'wagtail-opener' ||
+    projectId === 'illuzion-resistance' ||
+    projectId === 'boesman-lc79-resistance' ||
+    (isKdpCampaign && Boolean(customAudioUrl));
+  const defaultProjectTrackUrl =
+    projectId === 'boesman-lc79-resistance'
+      ? BOESMAN_STOMP_ROCK_AUDIO_URL
+      : projectId === 'illuzion-resistance'
+      ? RESISTANCE_ORIGINAL_AUDIO_URL
+      : BOESMAN_ORIGINAL_AUDIO_URL;
+  const activeRealTrackUrl = customAudioUrl ?? defaultProjectTrackUrl;
 
   // Keep the real soundtrack <audio> element frame-synced to the 60fps canvas timeline
   useEffect(() => {
@@ -1297,14 +1643,26 @@ export default function App() {
     setCustomAudioUrl(null);
     setCustomAudioName(null);
     const audio = realAudioRef.current;
+    if (
+      projectId === 'krugersdorp-painters' ||
+      projectId === 'kdp-roof-nuptse' ||
+      projectId === 'kdp-roof-arrows'
+    ) {
+      if (audio) {
+        audio.pause();
+        audio.muted = true;
+      }
+      setAudioSource('synth');
+      return;
+    }
     if (audio) {
-      audio.src = BOESMAN_ORIGINAL_AUDIO_URL;
+      audio.src = defaultProjectTrackUrl;
       if (audioSource === 'original' && isPlaying) {
         audio.currentTime = timeRef.current;
         audio.play().catch(() => {});
       }
     }
-  }, [audioSource, isPlaying]);
+  }, [audioSource, isPlaying, defaultProjectTrackUrl, projectId]);
 
   const cycleAudioSource = useCallback(() => {
     if (usesRealTrackPlayer) {
@@ -1481,7 +1839,7 @@ export default function App() {
         renderRunvaLogoFrame(ctx, width, height, timeSec, runvaLogoLayers, runvaLogoCopy);
       } else if (projectId === 'wagtail-opener') {
         renderWagtailFrame(ctx, width, height, timeSec, wagtailLayers, wagtailCopy);
-      } else {
+      } else if (projectId === 'boesman-lc79-wagtail') {
         renderWagtailFrame(
           ctx,
           width,
@@ -1491,6 +1849,53 @@ export default function App() {
           boesmanWagtailCopy,
           wagtailCustomImages,
           true
+        );
+      } else if (projectId === 'boesman-lc79-resistance') {
+        renderResistanceFrame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          boesmanResistanceLayers,
+          boesmanResistanceCopy,
+          aspect,
+          boesmanResistanceCustomImages,
+          true
+        );
+      } else if (projectId === 'krugersdorp-painters') {
+        renderKdpFrame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          kdpLayers,
+          kdpCopy,
+          aspect,
+          kdpCustomImages
+        );
+      } else if (projectId === 'kdp-roof-nuptse') {
+        renderKdpNuptseFrame(ctx, width, height, timeSec, {
+          layers: kdpNuptseLayers,
+          customCopy: kdpNuptseCopy,
+          customImages: kdpCustomImages,
+        });
+      } else if (projectId === 'kdp-roof-arrows') {
+        renderKdpArrowsFrame(ctx, width, height, timeSec, {
+          layers: kdpArrowsLayers,
+          customCopy: kdpArrowsCopy,
+          customImages: kdpCustomImages,
+        });
+      } else {
+        renderResistanceFrame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          resistanceLayers,
+          resistanceCopy,
+          aspect,
+          resistanceCustomImages,
+          false
         );
       }
     },
@@ -1541,6 +1946,19 @@ export default function App() {
       boesmanWagtailLayers,
       boesmanWagtailCopy,
       wagtailCustomImages,
+      resistanceLayers,
+      resistanceCopy,
+      resistanceCustomImages,
+      boesmanResistanceLayers,
+      boesmanResistanceCopy,
+      boesmanResistanceCustomImages,
+      kdpLayers,
+      kdpCopy,
+      kdpNuptseLayers,
+      kdpNuptseCopy,
+      kdpArrowsLayers,
+      kdpArrowsCopy,
+      kdpCustomImages,
     ]
   );
 
@@ -1591,7 +2009,45 @@ export default function App() {
       if (projectId === 'winchin-runva-logo') {
         return renderRunvaLogoOfflineAudioBuffer(loops, sampleRate);
       }
-      if (projectId === 'wagtail-opener' || projectId === 'boesman-lc79-wagtail') {
+      if (projectId === 'krugersdorp-painters') {
+        if (customAudioUrl) {
+          return renderAudioTrackOfflineBuffer(
+            customAudioUrl,
+            project.duration,
+            loops,
+            sampleRate
+          ).catch(() => renderKdpOfflineAudioBuffer(loops, sampleRate));
+        }
+        return renderKdpOfflineAudioBuffer(loops, sampleRate);
+      }
+      if (projectId === 'kdp-roof-nuptse') {
+        if (customAudioUrl) {
+          return renderAudioTrackOfflineBuffer(
+            customAudioUrl,
+            project.duration,
+            loops,
+            sampleRate
+          ).catch(() => renderKdpNuptseOfflineAudioBuffer(loops, sampleRate));
+        }
+        return renderKdpNuptseOfflineAudioBuffer(loops, sampleRate);
+      }
+      if (projectId === 'kdp-roof-arrows') {
+        if (customAudioUrl) {
+          return renderAudioTrackOfflineBuffer(
+            customAudioUrl,
+            project.duration,
+            loops,
+            sampleRate
+          ).catch(() => renderKdpArrowsOfflineAudioBuffer(loops, sampleRate));
+        }
+        return renderKdpArrowsOfflineAudioBuffer(loops, sampleRate);
+      }
+      if (
+        projectId === 'wagtail-opener' ||
+        projectId === 'boesman-lc79-wagtail' ||
+        projectId === 'illuzion-resistance' ||
+        projectId === 'boesman-lc79-resistance'
+      ) {
         return renderAudioTrackOfflineBuffer(
           activeRealTrackUrl,
           project.duration,
@@ -1600,12 +2056,14 @@ export default function App() {
         ).catch(() =>
           projectId === 'wagtail-opener'
             ? renderWagtailOfflineAudioBuffer(loops, sampleRate)
-            : renderBoesmanOfflineAudioBuffer(loops, sampleRate)
+            : projectId === 'boesman-lc79-wagtail'
+            ? renderBoesmanOfflineAudioBuffer(loops, sampleRate)
+            : renderResistanceOfflineAudioBuffer(loops, sampleRate)
         );
       }
-      return renderBoesmanOfflineAudioBuffer(loops, sampleRate);
+      return renderResistanceOfflineAudioBuffer(loops, sampleRate);
     },
-    [projectId, activeRealTrackUrl, project.duration]
+    [projectId, activeRealTrackUrl, customAudioUrl, project.duration]
   );
 
   const activeAct = useMemo(
@@ -1642,7 +2100,17 @@ export default function App() {
         ? getActiveRunvaLogoAct(currentTime)
         : projectId === 'wagtail-opener'
         ? getActiveWagtailAct(currentTime)
-        : getActiveBoesmanWagtailAct(currentTime),
+        : projectId === 'boesman-lc79-wagtail'
+        ? getActiveBoesmanWagtailAct(currentTime)
+        : projectId === 'boesman-lc79-resistance'
+        ? getActiveBoesmanResistanceAct(currentTime)
+        : projectId === 'krugersdorp-painters'
+        ? getActiveKdpAct(currentTime)
+        : projectId === 'kdp-roof-nuptse'
+        ? getActiveKdpNuptseAct(currentTime)
+        : projectId === 'kdp-roof-arrows'
+        ? getActiveKdpArrowsAct(currentTime)
+        : getActiveResistanceAct(currentTime),
     [projectId, currentTime]
   );
 
@@ -1890,20 +2358,247 @@ export default function App() {
               </div>
             )}
 
+            {/* Project 18 & 19 Quick Soundtrack & Custom Photo Bar */}
+            {(projectId === 'illuzion-resistance' || projectId === 'boesman-lc79-resistance') && (
+              <div className="bg-[#0B0B0F] border border-zinc-800/80 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2 min-w-0">
+                  <button
+                    type="button"
+                    onClick={handleToggleBoesmanMusic}
+                    className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      audioSource === 'original'
+                        ? 'bg-blue-600/20 text-blue-300 border border-blue-500/50 hover:bg-blue-600/30'
+                        : projectId === 'boesman-lc79-resistance'
+                        ? 'bg-red-600 text-white hover:bg-red-500'
+                        : 'bg-blue-600 text-white hover:bg-blue-500'
+                    }`}
+                  >
+                    <Music className="w-3.5 h-3.5" />
+                    {audioSource === 'original'
+                      ? customAudioName
+                        ? `Playing: ${customAudioName}`
+                        : projectId === 'boesman-lc79-resistance'
+                        ? 'Playing 78 BPM Stomp Rock Track'
+                        : 'Playing 128 BPM Original Track'
+                      : customAudioName
+                      ? `Play: ${customAudioName}`
+                      : projectId === 'boesman-lc79-resistance'
+                      ? 'Play 78 BPM Stomp Rock Track'
+                      : 'Play 128 BPM Original Track'}
+                  </button>
+
+                  <label className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-zinc-200 hover:text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer">
+                    <Upload className="w-3.5 h-3.5" />
+                    {customAudioName ? 'Swap Audio' : 'Upload Audio'}
+                    <input
+                      type="file"
+                      accept="audio/*"
+                      className="hidden"
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        if (file) {
+                          handleUploadCustomAudio(file);
+                        }
+                        e.target.value = '';
+                      }}
+                    />
+                  </label>
+
+                  {customAudioName && (
+                    <button
+                      type="button"
+                      onClick={handleClearCustomAudio}
+                      title="Revert to original video soundtrack"
+                      className="p-2 text-zinc-400 hover:text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-lg transition-colors cursor-pointer"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <span className="text-[11px] font-mono text-zinc-400 hidden sm:inline">
+                    {(projectId === 'boesman-lc79-resistance'
+                      ? boesmanResistancePhotos.length
+                      : resistancePhotos.length) > 0
+                      ? `${
+                          projectId === 'boesman-lc79-resistance'
+                            ? boesmanResistancePhotos.length
+                            : resistancePhotos.length
+                        } Custom Photos`
+                      : projectId === 'boesman-lc79-resistance'
+                      ? '31 LC79 Photos Built-In'
+                      : '35 Neutral Plates Built-In'}
+                  </span>
+                  <label className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-zinc-200 hover:text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer">
+                    <Upload className="w-3.5 h-3.5" />
+                    {(projectId === 'boesman-lc79-resistance'
+                      ? boesmanResistancePhotos.length
+                      : resistancePhotos.length) > 0
+                      ? 'Add Photos'
+                      : 'Swap Photos'}
+                    <input
+                      type="file"
+                      accept="image/*"
+                      multiple
+                      className="hidden"
+                      onChange={(e) => {
+                        if (e.target.files?.length) {
+                          handleUploadResistancePhotos(e.target.files);
+                        }
+                        e.target.value = '';
+                      }}
+                    />
+                  </label>
+                </div>
+              </div>
+            )}
+
+            {/* Projects 20–22 (Krugersdorp Painting Roof Suite) Quick Switcher, Roof Photos & Soundtrack Bar */}
+            {isKdpCampaign && (
+              <div className="bg-[#0B0B0F] border border-zinc-800/80 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2 min-w-0">
+                  <div className="inline-flex items-center bg-black/70 border border-zinc-800 rounded-lg p-0.5 mr-1">
+                    {(
+                      [
+                        { id: 'krugersdorp-painters' as ProjectId, label: '20 · Modular' },
+                        { id: 'kdp-roof-nuptse' as ProjectId, label: '21 · Roof Grid' },
+                        { id: 'kdp-roof-arrows' as ProjectId, label: '22 · Dual-Arrow' },
+                      ]
+                    ).map((tab) => (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        onClick={() => handleSelectProject(tab.id)}
+                        className={`px-2.5 py-1.5 text-[11px] font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                          projectId === tab.id
+                            ? 'bg-zinc-800 text-white'
+                            : 'text-zinc-400 hover:text-zinc-200'
+                        }`}
+                      >
+                        {tab.label}
+                      </button>
+                    ))}
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (customAudioUrl) {
+                        handleToggleBoesmanMusic();
+                      } else {
+                        setAudioSource((prev) => (prev === 'synth' ? 'muted' : 'synth'));
+                      }
+                    }}
+                    className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      (customAudioUrl ? audioSource === 'original' : audioSource === 'synth')
+                        ? 'bg-amber-600/20 text-amber-300 border border-amber-500/50 hover:bg-amber-600/30'
+                        : 'bg-[#C85A32] text-white hover:bg-[#b54e28]'
+                    }`}
+                  >
+                    <Music className="w-3.5 h-3.5" />
+                    {customAudioName
+                      ? audioSource === 'original'
+                        ? `Playing: ${customAudioName}`
+                        : `Play: ${customAudioName}`
+                      : audioSource === 'synth'
+                      ? projectId === 'kdp-roof-nuptse'
+                        ? 'Playing 120 BPM Sub-Bass Audio'
+                        : projectId === 'kdp-roof-arrows'
+                        ? 'Playing Kinetic Shutter Audio'
+                        : 'Playing Architectural Audio'
+                      : projectId === 'kdp-roof-nuptse'
+                      ? 'Play 120 BPM Sub-Bass Audio'
+                      : projectId === 'kdp-roof-arrows'
+                      ? 'Play Kinetic Shutter Audio'
+                      : 'Play Architectural Audio'}
+                  </button>
+                  <label className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-zinc-200 hover:text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer">
+                    <Upload className="w-3.5 h-3.5" />
+                    {customAudioName ? 'Swap Music' : 'Add Music Track'}
+                    <input
+                      type="file"
+                      accept="audio/*"
+                      className="hidden"
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        if (file) handleUploadCustomAudio(file);
+                        e.target.value = '';
+                      }}
+                    />
+                  </label>
+                  {customAudioName && (
+                    <button
+                      type="button"
+                      onClick={handleClearCustomAudio}
+                      title="Revert to built-in campaign audio"
+                      className="p-2 text-zinc-400 hover:text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-lg transition-colors cursor-pointer"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <span className="text-[11px] font-mono text-zinc-400 hidden sm:inline">
+                    {kdpPhotos.length > 0
+                      ? `${kdpPhotos.length} Custom Roof Photos`
+                      : projectId === 'kdp-roof-nuptse'
+                      ? '9 Roof Plates + Official KDP Logo'
+                      : projectId === 'kdp-roof-arrows'
+                      ? '7 Roof Plates + Official KDP Logo'
+                      : '5 Roof Plates + Official KDP Logo'}
+                  </span>
+                  <label className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-zinc-200 hover:text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer">
+                    <Upload className="w-3.5 h-3.5" />
+                    {kdpPhotos.length > 0 ? 'Add Roof Photos' : 'Swap Roof Photos'}
+                    <input
+                      type="file"
+                      accept="image/*"
+                      multiple
+                      className="hidden"
+                      onChange={(e) => {
+                        if (e.target.files?.length) handleUploadKdpPhotos(e.target.files);
+                        e.target.value = '';
+                      }}
+                    />
+                  </label>
+                </div>
+              </div>
+            )}
+
             <div
               onDragOver={(e) => {
-                if (projectId !== 'boesman-lc79-wagtail') return;
+                if (
+                  projectId !== 'boesman-lc79-wagtail' &&
+                  projectId !== 'illuzion-resistance' &&
+                  projectId !== 'boesman-lc79-resistance' &&
+                  !isKdpCampaign
+                )
+                  return;
                 e.preventDefault();
                 if (!isDraggingPhotos) setIsDraggingPhotos(true);
               }}
               onDragLeave={(e) => {
-                if (projectId !== 'boesman-lc79-wagtail') return;
+                if (
+                  projectId !== 'boesman-lc79-wagtail' &&
+                  projectId !== 'illuzion-resistance' &&
+                  projectId !== 'boesman-lc79-resistance' &&
+                  !isKdpCampaign
+                )
+                  return;
                 if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
                   setIsDraggingPhotos(false);
                 }
               }}
               onDrop={(e) => {
-                if (projectId !== 'boesman-lc79-wagtail') return;
+                if (
+                  projectId !== 'boesman-lc79-wagtail' &&
+                  projectId !== 'illuzion-resistance' &&
+                  projectId !== 'boesman-lc79-resistance' &&
+                  !isKdpCampaign
+                )
+                  return;
                 e.preventDefault();
                 setIsDraggingPhotos(false);
                 const dropped = e.dataTransfer.files;
@@ -1916,7 +2611,16 @@ export default function App() {
                 }
                 const hasImages = Array.from(dropped).some((f) => f.type.startsWith('image/'));
                 if (hasImages) {
-                  handleUploadLocalWagtailPhotos(dropped);
+                  if (isKdpCampaign) {
+                    handleUploadKdpPhotos(dropped);
+                  } else if (
+                    projectId === 'illuzion-resistance' ||
+                    projectId === 'boesman-lc79-resistance'
+                  ) {
+                    handleUploadResistancePhotos(dropped);
+                  } else {
+                    handleUploadLocalWagtailPhotos(dropped);
+                  }
                 }
               }}
               className={`relative bg-[#08080B] rounded-2xl p-5 md:p-7 flex flex-col items-center justify-center min-h-[460px] transition-colors ${
@@ -1938,17 +2642,21 @@ export default function App() {
                 canvasRef={canvasRef}
               />
 
-              {isDraggingPhotos && projectId === 'boesman-lc79-wagtail' && (
-                <div className="pointer-events-none absolute inset-5 md:inset-7 rounded-xl bg-black/75 border-2 border-dashed border-red-500 flex flex-col items-center justify-center gap-2 z-10">
-                  <Upload className="w-7 h-7 text-red-500" />
-                  <div className="text-sm font-semibold text-white">
-                    Drop Boesman Photos or an Envato MP3/WAV Track Here
+              {isDraggingPhotos &&
+                (projectId === 'boesman-lc79-wagtail' ||
+                  projectId === 'boesman-lc79-resistance' ||
+                  projectId === 'illuzion-resistance' ||
+                  isKdpCampaign) && (
+                  <div className="pointer-events-none absolute inset-5 md:inset-7 rounded-xl bg-black/75 border-2 border-dashed border-red-500 flex flex-col items-center justify-center gap-2 z-10">
+                    <Upload className="w-7 h-7 text-red-500" />
+                    <div className="text-sm font-semibold text-white">
+                      Drop Photos or an MP3/WAV Track Here
+                    </div>
+                    <div className="text-xs text-zinc-400">
+                      Populates the sequence & syncs audio directly into the 60fps MP4 export
+                    </div>
                   </div>
-                  <div className="text-xs text-zinc-400">
-                    Populates all 8 scenes & syncs audio directly into the 60fps MP4 export
-                  </div>
-                </div>
-              )}
+                )}
             </div>
 
             {/* Precision Timeline & Transport Bar */}
@@ -2211,6 +2919,38 @@ export default function App() {
               onUploadLocalWagtailPhotos={handleUploadLocalWagtailPhotos}
               onShuffleWagtailPhotos={handleShuffleWagtailPhotos}
               onClearWagtailPhotos={handleClearWagtailPhotos}
+              resistanceLayers={
+                projectId === 'boesman-lc79-resistance'
+                  ? boesmanResistanceLayers
+                  : resistanceLayers
+              }
+              onToggleResistanceLayer={handleToggleResistanceLayer}
+              resistanceCopy={
+                projectId === 'boesman-lc79-resistance' ? boesmanResistanceCopy : resistanceCopy
+              }
+              onChangeResistanceCopy={handleChangeResistanceCopy}
+              resistanceCustomPhotos={
+                projectId === 'boesman-lc79-resistance'
+                  ? boesmanResistancePhotos
+                  : resistancePhotos
+              }
+              onUploadResistancePhotos={handleUploadResistancePhotos}
+              onClearResistancePhotos={handleClearResistancePhotos}
+              kdpLayers={kdpLayers}
+              onToggleKdpLayer={handleToggleKdpLayer}
+              kdpCopy={kdpCopy}
+              onChangeKdpCopy={handleChangeKdpCopy}
+              kdpCustomPhotos={kdpPhotos}
+              onUploadKdpPhotos={handleUploadKdpPhotos}
+              onClearKdpPhotos={handleClearKdpPhotos}
+              kdpNuptseLayers={kdpNuptseLayers}
+              onToggleKdpNuptseLayer={handleToggleKdpNuptseLayer}
+              kdpNuptseCopy={kdpNuptseCopy}
+              onChangeKdpNuptseCopy={handleChangeKdpNuptseCopy}
+              kdpArrowsLayers={kdpArrowsLayers}
+              onToggleKdpArrowsLayer={handleToggleKdpArrowsLayer}
+              kdpArrowsCopy={kdpArrowsCopy}
+              onChangeKdpArrowsCopy={handleChangeKdpArrowsCopy}
               onResetCurrent={handleResetCurrent}
             />
           </div>

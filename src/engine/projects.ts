@@ -77,6 +77,25 @@ import {
   WAGTAIL_DURATION,
   WAGTAIL_TOTAL_FRAMES,
 } from './wagtailTimeline';
+import {
+  BOESMAN_RESISTANCE_ACTS,
+  BOESMAN_RESISTANCE_DURATION,
+  BOESMAN_RESISTANCE_TOTAL_FRAMES,
+  RESISTANCE_ACTS,
+  RESISTANCE_DURATION,
+  RESISTANCE_TOTAL_FRAMES,
+} from './resistanceTimeline';
+import { KDP_ACTS, KDP_DURATION, KDP_TOTAL_FRAMES } from './kdpTimeline';
+import {
+  KDP_NUPTSE_ACTS,
+  KDP_NUPTSE_DURATION,
+  KDP_NUPTSE_TOTAL_FRAMES,
+} from './kdpNuptseTimeline';
+import {
+  KDP_ARROWS_ACTS,
+  KDP_ARROWS_DURATION,
+  KDP_ARROWS_TOTAL_FRAMES,
+} from './kdpArrowsTimeline';
 
 export type ProjectId =
   | 'aesthetic-therapy'
@@ -95,7 +114,12 @@ export type ProjectId =
   | 'winchin-runva-13000'
   | 'winchin-runva-logo'
   | 'wagtail-opener'
-  | 'boesman-lc79-wagtail';
+  | 'boesman-lc79-wagtail'
+  | 'illuzion-resistance'
+  | 'boesman-lc79-resistance'
+  | 'krugersdorp-painters'
+  | 'kdp-roof-nuptse'
+  | 'kdp-roof-arrows';
 
 export interface ProjectMeta {
   id: ProjectId;
@@ -503,6 +527,114 @@ export const STUDIO_LIBRARY: ProjectMeta[] = [
     },
     description:
       '49.08-second 16:9 full-house showcase for the Boesman Toyota Land Cruiser 79 Double Cab built by Absolute Offroad: engineered on the calibrated Wagtail multiscreen engine with aspect-aware Google Drive photo injection across all 8 acts, TOYOTA LC79 / BOESMAN polarity wipe opener, 6-shell BUILT. tunnel, 3×2 LAND CRUISER & 3×3 masonry walls, TOUGH photo-knockout typography, and a center-slit obsidian outro unveiling the crisp white AOR · ABSOLUTE OFFROAD logo.',
+  },
+  {
+    id: 'illuzion-resistance',
+    index: '18',
+    title: 'Illuzion × Zephyrtone: Resistance',
+    tagline: '128 BPM 3-panel triptychs, steel-blue ↔ B&W LUT, 16mm "30" flash & hard-cut type',
+    duration: RESISTANCE_DURATION,
+    totalFrames: RESISTANCE_TOTAL_FRAMES,
+    defaultAspect: '9:16',
+    nativeResolution: '720×1280',
+    referenceVideoUrl: '/assets/aistudio/60344bd31ba02add5ee5955e8a77656b_ef0e248a.mp4',
+    acts: RESISTANCE_ACTS,
+    heroJumpTimes: {
+      'res-act-1': 0.65,
+      'res-act-2': 4.65,
+      'res-act-3': 6.27,
+      'res-act-4': 14.55,
+      'res-act-5': 16.85,
+      'res-act-6': 21.35,
+    },
+    description:
+      'Exact 22.33-second 9:16 frame-verified recreation of the Illuzion Club & Kitchen "RESISTANCE" featuring Zephyrtone promo reel: 35 clean neutral plates dynamically graded through Electric-Ice Steel-Blue → 100% Pure B&W → Midnight Steel-Blue duotone, 6 stacked 3-panel filmstrip triptychs, the 16mm rotated "30" punch-hole double-flash bridge, continuous dashed splice lines & film hairs, hard 1-frame snap typography, persistent double-exposure ILLUZION watermark, and the sole chromatic red (#DF1827) bookmyshow ticket payoff.',
+  },
+  {
+    id: 'boesman-lc79-resistance',
+    index: '19',
+    title: 'Boesman LC79 × Resistance',
+    tagline: '78/156 BPM Stomp Rock · Fast BOESMAN intro, COMING SOON slam & official AOR outro',
+    duration: BOESMAN_RESISTANCE_DURATION,
+    totalFrames: BOESMAN_RESISTANCE_TOTAL_FRAMES,
+    defaultAspect: '9:16',
+    nativeResolution: '720×1280',
+    referenceVideoUrl: '/assets/aistudio/60344bd31ba02add5ee5955e8a77656b_ef0e248a.mp4',
+    acts: BOESMAN_RESISTANCE_ACTS,
+    heroJumpTimes: {
+      'br-act-1': 0.95,
+      'br-act-2': 4.35,
+      'br-act-3': 8.95,
+      'br-act-4': 15.1,
+      'br-act-5': 21.2,
+      'br-act-6': 26.2,
+    },
+    description:
+      'Custom 28.00-second 9:16 full-color commercial for the Boesman Toyota Land Cruiser 79 built by Absolute Offroad, beat-locked to the 78/156 BPM Upbeat Stomp Rock soundtrack: reverse-cymbal swell into a 0.77s BOESMAN stomp impact, Bar 2 italic COMING SOON kinetic slam, breathable 1.54s half-bar showcases & 3-panel triptychs with zero middle text, and a 25.39s final crash into the official Absolute Offroad logo outro.',
+  },
+  {
+    id: 'krugersdorp-painters',
+    index: '20',
+    title: 'Krugersdorp Painting: Modular Roof',
+    tagline: 'Paint-roller intro, PAC ■ NYC modular 4-tile accordion & official KDP outro',
+    duration: KDP_DURATION,
+    totalFrames: KDP_TOTAL_FRAMES,
+    defaultAspect: '16:9',
+    nativeResolution: '1280×720',
+    referenceVideoUrl: '/assets/aistudio/de4d7767b9025a3d8485571acc282638_3e71f51f.mp4',
+    acts: KDP_ACTS,
+    heroJumpTimes: {
+      'kdp-act-1': 0.85,
+      'kdp-act-2': 3.95,
+      'kdp-act-3': 6.45,
+      'kdp-act-4': 9.45,
+      'kdp-act-5': 13.25,
+    },
+    description:
+      '15.00-second 60fps architectural commercial for Krugersdorp Painting (Roof Painting) triple reverse-engineered from the PAC ■ NYC modular identity: opens with a paint-roller curtain wipe rolling archival linen (#EBEADD) across roof charcoal (#14171A), expands the exact cubic-bezier(0.76, 0, 0.16, 1) KDP ■ ROOF portal into full-bleed Highveld roof & airless spray-gun craftsmanship, staggers open the 4-tile asymmetric showcase (hydro-cleaning, roller coat, wet sheen, finished home), and closes into a charcoal studio curtain unveiling the official Krugersdorp Painting logo.',
+  },
+  {
+    id: 'kdp-roof-nuptse',
+    index: '21',
+    title: 'Krugersdorp Painting: Roof Grid (9:16)',
+    tagline: '4-column split grid, Swiss cards, terracotta pillars & checkerboard KDP outro',
+    duration: KDP_NUPTSE_DURATION,
+    totalFrames: KDP_NUPTSE_TOTAL_FRAMES,
+    defaultAspect: '9:16',
+    nativeResolution: '720×1280',
+    referenceVideoUrl: '/assets/aistudio/d1dd0fad6df9c22a790f8397339f9a72_7688d15d.mp4',
+    acts: KDP_NUPTSE_ACTS,
+    heroJumpTimes: {
+      'kdpn-act-1': 1.05,
+      'kdpn-act-2': 3.35,
+      'kdpn-act-3': 5.65,
+      'kdpn-act-4': 7.72,
+      'kdpn-act-5': 11.1,
+      'kdpn-act-6': 12.85,
+    },
+    description:
+      '15.00-second 9:16 vertical commercial for Krugersdorp Painting (Roof Painting) triple reverse-engineered from the North Face Nuptse campaign: strict 4-column × 4-row modular aperture opener, bold grotesque statement cards (SEALED. / PROTECTED. / FOREVER.) over mottled charcoal grain, horizontal center-band punch-ins, terracotta color-block vertical pillars, extreme wet tile sheen macro, 5-wave 4×4 checkerboard deconstruction, and a dual-column official Krugersdorp Painting logo outro.',
+  },
+  {
+    id: 'kdp-roof-arrows',
+    index: '22',
+    title: 'Krugersdorp Painting: Dual-Arrow Split',
+    tagline: '8-ray asterisk morph, opposing corner arrows & morphing roof split-screens',
+    duration: KDP_ARROWS_DURATION,
+    totalFrames: KDP_ARROWS_TOTAL_FRAMES,
+    defaultAspect: '9:16',
+    nativeResolution: '720×1280',
+    referenceVideoUrl: '/assets/aistudio/465db2ac687233aaee9bc481f38ec042_720w_5878780d.mp4',
+    acts: KDP_ARROWS_ACTS,
+    heroJumpTimes: {
+      'kdpa-act-1': 1.45,
+      'kdpa-act-2': 3.15,
+      'kdpa-act-3': 4.75,
+      'kdpa-act-4': 6.35,
+      'kdpa-act-5': 9.25,
+    },
+    description:
+      '11.00-second 60fps editorial commercial for Krugersdorp Painting (Roof Painting) triple reverse-engineered from the Asterisk / Dual-Arrow Split-Frame reference: opens with an 8-ray white asterisk splitting into opposing diagonal corner arrows (→ ←), alternates polarity on every razor 0px vertical shutter pinch across a hero roof square, weathered-vs-coated before/after split, hydro-wash/airless-spray split, and narrowed portrait pillar before re-fusing into the asterisk and bracketing the official Krugersdorp Painting logo.',
   },
 ];
 

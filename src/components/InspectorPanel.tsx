@@ -102,6 +102,31 @@ import {
   WagtailLayerFlags,
   WagtailPresetId,
 } from '../engine/wagtailTimeline';
+import {
+  BOESMAN_RESISTANCE_COPY,
+  DEFAULT_RESISTANCE_COPY,
+  DEFAULT_RESISTANCE_LAYERS,
+  ResistanceCustomCopy,
+  ResistanceLayerFlags,
+} from '../engine/resistanceTimeline';
+import {
+  DEFAULT_KDP_COPY,
+  DEFAULT_KDP_LAYERS,
+  KdpCustomCopy,
+  KdpLayerFlags,
+} from '../engine/kdpTimeline';
+import {
+  DEFAULT_KDP_NUPTSE_COPY,
+  DEFAULT_KDP_NUPTSE_LAYERS,
+  KdpNuptseCustomCopy,
+  KdpNuptseLayerFlags,
+} from '../engine/kdpNuptseTimeline';
+import {
+  DEFAULT_KDP_ARROWS_COPY,
+  DEFAULT_KDP_ARROWS_LAYERS,
+  KdpArrowsCustomCopy,
+  KdpArrowsLayerFlags,
+} from '../engine/kdpArrowsTimeline';
 import { LoadedDrivePhoto } from '../services/googleDriveBoesman';
 
 interface InspectorPanelProps {
@@ -231,6 +256,32 @@ interface InspectorPanelProps {
   onUploadLocalWagtailPhotos: (files: FileList) => void;
   onShuffleWagtailPhotos: () => void;
   onClearWagtailPhotos: () => void;
+  // Project 18: Illuzion × Zephyrtone: Resistance
+  resistanceLayers: ResistanceLayerFlags;
+  onToggleResistanceLayer: (key: keyof ResistanceLayerFlags) => void;
+  resistanceCopy: ResistanceCustomCopy;
+  onChangeResistanceCopy: (patch: Partial<ResistanceCustomCopy>) => void;
+  resistanceCustomPhotos: LoadedDrivePhoto[];
+  onUploadResistancePhotos: (files: FileList) => void;
+  onClearResistancePhotos: () => void;
+  // Project 20: Krugersdorp Painting — Modular Roof
+  kdpLayers: KdpLayerFlags;
+  onToggleKdpLayer: (key: keyof KdpLayerFlags) => void;
+  kdpCopy: KdpCustomCopy;
+  onChangeKdpCopy: (patch: Partial<KdpCustomCopy>) => void;
+  kdpCustomPhotos: LoadedDrivePhoto[];
+  onUploadKdpPhotos: (files: FileList) => void;
+  onClearKdpPhotos: () => void;
+  // Project 21: Krugersdorp Painting — Roof Grid (9:16 Nuptse)
+  kdpNuptseLayers: KdpNuptseLayerFlags;
+  onToggleKdpNuptseLayer: (key: keyof KdpNuptseLayerFlags) => void;
+  kdpNuptseCopy: KdpNuptseCustomCopy;
+  onChangeKdpNuptseCopy: (patch: Partial<KdpNuptseCustomCopy>) => void;
+  // Project 22: Krugersdorp Painting — Dual-Arrow Split
+  kdpArrowsLayers: KdpArrowsLayerFlags;
+  onToggleKdpArrowsLayer: (key: keyof KdpArrowsLayerFlags) => void;
+  kdpArrowsCopy: KdpArrowsCustomCopy;
+  onChangeKdpArrowsCopy: (patch: Partial<KdpArrowsCustomCopy>) => void;
   onResetCurrent: () => void;
 }
 
@@ -400,6 +451,46 @@ const WAGTAIL_LAYER_ITEMS: { key: keyof WagtailLayerFlags; label: string; detail
   { key: 'filmGrain', label: '24fps Editorial Film Grain', detail: 'Subtle cinema texture across matte & photo frames' },
 ];
 
+const RESISTANCE_LAYER_ITEMS: { key: keyof ResistanceLayerFlags; label: string; detail: string }[] = [
+  { key: 'footagePlates', label: '35 Live Concert Plates', detail: 'Neutralized concert shots & custom photo injection' },
+  { key: 'triptychSplits', label: '3-Panel Filmstrip Triptychs', detail: '6 stacked 3× horizontal split windows with matte bars' },
+  { key: 'colorGrading', label: '3-Regime Steel-Blue ↔ B&W LUT', detail: 'Ice Blue → Pure B&W (R=G=B) → Midnight Steel-Blue' },
+  { key: 'strobeFlashes', label: 'Beat Strobes & 16mm "30" Flash', detail: 'Intro & crowd strobes + n=184/188 leader punch-hole' },
+  { key: 'analogFilmDamage', label: 'Continuous 16mm Film Damage', detail: 'Dashed white splice lines, curved hairs & emulsion dust' },
+  { key: 'kineticTypography', label: 'Hard-Cut Center Typography', detail: 'RESISTANCE, ZEPHYRTONE, split Date/Time & Venue info' },
+  { key: 'brandBadges', label: 'Brand Lockups & Red Ticket CTA', detail: 'ILLUZION ghost watermark, ∞ incognito & bookmyshow pill' },
+  { key: 'cameraRamps', label: 'Whip Blurs, Shake & Stutter', detail: 'Handheld concert vibration, whip smears & 12/15fps steps' },
+];
+
+const KDP_LAYER_ITEMS: { key: keyof KdpLayerFlags; label: string; detail: string }[] = [
+  { key: 'rollerIntro', label: 'Paint-Roller Curtain Intro', detail: 'Official KDP roller wiping #EBEADD linen across charcoal' },
+  { key: 'modularPortals', label: 'PAC ■ NYC Modular Portals', detail: 'Exact 0.76→0.16 cubic-bezier caliper square & dive' },
+  { key: 'flankingType', label: 'Flanking KDP ■ ROOF Type', detail: 'Wide architectural sans pushed cleanly apart by portals' },
+  { key: 'fourTileAccordion', label: '4-Tile Asymmetric Accordion', detail: 'Staggered 90:174:55:138 roof prep, roller, spray & finish' },
+  { key: 'photoPlates', label: 'Roof Painting Photography', detail: '5 high-res Highveld roof plates & custom uploads' },
+  { key: 'paperGrain', label: 'Archival Linen Grain', detail: 'Subtle gallery paper texture on warm #EBEADD canvas' },
+  { key: 'outroLogo', label: 'Official KDP Charcoal Outro', detail: 'Warm linen paint-roller logo & West Rand service lockup' },
+];
+
+const KDP_NUPTSE_LAYER_ITEMS: { key: keyof KdpNuptseLayerFlags; label: string; detail: string }[] = [
+  { key: 'gridSlices', label: '4-Column & Center-Band Slices', detail: 'Strict 25% column apertures & 50% horizontal punch-ins' },
+  { key: 'titleCards', label: 'Swiss Statement Cards', detail: 'SEALED. / PROTECTED. / FOREVER. over charcoal grain' },
+  { key: 'colorBlocks', label: 'Terracotta Color-Block Pillars', detail: 'Alternating #C85A32 & #0E1012 architectural flanks' },
+  { key: 'photoPlates', label: 'Roof Craftsmanship Plates', detail: '9 Highveld roof plates & custom photo overrides' },
+  { key: 'charcoalGrain', label: 'Mottled Charcoal Grain', detail: 'Organic 12fps matte dark paper texture matching reference' },
+  { key: 'checkerboardCascade', label: '4×4 Checkerboard Cascade', detail: '5-wave 16-cell architectural grid extinction' },
+  { key: 'outroLockup', label: 'Dual-Column Official KDP Outro', detail: 'Stacked manifesto left + official KDP roller logo right' },
+];
+
+const KDP_ARROWS_LAYER_ITEMS: { key: keyof KdpArrowsLayerFlags; label: string; detail: string }[] = [
+  { key: 'asteriskMorph', label: '8-Ray Geometric Asterisk (*)', detail: 'Center mark splitting into opposing arrows & re-fusing' },
+  { key: 'cornerArrows', label: 'Opposing Diagonal Arrows', detail: 'Alternating TL/BR ↔ TR/BL polarity on every pinch' },
+  { key: 'splitFrames', label: 'Morphing 50/50 Split Frames', detail: 'Square-to-portrait shutter pinches & roof comparisons' },
+  { key: 'photoPlates', label: 'Before/After Roof Plates', detail: '7 roof restoration plates & custom photo overrides' },
+  { key: 'microLabels', label: 'Optional Caption Micro-Tags', detail: 'Off by default for pure silent editorial fidelity' },
+  { key: 'outroLockup', label: 'Arrow-Bracket Official KDP Outro', detail: 'Official KDP logo framed between horizontal arrows' },
+];
+
 export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   projectId,
   aestheticLayers,
@@ -511,6 +602,28 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   onUploadLocalWagtailPhotos,
   onShuffleWagtailPhotos,
   onClearWagtailPhotos,
+  resistanceLayers,
+  onToggleResistanceLayer,
+  resistanceCopy,
+  onChangeResistanceCopy,
+  resistanceCustomPhotos,
+  onUploadResistancePhotos,
+  onClearResistancePhotos,
+  kdpLayers,
+  onToggleKdpLayer,
+  kdpCopy,
+  onChangeKdpCopy,
+  kdpCustomPhotos,
+  onUploadKdpPhotos,
+  onClearKdpPhotos,
+  kdpNuptseLayers,
+  onToggleKdpNuptseLayer,
+  kdpNuptseCopy,
+  onChangeKdpNuptseCopy,
+  kdpArrowsLayers,
+  onToggleKdpArrowsLayer,
+  kdpArrowsCopy,
+  onChangeKdpArrowsCopy,
   onResetCurrent,
 }) => {
   const isModified =
@@ -572,9 +685,29 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
       : projectId === 'wagtail-opener'
       ? JSON.stringify(wagtailLayers) !== JSON.stringify(DEFAULT_WAGTAIL_LAYERS) ||
         JSON.stringify(wagtailCopy) !== JSON.stringify(DEFAULT_WAGTAIL_COPY)
-      : JSON.stringify(wagtailLayers) !== JSON.stringify(DEFAULT_WAGTAIL_LAYERS) ||
+      : projectId === 'boesman-lc79-wagtail'
+      ? JSON.stringify(wagtailLayers) !== JSON.stringify(DEFAULT_WAGTAIL_LAYERS) ||
         JSON.stringify(wagtailCopy) !== JSON.stringify(BOESMAN_WAGTAIL_COPY) ||
-        wagtailDrivePhotos.length > 0;
+        wagtailDrivePhotos.length > 0
+      : projectId === 'boesman-lc79-resistance'
+      ? JSON.stringify(resistanceLayers) !== JSON.stringify(DEFAULT_RESISTANCE_LAYERS) ||
+        JSON.stringify(resistanceCopy) !== JSON.stringify(BOESMAN_RESISTANCE_COPY) ||
+        resistanceCustomPhotos.length > 0
+      : projectId === 'krugersdorp-painters'
+      ? JSON.stringify(kdpLayers) !== JSON.stringify(DEFAULT_KDP_LAYERS) ||
+        JSON.stringify(kdpCopy) !== JSON.stringify(DEFAULT_KDP_COPY) ||
+        kdpCustomPhotos.length > 0
+      : projectId === 'kdp-roof-nuptse'
+      ? JSON.stringify(kdpNuptseLayers) !== JSON.stringify(DEFAULT_KDP_NUPTSE_LAYERS) ||
+        JSON.stringify(kdpNuptseCopy) !== JSON.stringify(DEFAULT_KDP_NUPTSE_COPY) ||
+        kdpCustomPhotos.length > 0
+      : projectId === 'kdp-roof-arrows'
+      ? JSON.stringify(kdpArrowsLayers) !== JSON.stringify(DEFAULT_KDP_ARROWS_LAYERS) ||
+        JSON.stringify(kdpArrowsCopy) !== JSON.stringify(DEFAULT_KDP_ARROWS_COPY) ||
+        kdpCustomPhotos.length > 0
+      : JSON.stringify(resistanceLayers) !== JSON.stringify(DEFAULT_RESISTANCE_LAYERS) ||
+        JSON.stringify(resistanceCopy) !== JSON.stringify(DEFAULT_RESISTANCE_COPY) ||
+        resistanceCustomPhotos.length > 0;
 
   const renderToggleRow = (
     key: string,
@@ -779,6 +912,67 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 item.detail,
                 runvaLogoLayers[item.key],
                 () => onToggleRunvaLogoLayer(item.key)
+              )
+            )
+          : projectId === 'illuzion-resistance' || projectId === 'boesman-lc79-resistance'
+          ? RESISTANCE_LAYER_ITEMS.map((item) => {
+              const isBoesmanRes = projectId === 'boesman-lc79-resistance';
+              let label = item.label;
+              let detail = item.detail;
+              if (isBoesmanRes) {
+                if (item.key === 'footagePlates') {
+                  label = 'Boesman LC79 Full-Color Photos';
+                  detail = 'Focal-framed LC79 build shots & custom overrides';
+                } else if (item.key === 'colorGrading') {
+                  label = 'Natural Color Contrast Polish';
+                  detail = 'True full color (no B&W or blue tint)';
+                } else if (item.key === 'strobeFlashes') {
+                  label = 'Intro & Transition Flashes';
+                  detail = 'Crisp neutral white flashes on key beat hits';
+                } else if (item.key === 'kineticTypography') {
+                  label = 'BOESMAN & COMING SOON Titles';
+                  detail = 'Bold intro title + kinetic Playfair italic teaser';
+                } else if (item.key === 'brandBadges') {
+                  label = 'Official AOR Logo & Outro';
+                  detail = 'Top-right AOR logo + full-screen Absolute Offroad outro';
+                }
+              }
+              return renderToggleRow(
+                item.key,
+                label,
+                detail,
+                resistanceLayers[item.key],
+                () => onToggleResistanceLayer(item.key)
+              );
+            })
+          : projectId === 'krugersdorp-painters'
+          ? KDP_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                kdpLayers[item.key],
+                () => onToggleKdpLayer(item.key)
+              )
+            )
+          : projectId === 'kdp-roof-nuptse'
+          ? KDP_NUPTSE_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                kdpNuptseLayers[item.key],
+                () => onToggleKdpNuptseLayer(item.key)
+              )
+            )
+          : projectId === 'kdp-roof-arrows'
+          ? KDP_ARROWS_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                kdpArrowsLayers[item.key],
+                () => onToggleKdpArrowsLayer(item.key)
               )
             )
           : WAGTAIL_LAYER_ITEMS.map((item) =>
@@ -2391,6 +2585,756 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 placeholder="WINCH INDUSTRIES  ·  SINCE 1989"
               />
             </label>
+          </>
+        ) : projectId === 'krugersdorp-painters' ? (
+          <>
+            {/* Custom Roof Project Photos Override */}
+            <div className="flex flex-col gap-2.5 pb-3 border-b border-zinc-800/70">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-medium text-zinc-300">
+                  Roof Painting Plates
+                </span>
+                <span className="text-[10px] font-mono tabular-nums text-zinc-500">
+                  {kdpCustomPhotos.length > 0
+                    ? `${kdpCustomPhotos.length} Custom Active`
+                    : '5 Built-In Roof Plates'}
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <label className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium text-zinc-200 hover:text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 rounded-lg transition-colors cursor-pointer">
+                  <Upload className="w-3.5 h-3.5" />
+                  {kdpCustomPhotos.length > 0 ? 'Add / Swap Roof Photos' : 'Upload Own Roof Photos'}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    multiple
+                    className="hidden"
+                    onChange={(e) => {
+                      if (e.target.files?.length) onUploadKdpPhotos(e.target.files);
+                      e.target.value = '';
+                    }}
+                  />
+                </label>
+                {kdpCustomPhotos.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={onClearKdpPhotos}
+                    className="inline-flex items-center gap-1 px-2.5 py-2 text-xs text-zinc-400 hover:text-red-300 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-lg cursor-pointer"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2">
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Left Caliper Word</span>
+                <input
+                  type="text"
+                  value={kdpCopy.flankLeft}
+                  maxLength={12}
+                  onChange={(e) => onChangeKdpCopy({ flankLeft: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                  placeholder="KDP"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Right Caliper Word</span>
+                <input
+                  type="text"
+                  value={kdpCopy.flankRight}
+                  maxLength={12}
+                  onChange={(e) => onChangeKdpCopy({ flankRight: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                  placeholder="ROOF"
+                />
+              </label>
+            </div>
+
+            <label className="flex flex-col gap-1">
+              <span className="text-[11px] text-zinc-500">Intro Headline</span>
+              <input
+                type="text"
+                value={kdpCopy.introHeadline}
+                maxLength={24}
+                onChange={(e) => onChangeKdpCopy({ introHeadline: e.target.value })}
+                className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                placeholder="ROOF PAINTING"
+              />
+            </label>
+
+            <label className="flex flex-col gap-1">
+              <span className="text-[11px] text-zinc-500">Intro Location Subline</span>
+              <input
+                type="text"
+                value={kdpCopy.introSubline}
+                maxLength={36}
+                onChange={(e) => onChangeKdpCopy({ introSubline: e.target.value })}
+                className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                placeholder="KRUGERSDORP · WEST RAND"
+              />
+            </label>
+
+            <label className="flex flex-col gap-1">
+              <span className="text-[11px] text-zinc-500">Outro Brand Name</span>
+              <input
+                type="text"
+                value={kdpCopy.outroBrand}
+                maxLength={30}
+                onChange={(e) => onChangeKdpCopy({ outroBrand: e.target.value })}
+                className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                placeholder="KRUGERSDORP PAINTING"
+              />
+            </label>
+
+            <label className="flex flex-col gap-1">
+              <span className="text-[11px] text-zinc-500">Outro Services Line</span>
+              <input
+                type="text"
+                value={kdpCopy.outroServices}
+                maxLength={48}
+                onChange={(e) => onChangeKdpCopy({ outroServices: e.target.value })}
+                className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                placeholder="ROOF PAINTING · WATERPROOFING · RESTORATION"
+              />
+            </label>
+
+            <label className="flex flex-col gap-1">
+              <span className="text-[11px] text-zinc-500">Outro Contact / CTA Line</span>
+              <input
+                type="text"
+                value={kdpCopy.outroContact}
+                maxLength={44}
+                onChange={(e) => onChangeKdpCopy({ outroContact: e.target.value })}
+                className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                placeholder="FREE ON-SITE QUOTES · WEST RAND"
+              />
+            </label>
+
+            <div className="grid grid-cols-3 gap-2 pt-2 border-t border-zinc-800/70">
+              <label className="flex flex-col gap-1">
+                <span className="text-[10px] text-zinc-500">Gallery Linen</span>
+                <input
+                  type="color"
+                  value={/^#[0-9a-fA-F]{6}$/.test(kdpCopy.canvasHex) ? kdpCopy.canvasHex : '#EBEADD'}
+                  onChange={(e) => onChangeKdpCopy({ canvasHex: e.target.value.toUpperCase() })}
+                  className="w-full h-8 rounded border border-zinc-800 bg-black cursor-pointer"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[10px] text-zinc-500">Roof Charcoal</span>
+                <input
+                  type="color"
+                  value={/^#[0-9a-fA-F]{6}$/.test(kdpCopy.inkHex) ? kdpCopy.inkHex : '#14171A'}
+                  onChange={(e) => onChangeKdpCopy({ inkHex: e.target.value.toUpperCase() })}
+                  className="w-full h-8 rounded border border-zinc-800 bg-black cursor-pointer"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[10px] text-zinc-500">Accent Rule</span>
+                <input
+                  type="color"
+                  value={/^#[0-9a-fA-F]{6}$/.test(kdpCopy.accentHex) ? kdpCopy.accentHex : '#C85A32'}
+                  onChange={(e) => onChangeKdpCopy({ accentHex: e.target.value.toUpperCase() })}
+                  className="w-full h-8 rounded border border-zinc-800 bg-black cursor-pointer"
+                />
+              </label>
+            </div>
+          </>
+        ) : projectId === 'kdp-roof-nuptse' ? (
+          <>
+            <div className="flex flex-col gap-2.5 pb-3 border-b border-zinc-800/70">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-medium text-zinc-300">
+                  Roof Painting Plates
+                </span>
+                <span className="text-[10px] font-mono tabular-nums text-zinc-500">
+                  {kdpCustomPhotos.length > 0
+                    ? `${kdpCustomPhotos.length} Custom Active`
+                    : '9 Built-In Roof Plates'}
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <label className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium text-zinc-200 hover:text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 rounded-lg transition-colors cursor-pointer">
+                  <Upload className="w-3.5 h-3.5" />
+                  {kdpCustomPhotos.length > 0 ? 'Add / Swap Roof Photos' : 'Upload Own Roof Photos'}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    multiple
+                    className="hidden"
+                    onChange={(e) => {
+                      if (e.target.files?.length) onUploadKdpPhotos(e.target.files);
+                      e.target.value = '';
+                    }}
+                  />
+                </label>
+                {kdpCustomPhotos.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={onClearKdpPhotos}
+                    className="inline-flex items-center gap-1 px-2.5 py-2 text-xs text-zinc-400 hover:text-red-300 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-lg cursor-pointer"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-3 gap-2">
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Card 01</span>
+                <input
+                  type="text"
+                  value={kdpNuptseCopy.cardOne}
+                  maxLength={14}
+                  onChange={(e) => onChangeKdpNuptseCopy({ cardOne: e.target.value })}
+                  className="w-full px-2 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                  placeholder="SEALED."
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Card 02</span>
+                <input
+                  type="text"
+                  value={kdpNuptseCopy.cardTwo}
+                  maxLength={14}
+                  onChange={(e) => onChangeKdpNuptseCopy({ cardTwo: e.target.value })}
+                  className="w-full px-2 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                  placeholder="PROTECTED."
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Card 03</span>
+                <input
+                  type="text"
+                  value={kdpNuptseCopy.cardThree}
+                  maxLength={14}
+                  onChange={(e) => onChangeKdpNuptseCopy({ cardThree: e.target.value })}
+                  className="w-full px-2 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                  placeholder="FOREVER."
+                />
+              </label>
+            </div>
+
+            <div className="grid grid-cols-3 gap-2">
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Outro L1</span>
+                <input
+                  type="text"
+                  value={kdpNuptseCopy.outroSloganTop}
+                  maxLength={14}
+                  onChange={(e) => onChangeKdpNuptseCopy({ outroSloganTop: e.target.value })}
+                  className="w-full px-2 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                  placeholder="ROOF"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Outro L2</span>
+                <input
+                  type="text"
+                  value={kdpNuptseCopy.outroSloganMid}
+                  maxLength={14}
+                  onChange={(e) => onChangeKdpNuptseCopy({ outroSloganMid: e.target.value })}
+                  className="w-full px-2 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                  placeholder="PAINTING"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Outro L3</span>
+                <input
+                  type="text"
+                  value={kdpNuptseCopy.outroSloganBot}
+                  maxLength={18}
+                  onChange={(e) => onChangeKdpNuptseCopy({ outroSloganBot: e.target.value })}
+                  className="w-full px-2 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                  placeholder="BUILT TO LAST."
+                />
+              </label>
+            </div>
+
+            <label className="flex flex-col gap-1">
+              <span className="text-[11px] text-zinc-500">Outro Brand Wordmark</span>
+              <input
+                type="text"
+                value={kdpNuptseCopy.outroBrand}
+                maxLength={28}
+                onChange={(e) => onChangeKdpNuptseCopy({ outroBrand: e.target.value })}
+                className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                placeholder="KRUGERSDORP PAINTING"
+              />
+            </label>
+
+            <div className="grid grid-cols-3 gap-2 pt-2 border-t border-zinc-800/70">
+              <label className="flex flex-col gap-1">
+                <span className="text-[10px] text-zinc-500">Charcoal</span>
+                <input
+                  type="color"
+                  value={/^#[0-9a-fA-F]{6}$/.test(kdpNuptseCopy.darkHex) ? kdpNuptseCopy.darkHex : '#0E1012'}
+                  onChange={(e) => onChangeKdpNuptseCopy({ darkHex: e.target.value.toUpperCase() })}
+                  className="w-full h-8 rounded border border-zinc-800 bg-black cursor-pointer"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[10px] text-zinc-500">Pillar Accent</span>
+                <input
+                  type="color"
+                  value={/^#[0-9a-fA-F]{6}$/.test(kdpNuptseCopy.accentHex) ? kdpNuptseCopy.accentHex : '#C85A32'}
+                  onChange={(e) => onChangeKdpNuptseCopy({ accentHex: e.target.value.toUpperCase() })}
+                  className="w-full h-8 rounded border border-zinc-800 bg-black cursor-pointer"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[10px] text-zinc-500">Grid Tile</span>
+                <input
+                  type="color"
+                  value={/^#[0-9a-fA-F]{6}$/.test(kdpNuptseCopy.lightHex) ? kdpNuptseCopy.lightHex : '#F4F3EE'}
+                  onChange={(e) => onChangeKdpNuptseCopy({ lightHex: e.target.value.toUpperCase() })}
+                  className="w-full h-8 rounded border border-zinc-800 bg-black cursor-pointer"
+                />
+              </label>
+            </div>
+          </>
+        ) : projectId === 'kdp-roof-arrows' ? (
+          <>
+            <div className="flex flex-col gap-2.5 pb-3 border-b border-zinc-800/70">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-medium text-zinc-300">
+                  Split-Screen Roof Plates
+                </span>
+                <span className="text-[10px] font-mono tabular-nums text-zinc-500">
+                  {kdpCustomPhotos.length > 0
+                    ? `${kdpCustomPhotos.length} Custom Active`
+                    : '7 Built-In Roof Plates'}
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <label className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium text-zinc-200 hover:text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 rounded-lg transition-colors cursor-pointer">
+                  <Upload className="w-3.5 h-3.5" />
+                  {kdpCustomPhotos.length > 0 ? 'Add / Swap Roof Photos' : 'Upload Own Roof Photos'}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    multiple
+                    className="hidden"
+                    onChange={(e) => {
+                      if (e.target.files?.length) onUploadKdpPhotos(e.target.files);
+                      e.target.value = '';
+                    }}
+                  />
+                </label>
+                {kdpCustomPhotos.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={onClearKdpPhotos}
+                    className="inline-flex items-center gap-1 px-2.5 py-2 text-xs text-zinc-400 hover:text-red-300 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-lg cursor-pointer"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <label className="flex flex-col gap-1">
+              <span className="text-[11px] text-zinc-500">Outro Brand Name</span>
+              <input
+                type="text"
+                value={kdpArrowsCopy.outroBrand}
+                maxLength={30}
+                onChange={(e) => onChangeKdpArrowsCopy({ outroBrand: e.target.value })}
+                className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                placeholder="KRUGERSDORP PAINTING"
+              />
+            </label>
+
+            <label className="flex flex-col gap-1">
+              <span className="text-[11px] text-zinc-500">Outro Services Line</span>
+              <input
+                type="text"
+                value={kdpArrowsCopy.outroServices}
+                maxLength={44}
+                onChange={(e) => onChangeKdpArrowsCopy({ outroServices: e.target.value })}
+                className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                placeholder="ROOF PAINTING · WATERPROOFING"
+              />
+            </label>
+
+            <label className="flex flex-col gap-1">
+              <span className="text-[11px] text-zinc-500">Outro CTA Line</span>
+              <input
+                type="text"
+                value={kdpArrowsCopy.outroCta}
+                maxLength={40}
+                onChange={(e) => onChangeKdpArrowsCopy({ outroCta: e.target.value })}
+                className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                placeholder="FREE QUOTES · WEST RAND"
+              />
+            </label>
+
+            <div className="grid grid-cols-3 gap-2 pt-2 border-t border-zinc-800/70">
+              <label className="flex flex-col gap-1">
+                <span className="text-[10px] text-zinc-500">Stage BG</span>
+                <input
+                  type="color"
+                  value={/^#[0-9a-fA-F]{6}$/.test(kdpArrowsCopy.bgHex) ? kdpArrowsCopy.bgHex : '#000000'}
+                  onChange={(e) => onChangeKdpArrowsCopy({ bgHex: e.target.value.toUpperCase() })}
+                  className="w-full h-8 rounded border border-zinc-800 bg-black cursor-pointer"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[10px] text-zinc-500">Arrows / *</span>
+                <input
+                  type="color"
+                  value={/^#[0-9a-fA-F]{6}$/.test(kdpArrowsCopy.markHex) ? kdpArrowsCopy.markHex : '#FFFFFF'}
+                  onChange={(e) => onChangeKdpArrowsCopy({ markHex: e.target.value.toUpperCase() })}
+                  className="w-full h-8 rounded border border-zinc-800 bg-black cursor-pointer"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[10px] text-zinc-500">Accent Rule</span>
+                <input
+                  type="color"
+                  value={/^#[0-9a-fA-F]{6}$/.test(kdpArrowsCopy.accentHex) ? kdpArrowsCopy.accentHex : '#C85A32'}
+                  onChange={(e) => onChangeKdpArrowsCopy({ accentHex: e.target.value.toUpperCase() })}
+                  className="w-full h-8 rounded border border-zinc-800 bg-black cursor-pointer"
+                />
+              </label>
+            </div>
+          </>
+        ) : projectId === 'illuzion-resistance' || projectId === 'boesman-lc79-resistance' ? (
+          <>
+            {/* Custom Photo Override for Brand Adaptation */}
+            <div className="flex flex-col gap-2.5 pb-3 border-b border-zinc-800/70">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-medium text-zinc-300">
+                  Footage / Photo Plates
+                </span>
+                <span className="text-[10px] font-mono tabular-nums text-zinc-500">
+                  {resistanceCustomPhotos.length > 0
+                    ? `${resistanceCustomPhotos.length} Custom Active`
+                    : projectId === 'boesman-lc79-resistance'
+                    ? '31 Boesman LC79 Photos'
+                    : '35 Original Plates'}
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <label className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium text-zinc-200 hover:text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 rounded-lg transition-colors cursor-pointer">
+                  <Upload className="w-3.5 h-3.5" />
+                  {resistanceCustomPhotos.length > 0 ? 'Add / Swap Photos' : 'Upload Brand Photos'}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    multiple
+                    className="hidden"
+                    onChange={(e) => {
+                      if (e.target.files?.length) {
+                        onUploadResistancePhotos(e.target.files);
+                      }
+                      e.target.value = '';
+                    }}
+                  />
+                </label>
+                {resistanceCustomPhotos.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={onClearResistancePhotos}
+                    className="inline-flex items-center gap-1 px-2.5 py-2 text-xs text-zinc-400 hover:text-red-300 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-lg cursor-pointer"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {projectId === 'boesman-lc79-resistance' ? (
+              <>
+                <div className="flex flex-col gap-1 pb-2 border-b border-zinc-800/70">
+                  <span className="text-[11px] text-zinc-500">Outro Accent Bar Color</span>
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="color"
+                      value={
+                        /^#[0-9a-fA-F]{6}$/.test(resistanceCopy.ctaAccentHex)
+                          ? resistanceCopy.ctaAccentHex
+                          : '#DF1827'
+                      }
+                      onChange={(e) =>
+                        onChangeResistanceCopy({ ctaAccentHex: e.target.value.toUpperCase() })
+                      }
+                      className="w-8 h-7 rounded border border-zinc-800 bg-black cursor-pointer shrink-0"
+                      aria-label="Pick outro accent color"
+                    />
+                    <input
+                      type="text"
+                      value={resistanceCopy.ctaAccentHex}
+                      maxLength={7}
+                      onChange={(e) => onChangeResistanceCopy({ ctaAccentHex: e.target.value })}
+                      className="w-full px-2.5 py-1.5 text-xs font-mono text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                    />
+                  </div>
+                </div>
+
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Intro Title (0.17s – 2.77s)</span>
+                  <input
+                    type="text"
+                    value={resistanceCopy.openerTitle}
+                    maxLength={18}
+                    onChange={(e) => onChangeResistanceCopy({ openerTitle: e.target.value })}
+                    className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                    placeholder="BOESMAN"
+                  />
+                </label>
+
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">
+                    After-Intro Teaser (3.85s – 6.15s)
+                  </span>
+                  <input
+                    type="text"
+                    value={resistanceCopy.artistTitle}
+                    maxLength={22}
+                    onChange={(e) => onChangeResistanceCopy({ artistTitle: e.target.value })}
+                    className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                    placeholder="COMING SOON"
+                  />
+                </label>
+
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">
+                    Outro Kicker Above AOR Logo (clear to hide)
+                  </span>
+                  <input
+                    type="text"
+                    value={resistanceCopy.ctaKicker}
+                    maxLength={32}
+                    onChange={(e) => onChangeResistanceCopy({ ctaKicker: e.target.value })}
+                    className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                    placeholder="PROFESSIONALLY BUILT AT"
+                  />
+                </label>
+              </>
+            ) : (
+              <>
+                {/* Duotone Grade Tint & Final CTA Red Pop */}
+                <div className="grid grid-cols-2 gap-2 pb-2 border-b border-zinc-800/70">
+                  <div className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Duotone Tint</span>
+                    <div className="flex items-center gap-1.5">
+                      <input
+                        type="color"
+                        value={
+                          /^#[0-9a-fA-F]{6}$/.test(resistanceCopy.gradeTintHex)
+                            ? resistanceCopy.gradeTintHex
+                            : '#6F98DC'
+                        }
+                        onChange={(e) =>
+                          onChangeResistanceCopy({ gradeTintHex: e.target.value.toUpperCase() })
+                        }
+                        className="w-8 h-7 rounded border border-zinc-800 bg-black cursor-pointer shrink-0"
+                        aria-label="Pick duotone color tint"
+                      />
+                      <input
+                        type="text"
+                        value={resistanceCopy.gradeTintHex}
+                        maxLength={7}
+                        onChange={(e) => onChangeResistanceCopy({ gradeTintHex: e.target.value })}
+                        className="w-full px-2 py-1 text-[11px] font-mono text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">CTA Ticket Accent</span>
+                    <div className="flex items-center gap-1.5">
+                      <input
+                        type="color"
+                        value={
+                          /^#[0-9a-fA-F]{6}$/.test(resistanceCopy.ctaAccentHex)
+                            ? resistanceCopy.ctaAccentHex
+                            : '#DF1827'
+                        }
+                        onChange={(e) =>
+                          onChangeResistanceCopy({ ctaAccentHex: e.target.value.toUpperCase() })
+                        }
+                        className="w-8 h-7 rounded border border-zinc-800 bg-black cursor-pointer shrink-0"
+                        aria-label="Pick CTA badge accent color"
+                      />
+                      <input
+                        type="text"
+                        value={resistanceCopy.ctaAccentHex}
+                        maxLength={7}
+                        onChange={(e) => onChangeResistanceCopy({ ctaAccentHex: e.target.value })}
+                        className="w-full px-2 py-1 text-[11px] font-mono text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2">
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Watermark Brand</span>
+                    <input
+                      type="text"
+                      value={resistanceCopy.watermarkTitle}
+                      maxLength={16}
+                      onChange={(e) => onChangeResistanceCopy({ watermarkTitle: e.target.value })}
+                      className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                    />
+                  </label>
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Watermark Subtitle</span>
+                    <input
+                      type="text"
+                      value={resistanceCopy.watermarkSub}
+                      maxLength={20}
+                      onChange={(e) => onChangeResistanceCopy({ watermarkSub: e.target.value })}
+                      className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                    />
+                  </label>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2">
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Act 01 Opener Title</span>
+                    <input
+                      type="text"
+                      value={resistanceCopy.openerTitle}
+                      maxLength={18}
+                      onChange={(e) => onChangeResistanceCopy({ openerTitle: e.target.value })}
+                      className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                    />
+                  </label>
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Act 02–03 Artist</span>
+                    <input
+                      type="text"
+                      value={resistanceCopy.artistTitle}
+                      maxLength={18}
+                      onChange={(e) => onChangeResistanceCopy({ artistTitle: e.target.value })}
+                      className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                    />
+                  </label>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2">
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Left Split (Day / Date)</span>
+                    <div className="flex gap-1.5">
+                      <input
+                        type="text"
+                        value={resistanceCopy.dateLine1}
+                        maxLength={12}
+                        onChange={(e) => onChangeResistanceCopy({ dateLine1: e.target.value })}
+                        className="w-1/2 px-2 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                      />
+                      <input
+                        type="text"
+                        value={resistanceCopy.dateLine2}
+                        maxLength={10}
+                        onChange={(e) => onChangeResistanceCopy({ dateLine2: e.target.value })}
+                        className="w-1/2 px-2 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                      />
+                    </div>
+                  </label>
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Right Split (Time)</span>
+                    <div className="flex gap-1.5">
+                      <input
+                        type="text"
+                        value={resistanceCopy.timeLine1}
+                        maxLength={8}
+                        onChange={(e) => onChangeResistanceCopy({ timeLine1: e.target.value })}
+                        className="w-2/5 px-2 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                      />
+                      <input
+                        type="text"
+                        value={resistanceCopy.timeLine2}
+                        maxLength={12}
+                        onChange={(e) => onChangeResistanceCopy({ timeLine2: e.target.value })}
+                        className="w-3/5 px-2 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                      />
+                    </div>
+                  </label>
+                </div>
+
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Reservation / Info Lines</span>
+                  <input
+                    type="text"
+                    value={resistanceCopy.infoLine1}
+                    maxLength={40}
+                    onChange={(e) => onChangeResistanceCopy({ infoLine1: e.target.value })}
+                    className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                  />
+                  <input
+                    type="text"
+                    value={resistanceCopy.infoLine2}
+                    maxLength={44}
+                    onChange={(e) => onChangeResistanceCopy({ infoLine2: e.target.value })}
+                    className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                  />
+                  <input
+                    type="text"
+                    value={resistanceCopy.infoLine3}
+                    maxLength={48}
+                    onChange={(e) => onChangeResistanceCopy({ infoLine3: e.target.value })}
+                    className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                  />
+                </label>
+
+                <div className="grid grid-cols-2 gap-2">
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Partner Lockup (∞)</span>
+                    <input
+                      type="text"
+                      value={resistanceCopy.partnerName}
+                      maxLength={18}
+                      onChange={(e) => onChangeResistanceCopy({ partnerName: e.target.value })}
+                      className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                    />
+                  </label>
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">CTA Kicker</span>
+                    <input
+                      type="text"
+                      value={resistanceCopy.ctaKicker}
+                      maxLength={28}
+                      onChange={(e) => onChangeResistanceCopy({ ctaKicker: e.target.value })}
+                      className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                    />
+                  </label>
+                </div>
+
+                <div className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Final Pill Badge (Left · Red Tag · Right)</span>
+                  <div className="grid grid-cols-3 gap-1.5">
+                    <input
+                      type="text"
+                      value={resistanceCopy.ctaBrandLeft}
+                      maxLength={14}
+                      onChange={(e) => onChangeResistanceCopy({ ctaBrandLeft: e.target.value })}
+                      className="w-full px-2 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                    />
+                    <input
+                      type="text"
+                      value={resistanceCopy.ctaBrandMid}
+                      maxLength={6}
+                      onChange={(e) => onChangeResistanceCopy({ ctaBrandMid: e.target.value })}
+                      className="w-full px-2 py-1.5 text-xs text-red-300 bg-black/70 border border-red-900/60 rounded-lg focus:outline-none focus:border-red-500 text-center font-semibold"
+                    />
+                    <input
+                      type="text"
+                      value={resistanceCopy.ctaBrandRight}
+                      maxLength={14}
+                      onChange={(e) => onChangeResistanceCopy({ ctaBrandRight: e.target.value })}
+                      className="w-full px-2 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                    />
+                  </div>
+                </div>
+              </>
+            )}
           </>
         ) : (
           <>
