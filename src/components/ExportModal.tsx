@@ -18,6 +18,8 @@ interface ExportPreset {
 }
 
 const RESOLUTION_PRESETS: ExportPreset[] = [
+  { id: '1x1-1080', label: '1080 × 1080', aspect: '1:1', width: 1080, height: 1080, detail: '1:1 Square HD Master' },
+  { id: '1x1-720', label: '720 × 720', aspect: '1:1', width: 720, height: 720, detail: '1:1 Native Original' },
   { id: '16x9-1080', label: '1920 × 1080', aspect: '16:9', width: 1920, height: 1080, detail: '16:9 Full HD Cinema' },
   { id: '16x9-720', label: '1280 × 720', aspect: '16:9', width: 1280, height: 720, detail: '16:9 HD Fast Render' },
   { id: '9x16-1080', label: '1080 × 1920', aspect: '9:16', width: 1080, height: 1920, detail: '9:16 Full HD Reel' },
@@ -50,7 +52,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
   const webCodecsReady = isWebCodecsSupported();
 
   const [presetId, setPresetId] = useState<string>(
-    defaultAspect === '9:16' ? '9x16-1080' : '16x9-1080'
+    defaultAspect === '1:1' ? '1x1-1080' : defaultAspect === '9:16' ? '9x16-1080' : '16x9-1080'
   );
   const [format, setFormat] = useState<ExportFormat>('mp4');
   const [loops, setLoops] = useState<number>(1);
@@ -71,7 +73,9 @@ export const ExportModal: React.FC<ExportModalProps> = ({
 
   useEffect(() => {
     if (isOpen) {
-      setPresetId(defaultAspect === '9:16' ? '9x16-1080' : '16x9-1080');
+      setPresetId(
+        defaultAspect === '1:1' ? '1x1-1080' : defaultAspect === '9:16' ? '9x16-1080' : '16x9-1080'
+      );
       setLoops(1);
       setErrorMessage(null);
       if (!isRendering) {
