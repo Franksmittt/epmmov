@@ -4,7 +4,7 @@ export const TOTAL_FRAMES = 430;
 export const STAGE_W = 720;
 export const STAGE_H = 1280;
 
-export type AspectMode = '9:16' | '16:9';
+export type AspectMode = '1:1' | '9:16' | '16:9';
 
 export interface LayerFlags {
   ambientLetterbox: boolean;

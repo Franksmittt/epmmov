@@ -163,6 +163,12 @@ import {
   KdpCleanSealCopy,
   KdpCleanSealLayerFlags,
 } from '../engine/kdpCleanSealTimeline';
+import {
+  DEFAULT_POWER_OF_LIGHT_COPY,
+  DEFAULT_POWER_OF_LIGHT_LAYERS,
+  PowerOfLightCustomCopy,
+  PowerOfLightLayerFlags,
+} from '../engine/powerOfLightTimeline';
 import { LoadedDrivePhoto } from '../services/googleDriveBoesman';
 
 interface InspectorPanelProps {
@@ -360,6 +366,11 @@ interface InspectorPanelProps {
   onToggleKdpCleanSealLayer: (key: keyof KdpCleanSealLayerFlags) => void;
   kdpCleanSealCopy: KdpCleanSealCopy;
   onChangeKdpCleanSealCopy: (patch: Partial<KdpCleanSealCopy>) => void;
+  // Project 29: Power of Light: Chromatic Slit & Orb
+  powerOfLightLayers: PowerOfLightLayerFlags;
+  onTogglePowerOfLightLayer: (key: keyof PowerOfLightLayerFlags) => void;
+  powerOfLightCopy: PowerOfLightCustomCopy;
+  onChangePowerOfLightCopy: (patch: Partial<PowerOfLightCustomCopy>) => void;
   onResetCurrent: () => void;
 }
 
@@ -625,6 +636,15 @@ const KDP_CLEAN_SEAL_LAYER_ITEMS: { key: keyof KdpCleanSealLayerFlags; label: st
   { key: 'outroContacts', label: 'Staggered Phone Contact Lines', detail: '7.8% / 4.8% readable West Rand details on #050608 outro' },
 ];
 
+const POWER_OF_LIGHT_LAYER_ITEMS: { key: keyof PowerOfLightLayerFlags; label: string; detail: string }[] = [
+  { key: 'volumetricBeams', label: 'Volumetric Radial Light Cones', detail: 'Hard back-plane aperture cones, orb rim glow & laser sweep' },
+  { key: 'chromaticDispersion', label: 'RGB Chromatic Dispersion', detail: 'Additive angular-offset coral, cyan-white & royal-cobalt split' },
+  { key: 'geometricVectors', label: 'Master Circle & Slit Vectors', detail: 'R=187px orbital arc, inscribed 45° diamond, dots & emitter slits' },
+  { key: 'lumaTypography', label: 'Beam Luma-Matted Typography', detail: 'Light-driven letter reveals across all 7 phrases' },
+  { key: 'horizonBloom', label: 'Anamorphic Horizon Bloom', detail: 'Act 06 blinding monochrome floor flare & atmospheric dome' },
+  { key: 'voidVignette', label: 'Deep Midnight Void Vignette', detail: 'Subtle #000202 → #00040C lower-center depth wash' },
+];
+
 export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   projectId,
   aestheticLayers,
@@ -794,6 +814,10 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   onToggleKdpCleanSealLayer,
   kdpCleanSealCopy,
   onChangeKdpCleanSealCopy,
+  powerOfLightLayers,
+  onTogglePowerOfLightLayer,
+  powerOfLightCopy,
+  onChangePowerOfLightCopy,
   onResetCurrent,
 }) => {
   const isModified =
@@ -898,6 +922,9 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
       ? JSON.stringify(kdpCleanSealLayers) !== JSON.stringify(DEFAULT_KDP_CLEAN_SEAL_LAYERS) ||
         JSON.stringify(kdpCleanSealCopy) !== JSON.stringify(DEFAULT_KDP_CLEAN_SEAL_COPY) ||
         kdpCustomPhotos.length > 0
+      : projectId === 'power-of-light'
+      ? JSON.stringify(powerOfLightLayers) !== JSON.stringify(DEFAULT_POWER_OF_LIGHT_LAYERS) ||
+        JSON.stringify(powerOfLightCopy) !== JSON.stringify(DEFAULT_POWER_OF_LIGHT_COPY)
       : JSON.stringify(resistanceLayers) !== JSON.stringify(DEFAULT_RESISTANCE_LAYERS) ||
         JSON.stringify(resistanceCopy) !== JSON.stringify(DEFAULT_RESISTANCE_COPY) ||
         resistanceCustomPhotos.length > 0;
@@ -1226,6 +1253,16 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 item.detail,
                 kdpCleanSealLayers[item.key],
                 () => onToggleKdpCleanSealLayer(item.key)
+              )
+            )
+          : projectId === 'power-of-light'
+          ? POWER_OF_LIGHT_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                powerOfLightLayers[item.key],
+                () => onTogglePowerOfLightLayer(item.key)
               )
             )
           : WAGTAIL_LAYER_ITEMS.map((item) =>
@@ -4149,6 +4186,79 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
               </label>
             </div>
           </>
+        ) : projectId === 'power-of-light' ? (
+          <div className="grid grid-cols-1 gap-2">
+            <label className="flex flex-col gap-1">
+              <span className="text-[11px] text-zinc-500">Act 01 Diamond Type-On</span>
+              <input
+                type="text"
+                value={powerOfLightCopy.phrase1}
+                maxLength={24}
+                onChange={(e) => onChangePowerOfLightCopy({ phrase1: e.target.value })}
+                className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+              />
+            </label>
+            <label className="flex flex-col gap-1">
+              <span className="text-[11px] text-zinc-500">Act 02 Chromatic Beam I</span>
+              <input
+                type="text"
+                value={powerOfLightCopy.phrase2}
+                maxLength={28}
+                onChange={(e) => onChangePowerOfLightCopy({ phrase2: e.target.value })}
+                className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+              />
+            </label>
+            <label className="flex flex-col gap-1">
+              <span className="text-[11px] text-zinc-500">Act 03 Inverted Beam II</span>
+              <input
+                type="text"
+                value={powerOfLightCopy.phrase3}
+                maxLength={24}
+                onChange={(e) => onChangePowerOfLightCopy({ phrase3: e.target.value })}
+                className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+              />
+            </label>
+            <label className="flex flex-col gap-1">
+              <span className="text-[11px] text-zinc-500">Act 04 Diagonal Beam III</span>
+              <input
+                type="text"
+                value={powerOfLightCopy.phrase4}
+                maxLength={28}
+                onChange={(e) => onChangePowerOfLightCopy({ phrase4: e.target.value })}
+                className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+              />
+            </label>
+            <label className="flex flex-col gap-1">
+              <span className="text-[11px] text-zinc-500">Act 05 Chromatic Orb</span>
+              <input
+                type="text"
+                value={powerOfLightCopy.phrase5}
+                maxLength={24}
+                onChange={(e) => onChangePowerOfLightCopy({ phrase5: e.target.value })}
+                className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+              />
+            </label>
+            <label className="flex flex-col gap-1">
+              <span className="text-[11px] text-zinc-500">Act 06 Horizon Brand URL</span>
+              <input
+                type="text"
+                value={powerOfLightCopy.brandUrl}
+                maxLength={28}
+                onChange={(e) => onChangePowerOfLightCopy({ brandUrl: e.target.value })}
+                className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+              />
+            </label>
+            <label className="flex flex-col gap-1">
+              <span className="text-[11px] text-zinc-500">Act 07 Monochrome Finale</span>
+              <input
+                type="text"
+                value={powerOfLightCopy.phrase7}
+                maxLength={28}
+                onChange={(e) => onChangePowerOfLightCopy({ phrase7: e.target.value })}
+                className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+              />
+            </label>
+          </div>
         ) : projectId === 'illuzion-resistance' || projectId === 'boesman-lc79-resistance' ? (
           <>
             {/* Custom Photo Override for Brand Adaptation */}

@@ -42,8 +42,8 @@ export const CanvasStage: React.FC<CanvasStageProps> = ({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const targetW = effectiveAspect === '9:16' ? 720 : 1280;
-    const targetH = effectiveAspect === '9:16' ? 1280 : 720;
+    const targetW = effectiveAspect === '1:1' ? 720 : effectiveAspect === '9:16' ? 720 : 1280;
+    const targetH = effectiveAspect === '1:1' ? 720 : effectiveAspect === '9:16' ? 1280 : 720;
 
     if (canvas.width !== targetW || canvas.height !== targetH) {
       canvas.width = targetW;
@@ -89,26 +89,33 @@ export const CanvasStage: React.FC<CanvasStageProps> = ({
 
   if (compareMode) {
     const isPortrait = project.defaultAspect === '9:16';
+    const isSquare = project.defaultAspect === '1:1';
+    const boxSizeClass = isSquare
+      ? 'max-w-[420px] aspect-square'
+      : isPortrait
+      ? 'max-w-[360px] aspect-[9/16]'
+      : 'max-w-[720px] aspect-video';
+    const headerMaxClass = isSquare
+      ? 'max-w-[420px]'
+      : isPortrait
+      ? 'max-w-[360px]'
+      : 'max-w-[720px]';
     return (
       <div
         className={`w-full grid gap-6 items-start justify-items-center ${
-          isPortrait ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1'
+          isPortrait || isSquare ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1'
         }`}
       >
         {/* Live Coded Canvas */}
         <div className="w-full flex flex-col items-center">
           <div
-            className={`w-full flex items-center justify-between mb-2 text-xs text-zinc-400 ${
-              isPortrait ? 'max-w-[360px]' : 'max-w-[720px]'
-            }`}
+            className={`w-full flex items-center justify-between mb-2 text-xs text-zinc-400 ${headerMaxClass}`}
           >
             <span className="font-medium text-zinc-200">Code Recreation</span>
             <span className="font-mono tabular-nums text-zinc-500">HTML5 Canvas · 60 fps</span>
           </div>
           <div
-            className={`w-full bg-black rounded-xl overflow-hidden border border-zinc-800/90 shadow-2xl ${
-              isPortrait ? 'max-w-[360px] aspect-[9/16]' : 'max-w-[720px] aspect-video'
-            }`}
+            className={`w-full bg-black rounded-xl overflow-hidden border border-zinc-800/90 shadow-2xl ${boxSizeClass}`}
           >
             <canvas
               ref={canvasRef}
@@ -121,9 +128,7 @@ export const CanvasStage: React.FC<CanvasStageProps> = ({
         {/* Original Reference Video */}
         <div className="w-full flex flex-col items-center">
           <div
-            className={`w-full flex items-center justify-between mb-2 text-xs text-zinc-400 ${
-              isPortrait ? 'max-w-[360px]' : 'max-w-[720px]'
-            }`}
+            className={`w-full flex items-center justify-between mb-2 text-xs text-zinc-400 ${headerMaxClass}`}
           >
             <span className="font-medium text-zinc-200">Reference Video</span>
             <span className="font-mono tabular-nums text-zinc-500">
@@ -131,9 +136,7 @@ export const CanvasStage: React.FC<CanvasStageProps> = ({
             </span>
           </div>
           <div
-            className={`w-full bg-black rounded-xl overflow-hidden border border-zinc-800/90 shadow-2xl ${
-              isPortrait ? 'max-w-[360px] aspect-[9/16]' : 'max-w-[720px] aspect-video'
-            }`}
+            className={`w-full bg-black rounded-xl overflow-hidden border border-zinc-800/90 shadow-2xl ${boxSizeClass}`}
           >
             <video
               key={project.referenceVideoUrl}
@@ -154,7 +157,9 @@ export const CanvasStage: React.FC<CanvasStageProps> = ({
     <div className="w-full flex flex-col items-center justify-center">
       <div
         className={`relative bg-black rounded-xl overflow-hidden border border-zinc-800/90 shadow-2xl transition-[max-width] duration-300 ${
-          effectiveAspect === '9:16'
+          effectiveAspect === '1:1'
+            ? 'w-full max-w-[540px] aspect-square'
+            : effectiveAspect === '9:16'
             ? 'w-full max-w-[378px] aspect-[9/16]'
             : 'w-full max-w-[880px] aspect-video'
         }`}

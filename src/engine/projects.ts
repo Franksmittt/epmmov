@@ -131,6 +131,12 @@ import {
   CLEAN_SEAL_TOTAL_FRAMES,
   KDP_CLEAN_SEAL_ACTS,
 } from './kdpCleanSealTimeline';
+import {
+  POWER_OF_LIGHT_ACTS,
+  POWER_OF_LIGHT_DURATION,
+  POWER_OF_LIGHT_REFERENCE_URL,
+  POWER_OF_LIGHT_TOTAL_FRAMES,
+} from './powerOfLightTimeline';
 
 export type ProjectId =
   | 'aesthetic-therapy'
@@ -160,7 +166,8 @@ export type ProjectId =
   | 'cambridge-audio-carousel'
   | 'vertical-accordion-index'
   | 'generalcondition-exhibition'
-  | 'kdp-clean-seal-paint';
+  | 'kdp-clean-seal-paint'
+  | 'power-of-light';
 
 export interface ProjectMeta {
   id: ProjectId;
@@ -808,6 +815,29 @@ export const STUDIO_LIBRARY: ProjectMeta[] = [
     },
     description:
       'Re-engineered 26.20-second 60fps 9:16 fluid commercial for Krugersdorp Painting built on overlapped momentum, quartic/quintic speed curves, and bridged ambient audio: architectural roof gable mark, humanized "Krugersdorp Painting" typing with continuous brand-blue (#2563EB) glow flowing into an orbiting spring pill, Bezier-arcing search click launching a momentum-linked 180° spin→expand roof reveal, seamless dimensional slits with depth shadows & breathing photos ("We clean" / "We seal" / "We paint"), overlapped 3×3 floating-window parallax fan-out with reverse-stagger merge, C1-continuous unfold into #050608, and the official KDP roller logo + phone-readable contact lockup.',
+  },
+  {
+    id: 'power-of-light',
+    index: '29',
+    title: 'Power of Light: Chromatic Slit & Orb',
+    tagline: 'R=187px master circle, RGB-dispersed volumetric cones, luma-matted type & horizon bloom',
+    duration: POWER_OF_LIGHT_DURATION,
+    totalFrames: POWER_OF_LIGHT_TOTAL_FRAMES,
+    defaultAspect: '1:1',
+    nativeResolution: '720×720',
+    referenceVideoUrl: POWER_OF_LIGHT_REFERENCE_URL,
+    acts: POWER_OF_LIGHT_ACTS,
+    heroJumpTimes: {
+      'pol-act-1': 3.15,
+      'pol-act-2': 5.83,
+      'pol-act-3': 7.5,
+      'pol-act-4': 10.67,
+      'pol-act-5': 13.17,
+      'pol-act-6': 16.5,
+      'pol-act-7': 18.67,
+    },
+    description:
+      '1:1 frame-accurate 20.00-second recreation of the "Light is doing more work than you think" no-plugins After Effects study: unified R=187px master circle governing orbital trim-paths, inscribed 45° glass-lit diamond, additive 3-channel RGB-dispersed volumetric aperture cones with automatic polarity inversion, true beam-luminance text reveals ("This is the power", "of light", "revealing details"), rotating cobalt-cyan-amber orb ("in motion"), monochrome upward stage trapezoid & anamorphic horizon bloom ("neuronfx.com"), apex-pinned laser pivot, and monochrome shutter finale ("start creating").',
   },
 ];
 

@@ -103,6 +103,10 @@ import {
   KdpCleanSealSoundEngine,
   renderKdpCleanSealOfflineAudioBuffer,
 } from './audio/kdpCleanSealSoundEngine';
+import {
+  PowerOfLightSoundEngine,
+  renderPowerOfLightOfflineAudioBuffer,
+} from './audio/powerOfLightSoundEngine';
 import { BreakdownMonograph } from './components/BreakdownMonograph';
 import { CanvasStage } from './components/CanvasStage';
 import { ExportModal } from './components/ExportModal';
@@ -134,6 +138,7 @@ import { renderCambridgeAudioFrame } from './engine/cambridgeAudioRenderer';
 import { renderVerticalIndexFrame } from './engine/verticalIndexRenderer';
 import { renderGeneralConditionFrame } from './engine/generalConditionRenderer';
 import { renderKdpCleanSealFrame } from './engine/kdpCleanSealRenderer';
+import { renderPowerOfLightFrame } from './engine/powerOfLightRenderer';
 import {
   AspectMode,
   CustomCopy,
@@ -331,6 +336,14 @@ import {
   KdpCleanSealLayerFlags,
   getActiveKdpCleanSealAct,
 } from './engine/kdpCleanSealTimeline';
+import {
+  DEFAULT_POWER_OF_LIGHT_COPY,
+  DEFAULT_POWER_OF_LIGHT_LAYERS,
+  POWER_OF_LIGHT_REFERENCE_URL,
+  PowerOfLightCustomCopy,
+  PowerOfLightLayerFlags,
+  getActivePowerOfLightAct,
+} from './engine/powerOfLightTimeline';
 import { getProjectById, ProjectId, STUDIO_LIBRARY } from './engine/projects';
 import {
   BOESMAN_DEFAULT_FOLDER_URL,
@@ -346,10 +359,10 @@ type StudioTab = 'recreation' | 'compare' | 'mix-match';
 type AudioSource = 'synth' | 'original' | 'muted';
 
 export default function App() {
-  // Default to Project 28 ("Krugersdorp Painting: We Clean, We Seal, We Paint"), preserving Projects 01–27 intact
-  const [projectId, setProjectId] = useState<ProjectId>('kdp-clean-seal-paint');
+  // Default to Project 29 ("Power of Light: Chromatic Slit & Orb"), preserving Projects 01–28 intact
+  const [projectId, setProjectId] = useState<ProjectId>('power-of-light');
   const [activeTab, setActiveTab] = useState<StudioTab>('recreation');
-  const [aspectMode, setAspectMode] = useState<AspectMode>('9:16');
+  const [aspectMode, setAspectMode] = useState<AspectMode>('1:1');
   const [isPlaying, setIsPlaying] = useState(true);
   const [speed, setSpeed] = useState<number>(1);
   const [currentTime, setCurrentTime] = useState<number>(0);
@@ -547,6 +560,14 @@ export default function App() {
     DEFAULT_KDP_CLEAN_SEAL_COPY
   );
 
+  // Project 29: Power of Light: Chromatic Slit & Orb (20.00s 1:1 Square Recreation)
+  const [powerOfLightLayers, setPowerOfLightLayers] = useState<PowerOfLightLayerFlags>(
+    DEFAULT_POWER_OF_LIGHT_LAYERS
+  );
+  const [powerOfLightCopy, setPowerOfLightCopy] = useState<PowerOfLightCustomCopy>(
+    DEFAULT_POWER_OF_LIGHT_COPY
+  );
+
   const replaceResistancePhotos = useCallback((nextPhotos: LoadedDrivePhoto[]) => {
     setResistancePhotos((prev) => {
       for (const old of prev) {
@@ -712,6 +733,7 @@ export default function App() {
   const verticalIndexSoundRef = useRef<VerticalIndexSoundEngine | null>(null);
   const generalConditionSoundRef = useRef<GeneralConditionSoundEngine | null>(null);
   const kdpCleanSealSoundRef = useRef<KdpCleanSealSoundEngine | null>(null);
+  const powerOfLightSoundRef = useRef<PowerOfLightSoundEngine | null>(null);
   const rafRef = useRef<number | null>(null);
   const lastFrameRef = useRef<number | null>(null);
   const timeRef = useRef<number>(0);
@@ -753,6 +775,9 @@ export default function App() {
   if (!kdpCleanSealSoundRef.current) {
     kdpCleanSealSoundRef.current = new KdpCleanSealSoundEngine();
   }
+  if (!powerOfLightSoundRef.current) {
+    powerOfLightSoundRef.current = new PowerOfLightSoundEngine();
+  }
 
   // Sync synth mute states across all sound engines
   useEffect(() => {
@@ -789,6 +814,8 @@ export default function App() {
       audioSource === 'synth' && projectId === 'generalcondition-exhibition';
     const playKdpCleanSeal =
       audioSource === 'synth' && projectId === 'kdp-clean-seal-paint';
+    const playPowerOfLight =
+      audioSource === 'synth' && projectId === 'power-of-light';
     aestheticSoundRef.current?.setMuted(!playAesthetic);
     googleSoundRef.current?.setMuted(!playGoogle);
     stompSoundRef.current?.setMuted(!playStomp);
@@ -816,6 +843,7 @@ export default function App() {
     verticalIndexSoundRef.current?.setMuted(!playVerticalIndex);
     generalConditionSoundRef.current?.setMuted(!playGeneralCondition);
     kdpCleanSealSoundRef.current?.setMuted(!playKdpCleanSeal);
+    powerOfLightSoundRef.current?.setMuted(!playPowerOfLight);
   }, [audioSource, projectId]);
 
   // Switch projects cleanly while preserving each project's independent state
@@ -853,6 +881,7 @@ export default function App() {
     verticalIndexSoundRef.current?.resetEvents();
     generalConditionSoundRef.current?.resetEvents();
     kdpCleanSealSoundRef.current?.resetEvents();
+    powerOfLightSoundRef.current?.resetEvents();
   }, []);
 
   // 60fps Master Playback Loop
@@ -930,6 +959,8 @@ export default function App() {
         generalConditionSoundRef.current?.update(nextT, true);
       } else if (projectId === 'kdp-clean-seal-paint') {
         kdpCleanSealSoundRef.current?.update(nextT, true);
+      } else if (projectId === 'power-of-light') {
+        powerOfLightSoundRef.current?.update(nextT, true);
       } else {
         resistanceSoundRef.current?.update(nextT, true);
       }
@@ -977,6 +1008,7 @@ export default function App() {
       verticalIndexSoundRef.current?.resetEvents();
       generalConditionSoundRef.current?.resetEvents();
       kdpCleanSealSoundRef.current?.resetEvents();
+      powerOfLightSoundRef.current?.resetEvents();
       if (realAudioRef.current) {
         const durAudio = realAudioRef.current.duration;
         realAudioRef.current.currentTime =
@@ -1408,6 +1440,9 @@ export default function App() {
       setKdpCleanSealLayers(DEFAULT_KDP_CLEAN_SEAL_LAYERS);
       setKdpCleanSealCopy(DEFAULT_KDP_CLEAN_SEAL_COPY);
       replaceKdpPhotos([]);
+    } else if (projectId === 'power-of-light') {
+      setPowerOfLightLayers(DEFAULT_POWER_OF_LIGHT_LAYERS);
+      setPowerOfLightCopy(DEFAULT_POWER_OF_LIGHT_COPY);
     } else {
       setResistanceLayers(DEFAULT_RESISTANCE_LAYERS);
       setResistanceCopy(DEFAULT_RESISTANCE_COPY);
@@ -2057,6 +2092,14 @@ export default function App() {
     });
   }, []);
 
+  const handleTogglePowerOfLightLayer = useCallback((key: keyof PowerOfLightLayerFlags) => {
+    setPowerOfLightLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+  }, []);
+
+  const handleChangePowerOfLightCopy = useCallback((patch: Partial<PowerOfLightCustomCopy>) => {
+    setPowerOfLightCopy((prev) => ({ ...prev, ...patch }));
+  }, []);
+
   const handleJumpToHeroFrame = useCallback(
     (timeSeconds: number) => {
       setIsPlaying(false);
@@ -2080,6 +2123,7 @@ export default function App() {
     projectId === 'softwarewow-reel' ||
     projectId === 'vertical-accordion-index' ||
     projectId === 'generalcondition-exhibition' ||
+    projectId === 'power-of-light' ||
     (isKdpCampaign && Boolean(customAudioUrl));
   const defaultProjectTrackUrl =
     projectId === 'boesman-lc79-resistance'
@@ -2092,6 +2136,8 @@ export default function App() {
       ? VERTICAL_INDEX_REFERENCE_URL
       : projectId === 'generalcondition-exhibition'
       ? GENERAL_CONDITION_REFERENCE_URL
+      : projectId === 'power-of-light'
+      ? POWER_OF_LIGHT_REFERENCE_URL
       : BOESMAN_ORIGINAL_AUDIO_URL;
   const activeRealTrackUrl = customAudioUrl ?? defaultProjectTrackUrl;
 
@@ -2466,6 +2512,16 @@ export default function App() {
           kdpCleanSealCopy,
           kdpCustomImages
         );
+      } else if (projectId === 'power-of-light') {
+        renderPowerOfLightFrame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          aspect,
+          powerOfLightLayers,
+          powerOfLightCopy
+        );
       } else {
         renderResistanceFrame(
           ctx,
@@ -2556,6 +2612,8 @@ export default function App() {
       generalConditionCustomImages,
       kdpCleanSealLayers,
       kdpCleanSealCopy,
+      powerOfLightLayers,
+      powerOfLightCopy,
     ]
   );
 
@@ -2680,6 +2738,14 @@ export default function App() {
         }
         return renderKdpCleanSealOfflineAudioBuffer(loops, sampleRate);
       }
+      if (projectId === 'power-of-light') {
+        return renderAudioTrackOfflineBuffer(
+          activeRealTrackUrl,
+          project.duration,
+          loops,
+          sampleRate
+        ).catch(() => renderPowerOfLightOfflineAudioBuffer(loops, sampleRate));
+      }
       if (
         projectId === 'wagtail-opener' ||
         projectId === 'boesman-lc79-wagtail' ||
@@ -2760,6 +2826,8 @@ export default function App() {
         ? getActiveGeneralConditionAct(currentTime)
         : projectId === 'kdp-clean-seal-paint'
         ? getActiveKdpCleanSealAct(currentTime)
+        : projectId === 'power-of-light'
+        ? getActivePowerOfLightAct(currentTime)
         : getActiveResistanceAct(currentTime),
     [projectId, currentTime]
   );
@@ -2911,6 +2979,17 @@ export default function App() {
             {/* Aspect Ratio Toggle */}
             {activeTab === 'recreation' && (
               <div className="inline-flex items-center p-1 bg-[#0B0B0F] border border-zinc-800/80 rounded-lg">
+                <button
+                  type="button"
+                  onClick={() => setAspectMode('1:1')}
+                  className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    aspectMode === '1:1'
+                      ? 'bg-zinc-800 text-white'
+                      : 'text-zinc-400 hover:text-zinc-200'
+                  }`}
+                >
+                  1:1 Square
+                </button>
                 <button
                   type="button"
                   onClick={() => setAspectMode('16:9')}
@@ -3546,6 +3625,57 @@ export default function App() {
               </div>
             )}
 
+            {/* Project 29 (Power of Light: Chromatic Slit & Orb) Quick Audio & Side-by-Side Bar */}
+            {projectId === 'power-of-light' && (
+              <div className="bg-[#0B0B0F] border border-zinc-800/80 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2 min-w-0">
+                  <button
+                    type="button"
+                    onClick={handleToggleBoesmanMusic}
+                    className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      audioSource === 'original'
+                        ? 'bg-blue-500/20 text-blue-300 border border-blue-500/50 hover:bg-blue-500/30'
+                        : 'bg-blue-600 text-white hover:bg-blue-500'
+                    }`}
+                  >
+                    <Music className="w-3.5 h-3.5" />
+                    {audioSource === 'original'
+                      ? 'Playing Original Audio'
+                      : 'Play Original Audio'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setAudioSource((prev) => (prev === 'synth' ? 'muted' : 'synth'))
+                    }
+                    className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      audioSource === 'synth'
+                        ? 'bg-zinc-100 text-zinc-950 border-white'
+                        : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800'
+                    }`}
+                  >
+                    {audioSource === 'synth' ? 'Synth 156 BPM On' : 'Synth 156 BPM'}
+                  </button>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveTab((prev) => (prev === 'compare' ? 'recreation' : 'compare'));
+                      setAspectMode('1:1');
+                    }}
+                    className={`px-3 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap cursor-pointer ${
+                      activeTab === 'compare'
+                        ? 'bg-white text-zinc-950 border-white'
+                        : 'bg-zinc-900 text-zinc-200 hover:text-white border-zinc-700/80'
+                    }`}
+                  >
+                    {activeTab === 'compare' ? 'Exit Side-by-Side' : 'Side-by-Side vs Original'}
+                  </button>
+                </div>
+              </div>
+            )}
+
             <div
               onDragOver={(e) => {
                 if (
@@ -3990,6 +4120,10 @@ export default function App() {
               onToggleKdpCleanSealLayer={handleToggleKdpCleanSealLayer}
               kdpCleanSealCopy={kdpCleanSealCopy}
               onChangeKdpCleanSealCopy={handleChangeKdpCleanSealCopy}
+              powerOfLightLayers={powerOfLightLayers}
+              onTogglePowerOfLightLayer={handleTogglePowerOfLightLayer}
+              powerOfLightCopy={powerOfLightCopy}
+              onChangePowerOfLightCopy={handleChangePowerOfLightCopy}
               onResetCurrent={handleResetCurrent}
             />
           </div>
