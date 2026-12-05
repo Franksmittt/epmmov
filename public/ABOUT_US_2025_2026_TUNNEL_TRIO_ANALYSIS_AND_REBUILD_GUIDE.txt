@@ -1,0 +1,534 @@
+================================================================================
+DEEP TRIO FORENSIC REVERSE-ENGINEERING REPORT & COMPLETE REBUILD SPECIFICATION
+================================================================================
+Subject Video : "ABOUT US" — THANKYOU 2025 -> WELCOME 2026 Year-in-Review Reel
+Source Asset  : public/assets/aistudio/c6acbe72b28df3849eb9537a3252ab84_720w_b91e9745.mp4
+Analysis Mode : Deep Trio Forensic Pass (Angles 1, 2, 3 — Pixel, Kinematic, Audio)
+Build Policy  : Documentation & Exact Rebuild Blueprint Only (No App Modification)
+================================================================================
+
+
+================================================================================
+SECTION 0 — CONTAINER, CODEC & STREAM TELEMETRY (FFPROBE VERIFIED)
+================================================================================
+Container Format     : ISO Base Media / QuickTime MP4 (isom / iso2 / avc1 / mp41)
+File Size            : 5,864,598 bytes (5.59 MB)
+Overall Bitrate      : 1,299.3 kbps
+Master Duration      : 36.109 seconds (Video: 36.100s / Audio: 36.108s)
+Native Resolution    : 720 x 1280 px (exact 9:16 vertical, aspect ratio 0.5625)
+Frame Rate           : 30.000 fps constant (1,083 total video frames)
+Video Codec          : H.264 / AVC High Profile L3.1, yuv420p, BT.709 TV range (1,228.7 kbps)
+Audio Codec          : HE-AACv2 (mp4a), 44.1 kHz, 2-channel stereo, 64.0 kbps (781 AAC frames)
+Musical Tempo Grid   : 122.07 BPM exact (0.4915s per quarter-note beat = 14.746 frames @ 30fps)
+High-Level Structure : 2-Part Macro Architecture joined by a 0-frame hard cut at 5.633s (f=169):
+                         Part I  [0.000s - 5.633s]  : 3D Inverted Cylinder Media Tunnel +
+                                                      Feathered Vertical Odometer Counter
+                         Part II [5.633s - 36.100s] : 59-Beat / 60-Shot 122.07 BPM Hybrid
+                                                      Video+Photo Montage with Unified Split-Tone
+                                                      Film LUT & Heavy Elliptical Vignette
+
+
+================================================================================
+ANGLE 1 — SPATIAL GEOMETRY, 3D OPTICS, TYPOGRAPHY & COLOR GRADING FORENSICS
+================================================================================
+
+1.1 3D Inverted Cylinder Tunnel Geometry (0.000s - 5.633s)
+----------------------------------------------------------
+This opening is NOT a flat 2D polar-coordinates warp—it is a true 3D interior
+cylindrical tube rendered through a wide-angle perspective camera pitched upward.
+
+  A. Cylinder Mesh Topology
+     - Shape                 : Open-ended right circular cylinder viewed strictly from
+                               the interior (BackSide / inverted normals).
+     - Circumferential Grid  : EXACTLY 12 columns around 360 degrees -> 30.0 deg per tile arc.
+                               (Verified by counting radial spokes around complete inner
+                               rings: 12 equal wedges cleanly bisecting 12 o'clock.)
+     - Axial Ring Depth      : ~8 to 10 visible rings receding from camera edge to dark core.
+     - Tile Mullions/Gutters : Crisp pure-black (#000000) horizontal ring dividers and
+                               vertical axial spoke seams (~2.8% - 3.5% of cell width)
+                               baked directly into the UV texture atlas.
+     - Live Video Atlas      : Frame-by-frame inspection (specifically f=164 -> f=165 at
+                               12 o'clock, Ring 3) proves individual cells inside the UV
+                               texture actively cut/play live video clips while the camera
+                               travels forward through the tube. This is also confirmed by
+                               periodic intra-tunnel MAD spikes (22-25) every ~8-11 frames.
+
+  B. Exact 3D Perspective Camera Calibration (Mathematically Solved)
+     - Vanishing Core Center : Measured directly via dark-pixel centroid tracking (lum < 8)
+                               in native 720 x 1280 RGB frames at t = 0.5s, 2.5s, and 4.5s:
+                                 * t = 0.5s : (357.9 px, 901.5 px) = (49.7% W, 70.4% H)
+                                 * t = 2.5s : (357.2 px, 906.7 px) = (49.6% W, 70.8% H)
+                                 * t = 4.5s : (356.7 px, 904.9 px) = (49.5% W, 70.7% H)
+                                 * LOCKED MEAN : (49.6% W, 70.6% H) -> Zero camera shake!
+     - Why Vanishing Core Sits at 70.6% H (20.6% Below Center):
+       The camera sits centered on the cylinder's axis (X = 0, Y = 0), uses an ultra-wide
+       perspective lens (vertical FOV ~ 80 deg to 90 deg, ~14-16mm full-frame equivalent),
+       and is PITCHED UPWARD toward the tunnel ceiling:
+         * Normalized screen offset below center: dy = (0.706 - 0.500) / 0.500 = +0.412
+         * Required upward pitch angle theta = atan(dy * tan(vFOV / 2)):
+             - At vFOV = 80 deg : theta = atan(0.412 * 0.8391) = +19.07 deg upward pitch
+             - At vFOV = 85 deg : theta = atan(0.412 * 0.9163) = +20.68 deg upward pitch
+             - At vFOV = 90 deg : theta = atan(0.412 * 1.0000) = +22.39 deg upward pitch
+       This upward pitch is the signature compositional trick: it opens a sweeping
+       cathedral-like upper canopy of 6+ dramatic rings above center while steeply
+       foreshortening the lower wall right beneath the lens.
+     - Distance Fog / Core Masking:
+       Exponential depth fog darkens tiles smoothly from Ring 6 into a pure #000000 black
+       abyss (core radius ~ 13% - 15% of frame width). Crucially, this dark circular void
+       sits directly behind the white "2025 -> 2026" numerals, giving effortless studio
+       legibility with zero clunky drop shadows or dark backdrop rectangles.
+
+1.2 Exact Pixel-Measured Typography & Feathered Odometer Spec
+-------------------------------------------------------------
+Measured directly from pure-white text pixels (R,G,B > 225) in native 720 x 1280 frames
+at t = 0.20s ("THANKYOU 2025") and t = 4.80s ("WELCOME 2026"):
+
+  Element         | X Range (720W)      | Y Range (1280H)      | Cap Height | Alignment
+  ----------------+---------------------+----------------------+------------+------------------------
+  "THANKYOU"      | 182..428 (w=247 px) | 804..834 (62.8-65.2%)| 31 px      | Flush LEFT with "2"
+  "WELCOME"       | 191..419 (w=229 px) | 804..834 (62.8-65.2%)| 31 px      | Flush LEFT with "2"
+  "2025"          | 186..502 (w=317 px) | 865..970 (67.6-75.8%)| 106 px     | Horizontal center-left
+  "2026"          | 187..500 (w=314 px) | 865..969 (67.6-75.7%)| 105 px     | Horizontal center-left
+
+  KEY TYPOGRAPHIC RULES VERIFIED:
+  1. Left-Aligned Eyebrow: "THANKYOU" (intentionally ONE word, no space) and "WELCOME"
+     are NOT centered above "2025". Their left edge locks flush to X ~ 186 px (25.8% W),
+     directly aligned with the left edge of the first "2".
+  2. Exact Vertical Rhythm:
+       - Eyebrow cap height  = 31 px  (2.42% of H -> fontSize ~ 43 px @ 1280H)
+       - Gap between lines   = 31 px  (834 -> 865 px = EXACTLY 1.00x eyebrow cap height!)
+       - Year cap height     = 106 px (8.28% of H -> fontSize ~ 148 px @ 1280H)
+       - Hierarchy ratio     = 106 / 31 = 3.42 : 1
+       - Year vertical center = 917.5 px (71.68% H) -> sits literally 13 px from the
+         tunnel's dark vanishing core center (904 px = 70.6% H)!
+  3. Font Family & Weight:
+       - Clean geometric/neo-grotesk sans-serif (Helvetica Neue Regular/Medium or Inter
+         Regular 400 / Medium 500), crisp pure white (#FFFFFF), tight tabular numeral
+         spacing so "202" stays rock-solid while "5" -> "6" swaps cleanly.
+  4. Feathered Vertical Alpha Window (NOT a hard rectangular clip):
+       - Inspecting frames 0.90s -> 3.90s confirms the rolling digit ("5" exiting upward,
+         "6" entering from below) is masked by a SOFT VERTICAL LINEAR ALPHA GRADIENT
+         extending ~1.1x cap height above and below the baseline. Both digits remain
+         ghosted at 20%-55% translucency while passing through the feather zones before
+         snapping to 100% crisp white on the baseline.
+
+1.3 Unified Cinematic Film LUT & Elliptical Vignette (Part II: 5.633s - 36.100s)
+--------------------------------------------------------------------------------
+Sampled across a bright white seamless studio cyclorama wall at t = 7.30s (Shot #04):
+
+  Sample Point (720x1280)   | Mean RGB        | Hex       | Luminance | Falloff vs Center
+  --------------------------+-----------------+-----------+-----------+------------------
+  Mid-Left White Wall       | (196, 175, 137) | #C4AF89   | 169.6     | 0.0% (reference)
+  Top-Center Cyclorama      | (138, 129, 105) | #8A8169   | 124.1     | -26.8%
+  Top-Left Corner (40,40)   | ( 42,  42,  35) | #2A2A23   |  39.9     | -76.5%
+  Bot-Left Corner (40,1240) | (  2,   7,   8) | #020708   |   5.4     | -96.8%
+
+  COLOR GRADING FINGERPRINT:
+  - Highlights / Midtones : Heavy warm amber/sand push (white studio seamless reads as
+                            #C4AF89 with R-B = +59! Across all 60 montage shots, 52/60
+                            shots carry positive R-B warmth averaging +22 to +67).
+  - Deep Shadows          : Crushed cool petrol-teal / obsidian (#020708, B > R in blacks).
+  - Vignette Profile      : Aggressive elliptical radial falloff pulling corners down by
+                            -2.5 to -3.5 stops (0% darkening inside inner 38% ellipse ->
+                            85-95% darkening at extreme corners). This optical tunnel-vision
+                            vignette visually links Part II directly back to the circular
+                            dark frame of the Part I 3D tunnel!
+
+
+================================================================================
+ANGLE 2 — TEMPORAL KINEMATICS, TUNNEL PHYSICS & COMPLETE 60-SHOT CUT MAP
+================================================================================
+
+2.1 Tunnel Motion Forensics (0.000s - 5.633s)
+---------------------------------------------
+  - Axial Z-Rotation : 0.0 deg/sec (ZERO SPIN!). Tracking spoke seams across 9 consecutive
+                       30fps frames (f=160..168) confirms radial column angles stay locked.
+  - Z-Travel Direction: Camera flies FORWARD down the cylinder barrel (tiles emerge small
+                       from the dark core, grow radially outward, and sweep past the lens).
+  - Z-Travel Speed   : Tracking horizontal ring seams along X = 360:
+                         * Seam A: t=0.00s (y=278) -> 0.20s (224) -> 0.40s (156) ->
+                                   0.60s (70) -> exits top edge y=0 at t ~ 0.76s.
+                         * Seam B: t=0.00s (y=522) -> 0.30s (358) -> 0.70s (189) ->
+                                   1.00s (61) -> exits top edge y=0 at t ~ 1.15s.
+                       Constant linear 3D Z velocity = ~2.10 rings/second (~0.476s/ring),
+                       almost naturally synchronized to 1 ring per beat at 122.07 BPM!
+                       Because perspective projects Y ~ 1 / Z, rings creep smoothly out
+                       of the core and accelerate naturally toward the frame perimeter.
+
+2.2 Odometer Roll Keyframes (0.000s - 5.633s)
+---------------------------------------------
+  Window            | State / Animation
+  ------------------+-------------------------------------------------------------------
+  0.000s - 0.600s   | Static hold: "THANKYOU" (100% alpha) + "2025" (100% alpha).
+  0.600s - 0.900s   | Subtle anticipation nudge: "5" starts creeping upward (-6..-10 px).
+  0.900s - 3.900s   | 3.00-second slow, smooth vertical odometer roll (easeInOutSine):
+                    |   * "202" stays 100% static at X=186..420, Y=865..970.
+                    |   * "5" glides upward by -1.25 * lineHeight, fading 100% -> 0%
+                    |     through the top feathered alpha gradient (still ghosted at ~25%
+                    |     around t=2.40s).
+                    |   * "6" glides upward from +1.25 * lineHeight below baseline,
+                    |     fading 0% -> 100% through the bottom feathered gradient and
+                    |     locking dead-on baseline Y=970 at t=3.90s.
+  2.700s - 3.900s   | Eyebrow label cross-dissolve in exact same left-aligned slot:
+                    |   * "THANKYOU" fades 100% -> 0% (2.70s - 3.30s)
+                    |   * "WELCOME"  fades 0% -> 100% (3.10s - 3.90s)
+  3.900s - 5.633s   | Clean 1.733s lock hold on "WELCOME / 2026" while tunnel continues
+                    | gliding forward uninterrupted.
+  5.633s (f=169)    | 0-FRAME RAZOR HARD CUT on musical downbeat into Shot #01.
+
+2.3 Exact 122.07 BPM Cadence Math & Complete 60-Shot Manifest (5.633s - 36.100s)
+--------------------------------------------------------------------------------
+From Cut #01 (f=169, 5.633s) to Cut #60 (f=1039, 34.633s):
+  - Total span = 870 frames = 29.000 seconds = EXACTLY 59.000 quarter-note beats.
+  - Exact beat duration = 29.000 / 59 = 0.491525 seconds = 14.7458 frames @ 30fps.
+  - Exact musical tempo = 60 / 0.491525 = 122.069 BPM!
+  - At 30fps integer frames, 14.75 frames/beat naturally quantizes into a repeating
+    4-beat bar pattern of [15f, 15f, 15f, 14f] (= 59 frames/bar = 1.967s/bar), preventing
+    cumulative audio drift across the entire 30-second montage!
+
+  SHOT-BY-SHOT FORENSIC TABLE (ALL 60 MONTAGE SHOTS):
+  (Lum = mean frame brightness 0-255; R-B = warmth delta; d = intra-shot motion MAD;
+   VIDEO = live 30fps footage, STILL/MICRO = static photograph or tripod/micro-pan.)
+
+  Shot | Time Window      | Dur (f / s) | Lum   | R-B   | Luminance Band | Media Type
+  -----+------------------+-------------+-------+-------+----------------+-------------
+   #01 |  5.633s -  6.133s| 15f (0.500s)| 103.2 | +20.0 | BRIGHT/STUDIO  | VIDEO (29.9) [Overhead photographer + orange tether]
+   #02 |  6.133s -  6.600s| 14f (0.467s)|  53.7 | +45.2 | DARK/SUNSET    | STILL (2.1)  [Sunrise road runner lens flare]
+   #03 |  6.600s -  7.100s| 15f (0.500s)|  45.0 | +26.4 | DARK/SUNSET    | VIDEO (4.2)
+   #04 |  7.100s -  7.600s| 15f (0.500s)| 119.5 | +31.7 | BRIGHT/STUDIO  | STILL (2.6)  [Couple in cream/black hoodies, studio]
+   #05 |  7.600s -  8.100s| 15f (0.500s)| 130.0 | +24.4 | BRIGHT/STUDIO  | VIDEO (39.4) [Model lifting cream hoodie, green shorts]
+   #06 |  8.100s -  8.567s| 14f (0.467s)| 151.1 | +24.3 | BRIGHT/STUDIO  | VIDEO (12.4) [Studio styling on white stool]
+   #07 |  8.567s -  9.067s| 15f (0.500s)|  50.0 | -10.3 | DARK/SUNSET    | STILL (0.4)
+   #08 |  9.067s -  9.567s| 15f (0.500s)| 150.1 | +25.7 | BRIGHT/STUDIO  | VIDEO (36.8) [Makeup/hair touch-up on stool]
+   #09 |  9.567s - 10.067s| 15f (0.500s)|  51.2 | +44.0 | DARK/SUNSET    | STILL (1.7)
+   #10 | 10.067s - 10.533s| 14f (0.467s)|  30.9 | -19.3 | DARK/SUNSET    | STILL (1.4)  [Blue-hour city skyline runner]
+   #11 | 10.533s - 11.033s| 15f (0.500s)|  76.5 | +20.9 | BRIGHT/STUDIO  | VIDEO (26.1)
+   #12 | 11.033s - 11.533s| 15f (0.500s)| 123.0 | +45.8 | BRIGHT/STUDIO  | STILL (0.1)  [Wooden garment rack, 6 hoodies]
+   #13 | 11.533s - 12.033s| 15f (0.500s)|  59.7 | +64.2 | DARK/SUNSET    | STILL (1.2)
+   #14 | 12.033s - 12.500s| 14f (0.467s)|  42.8 | +25.4 | DARK/SUNSET    | STILL (1.9)  [Night athletics track shoot, low angle]
+   #15 | 12.500s - 13.000s| 15f (0.500s)|  29.6 |  +8.6 | BLACK/NIGHT    | VIDEO (10.4)
+   #16 | 13.000s - 13.500s| 15f (0.500s)| 119.2 | +28.4 | BRIGHT/STUDIO  | VIDEO (40.6) [Model w/ headphones & black hoodie]
+   #17 | 13.500s - 14.000s| 15f (0.500s)|  56.6 |  +9.8 | DARK/SUNSET    | STILL (1.0)
+   #18 | 14.000s - 14.467s| 14f (0.467s)| 134.7 | +19.7 | BRIGHT/STUDIO  | VIDEO (18.8)
+   #19 | 14.467s - 14.967s| 15f (0.500s)|  78.6 | -14.1 | BRIGHT/STUDIO  | VIDEO (5.8)  [Dawn track walker, cool blue sky]
+   #20 | 14.967s - 15.467s| 15f (0.500s)|  52.2 | +41.1 | DARK/SUNSET    | VIDEO (5.5)
+   #21 | 15.467s - 15.967s| 15f (0.500s)| 160.3 | +28.6 | BRIGHT/STUDIO  | VIDEO (6.1)  [Model seated w/ basketball on seamless]
+   #22 | 15.967s - 16.433s| 14f (0.467s)|  83.1 | +16.3 | BRIGHT/STUDIO  | STILL (0.9)  [Overhead flatlay: ABOUT US white tee + Canon]
+   #23 | 16.433s - 16.933s| 15f (0.500s)|  63.3 | +17.5 | DARK/SUNSET    | VIDEO (5.8)
+   #24 | 16.933s - 17.433s| 15f (0.500s)|  72.8 |  +2.0 | DARK/SUNSET    | STILL (2.4)  [Silhouette holding basketball under softbox]
+   #25 | 17.433s - 17.933s| 15f (0.500s)| 113.5 | +17.1 | BRIGHT/STUDIO  | VIDEO (14.7)
+   #26 | 17.933s - 18.433s| 15f (0.500s)|  50.3 | +32.1 | DARK/SUNSET    | STILL (1.6)
+   #27 | 18.433s - 19.400s| 29f (0.967s)|  76.4 | +67.0 | BRIGHT/STUDIO  | STILL (1.4)  ** 2-BEAT HOLD: Wood table, Pantone books & cap **
+   #28 | 19.400s - 19.900s| 15f (0.500s)|   1.2 |  -2.5 | BLACK/NIGHT    | STILL (0.4)  ** PITCH-BLACK "5:04" RED ALARM CLOCK **
+   #29 | 19.900s - 20.367s| 14f (0.467s)|  52.4 | +22.0 | DARK/SUNSET    | VIDEO (4.7)  [Model w/ "Culture Club" cap & soccer ball]
+   #30 | 20.367s - 20.867s| 15f (0.500s)|  50.8 | +19.6 | DARK/SUNSET    | VIDEO (5.9)
+   #31 | 20.867s - 21.367s| 15f (0.500s)|  66.9 | +77.9 | DARK/SUNSET    | STILL (3.0)
+   #32 | 21.367s - 21.867s| 15f (0.500s)| 141.7 | +23.9 | BRIGHT/STUDIO  | VIDEO (13.7) [Dark olive hoodie & beige shorts studio]
+   #33 | 21.867s - 22.367s| 15f (0.500s)| 137.4 | +24.1 | BRIGHT/STUDIO  | VIDEO (19.7)
+   #34 | 22.367s - 22.833s| 14f (0.467s)|   7.7 |   0.0 | BLACK/NIGHT    | STILL (0.3)  [Pre-dawn night road runner under streetlight]
+   #35 | 22.833s - 23.333s| 15f (0.500s)|  97.7 | +51.9 | BRIGHT/STUDIO  | VIDEO (8.3)  [Overpass bridge runner into golden sunrise]
+   #36 | 23.333s - 23.833s| 15f (0.500s)|  57.9 | +11.4 | DARK/SUNSET    | STILL (0.4)
+   #37 | 23.833s - 24.233s| 12f (0.400s)|   3.4 |  -3.5 | BLACK/NIGHT    | STILL (0.2)
+   #38 | 24.233s - 24.800s| 17f (0.567s)|  50.1 | +29.9 | DARK/SUNSET    | STILL (0.6)  [Power-line road sunrise runner flare]
+   #39 | 24.800s - 25.300s| 15f (0.500s)|  25.3 |  -4.2 | BLACK/NIGHT    | STILL (1.0)
+   #40 | 25.300s - 25.800s| 15f (0.500s)| 106.0 | +39.6 | BRIGHT/STUDIO  | VIDEO (4.2)  [Two runners on misty sunrise track]
+   #41 | 25.800s - 26.267s| 14f (0.467s)|  62.5 | +14.1 | DARK/SUNSET    | STILL (0.7)
+   #42 | 26.267s - 26.767s| 15f (0.500s)| 121.4 | +63.9 | BRIGHT/STUDIO  | VIDEO (4.4)  [Beach low-tide crimson/gold silhouette]
+   #43 | 26.767s - 27.267s| 15f (0.500s)|  74.5 | +19.0 | DARK/SUNSET    | STILL (0.4)
+   #44 | 27.267s - 27.767s| 15f (0.500s)|  37.0 | +27.5 | DARK/SUNSET    | STILL (0.9)  [Design table callback]
+   #45 | 27.767s - 28.233s| 14f (0.467s)| 109.6 | +25.0 | BRIGHT/STUDIO  | VIDEO (45.7)
+   #46 | 28.233s - 28.733s| 15f (0.500s)|  23.7 |  +3.9 | BLACK/NIGHT    | VIDEO (6.4)  [Harbor bridge silhouette runner]
+   #47 | 28.733s - 28.967s|  7f (0.233s)| 143.6 | +26.0 | BRIGHT/STUDIO  | STILL (2.6)  ** 8TH-NOTE DOUBLE-CUT (1/2 BEAT!) **
+   #48 | 28.967s - 29.233s|  8f (0.267s)| 111.6 | +12.5 | BRIGHT/STUDIO  | VIDEO (6.7)  ** 8TH-NOTE DOUBLE-CUT (1/2 BEAT!) **
+   #49 | 29.233s - 29.733s| 15f (0.500s)|  78.8 | +12.2 | BRIGHT/STUDIO  | STILL (2.5)  [Misty track stretching silhouette]
+   #50 | 29.733s - 30.200s| 14f (0.467s)| 161.0 | +31.0 | BRIGHT/STUDIO  | VIDEO (5.4)
+   #51 | 30.200s - 30.700s| 15f (0.500s)|  27.6 |  -8.7 | BLACK/NIGHT    | STILL (0.6)  [High-angle blue-hour track runner]
+   #52 | 30.700s - 31.200s| 15f (0.500s)|  83.2 | +10.6 | BRIGHT/STUDIO  | VIDEO (4.5)  ** HERO POSTER: "NEW week. NEW energy..." + About us **
+   #53 | 31.200s - 31.700s| 15f (0.500s)|  86.4 | +18.1 | BRIGHT/STUDIO  | STILL (0.3)
+   #54 | 31.700s - 32.167s| 14f (0.467s)|  17.6 | +12.8 | BLACK/NIGHT    | STILL (0.3)  [Night floodlit track BTS photographer]
+   #55 | 32.167s - 32.667s| 15f (0.500s)|  47.9 | +19.9 | DARK/SUNSET    | VIDEO (5.0)
+   #56 | 32.667s - 33.167s| 15f (0.500s)|  93.7 |  +9.5 | BRIGHT/STUDIO  | VIDEO (36.3) [Wide studio BTS tether desk & softboxes]
+   #57 | 33.167s - 33.633s| 14f (0.467s)| 155.1 | +27.9 | BRIGHT/STUDIO  | VIDEO (4.4)
+   #58 | 33.633s - 34.133s| 15f (0.500s)| 145.4 | +24.1 | BRIGHT/STUDIO  | VIDEO (3.3)
+   #59 | 34.133s - 34.633s| 15f (0.500s)| 121.3 | +63.9 | BRIGHT/STUDIO  | VIDEO (4.2)  [Crimson low-tide beach silhouette reprise]
+   #60 | 34.633s - 36.100s| 44f (1.467s)|  38.6 | +53.9 | DARK/SUNSET    | VIDEO (34.1) ** 3-BEAT FINALE: Golden sun over rolling waves **
+
+  EDITING PSYCHOLOGY SUMMARY:
+  - Luminance Ping-Pong Flips : 33 / 59 cuts (56%) jump cleanly between Bright Studio
+                                (Lum > 75) and Dark Outdoor/Night (Lum < 75), creating
+                                kinetic retinal contrast on every second beat without
+                                ever using cheesy zoom transitions or flash overlays.
+  - Media Mix                 : 31 Live Video Clips (52%) + 29 Still/Micro Frames (48%).
+  - Zero Transitions          : 100% hard cuts across all 60 shots! The discipline of
+                                pure hard cuts on an exact 122.07 BPM grid is what makes
+                                this feel like an A24/Nike brand film instead of a template.
+
+
+================================================================================
+ANGLE 3 — AUDIO FORENSICS & DYNAMIC ENERGY ARCHITECTURE
+================================================================================
+
+3.1 2-Second RMS Energy Profile (44.1 kHz Stereo PCM)
+-----------------------------------------------------
+  Window       | RMS   | Peak  | Musical Section & Visual Pairing
+  -------------+-------+-------+-------------------------------------------------------
+  00s .. 06s   | 0.142 | 0.509 | Chorus vocal build -> 3D Tunnel + 2025->2026 Odometer
+  06s .. 16s   | 0.143 | 0.524 | Full-band groove   -> 26 straight 1-beat ping-pong cuts
+  16s .. 26s   | 0.082 | 0.407 | -43% Breakdown dip -> 2-beat table hold + "5:04" clock
+  26s .. 30s   | 0.104 | 0.457 | Climax build swell -> 8th-note double-cut @ 28.73s
+  30s .. 36s   | 0.141 | 0.489 | Final anthem peak  -> Brand manifesto + 3-beat sunrise
+
+3.2 Audio-Visual Sync Rules
+---------------------------
+  1. Beat Phase Lock : Every montage cut fires at `t_k = 5.633 + k * (60 / 122.07)`.
+  2. Breakdown Mirror: The moment vocal/drum energy drops 43% at 16-18s, the visuals
+                       shift from high-key studio shoots to darker night/5:04/early-grind
+                       footage and insert the 2-beat breath at 18.43s.
+  3. Climax Telegraph: The 28.73s half-beat double-cut (7f + 8f) hits right on the drum
+                       fill leading into the final 30.0s anthem chorus.
+  4. Narrative Resolve: The final shot triples its hold duration (15f -> 44f = 3 beats) on
+                       a warm golden sunrise ocean horizon as the final vocal phrase fades.
+
+
+================================================================================
+SECTION 4 — EXACT STEP-BY-STEP RECREATION BLUEPRINTS (3 PRODUCTION PIPELINES)
+================================================================================
+
+Below are three exact, production-ready recipes depending on your target tool:
+  PIPELINE A : Real-Time 3D WebGL / Three.js + Canvas 2D (Browser / Code / 60fps MP4)
+  PIPELINE B : Adobe After Effects + Cinema 4D Lite / Advanced 3D (Motion Design)
+  PIPELINE C : Blender 3D (Tunnel Pass) + Premiere / DaVinci Resolve (122 BPM Edit)
+
+
+--------------------------------------------------------------------------------
+PIPELINE A — THREE.JS + CANVAS 2D (EXACT PROCEDURAL 60FPS CODE ARCHITECTURE)
+--------------------------------------------------------------------------------
+
+STEP A1 — Build the Live 12x8 Cylinder Texture Atlas (Offscreen 2D Canvas)
+  - Resolution: 2048 x 2048 px (or 3072 x 2048 for 4K crispness).
+  - Grid: `COLS = 12`, `ROWS = 8` -> each cell is `cellW = 2048 / 12`, `cellH = 2048 / 8`.
+  - Mullions: Fill entire atlas `#000000`, inset each cell by `pad = Math.round(cellW * 0.032)`
+    so crisp ~3.2% pure-black spokes and rings separate every photo/video tile.
+  - Live Video/Photo Updates:
+    * Populate all 96 cells using a curated pool of 24-36 client photos & short muted
+      `<video>` elements (alternating dark outdoor & bright studio tiles so no two
+      adjacent tiles merge visually).
+    * Every frame (or at 15fps for efficiency), redraw active `<video>` cells and set
+      `atlasTexture.needsUpdate = true`.
+    * Apply a subtle warm/contrast grade directly to the atlas so tunnel colors match Part II.
+  - Texture Wrap:
+      ```ts
+      const atlasTexture = new THREE.CanvasTexture(atlasCanvas);
+      atlasTexture.wrapS = THREE.RepeatWrapping;
+      atlasTexture.wrapT = THREE.RepeatWrapping;
+      atlasTexture.colorSpace = THREE.SRGBColorSpace;
+      atlasTexture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      ```
+
+STEP A2 — Build the 3D Inverted Cylinder & Upward-Pitched Wide Camera
+  - Exact Geometry & Shader Material:
+      ```ts
+      const R = 4.0;          // Cylinder radius
+      const L = 42.0;         // Long barrel depth
+      const geo = new THREE.CylinderGeometry(R, R, L, 64, 1, true);
+      geo.rotateX(Math.PI / 2); // Align cylinder barrel along Z axis
+      geo.translate(0, 0, -L * 0.45); // Place barrel stretching down -Z in front of camera
+
+      // Custom ShaderMaterial gives exact exponential core darkness + zero lighting washout:
+      const mat = new THREE.ShaderMaterial({
+        side: THREE.BackSide,
+        uniforms: {
+          uMap: { value: atlasTexture },
+          uScrollY: { value: 0.0 },
+          uRepeatV: { value: 2.2 }, // Controls axial aspect ratio of tiles
+        },
+        vertexShader: `
+          varying vec2 vUv;
+          varying float vDepth;
+          void main() {
+            vUv = uv;
+            vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+            vDepth = -mvPos.z;
+            gl_Position = projectionMatrix * mvPos;
+          }
+        `,
+        fragmentShader: `
+          uniform sampler2D uMap;
+          uniform float uScrollY;
+          uniform float uRepeatV;
+          varying vec2 vUv;
+          varying float vDepth;
+          void main() {
+            // Scroll V coordinate continuously toward camera at 2.1 rings/sec, zero U spin:
+            vec2 tiledUv = vec2(vUv.x, fract(vUv.y * uRepeatV - uScrollY));
+            vec3 col = texture2D(uMap, tiledUv).rgb;
+            // Exponential depth fog into pure #000000 vanishing core:
+            float fog = exp(-0.0042 * vDepth * vDepth);
+            // Subtle near-lens outer vignette darkening
+            float nearDim = smoothstep(0.6, 3.2, vDepth);
+            gl_FragColor = vec4(col * fog * mix(0.68, 1.0, nearDim), 1.0);
+          }
+        `,
+      });
+      ```
+  - Exact Camera Positioning & Pitch:
+      ```ts
+      const camera = new THREE.PerspectiveCamera(84, 9 / 16, 0.1, 100);
+      camera.position.set(0, 0, 0);
+      // Pitch UPWARD by +20.2 degrees (+0.353 rad) so vanishing core locks to (50% W, 70.6% H):
+      camera.rotation.x = 0.353;
+      ```
+  - Constant Linear Z-Scroll Speed:
+      ```ts
+      // 2.10 rings/sec across 8 atlas rows:
+      const RINGS_PER_SEC = 2.10;
+      const ATLAS_ROWS = 8;
+      mat.uniforms.uScrollY.value = (t * RINGS_PER_SEC) / ATLAS_ROWS;
+      ```
+
+STEP A3 — Composite the 2D Left-Aligned Feathered Odometer Overlay (0.000s - 5.633s)
+  - Use a transparent 2D overlay canvas (or composite WebGL canvas onto main 2D stage canvas):
+      ```ts
+      const yearFontPx = Math.round(H * 0.1155);    // ~148px @ 1280H (cap height = 106px)
+      const eyeFontPx  = Math.round(H * 0.0336);    // ~43px  @ 1280H (cap height = 31px)
+      const yearBaseY  = H * 0.7578;                // 970px  @ 1280H
+      const eyeBaseY   = H * 0.6516;                // 834px  @ 1280H (exact 31px gap!)
+
+      ctx.font = `400 ${yearFontPx}px "Inter", "Helvetica Neue", sans-serif`;
+      const prefixW = ctx.measureText('202').width;
+      const digitW  = ctx.measureText('5').width;
+      const totalW  = prefixW + digitW;
+      const leftX   = W * 0.478 - totalW * 0.5;     // Matches exact measured X = 186px @ 720W
+
+      // 1. Static "202" prefix
+      ctx.fillStyle = '#FFFFFF';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'alphabetic';
+      ctx.fillText('202', leftX, yearBaseY);
+
+      // 2. Left-aligned "THANKYOU" -> "WELCOME" cross-dissolve (flush to leftX!)
+      ctx.font = `500 ${eyeFontPx}px "Inter", "Helvetica Neue", sans-serif`;
+      const thankAlpha = 1 - clamp01((t - 2.70) / 0.60);
+      const welcAlpha  = clamp01((t - 3.10) / 0.80);
+      if (thankAlpha > 0.005) {
+        ctx.save(); ctx.globalAlpha = thankAlpha;
+        ctx.fillText('THANKYOU', leftX, eyeBaseY);
+        ctx.restore();
+      }
+      if (welcAlpha > 0.005) {
+        ctx.save(); ctx.globalAlpha = welcAlpha;
+        ctx.fillText('WELCOME', leftX, eyeBaseY);
+        ctx.restore();
+      }
+
+      // 3. Feathered Vertical Odometer Digit ("5" -> "6" over 0.90s -> 3.90s)
+      const rollU = clamp01((t - 0.90) / 3.00);
+      const rollP = 0.5 - 0.5 * Math.cos(Math.PI * rollU); // Smooth easeInOutSine
+      const travel = yearFontPx * 0.98;
+      // Draw onto a small offscreen digit canvas, then apply vertical soft-alpha gradient:
+      //   * "5" at y = centerY - rollP * travel
+      //   * "6" at y = centerY + (1 - rollP) * travel
+      //   * Composite destination-in linear gradient:
+      //       0.00: rgba(0,0,0,0)  ->  0.34: rgba(0,0,0,1)
+      //       0.66: rgba(0,0,0,1)  ->  1.00: rgba(0,0,0,0)
+      //   * Blit offscreen digit canvas at (leftX + prefixW, ...)
+      ```
+
+STEP A4 — Build the 122.07 BPM Beat-Locked Montage + Split-Tone Vignette Pass (5.633s - 36.100s)
+  - Hard-cut directly when `t >= 5.633`:
+      ```ts
+      const BPM = 122.069;
+      const beatFloat = (t - 5.633) * (BPM / 60);
+      ```
+  - Use a deterministic 60-slot cue table matching the exact beat offsets above:
+    * Beats `0..25`: 1-beat cuts alternating Bright Studio / Dark Outdoor assets.
+    * Beat `26..28` (`18.433s - 19.400s`): 2-beat hold on Design Table / hero still.
+    * Beat `28..29` (`19.400s - 19.900s`): Pitch-black `5:04` red digital clock beat.
+    * Beat `47.0..47.5` (`28.733s - 28.967s`) & `47.5..48.0` (`28.967s - 29.233s`): 8th-note double-cut.
+    * Beat `51..52` (`30.700s - 31.200s`): Brand Manifesto poster overlay (`"NEW week. NEW energy. SAME goals. STRONGER mindset."` + script brand logo).
+    * Beat `59..62` (`34.633s - 36.100s`): 3-beat golden ocean sunrise hold.
+  - Global Post-Grade & Elliptical Vignette Pass (drawn over EVERY montage shot):
+      1. Warm Highlight Tint: `globalCompositeOperation = 'multiply'`, fill `rgba(224, 198, 152, 0.22)` (turns pure studio white cleanly into `#C4AF89`).
+      2. Cool Shadow Lift: `globalCompositeOperation = 'lighten'`, fill `#020708` (tints pure blacks cool petrol-teal).
+      3. Heavy Elliptical Vignette: `globalCompositeOperation = 'source-over'`, draw a stretched radial gradient centered at `(W*0.5, H*0.48)` scaled `(1.0, 1.35)`:
+           - `stop 0.00`: `rgba(2, 7, 8, 0.00)`
+           - `stop 0.42`: `rgba(2, 7, 8, 0.06)`
+           - `stop 0.72`: `rgba(2, 7, 8, 0.48)`
+           - `stop 1.00`: `rgba(2, 7, 8, 0.94)`
+
+
+--------------------------------------------------------------------------------
+PIPELINE B — ADOBE AFTER EFFECTS + CINEMA 4D LITE / ADVANCED 3D
+--------------------------------------------------------------------------------
+1. Create `ATLAS_GRID` Comp (`3600 x 2400`, 30fps, 6.00s):
+   - Lay out a `12 column x 8 row` grid of 300 x 300 px (or 300 x 380 px) brand clips
+     and photos over a `#000000` solid, leaving `10px` black gaps between all tiles.
+   - Stagger clip start times & include 0.4s-0.8s sub-cuts inside ~30% of the cells so
+     the tunnel wall pulses alive during the fly-through.
+2. Create `TUNNEL_3D` Comp (`1080 x 1920`, 30/60fps, 5.63s):
+   - Option B1 (Highest Optical Accuracy — Cinema 4D Lite / Element 3D / Blender):
+     * Build an open-ended cylinder (`Radius 400`, `Length 4200`, `64 radial segments`),
+       invert normals, map `ATLAS_GRID` with UV Tile `U=1, V=2.2`, disable specular/shading
+       (100% luminance/emissive), and add Black Distance Fog starting at `Z = 1800`, full
+       black at `Z = 3400`.
+     * Add a 15mm Camera (`~84 deg vFOV`) at `(0, 0, 0)`, set `X Rotation = +20.2 deg`
+       (vanishing hole drops to `70.6% H`), and animate `UV Offset V` linearly at
+       `2.10 rings/sec` (ZERO Z-rotation!).
+   - Option B2 (Pure Native AE Fallback):
+     * Apply `CC Cylinder` to `ATLAS_GRID` (`Render: Inside`, `Rotation X: -70 deg`,
+       `Radius: 420`, `Position Y: 70.6% H`), stack 3 tiled copies along Z with `Offset`
+       effect scrolling vertically, and place a feathered black elliptical solid over the
+       core (`70.6% H`) to recreate the dark depth abyss.
+3. Create `ODOMETER_2025_2026` Overlay (in `TUNNEL_3D` Comp):
+   - Type `202` in Helvetica Neue Regular (`222px` @ 1920H), anchor baseline at `Y = 75.8% H`.
+   - Type `THANKYOU` and `WELCOME` (`64px` @ 1920H) flush-left to the `2` at `Y = 65.2% H`.
+     Opacity keyframes: `THANKYOU` `100% @ 2.70s -> 0% @ 3.30s`; `WELCOME` `0% @ 3.10s -> 100% @ 3.90s`.
+   - Stack `5` above `6` in a precomp `DIGIT_ROLL`, animate Y upward from `0.90s -> 3.90s`
+     (Easy Ease both keyframes), and apply a Rectangular Mask with `Mask Feather = (0, 68px)`
+     so `5` and `6` softly ghost above/below the baseline.
+4. Assemble `MASTER_36s` Comp (`1080 x 1920`, 30fps, 36.10s):
+   - Place `TUNNEL_3D` from `0.000s` to `5.633s` (trim cleanly on frame `168`).
+   - Drop the 122.07 BPM audio track and generate beat markers every `0.4915s` starting
+     at `5.633s` (59 beats total).
+   - Sequence 60 clips on the exact beat markers alternating **Bright Studio** and **Dark
+     Outdoor/Night** shots, honoring the 3 rhythm breakers:
+       * Beat 26 (`18.433s`): Hold 2 beats (`0.967s`)
+       * Beat 28 (`19.400s`): Pitch-black `5:04` clock shot (`0.500s`)
+       * Beat 47 (`28.733s`): Split into two 1/2-beat cuts (`0.233s + 0.267s`)
+       * Beat 59 (`34.633s`): Hold final sunrise shot 3 beats (`1.467s`)
+   - Add ONE top-level **Master Adjustment Layer** from `5.633s -> 36.100s` with Lumetri Color:
+       * Temperature: `+18` (warm sand whites), Tint: `+4`
+       * Color Wheels: Shadow Wheel pushed gently toward Cool Teal (`#020708`),
+         Highlight Wheel pushed toward Golden Amber (`#E6C48B`)
+       * Vignette: Amount `-3.2`, Midpoint `38`, Roundness `-20`, Feather `65`
+       * Subtle 35mm Film Grain: `1.5%` monochrome to unify stills and video.
+
+
+--------------------------------------------------------------------------------
+PIPELINE C — BLENDER 4.x (TRUE 3D TUNNEL) + DAVINCI RESOLVE (EDIT & GRADE)
+--------------------------------------------------------------------------------
+1. Blender Tunnel Pass (5.633s, 169 frames @ 30fps, 1080x1920, EEVEE Next):
+   - Add Mesh -> Cylinder (`Vertices = 64`, `Radius = 4m`, `Depth = 42m`, `Cap Fill = Nothing`).
+   - Rotate Cylinder `X = 90 deg`, flip normals (`Mesh -> Normals -> Flip`).
+   - Shader Graph: `Image Sequence / Movie Texture` (12x8 grid MP4) -> `Mapping Node`
+     (animate `Location Y` linearly `0 -> -1.48` over 169 frames for 2.1 rings/sec) ->
+     `Emission Shader` (Strength 1.0) mixed with `Principled BSDF (Pure Black)` via
+     `Camera Data -> View Z Depth -> Map Range (14m -> 32m, Smoothstep)` for razor-clean
+     black depth fog without volumetric render noise.
+   - Camera at `(0, 0, 0)`, Focal Length `15mm` (36mm sensor), `Rotation X = 110.2 deg`
+     (`90 deg` horizontal + `20.2 deg` upward pitch!). Render PNG/ProRes sequence.
+2. DaVinci Resolve Edit & Split-Tone Grade:
+   - Import Blender tunnel pass (`0.000s - 5.633s`), overlay Fusion `THANKYOU 2025 ->
+     WELCOME 2026` feathered odometer, then cut all 60 montage clips on the 122.07 BPM
+     marker grid.
+   - Apply a Timeline-level Color Node from `5.633s -> 36.100s`:
+       * Node 1 (Balance/Contrast): S-curve contrast + soft highlight roll-off.
+       * Node 2 (Split Tone): Lift -> Cool Cyan-Teal (`-0.02 R, +0.01 B`),
+         Gain -> Warm Amber (`+0.05 R, +0.02 G, -0.04 B`).
+       * Node 3 (Power Window Vignette): Inverted Ellipse (`Size 0.58 x 0.72`,
+         `Softness 0.45`, Gain pulled down `-2.8 stops`).
+
+
+================================================================================
+END OF DEEP TRIO ANALYSIS & REBUILD SPECIFICATION
+================================================================================
