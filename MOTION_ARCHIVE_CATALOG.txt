@@ -2507,3 +2507,54 @@ PROJECT 26 — EDITORIAL INDEX: VERTICAL DEPTH ACCORDION (18.00s 1:1 RECREATION)
       Rebuilds the power-of-2 depth stack, 1px hairline micro-captions, and gap-revealed behind-card
       giant center titles dynamically for any client brand kit & uploaded photos.
 ================================================================================
+
+
+
+================================================================================
+PROJECT 27 — GENERAL CONDITION: SPATIAL EXHIBITION REEL (10.00s 1:1 RECREATION)
+================================================================================
+  ID:            generalcondition-exhibition
+  Index:         27
+  Duration:      10.00 seconds (600 frames @ 60.0 fps) | Exact match to 10.010s MP4
+  Aspect:        9:16 default (640×1136 native source) + responsive 16:9 layout
+  Reference:     /assets/aistudio/b712bdcf5817a7bb7b0bd961478b83ab_720w_2c2566f9.mp4
+  Files:
+    - Timeline:  src/engine/generalConditionTimeline.ts
+    - Renderer:  src/engine/generalConditionRenderer.ts
+    - Audio:     src/audio/generalConditionSoundEngine.ts + original 84 BPM MP4 audio sync
+    - Wardrobe:  `spatial-exhibition-reel` (Module #27 in Mix & Match Studio + Brain)
+
+  Trio Forensic Measurements:
+    - Geometry & Depth Planes (Angle 1): Pure #000000 canvas (640×1136). Opens and closes on a
+      3-plane Z-depth scattered portfolio cloud (deep dimmed plane ~38%, mid plane ~70%, bright
+      foreground 100% with soft dark elevation cast shadows). In Act 03 (2.85s–8.10s), all 7
+      exhibition cards lock strictly inside Y ∈ [13.5%, 86.5%] (73% card height × 74.5% card width,
+      3.6% pitch-black gutters that subtly breathe wider under peak horizontal whip velocity).
+    - Temporal & Kinematics (Angle 2): 4 seamless acts across 10.00s:
+      * Act 01 (0.00s–1.30s): Wave 1 downward Z-parallax drift peaking at 0.33s (MAD 27.5).
+      * Act 02 (1.30s–2.85s): Wave 2 downward parallax pull-in (peak 1.60s, MAD 17.9) centering
+        the vintage etched kangaroo poster before converging smoothly (2.42s–2.85s) into the
+        horizontal exhibition strip.
+      * Act 03 (2.85s–8.10s): Dwell on Plinth Tote (2.85s–3.55s) → Whip-Glide 1 (3.55s–5.95s,
+        peak 4.10s) landing on overhead "Invoice" & Crimson Kangaroo Envelope flatlay → Whip-Glide 2
+        (5.95s–8.10s, peak 6.93s, MAD 39.3) landing on Concrete Stairs Tote Bag.
+      * Act 04 (8.10s–10.00s): Reverse Z-depth collage fan-out (8.10s–9.18s) behind the anchored
+        foreground tote bag (scaling 73% → 62% height) into a 0.0px dead-still gallery hold.
+    - Audio (Angle 3): 44.1 kHz stereo AAC dark ambient R&B / trap instrumental (~84 BPM / 168
+      half-time triplet hi-hat rolls, major sub drops at 2.20s, 3.30s, 4.13s, 6.61s, 7.75s, 8.57s)
+      synced directly from the reference MP4 + procedural 84 BPM WebAudio chord/808 synth engine.
+
+  7 Bespoke Exhibition Cards (Supports Custom Uploaded Exhibition Photos):
+    - Card 01: Matte-black canvas tote on stone plinth with split-semicircle & circle logo
+    - Card 02: Diagonal studio banner ribbon with white `generalcondition` wordmark
+    - Card 03: Dual dark titanium iPhone 15 Pro mockups (crimson kangaroo & cobalt elephant)
+    - Card 04: Overhead Swiss stationery flatlay (folded "Invoice", violet pouch, cobalt box, red kangaroo envelope)
+    - Card 05: Matte-black sculptural LED wall lightbox ("WELL, IT'S ABOUT TIME..." + halftone footprints)
+    - Card 06: Bold B&W `W—ORK / 40+` & giant white circle/semicircle poster
+    - Card 07: Street-style hand holding geometric circle/semicircle tote on concrete stairs
+
+  Wardrobe Module #27 Extracted:
+    - `spatial-exhibition-reel` — Z-Depth Spatial Collage & Exhibition Whip (5.0s default, role: montage)
+      Rebuilds the 3-plane Z-depth downward parallax drift → 73%-tall horizontal exhibition whip →
+      reverse Z-depth hero fan-out dynamically for any client brand kit & uploaded photos.
+================================================================================

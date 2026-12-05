@@ -120,6 +120,12 @@ import {
   VERTICAL_INDEX_REFERENCE_URL,
   VERTICAL_INDEX_TOTAL_FRAMES,
 } from './verticalIndexTimeline';
+import {
+  GENERAL_CONDITION_ACTS,
+  GENERAL_CONDITION_DURATION,
+  GENERAL_CONDITION_REFERENCE_URL,
+  GENERAL_CONDITION_TOTAL_FRAMES,
+} from './generalConditionTimeline';
 
 export type ProjectId =
   | 'aesthetic-therapy'
@@ -147,7 +153,8 @@ export type ProjectId =
   | 'coca-cola-zero-caffeine'
   | 'softwarewow-reel'
   | 'cambridge-audio-carousel'
-  | 'vertical-accordion-index';
+  | 'vertical-accordion-index'
+  | 'generalcondition-exhibition';
 
 export interface ProjectMeta {
   id: ProjectId;
@@ -753,6 +760,26 @@ export const STUDIO_LIBRARY: ProjectMeta[] = [
     },
     description:
       '1:1 Trio reverse-engineered 18.00-second 9:16 vertical portfolio index (2 seamless 9.00s cycles of 5 projects @ exact 1.80s asymmetric whip-settle detents): 5 stacked 400px-wide cards scale dynamically by power-of-2 depth (400 → 200 → 100px) with constant 54px hairline/micro-label gaps. Giant behind-card center titles peek out along the black side margins (Lu…eo, Hu…on, Ri…ply, Vis…tric, JID…ker) and flash cleanly in full through the 54px parting gap during every vertical surge, featuring Lummi silhouette, 3D Hunter® Icon hub, 6.7fps Rico® Supply stop-motion archive, Visual Electric portrait, and levitating isometric JIDU hardware.',
+  },
+  {
+    id: 'generalcondition-exhibition',
+    index: '27',
+    title: 'General Condition: Spatial Exhibition Reel',
+    tagline: '3-plane Z-depth collage drift, 7-card horizontal exhibition whips & reverse fan-out',
+    duration: GENERAL_CONDITION_DURATION,
+    totalFrames: GENERAL_CONDITION_TOTAL_FRAMES,
+    defaultAspect: '9:16',
+    nativeResolution: '640×1136',
+    referenceVideoUrl: GENERAL_CONDITION_REFERENCE_URL,
+    acts: GENERAL_CONDITION_ACTS,
+    heroJumpTimes: {
+      'gc-act-1': 0.55,
+      'gc-act-2': 2.05,
+      'gc-act-3': 5.15,
+      'gc-act-4': 9.25,
+    },
+    description:
+      '1:1 Trio reverse-engineered 10.00-second 9:16 dark monochrome spatial showcase (60fps, 84 BPM ambient trap): opens on a 3-plane Z-depth scattered portfolio cloud drifting downward in parallax, pulls the etched kangaroo poster into center before converging seamlessly into a locked 73%-tall horizontal exhibition strip, launches two high-speed whip-glides across 7 bespoke brand plates (plinth tote, diagonal wordmark ribbon, dual kangaroo/elephant iPhones, overhead "Invoice" & crimson envelope flatlay, LED footprint lightbox, "W—ORK 40+" poster, and concrete stairs tote), and concludes with a reverse Z-depth collage fan-out into a dead-still architectural hold.',
   },
 ];
 

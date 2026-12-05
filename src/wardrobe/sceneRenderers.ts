@@ -1499,6 +1499,202 @@ export function renderWardrobeModule(
       return;
     }
 
+    // 27. Z-DEPTH SPATIAL COLLAGE & HORIZONTAL EXHIBITION WHIP (Extracted from Project 27 · General Condition)
+    case 'spatial-exhibition-reel': {
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(0, 0, w, h);
+
+      const isLandscape = w > h * 1.1;
+      const stageW = isLandscape ? h * (9 / 16) : w;
+      const stageX = (w - stageW) * 0.5;
+      const stripTop = h * 0.135;
+      const stripH = h * 0.73;
+      const stripCardW = isLandscape ? h * 0.44 : stageW * 0.745;
+      const baseGutter = isLandscape ? h * 0.026 : stageW * 0.036;
+
+      const brandTxt = (kit.brandName || headline || 'STUDIO').trim();
+      const accentHex = kit.accentHex || '#B92622';
+      const lightHex = kit.lightHex || '#F3F3F1';
+
+      // Helper to render either a client photo plate or a bespoke studio graphic plate
+      const drawSpatialPlate = (px: number, py: number, pw: number, ph: number, idx: number) => {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(px, py, pw, ph);
+        ctx.clip();
+        const img = photo(idx);
+        if (img) {
+          drawCover(ctx, img, px, py, pw, ph, '#111214', 1.03);
+          const vig = ctx.createLinearGradient(px, py, px, py + ph);
+          vig.addColorStop(0, 'rgba(0,0,0,0.14)');
+          vig.addColorStop(0.55, 'rgba(0,0,0,0.0)');
+          vig.addColorStop(1, 'rgba(0,0,0,0.44)');
+          ctx.fillStyle = vig;
+          ctx.fillRect(px, py, pw, ph);
+        } else {
+          // Architectural dark brand plate fallback
+          const bg = ctx.createLinearGradient(px, py, px + pw, py + ph);
+          bg.addColorStop(0, idx % 2 === 0 ? '#18191D' : '#101114');
+          bg.addColorStop(1, '#09090B');
+          ctx.fillStyle = bg;
+          ctx.fillRect(px, py, pw, ph);
+
+          if (idx % 3 === 1) {
+            ctx.fillStyle = accentHex;
+            ctx.fillRect(px + pw * 0.16, py + ph * 0.56, pw * 0.68, ph * 0.28);
+          } else {
+            ctx.fillStyle = lightHex;
+            ctx.beginPath();
+            ctx.arc(px + pw * 0.5, py + ph * 0.46, pw * 0.24, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(px + pw * 0.5, py + ph * 0.68, pw * 0.22, 0, Math.PI, false);
+            ctx.closePath();
+            ctx.fill();
+          }
+        }
+        // Subtle editorial brand caption on focal plates
+        ctx.fillStyle = 'rgba(244,244,240,0.86)';
+        ctx.font = `600 ${Math.max(10, Math.round(pw * 0.048))}px "Inter", sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillText(idx === 0 ? brandTxt.toLowerCase() : idx === 3 ? subline : tag, px + pw * 0.5, py + ph * 0.93);
+        ctx.restore();
+      };
+
+      // Phase 1 (0.00–0.28): 3-Plane Z-Depth Parallax Collage Drift → Strip Convergence
+      if (p < 0.28) {
+        const drift = cubicBezier(0.16, 1, 0.3, 1, clamp01(p / 0.24));
+        const conv = cubicBezier(0.76, 0, 0.24, 1, clamp01((p - 0.2) / 0.08));
+        const collageAlpha = 1 - conv;
+
+        if (collageAlpha > 0.01) {
+          ctx.save();
+          ctx.globalAlpha = collageAlpha;
+          const zScale = 1 + conv * 0.22;
+          ctx.translate(cx, cy);
+          ctx.scale(zScale, zScale);
+          ctx.translate(-cx, -cy);
+
+          const collage = [
+            { depth: 0, x: -0.05, y: -0.32, cw: 0.54, ch: 0.44, rot: -0.06, idx: 0 },
+            { depth: 0, x: 0.48, y: -0.38, cw: 0.56, ch: 0.42, rot: 0.08, idx: 1 },
+            { depth: 1, x: -0.18, y: 0.08, cw: 0.46, ch: 0.46, rot: 0.0, idx: 2 },
+            { depth: 1, x: 0.66, y: 0.06, cw: 0.48, ch: 0.42, rot: 0.04, idx: 3 },
+            { depth: 2, x: 0.16, y: -0.08, cw: 0.64, ch: 0.62, rot: 0.0, idx: 4 },
+            { depth: 2, x: -0.06, y: 0.42, cw: 0.54, ch: 0.46, rot: -0.08, idx: 0 },
+            { depth: 2, x: 0.48, y: 0.36, cw: 0.62, ch: 0.44, rot: 0.28, idx: 1 },
+          ];
+
+          for (const c of collage) {
+            const speed = c.depth === 0 ? 0.38 : c.depth === 1 ? 0.68 : 1.0;
+            const cw = c.cw * stageW;
+            const ch = c.ch * h;
+            const px = stageX + c.x * stageW;
+            const py = (c.y + drift * 0.64 * speed) * h;
+
+            ctx.save();
+            ctx.translate(px + cw * 0.5, py + ch * 0.5);
+            ctx.rotate(c.rot);
+            if (c.depth >= 1) {
+              ctx.shadowColor = 'rgba(0,0,0,0.82)';
+              ctx.shadowBlur = c.depth === 2 ? 36 : 20;
+              ctx.shadowOffsetY = 14;
+            }
+            drawSpatialPlate(-cw * 0.5, -ch * 0.5, cw, ch, c.idx);
+            if (c.depth < 2) {
+              ctx.fillStyle = c.depth === 0 ? 'rgba(0,0,0,0.6)' : 'rgba(0,0,0,0.22)';
+              ctx.fillRect(-cw * 0.5, -ch * 0.5, cw, ch);
+            }
+            ctx.restore();
+          }
+          ctx.restore();
+        }
+
+        if (conv > 0.01) {
+          ctx.save();
+          ctx.globalAlpha = conv;
+          const sc = 0.86 + conv * 0.14;
+          ctx.translate(cx, cy);
+          ctx.scale(sc, sc);
+          ctx.translate(-cx, -cy);
+          const stride = stripCardW + baseGutter;
+          for (let i = -1; i <= 1; i++) {
+            drawSpatialPlate(cx - stripCardW * 0.5 + i * stride, stripTop, stripCardW, stripH, i + 1);
+          }
+          ctx.restore();
+        }
+        return;
+      }
+
+      // Phase 2 (0.28–0.80): Dual-Wave High-Speed Horizontal Exhibition Carousel
+      if (p < 0.8) {
+        const u = (p - 0.28) / 0.52;
+        let scrollIdx = 0;
+        let vel = 0;
+        if (u < 0.14) {
+          scrollIdx = 0;
+        } else if (u < 0.58) {
+          const w1 = (u - 0.14) / 0.44;
+          const e1 = cubicBezier(0.16, 1, 0.3, 1, clamp01(w1));
+          scrollIdx = 2.0 * e1;
+          vel = Math.sin(w1 * Math.PI) * 1.4;
+        } else {
+          const w2 = (u - 0.58) / 0.42;
+          const e2 = cubicBezier(0.16, 1, 0.3, 1, clamp01(w2));
+          scrollIdx = 2.0 + 2.0 * e2;
+          vel = Math.sin(w2 * Math.PI) * 1.6;
+        }
+
+        const dynGutter = baseGutter * (1 + vel * 0.32);
+        const stride = stripCardW + dynGutter;
+        for (let i = 0; i < 6; i++) {
+          const x = cx - stripCardW * 0.5 + (i - scrollIdx) * stride;
+          if (x + stripCardW < -20 || x > w + 20) continue;
+          drawSpatialPlate(x, stripTop, stripCardW, stripH, i);
+        }
+        return;
+      }
+
+      // Phase 3 (0.80–1.00): Reverse Z-Depth Collage Fan-Out & Hold
+      const fan = cubicBezier(0.16, 1, 0.3, 1, clamp01((p - 0.8) / 0.13));
+      const heroW = stripCardW * (1 - fan * 0.15);
+      const heroH = stripH * (1 - fan * 0.15);
+      const heroX = cx - heroW * 0.5;
+      const heroY = stripTop + (h * 0.31 - stripTop) * fan;
+
+      const fans = [
+        { ex: -0.24, ey: -0.4, cw: 0.44, ch: 0.24, depth: 0, idx: 0 },
+        { ex: 0.24, ey: -0.4, cw: 0.44, ch: 0.24, depth: 0, idx: 1 },
+        { ex: -0.44, ey: 0.15, cw: 0.46, ch: 0.52, depth: 1, idx: 2 },
+        { ex: 0.46, ey: 0.18, cw: 0.44, ch: 0.48, depth: 1, idx: 3 },
+        { ex: -0.2, ey: -0.2, cw: 0.56, ch: 0.22, depth: 1, idx: 1 },
+        { ex: 0.42, ey: -0.18, cw: 0.38, ch: 0.32, depth: 1, idx: 0 },
+      ];
+      for (const f of fans) {
+        const cw = f.cw * stageW;
+        const ch = f.ch * h;
+        const fx = cx + f.ex * stageW * fan - cw * 0.5;
+        const fy = cy + f.ey * h * fan - ch * 0.5;
+        ctx.save();
+        ctx.globalAlpha = clamp01(fan * 1.35) * (f.depth === 0 ? 0.4 : 0.88);
+        drawSpatialPlate(fx, fy, cw, ch, f.idx);
+        if (f.depth === 0) {
+          ctx.fillStyle = 'rgba(0,0,0,0.48)';
+          ctx.fillRect(fx, fy, cw, ch);
+        }
+        ctx.restore();
+      }
+
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.88)';
+      ctx.shadowBlur = 42 * fan;
+      ctx.shadowOffsetY = 16 * fan;
+      drawSpatialPlate(heroX, heroY, heroW, heroH, 4);
+      ctx.restore();
+      return;
+    }
+
     default: {
       drawDarkGrain(ctx, w, h, kit.darkHex, localTime);
       drawCover(ctx, photo(0), 0, 0, w, h, kit.darkHex, 1.04);

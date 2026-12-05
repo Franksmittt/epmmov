@@ -533,6 +533,26 @@ export const WARDROBE_MODULES: WardrobeModule[] = [
     defaultTag: 'INDEX 01–05',
     defaultTransitionIn: 'cut',
   },
+  {
+    id: 'spatial-exhibition-reel',
+    name: 'Z-Depth Spatial Collage & Exhibition Whip',
+    shortName: 'Spatial Reel',
+    role: 'montage',
+    sourceProjectId: 'generalcondition-exhibition',
+    sourceLabel: 'Project 27 · General Condition',
+    defaultDuration: 5.0,
+    minDuration: 3.2,
+    maxDuration: 10.0,
+    vibes: ['editorial', 'luxury', 'architectural', 'minimal'],
+    bestFor: ['branding', 'portfolio', 'agency', 'packaging', 'lookbook', 'identity', 'merch'],
+    description:
+      'Opens on a 3-plane Z-depth scattered portfolio cloud descending in parallax, converges smoothly into a 73%-tall horizontal exhibition carousel whipping across client plates, and blooms outward into a reverse Z-depth hero lockup.',
+    photoSlotsNeeded: 4,
+    defaultHeadline: 'BRAND IDENTITY',
+    defaultSubline: 'PACKAGING · DIGITAL · PRINT',
+    defaultTag: 'EXHIBITION 01–07',
+    defaultTransitionIn: 'cut',
+  },
 
   // ================= PRODUCT HERO & OFFER MODULES (3) =================
   {

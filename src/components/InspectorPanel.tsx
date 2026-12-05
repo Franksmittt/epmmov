@@ -151,6 +151,12 @@ import {
   VerticalIndexCustomCopy,
   VerticalIndexLayerFlags,
 } from '../engine/verticalIndexTimeline';
+import {
+  DEFAULT_GENERAL_CONDITION_COPY,
+  DEFAULT_GENERAL_CONDITION_LAYERS,
+  GeneralConditionCustomCopy,
+  GeneralConditionLayerFlags,
+} from '../engine/generalConditionTimeline';
 import { LoadedDrivePhoto } from '../services/googleDriveBoesman';
 
 interface InspectorPanelProps {
@@ -335,6 +341,14 @@ interface InspectorPanelProps {
   verticalIndexPhotos: LoadedDrivePhoto[];
   onUploadVerticalIndexPhotos: (files: FileList) => void;
   onClearVerticalIndexPhotos: () => void;
+  // Project 27: General Condition Spatial Exhibition Reel
+  generalConditionLayers: GeneralConditionLayerFlags;
+  onToggleGeneralConditionLayer: (key: keyof GeneralConditionLayerFlags) => void;
+  generalConditionCopy: GeneralConditionCustomCopy;
+  onChangeGeneralConditionCopy: (patch: Partial<GeneralConditionCustomCopy>) => void;
+  generalConditionPhotos: LoadedDrivePhoto[];
+  onUploadGeneralConditionPhotos: (files: FileList) => void;
+  onClearGeneralConditionPhotos: () => void;
   onResetCurrent: () => void;
 }
 
@@ -581,6 +595,15 @@ const VERTICAL_INDEX_LAYER_ITEMS: { key: keyof VerticalIndexLayerFlags; label: s
   { key: 'filmGrain', label: 'Edge Vignette Depth Polish', detail: 'Subtle top/bottom optical falloff on collapsed strips' },
 ];
 
+const GENERAL_CONDITION_LAYER_ITEMS: { key: keyof GeneralConditionLayerFlags; label: string; detail: string }[] = [
+  { key: 'zDepthCollage', label: '3-Plane Z-Depth Collage', detail: 'Opening downward parallax cloud & finale reverse fan-out' },
+  { key: 'horizontalExhibition', label: '7-Card Horizontal Exhibition Rail', detail: 'Locked 73%-tall strip with dual-wave whip deceleration' },
+  { key: 'brandTypography', label: 'Swiss Editorial Typography', detail: 'Wordmarks, ABOUT—US, SERVICES, Invoice & W—ORK 40+ copy' },
+  { key: 'editorialCards', label: 'Bespoke Studio Plates', detail: 'Plinth tote, dual iPhones, red envelope flatlay & LED lightbox' },
+  { key: 'depthShadows', label: '3D Elevation Cast Shadows', detail: 'Soft dark Z-plane separation shadows behind hero cards' },
+  { key: 'studioGrain', label: '24fps Studio Micro-Grain', detail: 'Subtle tactile architectural print noise across obsidian' },
+];
+
 export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   projectId,
   aestheticLayers,
@@ -739,6 +762,13 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   verticalIndexPhotos,
   onUploadVerticalIndexPhotos,
   onClearVerticalIndexPhotos,
+  generalConditionLayers,
+  onToggleGeneralConditionLayer,
+  generalConditionCopy,
+  onChangeGeneralConditionCopy,
+  generalConditionPhotos,
+  onUploadGeneralConditionPhotos,
+  onClearGeneralConditionPhotos,
   onResetCurrent,
 }) => {
   const isModified =
@@ -835,6 +865,10 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
       ? JSON.stringify(verticalIndexLayers) !== JSON.stringify(DEFAULT_VERTICAL_INDEX_LAYERS) ||
         JSON.stringify(verticalIndexCopy) !== JSON.stringify(DEFAULT_VERTICAL_INDEX_COPY) ||
         verticalIndexPhotos.length > 0
+      : projectId === 'generalcondition-exhibition'
+      ? JSON.stringify(generalConditionLayers) !== JSON.stringify(DEFAULT_GENERAL_CONDITION_LAYERS) ||
+        JSON.stringify(generalConditionCopy) !== JSON.stringify(DEFAULT_GENERAL_CONDITION_COPY) ||
+        generalConditionPhotos.length > 0
       : JSON.stringify(resistanceLayers) !== JSON.stringify(DEFAULT_RESISTANCE_LAYERS) ||
         JSON.stringify(resistanceCopy) !== JSON.stringify(DEFAULT_RESISTANCE_COPY) ||
         resistanceCustomPhotos.length > 0;
@@ -1143,6 +1177,16 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 item.detail,
                 verticalIndexLayers[item.key],
                 () => onToggleVerticalIndexLayer(item.key)
+              )
+            )
+          : projectId === 'generalcondition-exhibition'
+          ? GENERAL_CONDITION_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                generalConditionLayers[item.key],
+                () => onToggleGeneralConditionLayer(item.key)
               )
             )
           : WAGTAIL_LAYER_ITEMS.map((item) =>
@@ -3790,6 +3834,119 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                   value={verticalIndexCopy.item5Title}
                   maxLength={24}
                   onChange={(e) => onChangeVerticalIndexCopy({ item5Title: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+            </div>
+          </>
+        ) : projectId === 'generalcondition-exhibition' ? (
+          <>
+            <div className="flex flex-col gap-2 pb-3 border-b border-zinc-800/70">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-medium text-zinc-300">
+                  Custom Exhibition Plates (7 Cards)
+                </span>
+                <span className="text-[10px] font-mono tabular-nums text-zinc-500">
+                  {generalConditionPhotos.length > 0
+                    ? `${generalConditionPhotos.length} Custom Active`
+                    : '7 Built-In Studio Plates'}
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <label className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg border border-zinc-700/80 bg-zinc-900 hover:bg-zinc-800 text-[11px] font-medium text-zinc-200 cursor-pointer transition-colors">
+                  <Upload className="w-3.5 h-3.5" />
+                  {generalConditionPhotos.length > 0
+                    ? 'Add / Swap Exhibition Photos'
+                    : 'Upload Exhibition Photos'}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    multiple
+                    className="hidden"
+                    onChange={(e) => {
+                      if (e.target.files?.length) onUploadGeneralConditionPhotos(e.target.files);
+                      e.target.value = '';
+                    }}
+                  />
+                </label>
+                {generalConditionPhotos.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={onClearGeneralConditionPhotos}
+                    className="px-2.5 py-2 rounded-lg border border-zinc-800 bg-black/70 text-[11px] text-zinc-400 hover:text-white cursor-pointer"
+                    title="Clear custom exhibition photos"
+                  >
+                    Clear
+                  </button>
+                )}
+              </div>
+              {generalConditionPhotos.length > 0 && (
+                <div className="grid grid-cols-5 gap-1.5 pt-1">
+                  {generalConditionPhotos.slice(0, 10).map((photo) => (
+                    <div
+                      key={photo.id}
+                      className="aspect-square rounded border border-zinc-800 overflow-hidden bg-black"
+                      title={photo.name}
+                    >
+                      <img
+                        src={photo.objectUrl}
+                        alt={photo.name}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 gap-2">
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Brand Wordmark</span>
+                <input
+                  type="text"
+                  value={generalConditionCopy.brandName}
+                  maxLength={24}
+                  onChange={(e) => onChangeGeneralConditionCopy({ brandName: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Opening Tablet Heading</span>
+                <input
+                  type="text"
+                  value={generalConditionCopy.aboutHeading}
+                  maxLength={14}
+                  onChange={(e) => onChangeGeneralConditionCopy({ aboutHeading: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Stationery Sheet Title</span>
+                <input
+                  type="text"
+                  value={generalConditionCopy.invoiceTitle}
+                  maxLength={18}
+                  onChange={(e) => onChangeGeneralConditionCopy({ invoiceTitle: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">LED Lightbox Quote</span>
+                <input
+                  type="text"
+                  value={generalConditionCopy.lightboxQuote}
+                  maxLength={32}
+                  onChange={(e) => onChangeGeneralConditionCopy({ lightboxQuote: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Portfolio Counter Badge</span>
+                <input
+                  type="text"
+                  value={generalConditionCopy.workCount}
+                  maxLength={8}
+                  onChange={(e) => onChangeGeneralConditionCopy({ workCount: e.target.value })}
                   className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
                 />
               </label>

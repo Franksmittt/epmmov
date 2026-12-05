@@ -227,8 +227,9 @@ const KEYWORD_SIGNALS: KeywordSignal[] = [
     reason: 'showcases multiple product variants and palette choices cleanly',
   },
   {
-    keywords: ['luxury', 'premium', 'minimal', 'studio', 'architect', 'gallery', 'modern', 'sleek', 'design', 'clean', 'portfolio', 'agency', 'case study', 'index', 'reel'],
+    keywords: ['luxury', 'premium', 'minimal', 'studio', 'architect', 'gallery', 'modern', 'sleek', 'design', 'clean', 'portfolio', 'agency', 'case study', 'index', 'reel', 'branding', 'identity', 'packaging', 'merch', 'lookbook'],
     boostModules: [
+      'spatial-exhibition-reel',
       'vertical-accordion-index',
       'modular-editorial-carousel',
       'asterisk-split-opener',
@@ -296,6 +297,7 @@ const GOAL_BLUEPRINTS: Record<
     preferredModules: [
       'roller-curtain-intro',
       'asterisk-split-opener',
+      'spatial-exhibition-reel',
       'vertical-accordion-index',
       'modular-editorial-carousel',
       'pac-four-tile-accordion',
@@ -327,6 +329,7 @@ const GOAL_BLUEPRINTS: Record<
     preferredModules: [
       'asterisk-split-opener',
       'prompt-search-launch',
+      'spatial-exhibition-reel',
       'modular-editorial-carousel',
       'four-spoke-turntable',
       'horizontal-band-slice',
@@ -505,6 +508,12 @@ function buildTailoredCopy(
         headline: `${brand} ${makeCleanWords(shortProduct)[0] || 'Index'}`,
         subline: shortProduct,
         tag: kit.industry || 'Selected Works',
+      };
+    case 'spatial-exhibition-reel':
+      return {
+        headline: brand,
+        subline: shortProduct,
+        tag: kit.industry || 'EXHIBITION',
       };
     case 'macro-slam-product':
       return {

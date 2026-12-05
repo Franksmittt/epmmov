@@ -1,0 +1,357 @@
+================================================================================
+TRIO FORENSIC REVERSE-ENGINEERING REPORT & PRODUCTION REBUILD BLUEPRINT
+================================================================================
+Subject Asset : generalcondition — Spatial Collage & Horizontal Exhibition Reel
+Source File   : public/assets/aistudio/b712bdcf5817a7bb7b0bd961478b83ab_720w_2c2566f9.mp4
+Archive ID    : Project 27 (generalcondition-exhibition)
+Method        : Trio Reverse-Engineering Framework (Angles 1, 2, 3)
+================================================================================
+
+
+--------------------------------------------------------------------------------
+0. CONTAINER & STREAM FORENSICS (FFPROBE VERIFIED)
+--------------------------------------------------------------------------------
+Container Format   : ISO MP4 / QuickTime (isom / avc1 / mp4a)
+File Size          : 1,124,261 bytes (1.07 MB)
+Total Bitrate      : 898.5 kbps
+Master Duration    : 10.010 seconds (video stream: exact 10.000s / audio: 10.009s)
+Native Resolution  : 640 × 1136 px (exact 9:16 vertical mobile aspect, 0.5634)
+Frame Rate         : 30.000 fps constant (300 total frames; 600 frames @ 60fps rebuild)
+Video Codec        : H.264 / AVC High Profile L3.1, yuv420p, BT.709 TV range (827 kbps)
+Audio Stream       : HE-AACv2, 44.1 kHz, 2-channel stereo, 64.0 kbps (219 AAC frames)
+Loop Continuity    : Non-seamless narrative arc (opens mid-drift in Z-space, closes on
+                     dead-still 0.83s architectural hold).
+
+
+================================================================================
+ANGLE 1 — SPATIAL GEOMETRY, Z-DEPTH ARCHITECTURE, PALETTE & TYPOGRAPHY
+================================================================================
+
+1.1 Canvas & Framing Architecture
+---------------------------------
+The entire 10.00s reel lives inside a pure void pitch-black stage (#000000). It
+uses TWO distinct spatial camera grammars connected by seamless Z-axis transitions:
+
+  A. 3-PLANE Z-DEPTH SCATTERED PORTFOLIO SPACE (Acts 01, 02, and 04)
+     - Cards are distributed across three distinct Z-depth tiers over #000000:
+       * Tier 0 (Deep Background Plane):
+           - Parallax speed factor : ~0.40× – 0.44×
+           - Atmospheric dimming   : ~38% – 42% luminance (darkened ~60% black multiply)
+           - Drop shadow           : None (recedes naturally into the black void)
+       * Tier 1 (Mid-Depth Plane):
+           - Parallax speed factor : ~0.68× – 0.72×
+           - Atmospheric dimming   : ~72% – 78% luminance (~22% black wash)
+           - Drop shadow           : Medium soft ambient shadow (blur ~24px, offsetY +10px)
+       * Tier 2 (Hero Foreground Plane):
+           - Parallax speed factor : 1.00× – 1.08×
+           - Atmospheric dimming   : 100% crisp contrast
+           - Drop shadow           : Deep soft architectural elevation shadow
+             (rgba(0,0,0,0.85), blur 42–48px, offsetY +18px) physically separating
+             hero cards from overlapping cards beneath them.
+
+  B. LOCKED HORIZONTAL EXHIBITION RAIL (Act 03: 2.85s – 8.10s)
+     Measured directly in native 640 × 1136 RGB frames at t = 3.2s, 4.1s, 5.5s, 6.9s, 7.8s:
+     - Top Letterbox Band    : Y = [0 .. 152]     -> 153 px (13.47% of height), pure #000000
+     - Active Strip Bounds   : Y = [153 .. 982]   -> 830 px (73.06% of height)
+     - Bottom Letterbox Band : Y = [983 .. 1135]  -> 153 px (13.47% of height), pure #000000
+       (Note: Perfectly centered vertically to within 1 pixel!)
+     - Card Width at Rest    : 472 px (73.75% of 640 px width)
+     - Card Aspect Ratio     : 472 × 830 px = 0.5687 (nearly identical to 9:16!)
+     - Card Corner Radius    : 0 px razor-sharp architectural edges on exhibition plates
+                               (only hardware device mockups like iPhones/tablets carry
+                               realistic device corner radii ~8%–13% of width).
+     - Resting Vertical Gutter Between Adjacent Cards:
+       * Measured at t = 3.2s : 19 px (2.97% of W)
+       * Measured at t = 5.5s : 21–22 px (3.36% of W)
+       * Measured at t = 7.8s : 24–25 px (3.83% of W)
+     - CRITICAL FORENSIC DISCOVERY — DYNAMIC MOMENTUM GUTTER BREATHING:
+       * At t = 4.10s (peak of Horizontal Whip 1), the black gutter between passing
+         cards stretches to 96 px (15.0% of W — 4.3× wider than at rest!).
+       * At t = 6.90s (peak of Horizontal Whip 2), the black gutter stretches to
+         72 px (11.25% of W — 3.2× wider than at rest!).
+       * Mechanism: Adjacent cards in the horizontal strip do NOT move as a single
+         rigid precomp. Instead, each card has either (a) a 2–3 frame elastic lag /
+         spring follow behind the card ahead of it, or (b) a velocity-proportional
+         spacing expansion: `gutter(v) = baseGutter * (1 + k * |velocity|)`.
+         Reproducing this gutter expansion is the #1 secret to capturing the rubbery,
+         luxury-editorial momentum of the original reel.
+
+  C. FINALE REVERSE Z-DEPTH LOCKUP GEOMETRY (Act 04: 8.10s – 10.00s)
+     Measured at t = 9.60s (dead-still hold):
+     - Overall bounding box of the fanned collage: Y = [103 .. 1050] (83.45% of H).
+     - Hero Foreground Card (Card 7 — Concrete Stairs Tote):
+       * Scales gently down from 73.1% height -> ~62.0% height (0.85× relative scale).
+       * Shifts slightly lower-center (top moves from 13.5% -> ~31.0% H) to create
+         editorial breathing room for the upper dark iPhone UI cards fanning behind it.
+
+1.2 Color System & Chromatic Strategy
+-------------------------------------
+The reel enforces an ultra-disciplined 90% Achromatic Dark Luxury palette so that
+selective chromatic pops (crimson, cobalt, lavender, emerald) feel museum-curated:
+
+  - #000000  Void Pitch            (Master stage background, letterbox bands, gutters)
+  - #0B0C0E  Obsidian Matte        (Dark UI bezels, poster bases, shadow planes)
+  - #18191D  Studio Charcoal       (Canvas tote fabric, concrete risers, dark plinths)
+  - #3C3D41  Architectural Stone   (Lit stair treads, studio key-light surfaces)
+  - #EAEAE7  Gallery Chalk White   (Geometric brand logo prints, primary headlines)
+  - #E6E0D8  Archival Cream Paper  (Card 4 folded "Invoice" stationery sheet)
+  - #B92622  Kangaroo Crimson      (Card 3 left iPhone etching & Card 4 red envelope)
+  - #2C57B8  Cobalt Packaging      (Card 3 right iPhone elephant & Card 4 glossy box)
+  - #8B5C9B  Translucent Lavender  (Card 4 frosted pouch & Act 04 iridescent app tiles)
+  - #3C7A68  Deep Studio Emerald   (Card 4 olive tray & Act 04 lower-right app tiles)
+
+1.3 Typography & Brand Mark System
+----------------------------------
+  - Primary Sans Family : Neo-Grotesk geometric sans (Neue Haas Grotesk / Inter Medium
+                          & SemiBold, tight tracking -0.02em to -0.04em).
+  - Wordmark            : Lowercase tight-tracked `generalcondition` (Medium/SemiBold).
+  - Display Treatments  :
+      * Stacked oversized geometric capitals with em-dash breaks (`ABO / UT—US`, `W—ORK`).
+      * Clean architectural uppercase labels (`SERVICES`, `BE TRUE HERE.`, `WELL, IT'S ABOUT TIME...`).
+      * Refined Swiss editorial invoice layout (`Invoice`, `General Condition Studio`).
+  - Iconic Brand Emblem : Three-part minimalist geometric mark used on totes & UI:
+      1. Large upper-center filled circle (radius ~0.34× size)
+      2. Small upper-right satellite circle (radius ~0.095× size)
+      3. Lower semicircle bowl facing upward (radius ~0.31× size)
+
+
+================================================================================
+ANGLE 2 — TEMPORAL KINEMATICS, MAD VELOCITY PROFILE & 4-ACT CHOREOGRAPHY
+================================================================================
+
+2.1 Frame-by-Frame MAD (Mean Absolute Pixel Difference) Velocity Telemetry
+--------------------------------------------------------------------------
+Measured across all 300 native 30fps frames (160×284 luma proxy):
+
+  Time Window     | Mean MAD | Peak MAD | Peak Frame (Time) | Motion Phase
+  ----------------+----------+----------+-------------------+----------------------------------
+  0.00s – 0.17s   |   5.29   |  10.83   | f=004  (0.133s)   | Ramp-up into Wave 1 drift
+  0.17s – 0.50s   |  21.66   |  26.92   | f=010  (0.333s)   | PEAK 1: Fast downward Z-drift
+  0.50s – 1.17s   |   5.28   |  15.93   | f=015  (0.500s)   | Smooth exponential deceleration
+  1.17s – 1.33s   |   2.85   |   5.57   | f=039  (1.300s)   | Inflection / Wave 2 launch
+  1.33s – 1.67s   |  14.79   |  17.88   | f=047  (1.567s)   | PEAK 2: Kangaroo pull-in surge
+  1.67s – 2.33s   |   6.95   |  14.41   | f=050  (1.667s)   | Deceleration onto center kangaroo
+  2.33s – 2.83s   |  11.89   |  21.16   | f=073  (2.433s)   | PEAK 3: Z-Zoom Strip Convergence
+  2.83s – 3.50s   |   0.73   |   2.18   | f=085  (2.833s)   | DWELL 1: Card 1 (Plinth Tote)
+  3.50s – 4.17s   |  11.23   |  20.20   | f=123  (4.100s)   | PEAK 4: Horizontal Whip 1 launch
+  4.17s – 5.83s   |   9.08   |  15.82   | f=125  (4.167s)   | Long 1.65s glide -> Card 4 Invoice
+  5.83s – 6.67s   |  12.10   |  22.45   | f=199  (6.633s)   | Horizontal Whip 2 acceleration
+  6.67s – 7.00s   |  36.13   |  38.91   | f=207  (6.900s)   | PEAK 5: Maximum-speed Whip 2 blur!
+  7.00s – 8.00s   |  14.85   |  32.06   | f=210  (7.000s)   | 1.05s glide -> Card 7 Stairs Tote
+  8.00s – 8.50s   |  13.19   |  16.32   | f=244  (8.133s)   | PEAK 6: Reverse Z-Depth Fan-Out
+  8.50s – 9.17s   |   3.07   |   8.54   | f=255  (8.500s)   | Quintic feather settle
+  9.17s – 10.00s  |   0.09   |   0.25   | f=275  (9.167s)   | DEAD-STILL HOLD (0.00 at 9.80s+)
+
+2.2 Mathematical Easing Signature
+---------------------------------
+Every single transition in the reel avoids linear or symmetric ease-in-out curves.
+Instead, it uses an **Asymmetric Explosive-Launch / Long-Tail Exponential Settle**:
+  - Acceleration phase : 20% – 28% of move duration (fast whip snap)
+  - Deceleration tail  : 72% – 80% of move duration (velvety heavy inertia settle)
+  - Best-fit Cubic Bezier equivalents:
+      * Z-Depth Wave Surges (Acts 01–02) : cubic-bezier(0.16, 1.00, 0.30, 1.00) (OutExpo)
+      * Z-Convergence Lock (2.42–2.85s)  : cubic-bezier(0.76, 0.00, 0.24, 1.00) (InOutQuart)
+      * Horizontal Whip Glides (Act 03)  : Blended Whip-Settle:
+          `whip(u) = lerp(smoothstep(u), 1 - (1 - u)^3.8, 0.72)`
+          (or After Effects Speed Graph: 18% outgoing influence, 84% incoming influence!)
+      * Reverse Z-Depth Fan-Out (Act 04) : cubic-bezier(0.12, 1.00, 0.22, 1.00) (OutQuint)
+
+2.3 Exact 4-Act Choreography Breakdown
+--------------------------------------
+  ACT 01 [0.00s – 1.30s] — Z-Depth Scattered Portfolio Drift (Wave 1)
+    * Nine staggered dark portfolio & device cards float across 3 depth tiers and glide
+      downward in differential parallax (foreground descends ~2.4× faster than deep bg).
+    * Foreground left (tilted -5° to -9°): Matte sculptural 3D organic silhouette poster
+      with bottom `generalcondition` wordmark.
+    * Foreground right (tilted +22°): Dark titanium tablet displaying stacked `ABO / UT—US`
+      with body copy ("This is solely about us and no one else...").
+    * Mid-left: Matte dark iPhone showing "Discover more about SERVICES".
+    * Mid-right: Charcoal plate with crisp 8-ray geometric asterisk + "make it simple".
+
+  ACT 02 [1.30s – 2.85s] — Kangaroo Pull-In & Strip Convergence (Wave 2)
+    * At 1.32s, a second downward parallax surge slides the intricate vertical white-on-black
+      etched Kangaroo Poster ("BE TRUE HERE." / "BECOME A FREE-SPIRITED HERO TODAY" /
+      `generalcondition`) directly into dead-center foreground focus (~2.05s).
+    * Above it, the deep background plane reveals the matte-black tote bag (left), diagonal
+      `generalcondition` banner ribbon (top-right), and dual dark phone backs (mid-right).
+    * At 2.42s – 2.85s, the 3D Z-planes perform a rapid Z-zoom convergence into a single
+      flat plane locked strictly to Y = [153..982] (73.06% H), locking cleanly onto Card 1.
+
+  ACT 03 [2.85s – 8.10s] — Dual-Wave High-Speed Horizontal Exhibition Carousel
+    * Dwell 1 (2.85s – 3.55s): Dead-still showcase on Card 1 (Plinth Tote Bag) with right
+      edge peek of Card 2 (Diagonal Wordmark Ribbon).
+    * Whip-Glide 1 (3.55s – 5.95s): Launches R->L at 3.55s, peaks at 4.10s (gutter opens
+      to 96px!), flashes cleanly past Card 2 (Diagonal Banner) and Card 3 (Dual iPhone 15
+      Pro Mockups: Crimson Kangaroo + Cobalt Elephant), then glides down a 1.65s tail to
+      frame Card 4 (Overhead Swiss "Invoice" + Red Kangaroo Envelope + Violet Pouch +
+      Cobalt Box Stationery Flatlay) dead center.
+    * Whip-Glide 2 (5.95s – 8.10s): Launches aggressively at 5.95s, hits maximum video
+      velocity at 6.90s (MAD 38.91, gutter opens to 72px!), sweeps past Card 5 (Matte-black
+      LED Lightbox with halftone footprints & "WELL, IT'S ABOUT TIME...") and Card 6 (Bold
+      B&W `W—ORK / 40+` & giant white circle poster), then settles cleanly onto Card 7
+      (Street-style Hand Holding Circle/Semicircle Tote Bag on Concrete Stairs).
+
+  ACT 04 [8.10s – 10.00s] — Reverse Z-Depth Collage Fan-Out & Final Architectural Hold
+    * At 8.10s, Card 7 stays anchored in the foreground, smoothly scaling from 73% -> 62%
+      height (0.85×) and settling slightly lower-center (top ~31% H) while casting a deep
+      elevation drop shadow.
+    * Simultaneously (8.10s – 9.18s), 6 surrounding UI/portfolio cards bloom radially
+      outward from behind Card 7 across Mid & Deep Z-planes:
+        1. Top-left Mid: Dark landscape iPhone UI ("14:07 / of learning / IMMERSE YOURSELF
+           IN THE JOURNEY OF OUR RECENT ARTISTIC PURSUITS", pills: ALL | ILLUSTRATION | BRANDING)
+        2. Top-right Mid: Dark portrait iPhone UI ("Discover more about SERVICES")
+        3. Mid-left Mid: Bold B&W `W—ORK / 40+` geometric circle poster
+        4. Mid/Bottom-right Mid: Iridescent violet/purple/emerald rounded app-icon tile grid
+        5. Top-left & Top-right Deep (40% dimmed): Architectural dark studio posters
+    * From 9.18s to 10.00s (0.82s), all motion drops to 0.00px for a confident gallery hold.
+
+
+================================================================================
+ANGLE 3 — AUDIO FORENSICS & SOUND-TO-MOTION SYNCHRONIZATION
+================================================================================
+
+3.1 Spectral & Rhythmic Measurements
+------------------------------------
+  - Codec & Spec      : HE-AACv2 Stereo, 44.1 kHz, 64 kbps, 10.009s
+  - Genre / Texture   : Dark ambient R&B / minimalist trap instrumental
+      * Lush low-pass filtered minor-9th synth pad chords (Fm9 -> Ebmaj9 -> Dbmaj9 -> Cm9)
+      * Deep warm 808 sub-bass glides with soft punchy sine kicks
+      * Crisp half-time snare/clap hits paired with rapid triplet hi-hat rolls (~178ms spacing)
+  - Verified PCM Onset Timestamps (RMS > 0.14):
+      * 1.62s (RMS 0.167) -> Exact sync with Wave 2 Kangaroo Pull-In peak (1.57s)
+      * 3.31s (RMS 0.457) -> Heavy beat drop right before Horizontal Whip 1 launch (3.55s)
+      * 4.14s (RMS 0.404) -> Exact sync with Horizontal Whip 1 peak velocity (4.10s!)
+      * 6.08s (RMS 0.156) -> Pre-cue right as Horizontal Whip 2 launches (5.95s)
+      * 6.63s (RMS 0.339) -> Sub impact driving Whip 2 into maximum velocity (6.90s)
+      * 7.77s (RMS 0.495) -> Loudest beat drop in track locking Card 7 (Stairs Tote) arrival
+      * 8.59s (RMS 0.409) -> Mid-settle pulse during Reverse Z-Depth Collage Fan-Out
+      * 9.41s (RMS 0.269) -> Final ambient resolution hit during dead-still hold
+  - Measured Inter-Onset Grid:
+      * Heavy hits at 3.31s -> 4.14s (0.83s), 7.77s -> 8.59s (0.82s), 8.59s -> 9.41s (0.82s)
+      * Fundamental half-time pulse ≈ 73.1 BPM (146.3 BPM double-time trap) with swung
+        84 BPM triplet hi-hat subdivisions.
+
+3.2 Sound-to-Motion Sync Rule
+-----------------------------
+Notice that visual accelerations do NOT start on the beat — **PEAK VELOCITY** lands on
+the beat (e.g., Whip 1 starts softly at 3.55s and peaks at 4.10s right on the 4.14s hit;
+Wave 2 starts at 1.32s and peaks at 1.57s right on the 1.62s hit). This "lead-in /
+peak-on-beat" timing makes motion feel effortlessly glued to music rather than robotic.
+
+
+================================================================================
+SECTION 4 — HOW TO ACCURATELY REBUILD THIS VIDEO (STEP-BY-STEP BLUEPRINT)
+================================================================================
+
+Below are two complete, production-ready rebuild recipes:
+  (A) Adobe After Effects (Exact 3D Layer & Camera Rig)
+  (B) Procedural HTML5 Canvas 2D / WebGL Code Architecture (Exact Implementation)
+
+--------------------------------------------------------------------------------
+REBUILD PATH A — ADOBE AFTER EFFECTS (60fps Master, 1080×1920 or 640×1136)
+--------------------------------------------------------------------------------
+Step 1: Master Composition Setup
+  - Create Comp `MAIN_10s`: 1080 × 1920 (9:16), 60 fps, Duration 10.00s, Background #000000.
+  - Drop audio track at 0:00 and add layer markers at:
+    `0.33s`, `1.57s`, `2.43s`, `2.85s`, `3.55s`, `4.10s`, `5.95s`, `6.90s`, `8.10s`, `9.18s`.
+
+Step 2: Prepare Exact-Proportion Assets (All Crisp 472:830 -> 796×1402 in 1080×1920)
+  - Prepare 7 Exhibition Hero Plates (9:16 portrait, zero border radius):
+      01_PlinthTote, 02_DiagonalBanner, 03_DualPhones, 04_InvoiceFlatlay,
+      05_LEDLightbox, 06_Work40Poster, 07_StairsTote.
+  - Prepare 6 Z-Collage UI/Poster Cards:
+      C1_SculpturalPoster, C2_AboutUsTablet (rot +22°), C3_ServicesPhone,
+      C4_MakeItSimple, C5_KangarooEtchingPoster, C6_LandscapePhoneUI, C7_IridescentIcons.
+
+Step 3: Build Act 01–02 Z-Depth Collage Comp (`COMP_Z_OPEN`)
+  - Enable 3D Layer switch on all 9 collage cards + add a 35mm 3D Camera + Master Null.
+  - Place cards at 3 discrete Z coordinates:
+      * Deep Plane : Z = +900  (add Exposure effect -1.4 stops or Tint 60% black)
+      * Mid Plane  : Z = +350  (add Exposure -0.35 stops + Drop Shadow: 80%, dist 18, soft 45)
+      * Hero Plane : Z = 0     (full exposure + Drop Shadow: 88%, dist 24, soft 75)
+  - Animate Master Null `Y Position` downward in TWO waves using Speed Graph (15% out, 85% in):
+      * Wave 1: 0.12s -> 1.25s (move +540px Y in 1080×1920)
+      * Wave 2: 1.32s -> 2.40s (move +660px Y, framing `C5_KangarooEtchingPoster` dead center)
+  - Convergence Transition (2.42s -> 2.85s):
+      * Push 3D Camera `Z` forward +320px (`easeInOutQuart`) while fading `COMP_Z_OPEN`
+        opacity 100% -> 0% and fading `COMP_HORIZONTAL_RAIL` in 0% -> 100% with scale
+        84% -> 100% over those exact 0.43s.
+
+Step 4: Build Act 03 Horizontal Exhibition Rail (`COMP_HORIZONTAL_RAIL`)
+  - Create a full-width Track Matte rectangle strictly locked to:
+      `Y_top = 13.47% * H` (259px @ 1920H), `Height = 73.06% * H` (1403px @ 1920H).
+  - Size all 7 Exhibition Plates to `Width = 73.75% * W` (796px @ 1080W) × `Height = 1403px`.
+  - Base Stride = `796px + 37px gutter = 833px`.
+  - Add a Null `SCROLL_CTRL` with Slider Control `cardIndex`:
+      * Keyframe 1: `t = 2.85s` -> `cardIndex = 0.0` (Hold through `3.55s`)
+      * Keyframe 2: `t = 3.55s` -> `cardIndex = 0.0`
+      * Keyframe 3: `t = 5.95s` -> `cardIndex = 3.0` (Speed Graph: 18% out, 84% in -> peaks 4.10s!)
+      * Keyframe 4: `t = 8.10s` -> `cardIndex = 6.0` (Speed Graph: 22% out, 82% in -> peaks 6.90s!)
+  - SECRET SAUCE EXPRESSION FOR DYNAMIC MOMENTUM GUTTER BREATHING (paste on each card's Position):
+      ```js
+      const idx = index - 1; // 0..6
+      const ctrl = thisComp.layer("SCROLL_CTRL").effect("cardIndex")("Slider");
+      const vel = Math.abs(ctrl.velocity); // cards/sec
+      const cardW = thisComp.width * 0.7375;
+      const baseGap = thisComp.width * 0.034;
+      const dynGap = baseGap * (1 + Math.min(2.6, vel * 0.55));
+      const x = thisComp.width * 0.5 + (idx - ctrl.value) * (cardW + dynGap);
+      [x, thisComp.height * 0.5];
+      ```
+  - Enable Motion Blur (Shutter Angle 135°, Phase -67.5°) so the 6.90s whip carries natural
+    horizontal cinema streak blur.
+
+Step 5: Build Act 04 Reverse Z-Depth Fan-Out (8.10s – 10.00s)
+  - At `t = 8.10s`, match-cut Card 7 (`07_StairsTote`) to a foreground Hero Layer:
+      * Scale: `100%` (8.10s) -> `85%` (9.18s) [OutQuint: 10% out, 90% in]
+      * Position Y: `50.0% H` (8.10s) -> `62.0% H` (9.18s)
+      * Drop Shadow: Opacity `0%` -> `88%`, Softness `0` -> `85px`
+  - Beneath Card 7, parent the 6 surrounding fan-out cards to start centered behind Card 7
+    at `Scale = 76%`, `Opacity = 0%`, and fan radially outward to their final grid positions
+    from `8.10s -> 9.18s` (OutQuint), holding completely frozen from `9.18s -> 10.00s`.
+  - Add an Adjustment Layer on top with subtle `Noise (3.2%, monochromatic)` at 24fps
+    (`posterizeTime(24)`) to unify photographic & vector plates with tactile studio grain.
+
+
+--------------------------------------------------------------------------------
+REBUILD PATH B — PROCEDURAL CANVAS 2D / CODE ARCHITECTURE (60fps Real-Time)
+--------------------------------------------------------------------------------
+This is the exact architecture implemented in `src/engine/generalConditionRenderer.ts`:
+
+1. Normalization & Aspect Portability:
+   - Compute `stageW = (aspect === '16:9') ? height * (9 / 16) : width`,
+     `stageX = (width - stageW) * 0.5`.
+   - Lock horizontal rail geometry strictly to `stripTop = height * 0.135`,
+     `stripH = height * 0.73`, `stripCardW = stageW * 0.745`, `baseGutter = stageW * 0.036`.
+
+2. Stateless Time-Indexed Kinematics (`t` in `[0.00, 10.00)`):
+   - Zero accumulated frame-by-frame drift: every frame is computed deterministically
+     from `t` so scrubbing, 60fps preview, and offline MP4 export are 100% bit-identical.
+   - Easing Primitives:
+       * `easeOutExpo(u)    = u === 1 ? 1 : 1 - Math.pow(2, -9.2 * u)`
+       * `easeInOutQuart(u) = u < 0.5 ? 8*u^4 : 1 - (-2u+2)^4 / 2`
+       * `easeOutQuint(u)   = 1 - Math.pow(1 - u, 5)`
+       * `whipGlide(u)      = lerp(u*u*(3-2*u), 1 - Math.pow(1-u, 3.8), 0.72)`
+
+3. Velocity-Driven Gutter Expansion in Act 03:
+   - Compute instantaneous finite-difference speed `v = (whipGlide(u + 0.01) - whipGlide(u)) * 300`.
+   - Set `dynamicGutter = baseGutter * (1 + Math.min(0.65, v * 0.14))`.
+   - Compute each card's x-position via `x = width * 0.5 - stripCardW * 0.5 + (i - scrollIndex) * (stripCardW + dynamicGutter)`.
+   - Clip each card strictly to `rect(0, 0, stripCardW, stripH)` inside `translate(x, stripTop)`.
+
+4. Modular Plate Injection (Photo-Swappable Architecture):
+   - Every card calls `drawExhibitionCard(ctx, cardIdx, w, h, copy, showType, customImages)`.
+   - If `customImages[cardIdx % customImages.length]` is loaded, render aspect-preserved
+     `drawCoverImage(...)` with a subtle studio chiaroscuro top/bottom vignette; otherwise
+     render the full bespoke procedural vector/lighting plate (plinth tote, kangaroo etching,
+     dual iPhones, overhead Invoice flatlay, LED footprint lightbox, W—ORK 40+, stairs tote).
+
+5. Audio Sync & Export Pipeline:
+   - Live playback: Synchronize HTMLAudioElement (`public/assets/aistudio/b712bdcf5817a7bb7b0bd961478b83ab_720w_2c2566f9.mp4`)
+     with a procedural 84 BPM WebAudio fallback (`src/audio/generalConditionSoundEngine.ts`).
+   - Offline MP4 export: Render 600 frames @ 60fps via `renderGeneralConditionFrame(...)`
+     and mux decoded stereo AudioBuffer via WebCodecs (`mp4-muxer`).
+
+================================================================================
+END OF TRIO ANALYSIS & REBUILD BLUEPRINT
+================================================================================
