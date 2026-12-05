@@ -99,6 +99,10 @@ import {
   GeneralConditionSoundEngine,
   renderGeneralConditionOfflineAudioBuffer,
 } from './audio/generalConditionSoundEngine';
+import {
+  KdpCleanSealSoundEngine,
+  renderKdpCleanSealOfflineAudioBuffer,
+} from './audio/kdpCleanSealSoundEngine';
 import { BreakdownMonograph } from './components/BreakdownMonograph';
 import { CanvasStage } from './components/CanvasStage';
 import { ExportModal } from './components/ExportModal';
@@ -129,6 +133,7 @@ import { renderSoftwareWowFrame } from './engine/softwareWowRenderer';
 import { renderCambridgeAudioFrame } from './engine/cambridgeAudioRenderer';
 import { renderVerticalIndexFrame } from './engine/verticalIndexRenderer';
 import { renderGeneralConditionFrame } from './engine/generalConditionRenderer';
+import { renderKdpCleanSealFrame } from './engine/kdpCleanSealRenderer';
 import {
   AspectMode,
   CustomCopy,
@@ -319,6 +324,13 @@ import {
   GeneralConditionLayerFlags,
   getActiveGeneralConditionAct,
 } from './engine/generalConditionTimeline';
+import {
+  DEFAULT_KDP_CLEAN_SEAL_COPY,
+  DEFAULT_KDP_CLEAN_SEAL_LAYERS,
+  KdpCleanSealCopy,
+  KdpCleanSealLayerFlags,
+  getActiveKdpCleanSealAct,
+} from './engine/kdpCleanSealTimeline';
 import { getProjectById, ProjectId, STUDIO_LIBRARY } from './engine/projects';
 import {
   BOESMAN_DEFAULT_FOLDER_URL,
@@ -334,8 +346,8 @@ type StudioTab = 'recreation' | 'compare' | 'mix-match';
 type AudioSource = 'synth' | 'original' | 'muted';
 
 export default function App() {
-  // Default to Project 27 ("General Condition: Spatial Exhibition Reel"), preserving Projects 01–26 intact
-  const [projectId, setProjectId] = useState<ProjectId>('generalcondition-exhibition');
+  // Default to Project 28 ("Krugersdorp Painting: We Clean, We Seal, We Paint"), preserving Projects 01–27 intact
+  const [projectId, setProjectId] = useState<ProjectId>('kdp-clean-seal-paint');
   const [activeTab, setActiveTab] = useState<StudioTab>('recreation');
   const [aspectMode, setAspectMode] = useState<AspectMode>('9:16');
   const [isPlaying, setIsPlaying] = useState(true);
@@ -527,6 +539,14 @@ export default function App() {
   const [generalConditionPhotos, setGeneralConditionPhotos] = useState<LoadedDrivePhoto[]>([]);
   const generalConditionPhotosRef = useRef<LoadedDrivePhoto[]>([]);
 
+  // Project 28: Krugersdorp Painting — We Clean, We Seal, We Paint (Fluid 26.20s 9:16)
+  const [kdpCleanSealLayers, setKdpCleanSealLayers] = useState<KdpCleanSealLayerFlags>(
+    DEFAULT_KDP_CLEAN_SEAL_LAYERS
+  );
+  const [kdpCleanSealCopy, setKdpCleanSealCopy] = useState<KdpCleanSealCopy>(
+    DEFAULT_KDP_CLEAN_SEAL_COPY
+  );
+
   const replaceResistancePhotos = useCallback((nextPhotos: LoadedDrivePhoto[]) => {
     setResistancePhotos((prev) => {
       for (const old of prev) {
@@ -691,6 +711,7 @@ export default function App() {
   const cambridgeAudioSoundRef = useRef<CambridgeAudioSoundEngine | null>(null);
   const verticalIndexSoundRef = useRef<VerticalIndexSoundEngine | null>(null);
   const generalConditionSoundRef = useRef<GeneralConditionSoundEngine | null>(null);
+  const kdpCleanSealSoundRef = useRef<KdpCleanSealSoundEngine | null>(null);
   const rafRef = useRef<number | null>(null);
   const lastFrameRef = useRef<number | null>(null);
   const timeRef = useRef<number>(0);
@@ -729,6 +750,9 @@ export default function App() {
   if (!generalConditionSoundRef.current) {
     generalConditionSoundRef.current = new GeneralConditionSoundEngine();
   }
+  if (!kdpCleanSealSoundRef.current) {
+    kdpCleanSealSoundRef.current = new KdpCleanSealSoundEngine();
+  }
 
   // Sync synth mute states across all sound engines
   useEffect(() => {
@@ -763,6 +787,8 @@ export default function App() {
       audioSource === 'synth' && projectId === 'vertical-accordion-index';
     const playGeneralCondition =
       audioSource === 'synth' && projectId === 'generalcondition-exhibition';
+    const playKdpCleanSeal =
+      audioSource === 'synth' && projectId === 'kdp-clean-seal-paint';
     aestheticSoundRef.current?.setMuted(!playAesthetic);
     googleSoundRef.current?.setMuted(!playGoogle);
     stompSoundRef.current?.setMuted(!playStomp);
@@ -789,6 +815,7 @@ export default function App() {
     cambridgeAudioSoundRef.current?.setMuted(!playCambridgeAudio);
     verticalIndexSoundRef.current?.setMuted(!playVerticalIndex);
     generalConditionSoundRef.current?.setMuted(!playGeneralCondition);
+    kdpCleanSealSoundRef.current?.setMuted(!playKdpCleanSeal);
   }, [audioSource, projectId]);
 
   // Switch projects cleanly while preserving each project's independent state
@@ -825,6 +852,7 @@ export default function App() {
     cambridgeAudioSoundRef.current?.resetEvents();
     verticalIndexSoundRef.current?.resetEvents();
     generalConditionSoundRef.current?.resetEvents();
+    kdpCleanSealSoundRef.current?.resetEvents();
   }, []);
 
   // 60fps Master Playback Loop
@@ -900,6 +928,8 @@ export default function App() {
         verticalIndexSoundRef.current?.update(nextT, true);
       } else if (projectId === 'generalcondition-exhibition') {
         generalConditionSoundRef.current?.update(nextT, true);
+      } else if (projectId === 'kdp-clean-seal-paint') {
+        kdpCleanSealSoundRef.current?.update(nextT, true);
       } else {
         resistanceSoundRef.current?.update(nextT, true);
       }
@@ -946,6 +976,7 @@ export default function App() {
       cambridgeAudioSoundRef.current?.resetEvents();
       verticalIndexSoundRef.current?.resetEvents();
       generalConditionSoundRef.current?.resetEvents();
+      kdpCleanSealSoundRef.current?.resetEvents();
       if (realAudioRef.current) {
         const durAudio = realAudioRef.current.duration;
         realAudioRef.current.currentTime =
@@ -1373,6 +1404,10 @@ export default function App() {
       setGeneralConditionLayers(DEFAULT_GENERAL_CONDITION_LAYERS);
       setGeneralConditionCopy(DEFAULT_GENERAL_CONDITION_COPY);
       replaceGeneralConditionPhotos([]);
+    } else if (projectId === 'kdp-clean-seal-paint') {
+      setKdpCleanSealLayers(DEFAULT_KDP_CLEAN_SEAL_LAYERS);
+      setKdpCleanSealCopy(DEFAULT_KDP_CLEAN_SEAL_COPY);
+      replaceKdpPhotos([]);
     } else {
       setResistanceLayers(DEFAULT_RESISTANCE_LAYERS);
       setResistanceCopy(DEFAULT_RESISTANCE_COPY);
@@ -1918,6 +1953,20 @@ export default function App() {
     [generalConditionPhotos]
   );
 
+  const handleToggleKdpCleanSealLayer = useCallback(
+    (key: keyof KdpCleanSealLayerFlags) => {
+      setKdpCleanSealLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+    },
+    []
+  );
+
+  const handleChangeKdpCleanSealCopy = useCallback(
+    (patch: Partial<KdpCleanSealCopy>) => {
+      setKdpCleanSealCopy((prev) => ({ ...prev, ...patch }));
+    },
+    []
+  );
+
   const handleUploadKdpPhotos = useCallback(
     async (files: FileList) => {
       const fileArr = Array.from(files).filter((f) => f.type.startsWith('image/')).slice(0, 12);
@@ -2020,7 +2069,8 @@ export default function App() {
   const isKdpCampaign =
     projectId === 'krugersdorp-painters' ||
     projectId === 'kdp-roof-nuptse' ||
-    projectId === 'kdp-roof-arrows';
+    projectId === 'kdp-roof-arrows' ||
+    projectId === 'kdp-clean-seal-paint';
 
   const usesRealTrackPlayer =
     projectId === 'boesman-lc79-wagtail' ||
@@ -2405,6 +2455,17 @@ export default function App() {
           generalConditionCopy,
           generalConditionCustomImages
         );
+      } else if (projectId === 'kdp-clean-seal-paint') {
+        renderKdpCleanSealFrame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          aspect,
+          kdpCleanSealLayers,
+          kdpCleanSealCopy,
+          kdpCustomImages
+        );
       } else {
         renderResistanceFrame(
           ctx,
@@ -2493,6 +2554,8 @@ export default function App() {
       generalConditionLayers,
       generalConditionCopy,
       generalConditionCustomImages,
+      kdpCleanSealLayers,
+      kdpCleanSealCopy,
     ]
   );
 
@@ -2606,6 +2669,17 @@ export default function App() {
           sampleRate
         ).catch(() => renderGeneralConditionOfflineAudioBuffer(loops, sampleRate));
       }
+      if (projectId === 'kdp-clean-seal-paint') {
+        if (customAudioUrl) {
+          return renderAudioTrackOfflineBuffer(
+            customAudioUrl,
+            project.duration,
+            loops,
+            sampleRate
+          ).catch(() => renderKdpCleanSealOfflineAudioBuffer(loops, sampleRate));
+        }
+        return renderKdpCleanSealOfflineAudioBuffer(loops, sampleRate);
+      }
       if (
         projectId === 'wagtail-opener' ||
         projectId === 'boesman-lc79-wagtail' ||
@@ -2684,6 +2758,8 @@ export default function App() {
         ? getActiveVerticalIndexAct(currentTime)
         : projectId === 'generalcondition-exhibition'
         ? getActiveGeneralConditionAct(currentTime)
+        : projectId === 'kdp-clean-seal-paint'
+        ? getActiveKdpCleanSealAct(currentTime)
         : getActiveResistanceAct(currentTime),
     [projectId, currentTime]
   );
@@ -3910,6 +3986,10 @@ export default function App() {
               generalConditionPhotos={generalConditionPhotos}
               onUploadGeneralConditionPhotos={handleUploadGeneralConditionPhotos}
               onClearGeneralConditionPhotos={handleClearGeneralConditionPhotos}
+              kdpCleanSealLayers={kdpCleanSealLayers}
+              onToggleKdpCleanSealLayer={handleToggleKdpCleanSealLayer}
+              kdpCleanSealCopy={kdpCleanSealCopy}
+              onChangeKdpCleanSealCopy={handleChangeKdpCleanSealCopy}
               onResetCurrent={handleResetCurrent}
             />
           </div>

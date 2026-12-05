@@ -157,6 +157,12 @@ import {
   GeneralConditionCustomCopy,
   GeneralConditionLayerFlags,
 } from '../engine/generalConditionTimeline';
+import {
+  DEFAULT_KDP_CLEAN_SEAL_COPY,
+  DEFAULT_KDP_CLEAN_SEAL_LAYERS,
+  KdpCleanSealCopy,
+  KdpCleanSealLayerFlags,
+} from '../engine/kdpCleanSealTimeline';
 import { LoadedDrivePhoto } from '../services/googleDriveBoesman';
 
 interface InspectorPanelProps {
@@ -349,6 +355,11 @@ interface InspectorPanelProps {
   generalConditionPhotos: LoadedDrivePhoto[];
   onUploadGeneralConditionPhotos: (files: FileList) => void;
   onClearGeneralConditionPhotos: () => void;
+  // Project 28: Krugersdorp Painting — We Clean, We Seal, We Paint (Fluid)
+  kdpCleanSealLayers: KdpCleanSealLayerFlags;
+  onToggleKdpCleanSealLayer: (key: keyof KdpCleanSealLayerFlags) => void;
+  kdpCleanSealCopy: KdpCleanSealCopy;
+  onChangeKdpCleanSealCopy: (patch: Partial<KdpCleanSealCopy>) => void;
   onResetCurrent: () => void;
 }
 
@@ -604,6 +615,16 @@ const GENERAL_CONDITION_LAYER_ITEMS: { key: keyof GeneralConditionLayerFlags; la
   { key: 'studioGrain', label: '24fps Studio Micro-Grain', detail: 'Subtle tactile architectural print noise across obsidian' },
 ];
 
+const KDP_CLEAN_SEAL_LAYER_ITEMS: { key: keyof KdpCleanSealLayerFlags; label: string; detail: string }[] = [
+  { key: 'openingSearch', label: 'Search Launch & Spin→Expand', detail: 'Bezier cursor click, 180° momentum spin & hero roof unfold' },
+  { key: 'blueGlowTrail', label: 'Continuous Brand-Blue Filament', detail: 'Unclipped luminous blue beam flowing seamlessly through pill' },
+  { key: 'dimensionalSlits', label: 'Dimensional Slit Depth & Shadows', detail: 'Counter-scaling photos & feathered curtain edge shadows' },
+  { key: 'innerParallax', label: '3×3 Floating Window Parallax', detail: 'Counter-shifting inner tile crops during radial bloom & merge' },
+  { key: 'motionShutter', label: 'Peak-Velocity Cinema Shutter', detail: 'Subtle 2-tap motion blur across fast spins, slits & 3×3 sweeps' },
+  { key: 'subtleGrain', label: 'Radial Blue Light & Film Grain', detail: 'Lit #2563EB gradient vignette with fine archival texture' },
+  { key: 'outroContacts', label: 'Staggered Phone Contact Lines', detail: '7.8% / 4.8% readable West Rand details on #050608 outro' },
+];
+
 export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   projectId,
   aestheticLayers,
@@ -769,6 +790,10 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   generalConditionPhotos,
   onUploadGeneralConditionPhotos,
   onClearGeneralConditionPhotos,
+  kdpCleanSealLayers,
+  onToggleKdpCleanSealLayer,
+  kdpCleanSealCopy,
+  onChangeKdpCleanSealCopy,
   onResetCurrent,
 }) => {
   const isModified =
@@ -869,6 +894,10 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
       ? JSON.stringify(generalConditionLayers) !== JSON.stringify(DEFAULT_GENERAL_CONDITION_LAYERS) ||
         JSON.stringify(generalConditionCopy) !== JSON.stringify(DEFAULT_GENERAL_CONDITION_COPY) ||
         generalConditionPhotos.length > 0
+      : projectId === 'kdp-clean-seal-paint'
+      ? JSON.stringify(kdpCleanSealLayers) !== JSON.stringify(DEFAULT_KDP_CLEAN_SEAL_LAYERS) ||
+        JSON.stringify(kdpCleanSealCopy) !== JSON.stringify(DEFAULT_KDP_CLEAN_SEAL_COPY) ||
+        kdpCustomPhotos.length > 0
       : JSON.stringify(resistanceLayers) !== JSON.stringify(DEFAULT_RESISTANCE_LAYERS) ||
         JSON.stringify(resistanceCopy) !== JSON.stringify(DEFAULT_RESISTANCE_COPY) ||
         resistanceCustomPhotos.length > 0;
@@ -1187,6 +1216,16 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 item.detail,
                 generalConditionLayers[item.key],
                 () => onToggleGeneralConditionLayer(item.key)
+              )
+            )
+          : projectId === 'kdp-clean-seal-paint'
+          ? KDP_CLEAN_SEAL_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                kdpCleanSealLayers[item.key],
+                () => onToggleKdpCleanSealLayer(item.key)
               )
             )
           : WAGTAIL_LAYER_ITEMS.map((item) =>
@@ -3949,6 +3988,164 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                   onChange={(e) => onChangeGeneralConditionCopy({ workCount: e.target.value })}
                   className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
                 />
+              </label>
+            </div>
+          </>
+        ) : projectId === 'kdp-clean-seal-paint' ? (
+          <>
+            <div className="flex flex-col gap-2 pb-3 border-b border-zinc-800/70">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-medium text-zinc-300">
+                  Roof Project Photos (Up to 11 Plates)
+                </span>
+                <span className="text-[10px] font-mono tabular-nums text-zinc-500">
+                  {kdpCustomPhotos.length > 0
+                    ? `${kdpCustomPhotos.length} Custom Active`
+                    : '9 Built-In KDP Roof Photos'}
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <label className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg border border-zinc-700/80 bg-zinc-900 hover:bg-zinc-800 text-[11px] font-medium text-zinc-200 cursor-pointer transition-colors">
+                  <Upload className="w-3.5 h-3.5" />
+                  {kdpCustomPhotos.length > 0 ? 'Add / Swap Roof Photos' : 'Upload Roof Photos'}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    multiple
+                    className="hidden"
+                    onChange={(e) => {
+                      if (e.target.files?.length) onUploadKdpPhotos(e.target.files);
+                      e.target.value = '';
+                    }}
+                  />
+                </label>
+                {kdpCustomPhotos.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={onClearKdpPhotos}
+                    className="px-2.5 py-2 rounded-lg border border-zinc-800 bg-black/70 text-[11px] text-zinc-400 hover:text-white cursor-pointer"
+                    title="Reset to built-in KDP roof photos"
+                  >
+                    Clear
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-2">
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Opening Brand Name</span>
+                <input
+                  type="text"
+                  value={kdpCleanSealCopy.brandName}
+                  maxLength={28}
+                  onChange={(e) => onChangeKdpCleanSealCopy({ brandName: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Search Bar Question</span>
+                <input
+                  type="text"
+                  value={kdpCleanSealCopy.searchPrompt}
+                  maxLength={32}
+                  onChange={(e) => onChangeKdpCleanSealCopy({ searchPrompt: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <div className="grid grid-cols-3 gap-1.5">
+                <label className="flex flex-col gap-1">
+                  <span className="text-[10px] text-zinc-500">Card 1</span>
+                  <input
+                    type="text"
+                    value={kdpCleanSealCopy.beat1Word}
+                    maxLength={14}
+                    onChange={(e) => onChangeKdpCleanSealCopy({ beat1Word: e.target.value })}
+                    className="w-full px-2 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[10px] text-zinc-500">Card 2</span>
+                  <input
+                    type="text"
+                    value={kdpCleanSealCopy.beat2Word}
+                    maxLength={14}
+                    onChange={(e) => onChangeKdpCleanSealCopy({ beat2Word: e.target.value })}
+                    className="w-full px-2 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[10px] text-zinc-500">Card 3</span>
+                  <input
+                    type="text"
+                    value={kdpCleanSealCopy.beat3Word}
+                    maxLength={14}
+                    onChange={(e) => onChangeKdpCleanSealCopy({ beat3Word: e.target.value })}
+                    className="w-full px-2 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                  />
+                </label>
+              </div>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Phone Number</span>
+                <input
+                  type="text"
+                  value={kdpCleanSealCopy.phone}
+                  maxLength={20}
+                  onChange={(e) => onChangeKdpCleanSealCopy({ phone: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Email</span>
+                <input
+                  type="text"
+                  value={kdpCleanSealCopy.email}
+                  maxLength={36}
+                  onChange={(e) => onChangeKdpCleanSealCopy({ email: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Website</span>
+                <input
+                  type="text"
+                  value={kdpCleanSealCopy.website}
+                  maxLength={32}
+                  onChange={(e) => onChangeKdpCleanSealCopy({ website: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Footer Quote Line</span>
+                <input
+                  type="text"
+                  value={kdpCleanSealCopy.tagline}
+                  maxLength={36}
+                  onChange={(e) => onChangeKdpCleanSealCopy({ tagline: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Brand Blue Accent</span>
+                <div className="flex items-center gap-2">
+                  <input
+                    type="color"
+                    value={
+                      /^#[0-9a-fA-F]{6}$/.test(kdpCleanSealCopy.brandBlue)
+                        ? kdpCleanSealCopy.brandBlue
+                        : '#2563EB'
+                    }
+                    onChange={(e) => onChangeKdpCleanSealCopy({ brandBlue: e.target.value })}
+                    className="w-8 h-8 rounded border border-zinc-800 bg-black cursor-pointer"
+                  />
+                  <input
+                    type="text"
+                    value={kdpCleanSealCopy.brandBlue}
+                    maxLength={9}
+                    onChange={(e) => onChangeKdpCleanSealCopy({ brandBlue: e.target.value })}
+                    className="flex-1 px-2.5 py-1.5 text-xs font-mono text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                  />
+                </div>
               </label>
             </div>
           </>

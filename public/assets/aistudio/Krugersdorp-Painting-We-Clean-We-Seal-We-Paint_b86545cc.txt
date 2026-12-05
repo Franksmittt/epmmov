@@ -1,0 +1,1237 @@
+KRUGERSDORP PAINTING
+WE CLEAN, WE SEAL, WE PAINT
+Production notes for the 9:16 reel
+Written against the code that actually draws the film.
+
+This file sits next to:
+  C:\Users\User1\Desktop\Krugersdorp-Painting-We-Clean-We-Seal-We-Paint.mp4
+
+The film is not a timeline edited in Premiere. Every frame is drawn live
+in a browser canvas, 60 times a second, then encoded to MP4. Change a
+number in the source and the picture changes. There is no hidden edit.
+
+
+========================================================================
+1. WHAT THIS FILM IS
+========================================================================
+
+A 26.2 second vertical advert for Krugersdorp Painting.
+
+It is one continuous piece, not two videos joined in an editor.
+The first 9.4 seconds are the search-bar film (study 31).
+The next 16.8 seconds are the clean / seal / paint body and the outro
+(study 32). Study 32 calls study 31's renderer for the opening, then
+draws the rest itself.
+
+Story, in order:
+
+  1. A roof mark opens on black. It replaces the Gemini-style 4-point star
+     from the original Aesthetic Therapy study. Krugersdorp Painting does
+     not use that mark.
+
+  2. The words "Krugersdorp Painting" type on. A blue glow runs under the
+     line and continues into a small pill button on the right. The glow
+     fades out through the button. It does not stop dead at the last letter.
+
+  3. A search bar appears. The question "Need your roof Painted?" types
+     into it. A cursor moves to the blue send button and clicks.
+
+  4. The whole search bar turns into a solid blue shape, spins 180 degrees,
+     and the moment it reaches 180 it expands into a full roof photograph.
+
+  5. A blue card says "We clean". The card splits open on a horizontal
+     center slit and a roof photo is revealed in the gap.
+
+  6. That photo closes back into a blue card that says "We seal", then
+     the same slit opens the next roof.
+
+  7. The same thing happens for "We paint" and a third roof.
+
+  8. The paint photo shrinks into the center tile of a 3 by 3. Eight more
+     roofs glide out from that center until nine finished roofs are on screen.
+
+  9. The nine cards glide back into one tile. That tile fills solid blue,
+     then opens to full frame and turns to near-black.
+
+ 10. The official KDP logo scales in. Under it, one line at a time:
+       076 471 9933
+       info@krugersdorppainting.co.za
+       krugersdorppainting.co.za
+       Free on-site quotes · West Rand
+
+The type names the service. The photos show finished jobs. No prices
+are invented. The brand colour on this cut is blue, not the terracotta
+used by the older Krugersdorp Painting studies.
+
+
+========================================================================
+2. THE DELIVERED FILE
+========================================================================
+
+Path:
+  C:\Users\User1\Desktop\Krugersdorp-Painting-We-Clean-We-Seal-We-Paint.mp4
+
+Also kept as the raw browser download:
+  C:\Users\User1\Downloads\kdp-clean-seal-paint-1080x1920-1x.mp4
+
+Measured with ffprobe:
+
+  container     MP4
+  video         H.264, 1080 x 1920, 60 fps, 1572 frames, 26.200 seconds
+  audio         AAC, stereo, 48 kHz
+  size          about 28 MB
+
+The picture is designed on a 720 x 1280 stage and scaled up to 1080 x 1920
+at export. 1080 / 720 = 1.5, and 1920 / 1280 = 1.5, so nothing is cropped
+and nothing is letterboxed. A phone playing the file full-screen sees the
+same framing as the studio canvas.
+
+Studio study:
+  index         32
+  id            kdp-clean-seal-paint
+  title         Krugersdorp Painting: We Clean, We Seal, We Paint
+  aspect        9:16
+  native stage  720 x 1280
+  duration      26.20 s
+  frames        1572
+  fps           60
+
+Preview:
+  http://127.0.0.1:3000
+  The app opens on this study. Default projectId in App.tsx is
+  'kdp-clean-seal-paint'.
+
+
+========================================================================
+3. WHERE THE CODE LIVES
+========================================================================
+
+Project root (the program that creates the video):
+  C:\Users\User1\Desktop\epmmov
+
+Stack:
+  Vite + React 19 + TypeScript
+  Canvas 2D, target 60 fps
+  Web Audio for live ticks, OfflineAudioContext for the export soundtrack
+  WebCodecs for the MP4 (H.264) or WebM (VP9)
+
+Files that belong to THIS film:
+
+  src/engine/kdpCleanSealTimeline.ts
+      Duration, beat times, the 3x3 photo map, the six act cards
+      shown in the studio breakdown.
+
+  src/engine/kdpCleanSealRenderer.ts
+      Draws everything after 9.4 seconds: the three title cards,
+      the horizontal slits, the nine-up, the merge, the logo, the
+      contact lines.
+
+  src/audio/kdpCleanSealSoundEngine.ts
+      The body hits (card, slit, merge, logo, contact) and the
+      offline mix that pastes the opening soundtrack in front.
+
+  src/engine/timeline.ts
+      KDP_ROOF_PROMPT_COPY, KDP_ROOF_PROMPT_DURATION (9.4),
+      KDP_ROOF_PROMPT_FRAMES (564), STAGE_W 720, STAGE_H 1280,
+      TARGET_FPS 60. Also the original Aesthetic Therapy copy,
+      which this film does not use.
+
+  src/engine/renderer.ts
+      The opening 9.4 seconds. Shared with Aesthetic Therapy.
+      Krugersdorp Painting changes are gated. If the copy's
+      introPhrase is exactly "Krugersdorp Painting", the KDP path
+      runs. Any other copy, including the original "Don't Skip" /
+      "Aesthetic Therapy" study, is unchanged.
+
+  src/engine/projects.ts
+      Study 31 (the search film alone) and study 32 (this full film)
+      in STUDIO_LIBRARY.
+
+  src/engine/aboutUsRoofPlates.ts
+      ABOUT_US_ROOF_PLATE_URLS. 59 roof JPEGs, each 1080 x 1350,
+      served from public/assets/aboutus-roof/.
+
+  src/audio/soundEngine.ts
+      The Aesthetic Therapy soundtrack. When the loop is longer than
+      the original 7.1667 seconds, it also places the send click,
+      the spin whoosh, and the expand whoosh.
+
+  src/App.tsx
+      Wires the study: which renderer, which photos, which sound,
+      which offline audio, which act label.
+
+Logo file:
+  public/assets/aistudio/kdp_of_b0158fb0.png
+  Beige roller wordmark on a black plate. The outro background is
+  #050608 so that black plate disappears into the field.
+
+Roof photos:
+  public/assets/aboutus-roof/
+  This film uses the first 11 of the shared list. They are placeholders
+  shared with the other roof studies. Swap the files, or change the
+  index map, and the pictures change. Do not invent extra plates.
+
+
+========================================================================
+4. HOW A FRAME GETS ON SCREEN
+========================================================================
+
+App.tsx runs a requestAnimationFrame loop while the studio is playing.
+Each tick computes a time in seconds (currentTime), then calls the
+renderer for the active project.
+
+For this study the call is:
+
+  renderCleanSealFrame(ctx, width, height, timeSec, aspect, cleanSealImages)
+
+cleanSealImages is the first 11 preloaded roof images:
+
+  aboutUsRoofImages.slice(0, CLEAN_SEAL_PHOTO_COUNT)
+
+renderCleanSealFrame does this:
+
+  1. Wrap the clock so it loops inside 26.2 seconds.
+  2. If the clock is under 9.4 seconds, stop and call renderFrame()
+     with KDP_ROOF_PROMPT_COPY. That is the whole opening.
+  3. Otherwise subtract 9.4. The body renderer only ever sees a local
+     time from 0.00 to 16.80.
+  4. Paint navy (#0B1F33) across the frame.
+  5. If the local time falls inside one of the three beats
+     (We clean, We seal, We paint), draw that beat and return.
+  6. Otherwise draw the nine-up / merge / solid / logo / contacts.
+
+The opening renderer, renderFrame(), also wraps time, but its span is
+9.4 seconds when the copy is the KDP copy, and 7.1667 seconds for the
+original Aesthetic Therapy copy. Then it scales the 720 x 1280 stage
+into whatever canvas size it was given:
+
+  scale = min(canvasWidth / 720, canvasHeight / 1280)
+
+At 1080 x 1920 that scale is exactly 1.5. At the studio preview it is
+usually 1.0 because the on-screen canvas is 720 x 1280.
+
+Nothing in the body is drawn in stage pixels. The body uses the real
+canvas width and height, so type and cards are fractions of the frame.
+That is why the outro type stays the same proportion on a phone and in
+the 1080 export.
+
+
+========================================================================
+5. THE CLOCK
+========================================================================
+
+All times below are seconds.
+
+  TARGET_FPS                 60
+  CLEAN_SEAL_LEAD            9.4          opening length
+  CLEAN_SEAL_BODY            16.8         everything after the opening
+  CLEAN_SEAL_DURATION        26.2         9.4 + 16.8
+  CLEAN_SEAL_TOTAL_FRAMES    1572         round(26.2 * 60)
+
+Body-local times live in kdpCleanSealTimeline.ts.
+Absolute time on the finished film = 9.4 + body-local time.
+
+Beats (body-local):
+
+  word        photo   card    close   slit    open    end
+  We clean    0       0.00    0.00    0.90    1.75    3.15
+  We seal     1       3.15    0.70    4.45    5.30    6.65
+  We paint    2       6.65    0.70    7.95    8.80    9.85
+
+What those fields mean:
+
+  card    when this title card begins
+  close   how long the PREVIOUS photo takes to slit shut into this title
+          We clean has no previous photo, so close is 0
+  slit    when the title starts splitting open
+  open    when the slit is fully open and the new photo is full frame
+  end     when this beat hands off
+  photo   index into the 11-image list
+
+Later markers, still body-local:
+
+  CLEAN_SEAL_SHAPE_AT     9.85     paint photo starts shrinking to a tile
+  CLEAN_SEAL_EXPAND_AT   10.70     the other eight tiles start leaving center
+  CLEAN_SEAL_GRID_AT     11.90     the 3x3 is fully open
+  CLEAN_SEAL_MERGE_AT    12.55     the eight tiles start gliding home
+  CLEAN_SEAL_SOLID_AT    13.70     the remaining tile starts turning blue
+  CLEAN_SEAL_LOGO_AT     14.45     the blue field opens and the logo arrives
+  CLEAN_SEAL_CONTACT_AT  15.25     the first contact line starts
+
+Absolute times on the MP4:
+
+  0.00  –  1.64   roof mark
+  1.02  –  3.30   horizon line, typed name, pill button
+  1.65  –  2.22   "Krugersdorp Painting" types
+  2.55  –  4.18   pill button
+  4.20  –  6.42   search bar is on screen (UI hides as the spin starts)
+  4.68  –  5.38   "Need your roof Painted?" types
+  5.38  –  6.02   cursor travels to the send button
+  6.02  –  6.12   click (button pressed for 0.10 s)
+  6.16  –  6.42   bar solidifies to blue, UI fades
+  6.42  –  7.22   solid shape spins 0 to 180 degrees
+  7.22  –  8.15   shape expands into the roof card
+  8.15  –  9.40   roof card holds
+  9.40  – 10.30   "We clean" title
+ 10.30  – 11.15   slit opens onto the first roof
+ 11.15  – 12.55   first roof holds
+ 12.55  – 13.25   first roof slits shut into "We seal"
+ 13.25  – 13.85   "We seal" title holds
+ 13.85  – 14.70   slit opens onto the second roof
+ 14.70  – 16.05   second roof holds
+ 16.05  – 16.75   second roof slits shut into "We paint"
+ 16.75  – 17.35   "We paint" title holds
+ 17.35  – 18.20   slit opens onto the third roof
+ 18.20  – 19.25   third roof holds, full frame
+ 19.25  – 20.10   third roof eases down into the center tile
+ 20.10  – 21.30   eight more roofs glide out to the 3x3
+ 21.30  – 21.95   nine-up holds
+ 21.95  – 23.10   eight tiles glide back into the center
+ 23.10  – 23.85   the one tile turns solid blue and starts to grow
+ 23.85  – 24.65   the shape fills the frame, goes near-black, logo scales in
+ 24.65  – 26.20   contact lines stagger in and hold
+
+Studio chapter buttons jump to:
+
+  cs-lead    6.20    search bar, just before the click
+  cs-clean   9.70    "We clean"
+  cs-seal   12.10    still inside the clean hold (the seal act itself starts 12.55)
+  cs-paint  14.55    inside the seal slit
+  cs-nine   20.40    nine-up opening
+  cs-outro  24.20    logo arriving
+
+
+========================================================================
+6. COLOUR
+========================================================================
+
+This cut only. Older KDP studies (modular roof, roof grid, dual arrows)
+still use terracotta #C85A32. They were not recolored.
+
+  Brand blue          #2563EB
+    Taken from krugersdorppainting.co.za (custom.css).
+    Used for the roof-mark flash, the typing spark, the send button,
+    the solid spinning shape, the title cards, the solid outro shape,
+    and the short rule under the logo.
+
+  Click flash         #D7E6FF
+    The send button flashes this pale blue on the click.
+    It used to be a warm #E8D7C8 when the button was terracotta.
+
+  Navy                #0B1F33
+    Body background behind the slits and the nine-up.
+    Also the fallback behind a photo that has not loaded.
+
+  Tile fallback       #1E3A5F
+    The rounded rect behind each grid photo.
+
+  Outro field         #050608
+    Near-black. The logo PNG's own background is black, so a navy
+    field would show a black box around the mark. #050608 hides it.
+
+  Type                #FFFFFF on the blue title cards
+                      #F4F1EA on the outro contact lines
+                      the last line is the same cream at full strength
+                      (it used to be 72% opacity and was hard to read)
+
+  Search field        dark, linen type #EBEADD / #F4EFE6
+  Cursor              fill #F4EFE6, stroke #14171A
+
+Shadows that used to be rgba(200, 90, 50) are rgba(37, 99, 235).
+
+
+========================================================================
+7. THE OPENING, 0.00 TO 9.40
+========================================================================
+
+Drawn by src/engine/renderer.ts.
+The switch is isKdpRoofCopy():
+
+  return copy.introPhrase === 'Krugersdorp Painting'
+
+The copy object is KDP_ROOF_PROMPT_COPY:
+
+  introPhrase   "Krugersdorp Painting"
+  promptPhrase  "Need your roof Painted?"
+  captionText   "Roof Painting · Krugersdorp"
+
+The original study uses:
+
+  introPhrase   "Don't Skip"
+  promptPhrase  "Aesthetic Therapy"
+  captionText   "Download Link Below"
+
+If those strings are restored, the KDP drawing turns off and the
+original Aesthetic Therapy film plays. That is deliberate. Do not
+edit the original path to "fix" this film.
+
+
+7.1  Roof mark, 0.00 to 1.64
+----------------------------
+
+Function: renderKdpRoofOpener()
+Shape:    traceRoofMark()
+
+The original act draws a 4-point concave star (traceFourPointStar).
+On this copy that function is skipped and a roof mark is drawn instead.
+The motion matches the original star so the timing of the soundtrack
+still lands:
+
+  0.00 – 0.62   the mark grows and travels from about x=500 toward x=420
+                easeInOutCubic on x, easeInExpo on the growth
+  0.62 – 1.12   it flies and settles
+  then          it flashes solid blue and shrinks back to an outline
+
+The mark is kept on the 720-wide stage. An earlier version started
+too far right and was clipped. It now starts near x=500, not x=608.
+
+Camera for the whole opening, when this copy is active:
+
+  camScale  locked at 1
+  camTx     locked at 0
+  camRot    the original roll, multiplied by 0.28
+
+The original Aesthetic Therapy camera pushes in past 1.2x and rolls
+several degrees. On a long line like "Krugersdorp Painting" that push
+cut the right side off. Locking the scale is what keeps the line and
+the pill on screen.
+
+
+7.2  The name and the pill, about 1.02 to 4.18
+-----------------------------------------------
+
+Function: renderAct2And3()
+Layout:   measureKdpIntro()
+
+measureKdpIntro sizes the line so the words plus the pill fit:
+
+  font starts at 32 px, DM Sans / Plus Jakarta Sans, weight 400
+  pill width 78, gap 18
+  while (text + gap + pill) is wider than 720 - 96, the font drops
+  by 0.5 px, and it will not go under 20 px
+  the group is then centered:
+      startX = (720 - groupWidth) / 2
+      pillCX = startX + textWidth + gap + pillWidth / 2
+
+On a 32 px font, "Krugersdorp Painting" measures about 294 px.
+The group is about 390 px. startX is about 165. The pill center
+is about 516. Text baseline is y=648. The pill center is y=638.
+The horizon line is y=668, just under the words.
+
+Typing:
+
+  typeStart 1.65
+  typeEnd   2.22
+  each character gets an equal slice of that window
+  a fresh character gets a short blue glow and scribble strokes
+  (layers.typingSpark). The spark itself is the roof mark in #2563EB,
+  not the 4-point star.
+
+The pill:
+
+  pops in from 2.55 to 2.78 with easeOutBack
+  holds, then fades from 4.06 to 4.18
+  interior is near-black #040407
+  a conic gradient (red to blue) orbits the rim
+  the icon inside is the roof mark, white, not the star
+
+The glow under the words (this is the fix for the hard stop):
+
+The original beam was a short filament from x=140 to x=580, clipped
+inside a rectangle. On the long KDP line that clip, and the fact that
+lineRight used to be the end of the text, made the blue die in the gap
+before the pill. The eye followed the glow right and hit a wall.
+
+For this copy only:
+
+  The underline runs from the start of the words to the LEFT edge of
+  the pill, so the line meets the button and does not cut through it.
+
+  The luminous filament is a soft 8 px round stroke with a 22 px blue
+  shadow. Its gradient runs from the start of the words to
+  pillCenter + pillWidth * 0.65, which is past the middle of the button.
+  Stops, as a fraction of that span:
+      0.00  transparent red
+      0.20  soft red
+      0.46  white-blue
+      0.68  still clearly blue, around the end of the words
+      0.86  quieter blue, inside the button
+      1.00  transparent
+  So the colour is still there when it reaches the button, and it
+  fades out through the button instead of ending on the last letter.
+
+  The red and blue blooms are radial gradients drawn into a rect that
+  is big enough to hold the whole circle. They are not clipped to a
+  box. A clipped box was the hard vertical edge.
+
+  The beam is held until about 3.2 seconds, and the underline until
+  about 3.3, so the glow is still visible when the pill is on screen.
+  On the original study the beam is gone by 2.58, before you can see
+  it meet the button. That original timing is untouched.
+
+The original red/cyan filament, the 2.4 px stroke, the clip rect, and
+the 2.58 second cutoff all still run when kdpLayout is null.
+
+
+7.3  Search bar, click, spin, card, 4.14 to 9.40
+-------------------------------------------------
+
+Function: renderKdpSearchBar()
+Called from renderAct4And5() and it returns immediately, so the
+original Gemini-style prompt box is never drawn for this copy.
+
+Geometry, in 720 x 1280 stage pixels:
+
+  bar       600 x 76, corner radius 38
+  barX      (720 - 600) / 2 = 60
+  barY      602
+  send      circle, radius 22
+  sendCx    barX + 600 - 16 - 22
+  sendCy    barY + 38
+
+The bar pops from 0.94 scale to 1.0 between 4.20 and 4.62.
+The scale is clamped at 1. easeOutBack overshoots, and an overshoot
+was clipping the bar on the right.
+
+Inside the bar, before the spin:
+
+  a magnifying glass on the left
+  the prompt, left aligned, typing from 4.68 to 5.38
+  a blinking caret after the text until just after the type ends
+  a blue circular send button
+
+Cursor:
+
+  drawn by drawKdpCursor(), a small pointer, fill #F4EFE6
+  from 5.38 to 6.02 it moves from under the text
+  (barX + 168, barY + barH + 36) to the send button
+  (sendCx + 4, sendCy + 6)
+  the move is easeInOutCubic
+  at 6.02 it presses for 0.10 seconds (scale 0.9, dropped 5 px)
+  a ring flashes out for 0.28 seconds
+  the button fill flashes #D7E6FF
+
+Solidify, 6.16 to 6.42:
+
+  the field, the icon, the text and the cursor fade
+  the bar fills solid #2563EB
+  after spin0 (6.42) the UI is not drawn at all
+
+Spin, 6.42 to 7.22:
+
+  rotation = easeInOutCubic(progress) * PI
+  that is 0 to 180 degrees, slow at both ends
+
+Expand, 7.22 to 8.15, easeOutCubic:
+
+  the shape lerps from the bar rect to a card
+  card is 620 x 900, centered on the 720 x 1280 stage
+  corner radius lerps from 38 to 28
+  the photo is ABOUT_US_ROOF_PLATE_URLS[1]
+  it is drawn cover-cropped, and counter-rotated by the same angle
+  so when the card hits 180 degrees the photograph is upright
+  the photo fades in over the first 18% of the expand
+  the card then holds until 9.40, which is where the body begins
+
+Letterbox bands (top 335 px and from y=945 down) fade in from 4.55
+at 72% of #07080c. Same idea as the original study, without the
+violet gradient.
+
+
+========================================================================
+8. WE CLEAN, WE SEAL, WE PAINT
+========================================================================
+
+Drawn by kdpCleanSealRenderer.ts, in renderCleanSealFrame(), once
+local time is inside a beat.
+
+Each beat is the same machine. Only the word, the photo index, and
+the times change.
+
+
+8.1  Title card
+---------------
+
+drawTitle() fills the frame with #2563EB and centers the word.
+
+  font      Arial Black / Helvetica Neue, weight 700
+  size      10.5% of the canvas width
+            720 px preview  -> about 76 px
+            1080 px export  -> about 113 px
+            on a 390 px wide phone, the video is full width, so the
+            word is about 41 px on the glass. That is a title, not body copy.
+
+  intro     0.40 seconds of smoothstep after the close finishes
+            the word fades from 35% to 100% opacity
+            and scales from 0.96 to 1.00
+            with a 1.5% vertical settle
+
+That small scale-and-fade is the difference between the word popping
+on and the word arriving.
+
+
+8.2  Horizontal center slit
+---------------------------
+
+horizontalSlit() is a local version of the library slit
+(the stomp study does the same move; that function is not exported,
+so this film has its own).
+
+Progress p goes from 0 to 1.
+0 means scene A is closed (you only see A).
+1 means scene B has taken the whole frame.
+
+The function eases p with easeInOut cubic before it uses it:
+
+  u < 0.5  ->  4 * u * u * u
+  else     ->  1 - ((-2u + 2) ^ 3) / 2
+
+Callers pass the raw 0..1 progress. Easing it again in the caller
+would double-ease the move and make the middle too slow. They don't.
+
+How the picture is built:
+
+  1. Draw scene A into an offscreen canvas (bufA).
+  2. Draw scene B into another (bufB).
+  3. The center ribbon grows from the middle:
+        halfOpen = eased * (height / 2)
+  4. Clip a band [mid - halfOpen, mid + halfOpen] and draw B there.
+     That is the photo (or the title, when the slit is closing).
+  5. Clip the top of the frame and draw A shifted UP by halfOpen.
+  6. Clip the bottom and draw A shifted DOWN by halfOpen.
+  7. A white hairline sits on each cut.
+        thickness about 0.2% of the width, at least 1.5 px
+        opacity 0.5 * sin(pi * eased)
+     The sine makes the line fade in as the slit starts and fade out
+     as it finishes. A constant white line read as a hard cut.
+
+Opening a photo:
+
+  A is the title card.
+  B is the new roof, with a gentle zoom from 1.06 down to 1.00
+  across the hold (smoothstep from the open time to the end time).
+  p = (t - slit) / (open - slit)
+  We clean:  0.85 seconds (0.90 to 1.75)
+  We seal:   0.85 seconds (4.45 to 5.30)
+  We paint:  0.85 seconds (7.95 to 8.80)
+
+Closing into the next title (We seal and We paint only):
+
+  For the first `close` seconds (0.70 s), p runs from 1 back to 0.
+  A is the NEW title.
+  B is the PREVIOUS photo.
+  So the photo you were just looking at peels shut and the next word
+  is what the two halves become. There is no hard cut between roofs.
+
+
+8.3  Which photo
+----------------
+
+plate(images, index) picks images[index], wrapping if the list is short,
+and returns null if that image has not loaded yet. A null plate still
+draws the navy or the tile colour, so a late image does not crash
+the frame. The export waits on preloaded images, so the plates are
+there.
+
+  We clean   index 0    first JPEG in public/assets/aboutus-roof/
+  We seal    index 1    this is also the search-bar card photo
+  We paint   index 2    this same still becomes the center of the nine-up
+
+
+========================================================================
+9. THE NINE ROOFS, THE MERGE, THE OUTRO
+========================================================================
+
+Once local time passes the paint beat (9.85), the beat loop is over
+and the grid code runs every frame until 16.80.
+
+Five eased values, each 0 until its start time, then 0 to 1:
+
+  shapeU   9.85 -> 10.70   easeInOut cubic
+             the full-bleed paint photo shrinks to the center cell
+
+  expandU  10.70 -> 11.90  easeInOut cubic
+             the other eight cells travel out from the center
+
+  mergeU   12.55 -> 13.70  easeInOut cubic
+             those eight travel back
+             spread = 1 - mergeU
+             a cell's position is lerp(near center, its grid slot, open * spread)
+             when mergeU hits 1, spread is 0 and the eight are gone
+
+  solidU   13.70 -> 14.45  smoothstep
+             the photo in the remaining card fades out
+             blue fades in
+
+  logoU    14.45 -> 15.25  easeInOut cubic
+             the card grows to full frame
+             blue gives way to #050608
+             the logo and the rule fade and scale in
+
+smoothstep is u*u*(3-2*u). It has zero slope at both ends, so a move
+that uses it starts and stops without a jerk.
+
+
+9.1  The grid
+-------------
+
+cellRect() lays out a 3 by 3:
+
+  gap        1.8% of width
+  marginX    4.5% of width
+  marginY    7% of height
+  cell size  what is left, split in three
+
+CLEAN_SEAL_GRID maps cell index to a photo index:
+
+  cell 0 (top left)      photo 3
+  cell 1 (top mid)       photo 4
+  cell 2 (top right)     photo 5
+  cell 3 (mid left)      photo 6
+  cell 4 (center)        photo 2     the "We paint" still
+  cell 5 (mid right)     photo 7
+  cell 6 (bot left)      photo 8
+  cell 7 (bot mid)       photo 9
+  cell 8 (bot right)     photo 10
+
+The center is not a new picture. It is the roof you just watched,
+shrinking into its slot, so the cut does not jump.
+
+Corners are drawn first, then edges, then the center would be last,
+but the center is skipped in that loop and drawn afterwards as its
+own stage. Draw order:
+
+  0, 2, 6, 8, 1, 3, 5, 7
+
+Stagger: rankOf = [2, 1, 2, 1, 0, 1, 2, 1, 2]
+Corners wait the longest (rank 2), edges less (rank 1).
+Each cell's open amount is
+
+  easeInOut( (expandU - rank * 0.08) / 0.78 )
+
+so the inner cells leave first and the corners follow. They start
+near the center (35% across the center cell, 30% of its size) and
+lerp out to their real rect. While they glide home, the same lerp
+runs backwards because spread falls from 1 to 0.
+
+A cell with glide under 0.02 is not drawn. That keeps a pile of
+invisible slivers from sitting on the center tile.
+
+Each cell is a rounded rect, clipped, filled #1E3A5F, then the photo
+is cover-cropped inside it. Corner radius lerps from 1.2% of width
+up to 8% of the center cell as the shape and the merge progress.
+
+
+9.2  The one card that becomes the logo
+----------------------------------------
+
+The center stage starts as the full frame (the paint photo) and lerps
+toward the center cell with shapeU. That is the "becomes a shape" move.
+
+It then lerps from that grown rect toward the full frame again as
+
+  cardU = max(solidU * 0.35, logoU)
+
+So while it is turning solid, it only grows about a third of the way.
+The rest of the expand belongs to logoU. Read as a sentence:
+the photo becomes a tile, the tile turns blue, the blue shape then
+opens up.
+
+Inside the clipped stage:
+
+  the photo is drawn at alpha (1 - solidU)
+  blue is drawn at alpha solidU * (1 - logoU * 0.85)
+  #050608 is drawn at alpha logoU
+
+By the time the logo is fully in, the field is the dark colour and
+the blue is gone.
+
+
+9.3  Logo
+---------
+
+ensureLogo() loads /assets/aistudio/kdp_of_b0158fb0.png once.
+If the image is not decoded yet, the frame draws the words
+"KRUGERSDORP PAINTING" in #E1D5CE instead. On a normal play and on
+the export, the PNG is ready and that fallback is not what you see.
+
+  logo width   72% of the canvas width, times a scale from 0.86 to 1
+  logo height  width * (image height / image width)
+  anchor       horizontally centered
+  vertical     32% of the height, plus a 2% settle while it arrives
+  scale        0.90 to 1.00 with logoU
+  opacity      logoU
+
+Under it, a blue rule:
+
+  width   22% of the canvas, times logoU (it grows from the center)
+  height  0.4% of the canvas height, at least 3 px
+  y       logo center + 62% of the logo height
+
+The rule is #2563EB. It is the only blue left in the outro, on purpose,
+so the end card is the mark plus one brand line plus the contact type.
+
+
+9.4  Contact lines, sized for a phone
+--------------------------------------
+
+The video is watched full-screen on a phone. Type is a fraction of the
+frame width, so a bigger fraction is a bigger size on the glass.
+
+  line 0   076 471 9933                         7.8% of width, weight 700
+  line 1   info@krugersdorppainting.co.za      4.8% of width, weight 600
+  line 2   krugersdorppainting.co.za           4.8% of width, weight 600
+  line 3   Free on-site quotes · West Rand     4.8% of width, weight 600
+
+At the 1080 export that is about 84 px for the number and about 52 px
+for the other lines. On a phone whose screen is about 390 px wide,
+the number is about 30 px and the other lines are about 19 px.
+That is readable. The earlier sizes (4.2% and 3.0%) were about 16 px
+and 12 px on that same phone, which is why they were changed.
+
+The email is the long line. At 4.8% of 1080 px it is about 52 px and
+the string is 32 characters, which lands around 830 px. That fits in
+1080 with a margin, and the same proportion fits the 720 preview.
+Do not push this line much past 5% or it will clip the sides.
+
+Layout:
+
+  first line baseline   56% of the height
+  line gap              6.8% of the height
+  last line             56% + 3 * 6.8% = 76.4%, still clear of the bottom
+
+Each line has its own clock:
+
+  start   CLEAN_SEAL_CONTACT_AT + index * 0.22
+          absolute: 24.65, 24.87, 25.09, 25.31
+  length  0.45 seconds of smoothstep
+  motion  opacity 0 to 1
+          scale 0.94 to 1
+          y settles by 2% of the height
+
+They do not all pop on. The number lands, then the email, then the
+site, then the West Rand line.
+
+These are the real contact lines from the site (Rico's number,
+the info address, the domain, and the West Rand quote line).
+No prices.
+
+
+========================================================================
+10. EASING, AND WHY THE MOTION IS BUILT THIS WAY
+========================================================================
+
+Three curves are used on purpose.
+
+  smooth() / smoothstep
+      u * u * (3 - 2*u)
+      zero speed at the start and at the end
+      used for title intros, the photo zoom, the solidify, the contact lines
+
+  easeInOut() cubic
+      slow, fast, slow
+      used for the slit, the shrink, the expand, the merge, the logo
+
+  easeOutBack, easeInOutCubic, easeOutCubic, easeInExpo
+      these belong to the opening, which shares the Aesthetic Therapy
+      clock. The spin is easeInOutCubic so the 180 degree turn does not
+      start or stop with a snap. The expand is easeOutCubic so the card
+      arrives and settles. The cursor move is easeInOutCubic.
+
+What was changed when the cuts felt stiff:
+
+  The slit used to be a short quart ease, about half a second, and the
+  photo used to hard-cut back to the next title. The slit is now
+  0.85 seconds of cubic in-out, and the previous photo closes into the
+  next title over 0.70 seconds with the same slit running backwards.
+
+  The white cut line used to sit at a constant opacity. It now fades
+  with the sine of the progress, so it is gone when the picture is
+  settled.
+
+  The nine tiles used to pop to their slots. They now grow out of the
+  center and, later, glide back the same way.
+
+  Title words scale and fade in instead of appearing at full size.
+
+The opening's own timing (type, click, spin, expand) was already eased.
+It was not retimed. The stiff part was the body.
+
+
+========================================================================
+11. SOUND
+========================================================================
+
+Two layers.
+
+Opening, from src/audio/soundEngine.ts:
+
+  The Aesthetic Therapy score plays for the first 9.4 seconds.
+  Live, App.tsx calls aestheticSoundRef.update only while time is
+  under 7.1667, because that engine loops on the original duration.
+  Offline, renderOfflineAudioBuffer is asked for a 9.4 second buffer.
+  Because 9.4 is more than 7.1667 + 0.4, it adds three extra events
+  the original score does not have:
+
+      6.05   click        the send press
+      6.42   whoosh       the spin
+      7.22   whoosh       the expand into the card
+
+Body, from src/audio/kdpCleanSealSoundEngine.ts:
+
+  A short sine tick. Frequency falls from 120 Hz to 40 Hz in 0.12 s.
+  Gain falls to silence in 0.22 s. The oscillator stops at 0.24 s.
+
+  Body-local hit times:
+
+      0.10    We clean card
+      0.90    We clean slit
+      3.15    We seal card (the close)
+      4.45    We seal slit
+      6.65    We paint card
+      7.95    We paint slit
+      9.85    the shape starts
+     10.70    the nine start to open
+     12.55    the merge
+     13.70    the solid
+     14.45    the logo
+     15.25    the first contact line
+
+  Absolute time of a hit = 9.4 + the body time.
+  The first hit and every hit from the shape onward are a little louder
+  (gain 0.28). The slits and the middle cards are 0.20.
+
+  Live, CleanSealSoundEngine.update() watches the playhead. A cue fires
+  once per loop if the playhead is within 0.10 seconds after it. Crossing
+  the loop point clears the fired set.
+
+Offline mix, renderCleanSealOfflineAudioBuffer():
+
+  Render the 9.4 second opening buffer.
+  Build a stereo 48 kHz buffer for the whole 26.2 seconds (times any loops).
+  Place the opening buffer at the start of each loop.
+  Place every body tick at offset + cue time.
+  Master gain 0.85.
+
+The export modal calls this when "Include Synthesized Audio" is on.
+That checkbox defaults to on. The delivered MP4 has the AAC track.
+
+
+========================================================================
+12. HOW THE MP4 IS MADE
+========================================================================
+
+In the studio:
+
+  1. Open http://127.0.0.1:3000
+     Study 32 is the default. If it is not, pick
+     "Krugersdorp Painting: We Clean, We Seal, We Paint" in the library.
+  2. Export Video.
+  3. Resolution: 1080 x 1920, "9:16 Full HD Reel".
+     Do not pick 1920 x 1080. That is the landscape preset.
+  4. Container: MP4 (H.264).
+  5. Loop length: 1x (26.2 s).
+  6. Include Synthesized Audio: on.
+  7. Render & Download.
+
+The exporter walks every frame at 1/60 second, calls the same
+renderCleanSealFrame the preview uses, and feeds the bitmap to
+WebCodecs. Audio is rendered first with OfflineAudioContext and muxed
+in. The file name the browser saves is:
+
+  kdp-clean-seal-paint-1080x1920-1x.mp4
+
+Chrome sometimes writes a .tmp in Downloads and renames it when the
+download finishes. Check the newest large file, then:
+
+  ffprobe -v error -select_streams v:0 ^
+    -show_entries stream=width,height,nb_frames,duration,codec_name ^
+    -of default=nw=1  the-file.mp4
+
+A correct export reports:
+
+  codec_name=h264
+  width=1080
+  height=1920
+  duration=26.200000
+  nb_frames=1572
+
+Copy that file over the Desktop MP4. The Desktop name does not have
+to match the download name. The one to hand to a client is:
+
+  Krugersdorp-Painting-We-Clean-We-Seal-We-Paint.mp4
+
+
+========================================================================
+13. PHOTOS, AND HOW TO CHANGE THEM
+========================================================================
+
+The list is ABOUT_US_ROOF_PLATE_URLS in
+src/engine/aboutUsRoofPlates.ts.
+Files are public/assets/aboutus-roof/, JPEGs, 1080 x 1350.
+
+This film only reads the first 11 (indexes 0 through 10).
+
+  index 0   We clean
+  index 1   We seal, and also the card the search bar expands into
+  index 2   We paint, and the center cell of the nine
+  index 3   top left
+  index 4   top middle
+  index 5   top right
+  index 6   middle left
+  index 7   middle right
+  index 8   bottom left
+  index 9   bottom middle
+  index 10  bottom right
+
+To change a picture, replace that JPEG and keep the same file name,
+or change the URL in the list. To change which picture sits in which
+slot, edit CLEAN_SEAL_GRID or the photo field on CLEAN_SEAL_BEATS.
+Leave index 2 as the center cell unless you also want the paint shot
+and the center tile to be different pictures. Right now they match,
+and that match is what makes the shrink feel like one object.
+
+Cover crop is center-weighted. A very wide detail at the edge of a
+JPEG will be cut off. The 1080 x 1350 plates are already close to the
+3:4 cells, so the crop is mild. The full-bleed slits crop more,
+because a 9:16 frame is taller than a 1080 x 1350 still.
+
+
+========================================================================
+14. HOW TO CHANGE THE WORDS
+========================================================================
+
+Opening, in src/engine/timeline.ts, KDP_ROOF_PROMPT_COPY:
+
+  introPhrase    the typed name. This string is also the on/off switch
+                 for every KDP change in renderer.ts. If you rename it,
+                 you must update isKdpRoofCopy() to the same string
+                 or the film falls back to Aesthetic Therapy.
+  promptPhrase   the search-bar question
+  captionText    not shown on this cut (caption overlay is off)
+
+Body titles, in CLEAN_SEAL_BEATS, the word field:
+  "We clean"   "We seal"   "We paint"
+  They are drawn at 10.5% of the frame width. Two short words fit.
+  A long sentence will run off the sides. There is no auto-shrink
+  on these three cards.
+
+Outro, in kdpCleanSealRenderer.ts, the CONTACTS array.
+  Four strings. The first is the big line. The other three share one size.
+  If you add a fifth line, drop the start (currently 56% of height)
+  or the gap (currently 6.8%), or the last line will sit on the bottom edge.
+
+Logo:
+  LOGO_URL at the top of kdpCleanSealRenderer.ts.
+  The PNG should be the mark on black, or on #050608.
+  A logo on white or on a coloured plate will show a box.
+
+
+========================================================================
+15. HOW TO CHANGE THE TIMING
+========================================================================
+
+Opening times are literals inside renderer.ts
+(1.65, 2.22, 4.68, 6.02, 6.42, 7.22, 8.15, and the rest).
+They were matched to the Aesthetic Therapy score. Move them and the
+clicks and whooshes in soundEngine.ts (6.05, 6.42, 7.22) move out of
+sync unless you move those too. The opening length itself is
+KDP_ROOF_PROMPT_DURATION = 9.4. If you lengthen the hold on the roof
+card, change that constant. CLEAN_SEAL_LEAD reads it, so the body
+shifts later by the same amount and the total duration follows.
+
+Body times are the constants in kdpCleanSealTimeline.ts.
+If you move a beat, keep the chain true:
+
+  a beat's end must equal the next beat's card
+  the paint beat's end must equal CLEAN_SEAL_SHAPE_AT
+  SHAPE < EXPAND < GRID < MERGE < SOLID < LOGO < CONTACT
+  CONTACT plus about 1.5 seconds of hold must fit inside CLEAN_SEAL_BODY
+
+The sound hits in kdpCleanSealSoundEngine.ts are a separate list.
+If you move a slit, move the matching number in HITS or the tick
+lands in the wrong place.
+
+CLEAN_SEAL_TOTAL_FRAMES is computed. You do not edit it.
+The studio reads duration and totalFrames from the project entry,
+which reads those constants. The export modal reads the project.
+One source of truth.
+
+
+========================================================================
+16. WHAT THIS FILM IS NOT
+========================================================================
+
+It is not the original Aesthetic Therapy study.
+  That study is still "Don't Skip" / "Aesthetic Therapy", 7.1667 seconds,
+  terracotta-free because it was never a KDP film. Its star, its prompt
+  box, and its camera push are intact.
+
+It is not study 31 on its own.
+  Study 31 is only the 9.4 second search film. Study 32 plays that
+  film and then continues.
+
+It is not the terracotta Krugersdorp Painting studies
+  (modular roof, the 9:16 roof grid, the dual-arrow split).
+  Those still use #C85A32. Recoloring them was not part of this cut.
+
+It does not use the Winch-In, Wagtail, or other library layer toggles
+  you can see in the inspector. Those switches are shared studio UI.
+  This renderer ignores them. Turning "Marquees" off does nothing here.
+
+It does not set a price.
+  If a price is added later, it has to be a real one from the client.
+
+
+========================================================================
+17. SOURCE MAP, FUNCTION BY FUNCTION
+========================================================================
+
+kdpCleanSealTimeline.ts
+  CLEAN_SEAL_LEAD, BODY, DURATION, TOTAL_FRAMES, PHOTO_COUNT
+  CLEAN_SEAL_BEATS                  the three title/photo pairs
+  CLEAN_SEAL_SHAPE_AT through CONTACT_AT
+  CLEAN_SEAL_GRID                   cell -> photo index
+  CLEAN_SEAL_ACTS                   the six breakdown chapters
+  getActiveCleanSealAct(time)       which chapter the playhead is in
+
+kdpCleanSealRenderer.ts
+  BLUE, NAVY, LOGO_URL, CONTACTS
+  ensureLogo()                      lazy-load the PNG
+  clamp01, lerp, smooth, easeInOut  local math, not the timeline helpers
+  plate()                           safe image lookup
+  drawCover()                       center cover-crop
+  roundPath()                       rounded rect path
+  drawTitle()                       blue card, centered word
+  drawPhoto()                       navy plus cover-cropped still
+  scratch()                         two reusable offscreen canvases
+  horizontalSlit()                  the center split
+  cellRect()                        3x3 geometry
+  drawCell()                        one rounded photo tile
+  renderCleanSealFrame()            the body, or the handoff to renderFrame
+
+renderer.ts  (only the KDP branch of the shared file)
+  isKdpRoofCopy()
+  traceRoofMark()
+  measureKdpIntro()
+  renderKdpRoofOpener()
+  renderAct2And3()                  name, glow, pill; KDP layout inside it
+  kdpRoofCardImage()                loads plate index 1
+  drawCoverImage()
+  drawKdpCursor()
+  renderKdpSearchBar()
+  renderAct4And5()                  immediate return into the search bar
+  renderFrame()                     stage fit, then the acts; span is 9.4 s
+
+kdpCleanSealSoundEngine.ts
+  HITS, CUES
+  trigger()                         one sine tick
+  CleanSealSoundEngine              live playback
+  renderCleanSealOfflineAudioBuffer export mix
+
+soundEngine.ts
+  renderOfflineAudioBuffer(loops, sampleRate, loopDuration)
+  the extra click and two whooshes when loopDuration is past 7.57 s
+
+projects.ts
+  study id 'kdp-need-your-roof'     index 31
+  study id 'kdp-clean-seal-paint'   index 32
+
+App.tsx
+  projectId default 'kdp-clean-seal-paint'
+  cleanSealImages
+  render branch calls renderCleanSealFrame
+  audio branch calls the clean-seal live engine, and the aesthetic
+  engine for the first 7.1667 seconds
+  offline audio branch calls renderCleanSealOfflineAudioBuffer
+  act label uses getActiveCleanSealAct
+
+
+========================================================================
+18. A FRAME, WALKED THROUGH
+========================================================================
+
+Example: the playhead is at 14.20 seconds. That is inside "We seal".
+
+  renderCleanSealFrame
+    clock = 14.20
+    14.20 is not under 9.4, so the opening renderer is not called
+    local t = 14.20 - 9.4 = 4.80
+    navy is painted
+    beat 2 matches: card 3.15, end 6.65, word "We seal", photo 1
+    close window is 3.15 to 3.85, and 4.80 is past that, so no close
+    intro window is over (it ended 0.40 s after the close)
+    slit is 4.45, open is 5.30, and 4.80 is between them
+    p = (4.80 - 4.45) / (5.30 - 4.45) = 0.35 / 0.85 = 0.412
+    horizontalSlit eases 0.412 with the cubic in-out
+    scene A is the blue "We seal" card
+    scene B is roof index 1, zoom still near 1.06 because the open
+    has not finished
+    the top and bottom halves of the blue card have moved apart
+    the photo shows in the center ribbon
+    the white hairlines are at about half of their peak opacity
+    the function returns. The nine-up code does not run.
+
+Example: the playhead is at 25.40 seconds. Outro, third contact line.
+
+  local t = 25.40 - 9.4 = 16.00
+  no beat matches
+  shapeU, expandU, mergeU, solidU, logoU are all 1
+  spread is 0, so the eight tiles are not drawn
+  the stage is the full frame, filled #050608
+  the logo is fully opaque, full scale, at 32% of the height
+  the blue rule is full width
+  contact 0 started at 15.25 and is done
+  contact 1 started at 15.47 and is done
+  contact 2 started at 15.69 and is done
+  contact 3 started at 15.91, and (16.00 - 15.91) / 0.45 = 0.20
+  so "Free on-site quotes · West Rand" is 20% through its smoothstep,
+  still fading and settling in
+
+
+========================================================================
+19. IF SOMETHING LOOKS WRONG
+========================================================================
+
+The right side of the name is cut off.
+  The opening camera scale must stay 1 for this copy, and
+  measureKdpIntro must be what sets startX. A hand-placed startX
+  from the short "Don't Skip" line will not fit this phrase.
+
+The glow stops before the button again.
+  The KDP filament has to end at pillCX + pillWidth * 0.65, and the
+  blooms must be drawn into a rect that contains the whole radial
+  circle. Putting the clip rect back, or setting lineRight to the
+  end of the text, recreates the hard edge.
+
+The logo has a black box around it.
+  The outro field has to stay #050608 (or pure black). Navy shows the
+  PNG's black plate. A white or transparent logo file would need the
+  field changed to match.
+
+A contact line is clipped.
+  The email is the constraint. Keep it at or under about 4.8% of width,
+  or break it onto two lines and add the extra gap in the loop.
+
+The nine-up center is a different roof than "We paint".
+  Center cell index 4 must stay mapped to photo 2, and the paint beat's
+  photo field must stay 2. Those two numbers are the same object.
+
+The slit pops instead of easing.
+  Pass raw progress into horizontalSlit. It eases internally.
+  Easing before the call and inside the call makes the move stall
+  in the middle and then jump.
+
+The export is 1920 wide instead of 1080 wide.
+  The landscape preset was selected. Re-export on 1080 x 1920.
+
+The export is 19.6 seconds.
+  That is an older file, from before the outro. The current film is
+  1572 frames and 26.2 seconds. Re-export from study 32.
+
+Typecheck, from the project root:
+  npx tsc --noEmit
+  The last known good run after the outro and the type-size change
+  was clean. A naming clash that did happen once: a time variable and
+  a rectangle were both called `full` in the body renderer. The time
+  variable is `clock`. Do not rename it back to `full`.

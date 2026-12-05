@@ -126,6 +126,11 @@ import {
   GENERAL_CONDITION_REFERENCE_URL,
   GENERAL_CONDITION_TOTAL_FRAMES,
 } from './generalConditionTimeline';
+import {
+  CLEAN_SEAL_DURATION,
+  CLEAN_SEAL_TOTAL_FRAMES,
+  KDP_CLEAN_SEAL_ACTS,
+} from './kdpCleanSealTimeline';
 
 export type ProjectId =
   | 'aesthetic-therapy'
@@ -154,7 +159,8 @@ export type ProjectId =
   | 'softwarewow-reel'
   | 'cambridge-audio-carousel'
   | 'vertical-accordion-index'
-  | 'generalcondition-exhibition';
+  | 'generalcondition-exhibition'
+  | 'kdp-clean-seal-paint';
 
 export interface ProjectMeta {
   id: ProjectId;
@@ -780,6 +786,28 @@ export const STUDIO_LIBRARY: ProjectMeta[] = [
     },
     description:
       '1:1 Trio reverse-engineered 10.00-second 9:16 dark monochrome spatial showcase (60fps, 84 BPM ambient trap): opens on a 3-plane Z-depth scattered portfolio cloud drifting downward in parallax, pulls the etched kangaroo poster into center before converging seamlessly into a locked 73%-tall horizontal exhibition strip, launches two high-speed whip-glides across 7 bespoke brand plates (plinth tote, diagonal wordmark ribbon, dual kangaroo/elephant iPhones, overhead "Invoice" & crimson envelope flatlay, LED footprint lightbox, "W—ORK 40+" poster, and concrete stairs tote), and concludes with a reverse Z-depth collage fan-out into a dead-still architectural hold.',
+  },
+  {
+    id: 'kdp-clean-seal-paint',
+    index: '28',
+    title: 'Krugersdorp Painting: We Clean, We Seal, We Paint',
+    tagline: 'Fluid 26.2s 9:16 commercial: curved search launch, dimensional slits, parallax 3×3 & KDP outro',
+    duration: CLEAN_SEAL_DURATION,
+    totalFrames: CLEAN_SEAL_TOTAL_FRAMES,
+    defaultAspect: '9:16',
+    nativeResolution: '720×1280',
+    referenceVideoUrl: '',
+    acts: KDP_CLEAN_SEAL_ACTS,
+    heroJumpTimes: {
+      'cs-lead': 6.02,
+      'cs-clean': 10.52,
+      'cs-seal': 14.18,
+      'cs-paint': 17.52,
+      'cs-nine': 20.65,
+      'cs-outro': 24.75,
+    },
+    description:
+      'Re-engineered 26.20-second 60fps 9:16 fluid commercial for Krugersdorp Painting built on overlapped momentum, quartic/quintic speed curves, and bridged ambient audio: architectural roof gable mark, humanized "Krugersdorp Painting" typing with continuous brand-blue (#2563EB) glow flowing into an orbiting spring pill, Bezier-arcing search click launching a momentum-linked 180° spin→expand roof reveal, seamless dimensional slits with depth shadows & breathing photos ("We clean" / "We seal" / "We paint"), overlapped 3×3 floating-window parallax fan-out with reverse-stagger merge, C1-continuous unfold into #050608, and the official KDP roller logo + phone-readable contact lockup.',
   },
 ];
 
