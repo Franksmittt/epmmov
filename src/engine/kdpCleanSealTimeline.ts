@@ -75,8 +75,10 @@ export const CLEAN_SEAL_SOLID_AT = 12.78; // 22.18s abs: center card catches mom
 export const CLEAN_SEAL_LOGO_AT = 13.52; // 22.92s abs: spin explodes outward into #050608 + spring KDP logo
 export const CLEAN_SEAL_CONTACT_AT = 14.08; // 23.48s abs: frosted dark-glass Contact Dock lifts in
 
-// 3x3 grid photo slot mapping (center cell 4 === photo 2, matching "We paint" seamlessly)
-export const CLEAN_SEAL_GRID: number[] = [3, 4, 5, 6, 2, 7, 8, 9, 10];
+// 3x3 slot map. Center cell 4 is photo 2, the We paint still.
+// Clean 0/13/14, seal 1/11/12 and paint 15/2/16 are placed so no two
+// of the same job share an edge.
+export const CLEAN_SEAL_GRID: number[] = [0, 1, 15, 11, 2, 13, 16, 14, 12];
 
 export interface KdpCleanSealLayerFlags {
   openingSearch: boolean;
@@ -139,7 +141,7 @@ export const KDP_CLEAN_SEAL_ACTS: ActDefinition[] = [
       'Opens on black with the geometric KDP roof gable mark sweeping into a brand-blue (#2563EB) flash. "Krugersdorp Painting" types with humanized rhythm as a continuous luminous blue filament flows right into the orbiting pill button. A sleek search bar types "Need your roof Painted?", a Bezier-arcing cursor clicks Send with spring recoil, and the bar spins 180° directly into an overlapping full-roof unfold that slits seamlessly into Act 02.',
     cameraSpec: 'Safe living micro-drift (1.00×→1.032×) with momentum-linked spin→expand handoff at 6.88s',
     easingSpec: 'Quartic in-out spin, Quint out arrivals, quadratic Bezier cursor arc & spring click recoil',
-    shapeSpec: 'Architectural gable roof mark, 600×76 glass search bar (r=38→28) & 620×900 hero roof card',
+    shapeSpec: 'Architectural gable roof mark, 600×76 glass search bar (r=38→28) & 620×1180 hero roof card',
     audioSpec: 'Crystalline riser, humanized keystrokes, pill glass chime, tactile click & overlapping spin-to-expand whoosh',
     swatches: [
       { name: 'KDP Brand Blue', hex: '#2563EB' },

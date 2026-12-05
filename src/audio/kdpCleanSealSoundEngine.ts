@@ -157,6 +157,64 @@ function buildCueSheet(): SoundEvent[] {
 
 const CUES = buildCueSheet();
 
+/** Transition effects that sit in the music, not a second soundtrack. */
+function cuesOverMusic(): SoundEvent[] {
+  return CUES.filter((cue) => cue.kind !== 'pad' && cue.kind !== 'logoResolve').map((cue) => {
+    if (cue.kind === 'whoosh' || cue.kind === 'slitOpen' || cue.kind === 'slitClose') {
+      return { ...cue, gain: (cue.gain ?? 0.2) * 0.82 };
+    }
+    if (cue.kind === 'key') return { ...cue, gain: (cue.gain ?? 0.07) * 0.65 };
+    return cue;
+  });
+}
+
+/**
+ * Music level against the picture. Dips on slits and whooshes so the
+ * transition can be heard, opens up on the 9-card hit, then sits back
+ * for the contact card.
+ */
+export function musicBedGain(t: number): number {
+  const points: Array<[number, number]> = [
+    [0.0, 0.22],
+    [0.55, 0.78],
+    [3.9, 0.78],
+    [4.12, 0.52],
+    [4.85, 0.74],
+    [5.9, 0.48],
+    [7.55, 0.84],
+    [8.7, 0.46],
+    [9.55, 0.76],
+    [10.12, 0.46],
+    [10.95, 0.78],
+    [12.5, 0.46],
+    [13.25, 0.76],
+    [13.75, 0.46],
+    [14.6, 0.78],
+    [15.85, 0.46],
+    [16.55, 0.78],
+    [17.1, 0.46],
+    [17.95, 0.8],
+    [19.1, 0.55],
+    [19.72, 0.94],
+    [20.55, 0.76],
+    [21.35, 0.48],
+    [22.2, 0.68],
+    [23.35, 0.42],
+    [26.2, 0.3],
+  ];
+  const time = Math.max(0, t);
+  if (time <= points[0][0]) return points[0][1];
+  for (let i = 1; i < points.length; i++) {
+    const [t0, g0] = points[i - 1];
+    const [t1, g1] = points[i];
+    if (time <= t1) {
+      const u = (time - t0) / (t1 - t0);
+      return g0 + (g1 - g0) * u;
+    }
+  }
+  return points[points.length - 1][1];
+}
+
 // Shared deterministic pink-noise generator for silky air whooshes
 function createPinkNoiseBuffer(ctx: BaseAudioContext, durSec: number, seedStart = 1337): AudioBuffer {
   const len = Math.max(1, Math.floor(ctx.sampleRate * durSec));
@@ -345,6 +403,7 @@ export class KdpCleanSealSoundEngine {
   private bus: GainNode | null = null;
   private master: GainNode | null = null;
   private muted = true;
+  private layered = false;
   private lastT = -1;
   private fired = new Set<string>();
 
@@ -367,11 +426,24 @@ export class KdpCleanSealSoundEngine {
     }
   }
 
+  private outputGain(): number {
+    if (this.muted) return 0;
+    return this.layered ? 0.5 : 0.62;
+  }
+
   public setMuted(mute: boolean) {
     this.muted = mute;
     if (!mute) this.init();
     if (this.master && this.ctx) {
-      this.master.gain.setTargetAtTime(mute ? 0 : 0.62, this.ctx.currentTime, 0.03);
+      this.master.gain.setTargetAtTime(this.outputGain(), this.ctx.currentTime, 0.03);
+    }
+  }
+
+  /** Transition hits only. The music replaces the synth pad and logo chord. */
+  public setLayered(layered: boolean) {
+    this.layered = layered;
+    if (this.master && this.ctx) {
+      this.master.gain.setTargetAtTime(this.outputGain(), this.ctx.currentTime, 0.03);
     }
   }
 
@@ -392,8 +464,9 @@ export class KdpCleanSealSoundEngine {
     }
 
     const now = this.ctx.currentTime;
-    for (let i = 0; i < CUES.length; i++) {
-      const ev = CUES[i];
+    const cues = this.layered ? cuesOverMusic() : CUES;
+    for (let i = 0; i < cues.length; i++) {
+      const ev = cues[i];
       if (this.fired.has(ev.id)) continue;
       if (modT >= ev.time && modT - ev.time < 0.14) {
         this.fired.add(ev.id);
@@ -423,6 +496,58 @@ export async function renderKdpCleanSealOfflineAudioBuffer(
       const when = offset + ev.time;
       if (when < totalDuration - 0.02) {
         scheduleCue(offline, master, ev, when, loop * 997 + idx * 37);
+      }
+    });
+  }
+
+  return offline.startRendering();
+}
+
+/** Music bed with a transition ride, plus the slit, click, and impact effects. */
+export async function renderKdpCleanSealScoredBuffer(
+  trackUrl: string,
+  loops = 1,
+  sampleRate = 48000
+): Promise<AudioBuffer> {
+  const res = await fetch(trackUrl);
+  if (!res.ok) throw new Error(`Could not load soundtrack (${res.status})`);
+  const arrayBuf = await res.arrayBuffer();
+
+  const totalDuration = CLEAN_SEAL_DURATION * loops;
+  const totalSamples = Math.ceil(totalDuration * sampleRate);
+  const offline = new OfflineAudioContext(2, totalSamples, sampleRate);
+  const decoded = await offline.decodeAudioData(arrayBuf.slice(0));
+
+  const master = offline.createGain();
+  master.gain.value = 1;
+  master.connect(offline.destination);
+
+  const sfx = offline.createGain();
+  sfx.gain.value = 0.5;
+  sfx.connect(master);
+
+  const cues = cuesOverMusic();
+
+  for (let loop = 0; loop < loops; loop++) {
+    const offset = loop * CLEAN_SEAL_DURATION;
+    const music = offline.createGain();
+    const steps = Math.ceil(CLEAN_SEAL_DURATION / 0.05);
+    for (let i = 0; i <= steps; i++) {
+      const local = Math.min(CLEAN_SEAL_DURATION, i * 0.05);
+      music.gain.setValueAtTime(musicBedGain(local), offset + local);
+    }
+    music.connect(master);
+
+    const src = offline.createBufferSource();
+    src.buffer = decoded;
+    src.connect(music);
+    const playDur = Math.min(CLEAN_SEAL_DURATION, Math.max(0.05, decoded.duration));
+    src.start(offset, 0, playDur);
+
+    cues.forEach((ev, idx) => {
+      const when = offset + ev.time;
+      if (when < totalDuration - 0.02) {
+        scheduleCue(offline, sfx, ev, when, loop * 997 + idx * 37);
       }
     });
   }

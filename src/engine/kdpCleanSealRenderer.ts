@@ -1,11 +1,18 @@
 import beforeWeatheredUrl from '../assets/images/kdp_roof_before_weathered_1796386496319.jpg';
 import finishedHomeUrl from '../assets/images/kdp_roof_finished_home_1796385442309.jpg';
-import heroWideUrl from '../assets/images/kdp_roof_hero_wide_1796385439523.jpg';
+import heroWideUrl from '../assets/images/kdp_cover_finished_roof.jpg';
 import ibrSprayUrl from '../assets/images/kdp_roof_ibr_sheeting_spray_1796386497606.jpg';
 import painterPortraitUrl from '../assets/images/kdp_roof_painter_portrait_1796386496682.jpg';
 import pressureWashUrl from '../assets/images/kdp_roof_pressure_wash_1796385440243.jpg';
-import rollerCraftUrl from '../assets/images/kdp_roof_roller_craft_1796385440842.jpg';
-import sprayMacroUrl from '../assets/images/kdp_roof_spray_macro_1796385439183.jpg';
+import weCleanUrl from '../assets/images/kdp_we_clean_hero.jpg';
+import weCleanGreyUrl from '../assets/images/kdp_we_clean_grey.jpg';
+import weCleanRedUrl from '../assets/images/kdp_we_clean_red.jpg';
+import weSealUrl from '../assets/images/kdp_we_seal_ridge.jpg';
+import weSealBrushUrl from '../assets/images/kdp_we_seal_brush.jpg';
+import weSealWideUrl from '../assets/images/kdp_we_seal_wide.jpg';
+import wePaintUrl from '../assets/images/kdp_we_paint_hero.jpg';
+import wePaintCharcoalUrl from '../assets/images/kdp_we_paint_charcoal.jpg';
+import wePaintRidgeUrl from '../assets/images/kdp_we_paint_ridge.jpg';
 import tileSheenUrl from '../assets/images/kdp_roof_tile_macro_sheen_1796386497002.jpg';
 import {
   CLEAN_SEAL_BEATS,
@@ -37,9 +44,9 @@ const LOGO_URL = '/assets/aistudio/kdp_of_b0158fb0.png';
 // index 3: Search bar reveal card & 3x3 top-left (sunlit finished wide roof)
 // index 4..10: Remaining 3x3 showcase tiles
 const BUILTIN_PLATE_URLS: string[] = [
-  pressureWashUrl, // 0: We clean
-  rollerCraftUrl, // 1: We seal
-  sprayMacroUrl, // 2: We paint (and center of 3x3)
+  weCleanUrl, // 0: We clean
+  weSealUrl, // 1: We seal
+  wePaintUrl, // 2: We paint (and center of 3x3)
   heroWideUrl, // 3: Search bar hero reveal & 3x3 TL
   finishedHomeUrl, // 4: 3x3 TM
   ibrSprayUrl, // 5: 3x3 TR
@@ -48,6 +55,12 @@ const BUILTIN_PLATE_URLS: string[] = [
   beforeWeatheredUrl, // 8: 3x3 BL
   pressureWashUrl, // 9: 3x3 BM (alternate crop offset in grid)
   finishedHomeUrl, // 10: 3x3 BR (alternate crop offset in grid)
+  weSealBrushUrl, // 11: seal close-up, scattered in the 3x3
+  weSealWideUrl, // 12: seal wide ridge, scattered in the 3x3
+  weCleanGreyUrl, // 13: clean, scattered in the 3x3
+  weCleanRedUrl, // 14: clean, scattered in the 3x3
+  wePaintCharcoalUrl, // 15: paint, scattered in the 3x3
+  wePaintRidgeUrl, // 16: paint, scattered in the 3x3
 ];
 
 const builtinPlates: (HTMLImageElement | null)[] = new Array(BUILTIN_PLATE_URLS.length).fill(null);
@@ -73,6 +86,54 @@ function ensureAssets() {
     kdpLogoImg = logo;
   };
   logo.src = LOGO_URL;
+}
+
+/** Bottom-right mark from the end of the opener until the paint photo breaks into 9 cards. */
+function cornerLogoAlpha(localT: number): number {
+  const fadeIn = easeOutQuint(invLerp(0.06, 0.46, localT));
+  const fadeOut = 1 - easeInOutQuart(invLerp(CLEAN_SEAL_SHAPE_AT - 0.12, CLEAN_SEAL_SHAPE_AT + 0.28, localT));
+  return fadeIn * fadeOut;
+}
+
+let cornerLogoCutout: HTMLCanvasElement | null = null;
+
+/** Cream mark only. The PNG's black plate is cleared so nothing sits behind it. */
+function getCornerLogoCutout(): HTMLCanvasElement | null {
+  if (cornerLogoCutout) return cornerLogoCutout;
+  if (!kdpLogoImg || !kdpLogoImg.complete || kdpLogoImg.naturalWidth <= 0) return null;
+  const cut = document.createElement('canvas');
+  cut.width = kdpLogoImg.naturalWidth;
+  cut.height = kdpLogoImg.naturalHeight;
+  const g = cut.getContext('2d');
+  if (!g) return null;
+  g.drawImage(kdpLogoImg, 0, 0);
+  const frame = g.getImageData(0, 0, cut.width, cut.height);
+  const px = frame.data;
+  for (let i = 0; i < px.length; i += 4) {
+    const peak = Math.max(px[i], px[i + 1], px[i + 2]);
+    px[i + 3] = peak < 28 ? 0 : peak;
+  }
+  g.putImageData(frame, 0, 0);
+  cornerLogoCutout = cut;
+  return cut;
+}
+
+function drawCornerLogo(ctx: CanvasRenderingContext2D, w: number, h: number, localT: number) {
+  const alpha = cornerLogoAlpha(localT);
+  if (alpha < 0.012) return;
+  const cut = getCornerLogoCutout();
+  if (!cut) return;
+
+  const aspect = cut.height / cut.width;
+  const logoW = w * 0.27;
+  const logoH = logoW * aspect;
+  const x = w - w * 0.04 - logoW;
+  const y = h - h * 0.032 - logoH;
+
+  ctx.save();
+  ctx.globalAlpha = alpha * 0.85;
+  ctx.drawImage(cut, x, y, logoW, logoH);
+  ctx.restore();
 }
 
 function getPlate(index: number, customPhotos?: HTMLImageElement[]): HTMLImageElement | null {
@@ -962,8 +1023,12 @@ function renderOpeningStage(
     // Seamless full-bleed bridge (8.55..8.95) right before slitting shut into "We clean" (8.82..9.40)
     const fullBleedU = easeInOutQuart(invLerp(8.55, 8.95, t));
 
-    const curW = lerp(lerp(barW, 620, expandU), STAGE_W, fullBleedU);
-    const curH = lerp(lerp(barH, 900, expandU), STAGE_H, fullBleedU);
+    // Side inset of the settled card is (720-620)/2 = 50. Match top and bottom to that.
+    const heroW = 620;
+    const sideInset = (STAGE_W - heroW) * 0.5;
+    const heroH = STAGE_H - sideInset * 2;
+    const curW = lerp(lerp(barW, heroW, expandU), STAGE_W, fullBleedU);
+    const curH = lerp(lerp(barH, heroH, expandU), STAGE_H, fullBleedU);
     const curR = lerp(lerp(barR, 28, expandU), 0, fullBleedU);
     const curScale = t < 4.62 ? lerp(0.91, 1.0, popU) : 1.0;
     const curAlpha = easeOutQuint(invLerp(4.1, 4.32, t));
@@ -1283,6 +1348,7 @@ function renderBody(
           },
           layers.dimensionalSlits
         );
+        drawCornerLogo(ctx, w, h, localT);
         return;
       }
 
@@ -1292,6 +1358,7 @@ function renderBody(
         const baseOffset = bIdx === 0 ? 0.35 : 0.35;
         const introU = clamp01(baseOffset + invLerp(titleReadyAt, titleReadyAt + 0.44, localT) * (1 - baseOffset));
         drawTitleCard(ctx, w, h, word, introU, 0, brandBlue, layers.subtleGrain);
+        drawCornerLogo(ctx, w, h, localT);
         return;
       }
 
@@ -1312,12 +1379,14 @@ function renderBody(
           },
           layers.dimensionalSlits
         );
+        drawCornerLogo(ctx, w, h, localT);
         return;
       }
 
       // Phase D: Full-bleed roof photo hold with continuous living zoom drift
       const z = photoBreathZoom(localT, beat.slit, beat.end + 0.45);
       drawCover(ctx, currImg, 0, 0, w, h, z, 0, 0, navyBg);
+      drawCornerLogo(ctx, w, h, localT);
       return;
     }
   }
@@ -1708,6 +1777,9 @@ function renderBody(
   if (logoU > 0.004) {
     renderKineticOutro(ctx, w, h, localT, logoU, brandBlue, layers, copy);
   }
+
+  // Stays on top while the paint photo drops, then is gone before the 9 cards land.
+  drawCornerLogo(ctx, w, h, localT);
 }
 
 // ── Outro Typography & Crisp Vector Icon Primitives ──────────────────────────
@@ -1874,10 +1946,8 @@ function extractPillarWord(phrase: string, fallback: string): string {
 }
 
 /**
- * Flagship dark-glass kinetic Contact Dock outro.
- * Keeps the upper field pure obsidian (#050608) behind the official KDP roller logo PNG
- * so no black box border ever appears, while elevating the contact experience below into a
- * sleek, illuminated product-grade interactive dock echoing the opening glass search UI.
+ * Outro lockup. Official logo stays on clear #050608.
+ * Contact details sit in a plain card: phone, email, website, tagline.
  */
 function renderKineticOutro(
   ctx: CanvasRenderingContext2D,
@@ -1891,50 +1961,6 @@ function renderKineticOutro(
 ) {
   const dockRaw = invLerp(CLEAN_SEAL_CONTACT_AT, CLEAN_SEAL_CONTACT_AT + 0.56, localT);
   const dockEase = easeOutQuint(dockRaw);
-
-  // ── A. Lower-Half Ambient Architecture (strictly below y = 38% so logo plate stays pure #050608) ──
-  if (dockEase > 0.005) {
-    ctx.save();
-    // Soft deep-blue backlight bloom radiating behind the Contact Dock
-    const glowCx = w * 0.5;
-    const glowCy = h * 0.61;
-    const glowR = w * 0.86;
-    const aura = ctx.createRadialGradient(glowCx, glowCy, w * 0.04, glowCx, glowCy, glowR);
-    aura.addColorStop(0, `rgba(37, 99, 235, ${(0.22 * dockEase).toFixed(4)})`);
-    aura.addColorStop(0.52, `rgba(29, 78, 216, ${(0.08 * dockEase).toFixed(4)})`);
-    aura.addColorStop(1, 'rgba(5, 6, 8, 0)');
-    ctx.fillStyle = aura;
-    ctx.fillRect(0, h * 0.34, w, h * 0.66);
-
-    // Subtle architectural hairline grid fading cleanly into the obsidian perimeter
-    ctx.beginPath();
-    ctx.rect(0, h * 0.38, w, h * 0.62);
-    ctx.clip();
-
-    const step = Math.max(36, Math.round(w * 0.095));
-    const gridAlpha = 0.048 * dockEase;
-    ctx.strokeStyle = `rgba(148, 163, 184, ${gridAlpha.toFixed(4)})`;
-    ctx.lineWidth = Math.max(1, w * 0.0014);
-    ctx.beginPath();
-    for (let gx = (w % step) * 0.5; gx <= w; gx += step) {
-      ctx.moveTo(gx, h * 0.4);
-      ctx.lineTo(gx, h);
-    }
-    for (let gy = Math.ceil((h * 0.4) / step) * step; gy <= h; gy += step) {
-      ctx.moveTo(0, gy);
-      ctx.lineTo(w, gy);
-    }
-    ctx.stroke();
-
-    // Soft vignette feather around lower grid so edges dissolve organically into #050608
-    const maskGrad = ctx.createRadialGradient(w * 0.5, h * 0.62, w * 0.16, w * 0.5, h * 0.62, w * 0.78);
-    maskGrad.addColorStop(0, 'rgba(5, 6, 8, 0)');
-    maskGrad.addColorStop(0.75, 'rgba(5, 6, 8, 0.55)');
-    maskGrad.addColorStop(1, 'rgba(5, 6, 8, 0.98)');
-    ctx.fillStyle = maskGrad;
-    ctx.fillRect(0, h * 0.38, w, h * 0.62);
-    ctx.restore();
-  }
 
   // ── B. Official KDP Roller Logo Lockup (y ≈ 13%..29%, spring-popping out of the 3D spin expand!) ──
   const logoPopRaw = invLerp(CLEAN_SEAL_LOGO_AT - 0.04, CLEAN_SEAL_LOGO_AT + 0.62, localT);
@@ -1994,398 +2020,96 @@ function renderKineticOutro(
     ctx.restore();
   }
 
-  // ── C. Tagline Location Status Capsule (y ≈ 35.4%) ──
-  const pillU = invLerp(CLEAN_SEAL_LOGO_AT + 0.24, CLEAN_SEAL_LOGO_AT + 0.78, localT);
-  if (pillU > 0.004) {
-    const pillEase = easeOutQuint(pillU);
-    const taglineRaw = (copy.tagline || 'Free on-site quotes · West Rand').trim().toUpperCase();
-    const pillCY = h * 0.354 + lerp(h * 0.012, 0, pillEase);
-    const pillH = h * 0.035;
-    const pillMaxW = w * 0.86;
-    const padSide = w * 0.042;
-    const dotSpace = w * 0.036;
-
-    ctx.save();
-    ctx.globalAlpha = clamp01(pillU * 1.55);
-    const baseSize = w * 0.0245;
-    const tagSize = fitFontSize(ctx, taglineRaw, 700, baseSize, w * 0.017, pillMaxW - padSide * 2 - dotSpace - w * 0.05);
-    ctx.font = `700 ${Math.round(tagSize)}px "Plus Jakarta Sans", "DM Sans", sans-serif`;
-    const tracking = tagSize * 0.11;
-    const textW = measureTrackedText(ctx, taglineRaw, tracking);
-    const pillW = Math.min(pillMaxW, textW + padSide * 2 + dotSpace);
-    const pillX = (w - pillW) * 0.5;
-    const pillY = pillCY - pillH * 0.5;
-
-    // Dark translucent capsule body + subtle rim
-    roundRectPath(ctx, pillX, pillY, pillW, pillH, pillH * 0.5);
-    ctx.fillStyle = 'rgba(13, 21, 37, 0.78)';
-    ctx.fill();
-    ctx.lineWidth = Math.max(1, w * 0.0018);
-    ctx.strokeStyle = 'rgba(148, 163, 184, 0.18)';
-    ctx.stroke();
-
-    // Gently pulsing live blue status dot
-    const pulse = 0.5 + 0.5 * Math.sin(localT * 5.2);
-    const dotX = pillX + padSide * 0.92;
-    const dotR = Math.max(3, pillH * 0.13);
-    ctx.beginPath();
-    ctx.arc(dotX, pillCY, dotR * (2.0 + pulse * 0.75), 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(59, 130, 246, ${(0.22 + pulse * 0.18).toFixed(3)})`;
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(dotX, pillCY, dotR, 0, Math.PI * 2);
-    ctx.fillStyle = '#60A5FA';
-    ctx.fill();
-
-    // Crisp tracked uppercase label
-    ctx.fillStyle = '#CBD5E1';
-    drawTrackedText(ctx, taglineRaw, dotX + dotSpace * 0.72, pillCY + 0.5, tracking, 'left');
-    ctx.restore();
-  }
-
-  // ── D. Flagship Frosted Dark-Glass Contact Dock Card (y ≈ 42.2%..81.6%) ──
+  // ── C. Plain contact card: phone, email, website, tagline ──
   if (layers.outroContacts && dockRaw > 0.002) {
-    const cardW = w * 0.865;
-    const cardH = h * 0.394;
+    const cardW = w * 0.86;
+    const cardH = h * 0.36;
     const cardX = (w - cardW) * 0.5;
-    const cardY = h * 0.422;
-    const cardR = w * 0.048;
+    const cardY = h * 0.42;
+    const cardR = w * 0.02;
 
-    const cardScale = lerp(0.945, 1.0, dockEase);
-    const cardLiftY = lerp(h * 0.032, 0, dockEase);
-    const cardAlpha = clamp01(dockRaw * 1.65);
+    const cardLiftY = lerp(h * 0.026, 0, dockEase);
+    const cardAlpha = clamp01(dockRaw * 1.45);
 
     ctx.save();
     ctx.globalAlpha = cardAlpha;
-    ctx.translate(w * 0.5, cardY + cardH * 0.5 + cardLiftY);
-    ctx.scale(cardScale, cardScale);
-    ctx.translate(-w * 0.5, -(cardY + cardH * 0.5));
+    ctx.translate(0, cardLiftY);
 
-    // 1. Soft elevated hardware shadow
-    ctx.save();
-    ctx.shadowColor = 'rgba(0, 0, 0, 0.62)';
-    ctx.shadowBlur = w * 0.085;
-    ctx.shadowOffsetY = h * 0.016;
     roundRectPath(ctx, cardX, cardY, cardW, cardH, cardR);
-    ctx.fillStyle = '#090E1A';
+    ctx.fillStyle = '#0C1016';
     ctx.fill();
-    ctx.restore();
-
-    // 2. Layered frosted obsidian-slate glass card surface
-    ctx.save();
-    roundRectPath(ctx, cardX, cardY, cardW, cardH, cardR);
-    ctx.clip();
-
-    const glassGrad = ctx.createLinearGradient(cardX, cardY, cardX, cardY + cardH);
-    glassGrad.addColorStop(0, '#10182B');
-    glassGrad.addColorStop(0.45, '#0B1120');
-    glassGrad.addColorStop(1, '#070B14');
-    ctx.fillStyle = glassGrad;
-    ctx.fillRect(cardX, cardY, cardW, cardH);
-
-    // Subtle upper-left blue ambient inner reflection inside the glass card
-    const innerGlow = ctx.createRadialGradient(
-      cardX + cardW * 0.5,
-      cardY - cardH * 0.08,
-      cardW * 0.05,
-      cardX + cardW * 0.5,
-      cardY + cardH * 0.18,
-      cardW * 0.72
-    );
-    innerGlow.addColorStop(0, 'rgba(59, 130, 246, 0.16)');
-    innerGlow.addColorStop(1, 'rgba(59, 130, 246, 0)');
-    ctx.fillStyle = innerGlow;
-    ctx.fillRect(cardX, cardY, cardW, cardH);
-
-    // Subtle diagonal glass card shimmer sweeping softly across card surface
-    const cardSheenU = invLerp(CLEAN_SEAL_CONTACT_AT + 0.56, CLEAN_SEAL_CONTACT_AT + 1.48, localT);
-    if (cardSheenU > 0.002 && cardSheenU < 0.998) {
-      const sx = lerp(cardX - cardW * 0.45, cardX + cardW * 1.45, easeInOutQuart(cardSheenU));
-      ctx.save();
-      const sg = ctx.createLinearGradient(sx - cardW * 0.22, cardY, sx + cardW * 0.22, cardY + cardH);
-      sg.addColorStop(0, 'rgba(255, 255, 255, 0)');
-      sg.addColorStop(0.5, 'rgba(255, 255, 255, 0.045)');
-      sg.addColorStop(1, 'rgba(255, 255, 255, 0)');
-      ctx.fillStyle = sg;
-      ctx.fillRect(cardX, cardY, cardW, cardH);
-      ctx.restore();
-    }
-
-    if (layers.subtleGrain) {
-      overlaySubtleGrain(ctx, w, h, 0.22);
-    }
-    ctx.restore(); // end glass background clip
-
-    // 3. Crisp gradient glass rim stroke + Apple-style top specular lip highlight
-    ctx.save();
-    roundRectPath(ctx, cardX, cardY, cardW, cardH, cardR);
-    const rimGrad = ctx.createLinearGradient(cardX, cardY, cardX, cardY + cardH);
-    rimGrad.addColorStop(0, 'rgba(255, 255, 255, 0.22)');
-    rimGrad.addColorStop(0.35, 'rgba(59, 130, 246, 0.30)');
-    rimGrad.addColorStop(1, 'rgba(255, 255, 255, 0.06)');
-    ctx.lineWidth = Math.max(1.25, w * 0.0024);
-    ctx.strokeStyle = rimGrad;
+    ctx.lineWidth = Math.max(1, w * 0.0015);
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
     ctx.stroke();
 
-    // Top-edge centered specular light line
-    const lipW = cardW * 0.48;
-    const lipGrad = ctx.createLinearGradient(w * 0.5 - lipW * 0.5, cardY, w * 0.5 + lipW * 0.5, cardY);
-    lipGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
-    lipGrad.addColorStop(0.5, 'rgba(219, 234, 254, 0.52)');
-    lipGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
-    ctx.fillStyle = lipGrad;
-    ctx.fillRect(w * 0.5 - lipW * 0.5, cardY, lipW, Math.max(1.5, h * 0.0012));
-    ctx.restore();
+    const phone = copy.phone || '076 471 9933';
+    const email = copy.email || 'info@krugersdorppainting.co.za';
+    const site = copy.website || 'krugersdorppainting.co.za';
+    const tag = (copy.tagline || 'Free on-site quotes · West Rand').trim().toUpperCase();
+    const maxTextW = cardW - w * 0.1;
 
-    // ── Inside Dock Layout Geometry ──
-    const padX = cardW * 0.056;
-    const padY = cardH * 0.058;
-    const innerX = cardX + padX;
-    const innerW = cardW - padX * 2;
-    const headerY = cardY + padY + h * 0.011;
+    const phoneSize = fitFontSize(ctx, phone, 700, w * 0.078, w * 0.05, maxTextW);
+    const emailSize = fitFontSize(ctx, email, 500, w * 0.04, w * 0.024, maxTextW);
+    const siteSize = fitFontSize(ctx, site, 500, w * 0.044, w * 0.026, maxTextW);
+    const tagSize = fitFontSize(ctx, tag, 600, w * 0.024, w * 0.016, maxTextW);
 
-    // 4. Dock Micro-Header Strip (Direct Contact + Architectural Roof Emblem)
-    ctx.save();
-    const hdrFont = Math.round(w * 0.0215);
-    ctx.font = `700 ${hdrFont}px "Plus Jakarta Sans", "DM Sans", sans-serif`;
-    // Tiny brand-blue architectural indicator pill
-    const pillMarkW = w * 0.022;
-    const pillMarkH = Math.max(3, h * 0.0024);
-    ctx.fillStyle = '#3B82F6';
-    roundRectPath(ctx, innerX, headerY - pillMarkH * 0.5, pillMarkW, pillMarkH, pillMarkH * 0.5);
-    ctx.fill();
+    const lineU = (delay: number) =>
+      easeOutQuint(invLerp(CLEAN_SEAL_CONTACT_AT + delay, CLEAN_SEAL_CONTACT_AT + delay + 0.38, localT));
 
-    ctx.fillStyle = 'rgba(148, 163, 184, 0.78)';
-    drawTrackedText(ctx, 'DIRECT CONTACT', innerX + pillMarkW + w * 0.018, headerY + 0.5, hdrFont * 0.14, 'left');
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
 
-    // Right mini KDP roof gable emblem
-    const emblemX = innerX + innerW - w * 0.024;
-    ctx.fillStyle = 'rgba(96, 165, 250, 0.78)';
-    traceRoofMark(ctx, emblemX, headerY, w * 0.044, 0);
-    ctx.fill();
-    ctx.restore();
-
-    // 5. Primary Interactive Hero Phone / WhatsApp CTA Bar
-    const ctaRaw = invLerp(CLEAN_SEAL_CONTACT_AT + 0.1, CLEAN_SEAL_CONTACT_AT + 0.56, localT);
-    const ctaY = cardY + padY + h * 0.038;
-    const ctaH = h * 0.118;
-    const ctaR = w * 0.034;
-
-    if (ctaRaw > 0.002) {
-      const ctaEase = easeOutQuint(ctaRaw);
-      const ctaLift = lerp(h * 0.016, 0, ctaEase);
-
-      // Subtle tactile highlight pulse synchronized with the diagonal glass light-glint
-      const sheenU = invLerp(CLEAN_SEAL_CONTACT_AT + 0.66, CLEAN_SEAL_CONTACT_AT + 1.4, localT);
-      const pulseLift = sheenU > 0 && sheenU < 1 ? Math.sin(Math.PI * sheenU) : 0;
-      const ctaScale = lerp(0.96, 1.0, ctaEase) + pulseLift * 0.014;
-
+    const phoneU = lineU(0.04);
+    if (phoneU > 0.01) {
       ctx.save();
-      ctx.globalAlpha = clamp01(ctaRaw * 1.8);
-      ctx.translate(innerX + innerW * 0.5, ctaY + ctaH * 0.5 + ctaLift);
-      ctx.scale(ctaScale, ctaScale);
-      ctx.translate(-(innerX + innerW * 0.5), -(ctaY + ctaH * 0.5));
-
-      // Luminous brand-blue outer aura
-      ctx.save();
-      ctx.shadowColor = `rgba(37, 99, 235, ${(0.38 + pulseLift * 0.22).toFixed(3)})`;
-      ctx.shadowBlur = w * (0.045 + pulseLift * 0.02);
-      ctx.shadowOffsetY = h * 0.006;
-      roundRectPath(ctx, innerX, ctaY, innerW, ctaH, ctaR);
-      ctx.fillStyle = brandBlue;
-      ctx.fill();
-      ctx.restore();
-
-      // Clipped gradient CTA interior + animated diagonal white glass glint
-      ctx.save();
-      roundRectPath(ctx, innerX, ctaY, innerW, ctaH, ctaR);
-      ctx.clip();
-
-      const btnGrad = ctx.createLinearGradient(innerX, ctaY, innerX + innerW, ctaY + ctaH);
-      btnGrad.addColorStop(0, '#3B82F6');
-      btnGrad.addColorStop(0.52, brandBlue);
-      btnGrad.addColorStop(1, '#1D4ED8');
-      ctx.fillStyle = btnGrad;
-      ctx.fillRect(innerX, ctaY, innerW, ctaH);
-
-      // Crisp inner top highlight gloss
-      const topGloss = ctx.createLinearGradient(innerX, ctaY, innerX, ctaY + ctaH * 0.45);
-      topGloss.addColorStop(0, 'rgba(255, 255, 255, 0.22)');
-      topGloss.addColorStop(1, 'rgba(255, 255, 255, 0)');
-      ctx.fillStyle = topGloss;
-      ctx.fillRect(innerX, ctaY, innerW, ctaH * 0.45);
-
-      // Animated diagonal specular light-glint sweeping across the Phone CTA
-      if (sheenU > 0.002 && sheenU < 0.998) {
-        const gx = lerp(innerX - innerW * 0.35, innerX + innerW * 1.35, easeInOutQuart(sheenU));
-        ctx.save();
-        ctx.translate(gx, ctaY + ctaH * 0.5);
-        ctx.rotate(0.32);
-        const glintW = innerW * 0.26;
-        const gGrad = ctx.createLinearGradient(-glintW * 0.5, 0, glintW * 0.5, 0);
-        gGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
-        gGrad.addColorStop(0.5, 'rgba(255, 255, 255, 0.34)');
-        gGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
-        ctx.fillStyle = gGrad;
-        ctx.fillRect(-glintW * 0.5, -ctaH, glintW, ctaH * 2);
-        ctx.restore();
-      }
-      ctx.restore();
-
-      // Subtle luminous border on CTA
-      roundRectPath(ctx, innerX, ctaY, innerW, ctaH, ctaR);
-      ctx.lineWidth = Math.max(1.2, w * 0.0022);
-      ctx.strokeStyle = 'rgba(219, 234, 254, 0.34)';
-      ctx.stroke();
-
-      // Left rounded-square Phone Icon badge
-      const badgeSize = ctaH * 0.56;
-      const badgeX = innerX + ctaH * 0.22;
-      const badgeY = ctaY + (ctaH - badgeSize) * 0.5;
-      roundRectPath(ctx, badgeX, badgeY, badgeSize, badgeSize, badgeSize * 0.3);
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.16)';
-      ctx.fill();
-      ctx.lineWidth = Math.max(1, w * 0.0018);
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.26)';
-      ctx.stroke();
-      drawPhoneIcon(ctx, badgeX + badgeSize * 0.5, badgeY + badgeSize * 0.5, badgeSize * 0.46, '#FFFFFF');
-
-      // Right circular launch arrow badge
-      const launchR = ctaH * 0.235;
-      const launchCx = innerX + innerW - ctaH * 0.22 - launchR;
-      const launchCy = ctaY + ctaH * 0.5;
-      ctx.beginPath();
-      ctx.arc(launchCx, launchCy, launchR, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255, 255, 255, ${(0.16 + pulseLift * 0.14).toFixed(3)})`;
-      ctx.fill();
-      drawArrowUpRightIcon(
-        ctx,
-        launchCx + pulseLift * w * 0.004,
-        launchCy - pulseLift * w * 0.004,
-        launchR * 1.15,
-        '#FFFFFF'
-      );
-
-      // Stacked micro-label + huge bold phone number
-      const textLeft = badgeX + badgeSize + w * 0.032;
-      const textMaxW = launchCx - launchR - w * 0.028 - textLeft;
-      const ctaMicroSize = Math.round(w * 0.0215);
-      ctx.font = `700 ${ctaMicroSize}px "Plus Jakarta Sans", "DM Sans", sans-serif`;
-      ctx.fillStyle = 'rgba(219, 234, 254, 0.9)';
-      drawTrackedText(ctx, 'CALL OR WHATSAPP', textLeft, ctaY + ctaH * 0.31, ctaMicroSize * 0.11, 'left');
-
-      const phoneStr = copy.phone || '076 471 9933';
-      const phoneSize = fitFontSize(ctx, phoneStr, 800, w * 0.063, w * 0.036, textMaxW);
-      ctx.font = `800 ${Math.round(phoneSize)}px "Plus Jakarta Sans", "DM Sans", sans-serif`;
+      ctx.globalAlpha = cardAlpha * phoneU;
+      ctx.font = `700 ${Math.round(phoneSize)}px "Plus Jakarta Sans", "DM Sans", sans-serif`;
       ctx.fillStyle = '#FFFFFF';
-      ctx.textAlign = 'left';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(phoneStr, textLeft, ctaY + ctaH * 0.66);
-
+      ctx.fillText(phone, w * 0.5, cardY + cardH * 0.26);
       ctx.restore();
     }
 
-    // 6. Grouped Inset Action Rows (Email + Website) with Auto-Fit Anti-Clip Typography
-    const listY = ctaY + ctaH + h * 0.022;
-    const listH = cardY + cardH - padY - listY;
-    const listR = w * 0.032;
-    const rowH = listH * 0.5;
-
-    const listRaw = invLerp(CLEAN_SEAL_CONTACT_AT + 0.2, CLEAN_SEAL_CONTACT_AT + 0.62, localT);
-    if (listRaw > 0.002) {
+    const ruleU = lineU(0.12);
+    if (ruleU > 0.01) {
+      const ruleW = w * 0.1 * ruleU;
       ctx.save();
-      ctx.globalAlpha = clamp01(listRaw * 1.65);
-
-      // Unified dark inset surface
-      roundRectPath(ctx, innerX, listY, innerW, listH, listR);
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.034)';
-      ctx.fill();
-      ctx.lineWidth = Math.max(1, w * 0.0018);
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.085)';
-      ctx.stroke();
-
-      // Hairline divider separating Email & Website rows
-      const divY = listY + rowH;
-      const divInset = innerW * 0.05;
-      ctx.beginPath();
-      ctx.moveTo(innerX + divInset, divY);
-      ctx.lineTo(innerX + innerW - divInset, divY);
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.075)';
-      ctx.lineWidth = Math.max(1, h * 0.0008);
-      ctx.stroke();
-
-      const rows = [
-        {
-          label: 'EMAIL',
-          value: copy.email || 'info@krugersdorppainting.co.za',
-          kind: 'email' as const,
-          delay: 0.24,
-          maxFont: w * 0.0355,
-        },
-        {
-          label: 'WEBSITE',
-          value: copy.website || 'krugersdorppainting.co.za',
-          kind: 'web' as const,
-          delay: 0.36,
-          maxFont: w * 0.038,
-        },
-      ];
-
-      rows.forEach((row, idx) => {
-        const rU = invLerp(CLEAN_SEAL_CONTACT_AT + row.delay, CLEAN_SEAL_CONTACT_AT + row.delay + 0.44, localT);
-        if (rU <= 0.002) return;
-        const rEase = easeOutQuint(rU);
-        const rLift = lerp(h * 0.011, 0, rEase);
-        const rTop = listY + idx * rowH;
-        const rMidY = rTop + rowH * 0.5 + rLift;
-
-        ctx.save();
-        ctx.globalAlpha = clamp01(rU * 1.8);
-
-        // Left dark-blue icon well
-        const wellSize = rowH * 0.54;
-        const wellX = innerX + rowH * 0.24;
-        const wellY = rMidY - wellSize * 0.5;
-        roundRectPath(ctx, wellX, wellY, wellSize, wellSize, wellSize * 0.28);
-        ctx.fillStyle = '#0F1A30';
-        ctx.fill();
-        ctx.lineWidth = Math.max(1, w * 0.0016);
-        ctx.strokeStyle = 'rgba(59, 130, 246, 0.26)';
-        ctx.stroke();
-
-        if (row.kind === 'email') {
-          drawEnvelopeIcon(ctx, wellX + wellSize * 0.5, wellY + wellSize * 0.5, wellSize * 0.48, '#60A5FA');
-        } else {
-          drawGlobeIcon(ctx, wellX + wellSize * 0.5, wellY + wellSize * 0.5, wellSize * 0.48, '#60A5FA');
-        }
-
-        // Right crisp chevron
-        const chevX = innerX + innerW - rowH * 0.28;
-        drawChevronRightIcon(ctx, chevX, rMidY, wellSize * 0.48, 'rgba(148, 163, 184, 0.54)');
-
-        // Auto-fitted label + value stack
-        const txtX = wellX + wellSize + w * 0.03;
-        const txtMaxW = chevX - w * 0.032 - txtX;
-
-        const lblSize = Math.round(w * 0.0195);
-        ctx.font = `700 ${lblSize}px "Plus Jakarta Sans", "DM Sans", sans-serif`;
-        ctx.fillStyle = '#64748B';
-        drawTrackedText(ctx, row.label, txtX, rMidY - rowH * 0.165, lblSize * 0.13, 'left');
-
-        const valSize = fitFontSize(ctx, row.value, 600, row.maxFont, w * 0.024, txtMaxW);
-        ctx.font = `600 ${Math.round(valSize)}px "Plus Jakarta Sans", "DM Sans", sans-serif`;
-        ctx.fillStyle = '#F1F5F9';
-        ctx.textAlign = 'left';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(row.value, txtX, rMidY + rowH * 0.145);
-
-        ctx.restore();
-      });
-
+      ctx.globalAlpha = cardAlpha * ruleU;
+      ctx.fillStyle = brandBlue;
+      ctx.fillRect(w * 0.5 - ruleW * 0.5, cardY + cardH * 0.38, ruleW, Math.max(3, h * 0.0026));
       ctx.restore();
     }
 
-    ctx.restore(); // end Contact Dock transform
+    const emailU = lineU(0.16);
+    if (emailU > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = cardAlpha * emailU;
+      ctx.font = `500 ${Math.round(emailSize)}px "Plus Jakarta Sans", "DM Sans", sans-serif`;
+      ctx.fillStyle = '#E7E5E4';
+      ctx.fillText(email, w * 0.5, cardY + cardH * 0.52);
+      ctx.restore();
+    }
+
+    const siteU = lineU(0.24);
+    if (siteU > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = cardAlpha * siteU;
+      ctx.font = `500 ${Math.round(siteSize)}px "Plus Jakarta Sans", "DM Sans", sans-serif`;
+      ctx.fillStyle = '#F5F5F4';
+      ctx.fillText(site, w * 0.5, cardY + cardH * 0.66);
+      ctx.restore();
+    }
+
+    const tagU = lineU(0.32);
+    if (tagU > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = cardAlpha * tagU;
+      ctx.font = `600 ${Math.round(tagSize)}px "Plus Jakarta Sans", "DM Sans", sans-serif`;
+      ctx.fillStyle = '#A8A29E';
+      drawTrackedText(ctx, tag, w * 0.5, cardY + cardH * 0.84, tagSize * 0.06, 'center');
+      ctx.restore();
+    }
+
+    ctx.restore();
   }
 
   // ── E. Bottom Kinetic Story Signature: CLEAN · SEAL · PAINT (y ≈ 89.2%) ──

@@ -63,6 +63,7 @@ import {
 import {
   BOESMAN_ORIGINAL_AUDIO_URL,
   BOESMAN_STOMP_ROCK_AUDIO_URL,
+  KDP_CLEAN_SEAL_AUDIO_URL,
   RESISTANCE_ORIGINAL_AUDIO_URL,
   renderAudioTrackOfflineBuffer,
 } from './audio/customTrackEngine';
@@ -101,7 +102,9 @@ import {
 } from './audio/generalConditionSoundEngine';
 import {
   KdpCleanSealSoundEngine,
+  musicBedGain,
   renderKdpCleanSealOfflineAudioBuffer,
+  renderKdpCleanSealScoredBuffer,
 } from './audio/kdpCleanSealSoundEngine';
 import { BreakdownMonograph } from './components/BreakdownMonograph';
 import { CanvasStage } from './components/CanvasStage';
@@ -788,7 +791,7 @@ export default function App() {
     const playGeneralCondition =
       audioSource === 'synth' && projectId === 'generalcondition-exhibition';
     const playKdpCleanSeal =
-      audioSource === 'synth' && projectId === 'kdp-clean-seal-paint';
+      projectId === 'kdp-clean-seal-paint' && audioSource !== 'muted';
     aestheticSoundRef.current?.setMuted(!playAesthetic);
     googleSoundRef.current?.setMuted(!playGoogle);
     stompSoundRef.current?.setMuted(!playStomp);
@@ -815,6 +818,7 @@ export default function App() {
     cambridgeAudioSoundRef.current?.setMuted(!playCambridgeAudio);
     verticalIndexSoundRef.current?.setMuted(!playVerticalIndex);
     generalConditionSoundRef.current?.setMuted(!playGeneralCondition);
+    kdpCleanSealSoundRef.current?.setLayered(audioSource === 'original');
     kdpCleanSealSoundRef.current?.setMuted(!playKdpCleanSeal);
   }, [audioSource, projectId]);
 
@@ -2080,6 +2084,7 @@ export default function App() {
     projectId === 'softwarewow-reel' ||
     projectId === 'vertical-accordion-index' ||
     projectId === 'generalcondition-exhibition' ||
+    projectId === 'kdp-clean-seal-paint' ||
     (isKdpCampaign && Boolean(customAudioUrl));
   const defaultProjectTrackUrl =
     projectId === 'boesman-lc79-resistance'
@@ -2092,6 +2097,8 @@ export default function App() {
       ? VERTICAL_INDEX_REFERENCE_URL
       : projectId === 'generalcondition-exhibition'
       ? GENERAL_CONDITION_REFERENCE_URL
+      : projectId === 'kdp-clean-seal-paint'
+      ? KDP_CLEAN_SEAL_AUDIO_URL
       : BOESMAN_ORIGINAL_AUDIO_URL;
   const activeRealTrackUrl = customAudioUrl ?? defaultProjectTrackUrl;
 
@@ -2104,8 +2111,12 @@ export default function App() {
     audio.playbackRate = speed;
     audio.muted = !usesRealTrackPlayer || audioSource !== 'original';
 
+    const modTime = ((currentTime % project.duration) + project.duration) % project.duration;
+    if (projectId === 'kdp-clean-seal-paint' && usesRealTrackPlayer) {
+      audio.volume = musicBedGain(modTime);
+    }
+
     if (shouldPlay) {
-      const modTime = ((currentTime % project.duration) + project.duration) % project.duration;
       const durAudio = audio.duration;
       const targetTime =
         Number.isFinite(durAudio) && durAudio > 0 ? modTime % durAudio : modTime;
@@ -2129,6 +2140,7 @@ export default function App() {
     audioSource,
     usesRealTrackPlayer,
     project.duration,
+    projectId,
     activeRealTrackUrl,
   ]);
 
@@ -2234,6 +2246,12 @@ export default function App() {
       setAudioSource('synth');
     }
   }, [activeTab, audioSource, usesRealTrackPlayer]);
+
+  useEffect(() => {
+    if (projectId === 'kdp-clean-seal-paint') {
+      setAudioSource('original');
+    }
+  }, [projectId]);
 
   const handleOpenExport = useCallback(() => {
     setIsPlaying(false);
@@ -2670,15 +2688,11 @@ export default function App() {
         ).catch(() => renderGeneralConditionOfflineAudioBuffer(loops, sampleRate));
       }
       if (projectId === 'kdp-clean-seal-paint') {
-        if (customAudioUrl) {
-          return renderAudioTrackOfflineBuffer(
-            customAudioUrl,
-            project.duration,
-            loops,
-            sampleRate
-          ).catch(() => renderKdpCleanSealOfflineAudioBuffer(loops, sampleRate));
-        }
-        return renderKdpCleanSealOfflineAudioBuffer(loops, sampleRate);
+        return renderKdpCleanSealScoredBuffer(
+          activeRealTrackUrl,
+          loops,
+          sampleRate
+        ).catch(() => renderKdpCleanSealOfflineAudioBuffer(loops, sampleRate));
       }
       if (
         projectId === 'wagtail-opener' ||
