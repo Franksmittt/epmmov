@@ -154,6 +154,12 @@ import {
   ATC_SIGNS_DURATION,
   ATC_SIGNS_TOTAL_FRAMES,
 } from './atcSignsTimeline';
+import {
+  EFS_XTREME_ACTS,
+  EFS_XTREME_DURATION,
+  EFS_XTREME_REFERENCE_URL,
+  EFS_XTREME_TOTAL_FRAMES,
+} from './efsXtremeTimeline';
 
 export type ProjectId =
   | 'aesthetic-therapy'
@@ -187,7 +193,8 @@ export type ProjectId =
   | 'power-of-light'
   | 'any-case-orbit'
   | 'rico-showcase-08'
-  | 'atc-signs-showcase';
+  | 'atc-signs-showcase'
+  | 'efs-xtreme-studio';
 
 export interface ProjectMeta {
   id: ProjectId;
@@ -924,6 +931,27 @@ export const STUDIO_LIBRARY: ProjectMeta[] = [
     },
     description:
       '15.00-second (900 frames @ 60fps) native 4:5 dark-studio commercial for Alberton Tyre Clinic inspired by the Rico® Showcase 08 motion craft: set on solid almost-black (#0B0B0D) with balanced framing and no wasted voids, opens on a tight 3×2 grid of all 6 unique rounded-corner tyre photos (no center card), converges all 6 cards together to form the bold "6 SIGNS TO VISIT US" card, whip-slides unobstructed through all 6 large 548px rounded tyre photos with crisp numbered headings seated directly below each image, and resolves onto the crisp white Alberton Tyre Clinic visit & contact card before fanning seamlessly back out to the 6-card grid.',
+  },
+  {
+    id: 'efs-xtreme-studio',
+    index: '33',
+    title: 'EFS X-Treme: Obsidian Studio Shock Reveal',
+    tagline: '9:16 pitch-black chiaroscuro commercial: sweeping rim lights, twin macro fly-in & isolated logo blackout',
+    duration: EFS_XTREME_DURATION,
+    totalFrames: EFS_XTREME_TOTAL_FRAMES,
+    defaultAspect: '9:16',
+    nativeResolution: '720×1280',
+    referenceVideoUrl: EFS_XTREME_REFERENCE_URL,
+    acts: EFS_XTREME_ACTS,
+    heroJumpTimes: {
+      'efs-act-1': 0.95,
+      'efs-act-2': 3.55,
+      'efs-act-3': 5.45,
+      'efs-act-4': 7.45,
+      'efs-act-5': 9.85,
+    },
+    description:
+      '1:1 forensic reverse-engineered 11.23-second (674 frames @ 60fps) native 9:16 obsidian dark-studio commercial built around the real EFS X-Treme shock absorber cutout: opens on an upright hero shock centered cleanly in pitch-black void with a sweeping cylindrical softbox strip light, sweeps two massive anti-parallel macro shocks in from outer edges into a co-rotating clockwise diagonal glide (0° → +14.5°), hard-cuts at 4.63s to floating twin shocks drifting through +9° → +20.5°, hard-cuts at 6.30s to an upright macro push-in locked on the EFS X-Treme decal with a left-to-right light sweep, and extinguishes studio lights to pure #000000 void leaving the illuminated EFS / X-TREME signature glowing stark and clean.',
   },
 ];
 

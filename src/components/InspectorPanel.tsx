@@ -187,6 +187,12 @@ import {
   DEFAULT_ATC_SIGNS_COPY,
   DEFAULT_ATC_SIGNS_LAYERS,
 } from '../engine/atcSignsTimeline';
+import {
+  DEFAULT_EFS_XTREME_COPY,
+  DEFAULT_EFS_XTREME_LAYERS,
+  EfsXtremeCustomCopy,
+  EfsXtremeLayerFlags,
+} from '../engine/efsXtremeTimeline';
 import { LoadedDrivePhoto } from '../services/googleDriveBoesman';
 
 interface InspectorPanelProps {
@@ -410,6 +416,14 @@ interface InspectorPanelProps {
   atcSignsPhotos: LoadedDrivePhoto[];
   onUploadAtcSignsPhotos: (files: FileList) => void;
   onClearAtcSignsPhotos: () => void;
+  // Project 33: EFS X-Treme: Obsidian Studio Shock Reveal
+  efsXtremeLayers: EfsXtremeLayerFlags;
+  onToggleEfsXtremeLayer: (key: keyof EfsXtremeLayerFlags) => void;
+  efsXtremeCopy: EfsXtremeCustomCopy;
+  onChangeEfsXtremeCopy: (patch: Partial<EfsXtremeCustomCopy>) => void;
+  efsXtremeShockUrl: string | null;
+  onUploadEfsXtremeShock: (file: File) => void;
+  onClearEfsXtremeShock: () => void;
   onResetCurrent: () => void;
 }
 
@@ -711,6 +725,14 @@ const ATC_SIGNS_LAYER_ITEMS: { key: keyof AtcSignsLayerFlags; label: string; det
   { key: 'subtleCardBorder', label: '1px Rounded Frame Hairlines', detail: 'Subtle white perimeter rules framing rounded cards against #0B0B0D' },
 ];
 
+const EFS_XTREME_LAYER_ITEMS: { key: keyof EfsXtremeLayerFlags; label: string; detail: string }[] = [
+  { key: 'studioRimSweep', label: 'Cylindrical Softbox Relighting', detail: '3D normal-mapped chiaroscuro shadows, sweeping strip speculars & dual rim lights' },
+  { key: 'twinAntiParallel', label: 'Twin Anti-Parallel Choreography', detail: 'Inverted/upright foreground macro fly-in (Act 02) & floating diagonal drift (Act 03)' },
+  { key: 'macroHeroSweep', label: 'Macro Emblem Push-In', detail: 'Act 04 close-up push-in locked on the EFS X-Treme decal with left-to-right light sweep' },
+  { key: 'logoIsolationOutro', label: 'Blackout & Isolated Logo Reveal', detail: 'Act 05 studio light extinguish to #000000 leaving EFS / X-TREME illuminated' },
+  { key: 'crimsonRimBounce', label: 'Crimson Clearcoat Bounce', detail: 'Subtle EFS red specular warmth on shadow rims & outro accent' },
+];
+
 export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   projectId,
   aestheticLayers,
@@ -902,6 +924,13 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   atcSignsPhotos,
   onUploadAtcSignsPhotos,
   onClearAtcSignsPhotos,
+  efsXtremeLayers,
+  onToggleEfsXtremeLayer,
+  efsXtremeCopy,
+  onChangeEfsXtremeCopy,
+  efsXtremeShockUrl,
+  onUploadEfsXtremeShock,
+  onClearEfsXtremeShock,
   onResetCurrent,
 }) => {
   const isModified =
@@ -1020,6 +1049,10 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
       ? JSON.stringify(atcSignsLayers) !== JSON.stringify(DEFAULT_ATC_SIGNS_LAYERS) ||
         JSON.stringify(atcSignsCopy) !== JSON.stringify(DEFAULT_ATC_SIGNS_COPY) ||
         atcSignsPhotos.length > 0
+      : projectId === 'efs-xtreme-studio'
+      ? JSON.stringify(efsXtremeLayers) !== JSON.stringify(DEFAULT_EFS_XTREME_LAYERS) ||
+        JSON.stringify(efsXtremeCopy) !== JSON.stringify(DEFAULT_EFS_XTREME_COPY) ||
+        Boolean(efsXtremeShockUrl)
       : JSON.stringify(resistanceLayers) !== JSON.stringify(DEFAULT_RESISTANCE_LAYERS) ||
         JSON.stringify(resistanceCopy) !== JSON.stringify(DEFAULT_RESISTANCE_COPY) ||
         resistanceCustomPhotos.length > 0;
@@ -1388,6 +1421,16 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 item.detail,
                 atcSignsLayers[item.key],
                 () => onToggleAtcSignsLayer(item.key)
+              )
+            )
+          : projectId === 'efs-xtreme-studio'
+          ? EFS_XTREME_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                efsXtremeLayers[item.key],
+                () => onToggleEfsXtremeLayer(item.key)
               )
             )
           : WAGTAIL_LAYER_ITEMS.map((item) =>
@@ -4709,6 +4752,79 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                   value={atcSignsCopy.ctaLine}
                   maxLength={36}
                   onChange={(e) => onChangeAtcSignsCopy({ ctaLine: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+            </div>
+          </>
+        ) : projectId === 'efs-xtreme-studio' ? (
+          <>
+            <div className="flex flex-col gap-2 pb-3 border-b border-zinc-800/70">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-medium text-zinc-300">
+                  Shock Cutout Asset (PNG RGBA)
+                </span>
+                <span className="text-[10px] font-mono tabular-nums text-zinc-500">
+                  {efsXtremeShockUrl ? 'Custom Cutout Active' : 'Built-In EFS X-Treme PNG'}
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <label className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg border border-zinc-700/80 bg-zinc-900 hover:bg-zinc-800 text-[11px] font-medium text-zinc-200 cursor-pointer transition-colors">
+                  <Upload className="w-3.5 h-3.5" />
+                  {efsXtremeShockUrl ? 'Swap Product PNG' : 'Override Product PNG'}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) => {
+                      const f = e.target.files?.[0];
+                      if (f) onUploadEfsXtremeShock(f);
+                      e.target.value = '';
+                    }}
+                  />
+                </label>
+                {efsXtremeShockUrl && (
+                  <button
+                    type="button"
+                    onClick={onClearEfsXtremeShock}
+                    className="px-2.5 py-2 rounded-lg border border-zinc-800 bg-black/70 text-[11px] text-zinc-400 hover:text-white cursor-pointer"
+                    title="Restore built-in EFS X-Treme shock PNG"
+                  >
+                    Restore
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2">
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Outro Primary Brand</span>
+                <input
+                  type="text"
+                  value={efsXtremeCopy.brandMain}
+                  maxLength={14}
+                  onChange={(e) => onChangeEfsXtremeCopy({ brandMain: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Outro Model Line</span>
+                <input
+                  type="text"
+                  value={efsXtremeCopy.brandSub}
+                  maxLength={16}
+                  onChange={(e) => onChangeEfsXtremeCopy({ brandSub: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="col-span-2 flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Optional Micro Tagline</span>
+                <input
+                  type="text"
+                  value={efsXtremeCopy.tagline}
+                  maxLength={28}
+                  placeholder="Leave blank for stark logo-only outro"
+                  onChange={(e) => onChangeEfsXtremeCopy({ tagline: e.target.value })}
                   className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
                 />
               </label>

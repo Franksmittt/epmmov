@@ -122,6 +122,10 @@ import {
   AtcSignsSoundEngine,
   renderAtcSignsOfflineAudioBuffer,
 } from './audio/atcSignsSoundEngine';
+import {
+  EfsXtremeSoundEngine,
+  renderEfsXtremeOfflineAudioBuffer,
+} from './audio/efsXtremeSoundEngine';
 import { BreakdownMonograph } from './components/BreakdownMonograph';
 import { CanvasStage } from './components/CanvasStage';
 import { ExportModal } from './components/ExportModal';
@@ -157,6 +161,7 @@ import { renderPowerOfLightFrame } from './engine/powerOfLightRenderer';
 import { renderAnyCaseFrame } from './engine/anyCaseRenderer';
 import { renderRicoShowcaseFrame } from './engine/ricoShowcaseRenderer';
 import { renderAtcSignsFrame } from './engine/atcSignsRenderer';
+import { renderEfsXtremeFrame } from './engine/efsXtremeRenderer';
 import {
   AspectMode,
   CustomCopy,
@@ -385,6 +390,14 @@ import {
   DEFAULT_ATC_SIGNS_LAYERS,
   getActiveAtcSignsAct,
 } from './engine/atcSignsTimeline';
+import {
+  DEFAULT_EFS_XTREME_COPY,
+  DEFAULT_EFS_XTREME_LAYERS,
+  EFS_XTREME_REFERENCE_URL,
+  EfsXtremeCustomCopy,
+  EfsXtremeLayerFlags,
+  getActiveEfsXtremeAct,
+} from './engine/efsXtremeTimeline';
 import { getProjectById, ProjectId, STUDIO_LIBRARY } from './engine/projects';
 import {
   BOESMAN_DEFAULT_FOLDER_URL,
@@ -400,10 +413,10 @@ type StudioTab = 'recreation' | 'compare' | 'mix-match';
 type AudioSource = 'synth' | 'original' | 'muted';
 
 export default function App() {
-  // Default to Project 32 ("Alberton Tyre Clinic: 6 Signs To Visit Us"), preserving Projects 01–31 intact
-  const [projectId, setProjectId] = useState<ProjectId>('atc-signs-showcase');
+  // Default to Project 33 ("EFS X-Treme: Obsidian Studio Shock Reveal"), preserving Projects 01–32 intact
+  const [projectId, setProjectId] = useState<ProjectId>('efs-xtreme-studio');
   const [activeTab, setActiveTab] = useState<StudioTab>('recreation');
-  const [aspectMode, setAspectMode] = useState<AspectMode>('4:5');
+  const [aspectMode, setAspectMode] = useState<AspectMode>('9:16');
   const [isPlaying, setIsPlaying] = useState(true);
   const [speed, setSpeed] = useState<number>(1);
   const [currentTime, setCurrentTime] = useState<number>(0);
@@ -627,7 +640,7 @@ export default function App() {
   const [ricoShowcasePhotos, setRicoShowcasePhotos] = useState<LoadedDrivePhoto[]>([]);
   const ricoShowcasePhotosRef = useRef<LoadedDrivePhoto[]>([]);
 
-  // Project 32: Alberton Tyre Clinic — 6 Signs To Visit Us (18.00s 4:5 Swiss Grid)
+  // Project 32: Alberton Tyre Clinic — 6 Signs To Visit Us (15.00s 4:5 Swiss Grid)
   const [atcSignsLayers, setAtcSignsLayers] = useState<AtcSignsLayerFlags>(
     DEFAULT_ATC_SIGNS_LAYERS
   );
@@ -636,6 +649,16 @@ export default function App() {
   );
   const [atcSignsPhotos, setAtcSignsPhotos] = useState<LoadedDrivePhoto[]>([]);
   const atcSignsPhotosRef = useRef<LoadedDrivePhoto[]>([]);
+
+  // Project 33: EFS X-Treme — Obsidian Studio Shock Reveal (11.23s 9:16 Dark Studio)
+  const [efsXtremeLayers, setEfsXtremeLayers] = useState<EfsXtremeLayerFlags>(
+    DEFAULT_EFS_XTREME_LAYERS
+  );
+  const [efsXtremeCopy, setEfsXtremeCopy] = useState<EfsXtremeCustomCopy>(
+    DEFAULT_EFS_XTREME_COPY
+  );
+  const [efsXtremeShockImg, setEfsXtremeShockImg] = useState<HTMLImageElement | null>(null);
+  const [efsXtremeShockUrl, setEfsXtremeShockUrl] = useState<string | null>(null);
 
   const replaceResistancePhotos = useCallback((nextPhotos: LoadedDrivePhoto[]) => {
     setResistancePhotos((prev) => {
@@ -836,6 +859,7 @@ export default function App() {
   const anyCaseSoundRef = useRef<AnyCaseSoundEngine | null>(null);
   const ricoShowcaseSoundRef = useRef<RicoShowcaseSoundEngine | null>(null);
   const atcSignsSoundRef = useRef<AtcSignsSoundEngine | null>(null);
+  const efsXtremeSoundRef = useRef<EfsXtremeSoundEngine | null>(null);
   const rafRef = useRef<number | null>(null);
   const lastFrameRef = useRef<number | null>(null);
   const timeRef = useRef<number>(0);
@@ -889,6 +913,9 @@ export default function App() {
   if (!atcSignsSoundRef.current) {
     atcSignsSoundRef.current = new AtcSignsSoundEngine();
   }
+  if (!efsXtremeSoundRef.current) {
+    efsXtremeSoundRef.current = new EfsXtremeSoundEngine();
+  }
 
   // Sync synth mute states across all sound engines
   useEffect(() => {
@@ -933,6 +960,8 @@ export default function App() {
       audioSource === 'synth' && projectId === 'rico-showcase-08';
     const playAtcSigns =
       audioSource === 'synth' && projectId === 'atc-signs-showcase';
+    const playEfsXtreme =
+      audioSource === 'synth' && projectId === 'efs-xtreme-studio';
     aestheticSoundRef.current?.setMuted(!playAesthetic);
     googleSoundRef.current?.setMuted(!playGoogle);
     stompSoundRef.current?.setMuted(!playStomp);
@@ -965,6 +994,7 @@ export default function App() {
     anyCaseSoundRef.current?.setMuted(!playAnyCase);
     ricoShowcaseSoundRef.current?.setMuted(!playRicoShowcase);
     atcSignsSoundRef.current?.setMuted(!playAtcSigns);
+    efsXtremeSoundRef.current?.setMuted(!playEfsXtreme);
   }, [audioSource, projectId]);
 
   // Switch projects cleanly while preserving each project's independent state
@@ -1006,6 +1036,7 @@ export default function App() {
     anyCaseSoundRef.current?.resetEvents();
     ricoShowcaseSoundRef.current?.resetEvents();
     atcSignsSoundRef.current?.resetEvents();
+    efsXtremeSoundRef.current?.resetEvents();
   }, []);
 
   // 60fps Master Playback Loop
@@ -1091,6 +1122,8 @@ export default function App() {
         ricoShowcaseSoundRef.current?.update(nextT, true);
       } else if (projectId === 'atc-signs-showcase') {
         atcSignsSoundRef.current?.update(nextT, true);
+      } else if (projectId === 'efs-xtreme-studio') {
+        efsXtremeSoundRef.current?.update(nextT, true);
       } else {
         resistanceSoundRef.current?.update(nextT, true);
       }
@@ -1142,6 +1175,7 @@ export default function App() {
       anyCaseSoundRef.current?.resetEvents();
       ricoShowcaseSoundRef.current?.resetEvents();
       atcSignsSoundRef.current?.resetEvents();
+      efsXtremeSoundRef.current?.resetEvents();
       if (realAudioRef.current) {
         const durAudio = realAudioRef.current.duration;
         realAudioRef.current.currentTime =
@@ -1587,6 +1621,11 @@ export default function App() {
       setAtcSignsLayers(DEFAULT_ATC_SIGNS_LAYERS);
       setAtcSignsCopy(DEFAULT_ATC_SIGNS_COPY);
       replaceAtcSignsPhotos([]);
+    } else if (projectId === 'efs-xtreme-studio') {
+      setEfsXtremeLayers(DEFAULT_EFS_XTREME_LAYERS);
+      setEfsXtremeCopy(DEFAULT_EFS_XTREME_COPY);
+      setEfsXtremeShockImg(null);
+      setEfsXtremeShockUrl(null);
     } else {
       setResistanceLayers(DEFAULT_RESISTANCE_LAYERS);
       setResistanceCopy(DEFAULT_RESISTANCE_COPY);
@@ -2354,6 +2393,34 @@ export default function App() {
     [atcSignsPhotos]
   );
 
+  const handleToggleEfsXtremeLayer = useCallback((key: keyof EfsXtremeLayerFlags) => {
+    setEfsXtremeLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+  }, []);
+
+  const handleChangeEfsXtremeCopy = useCallback((patch: Partial<EfsXtremeCustomCopy>) => {
+    setEfsXtremeCopy((prev) => ({ ...prev, ...patch }));
+  }, []);
+
+  const handleUploadEfsXtremeShock = useCallback((file: File) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = typeof reader.result === 'string' ? reader.result : null;
+      if (!dataUrl) return;
+      const img = new Image();
+      img.onload = () => {
+        setEfsXtremeShockImg(img);
+        setEfsXtremeShockUrl(dataUrl);
+      };
+      img.src = dataUrl;
+    };
+    reader.readAsDataURL(file);
+  }, []);
+
+  const handleClearEfsXtremeShock = useCallback(() => {
+    setEfsXtremeShockImg(null);
+    setEfsXtremeShockUrl(null);
+  }, []);
+
   const handleJumpToHeroFrame = useCallback(
     (timeSeconds: number) => {
       setIsPlaying(false);
@@ -2381,6 +2448,7 @@ export default function App() {
     projectId === 'power-of-light' ||
     projectId === 'any-case-orbit' ||
     projectId === 'rico-showcase-08' ||
+    projectId === 'efs-xtreme-studio' ||
     (isKdpCampaign && Boolean(customAudioUrl));
   const defaultProjectTrackUrl =
     projectId === 'boesman-lc79-resistance'
@@ -2401,6 +2469,8 @@ export default function App() {
       ? ANY_CASE_REFERENCE_URL
       : projectId === 'rico-showcase-08'
       ? RICO_SHOWCASE_REFERENCE_URL
+      : projectId === 'efs-xtreme-studio'
+      ? EFS_XTREME_REFERENCE_URL
       : BOESMAN_ORIGINAL_AUDIO_URL;
   const activeRealTrackUrl = customAudioUrl ?? defaultProjectTrackUrl;
 
@@ -2825,6 +2895,16 @@ export default function App() {
           atcSignsCopy,
           atcSignsCustomImages
         );
+      } else if (projectId === 'efs-xtreme-studio') {
+        renderEfsXtremeFrame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          efsXtremeLayers,
+          efsXtremeCopy,
+          efsXtremeShockImg
+        );
       } else {
         renderResistanceFrame(
           ctx,
@@ -2925,6 +3005,9 @@ export default function App() {
       atcSignsLayers,
       atcSignsCopy,
       atcSignsCustomImages,
+      efsXtremeLayers,
+      efsXtremeCopy,
+      efsXtremeShockImg,
     ]
   );
 
@@ -3080,6 +3163,14 @@ export default function App() {
         }
         return renderAtcSignsOfflineAudioBuffer(loops, sampleRate);
       }
+      if (projectId === 'efs-xtreme-studio') {
+        return renderAudioTrackOfflineBuffer(
+          activeRealTrackUrl,
+          project.duration,
+          loops,
+          sampleRate
+        ).catch(() => renderEfsXtremeOfflineAudioBuffer(loops, sampleRate));
+      }
       if (
         projectId === 'wagtail-opener' ||
         projectId === 'boesman-lc79-wagtail' ||
@@ -3168,6 +3259,8 @@ export default function App() {
         ? getActiveRicoShowcaseAct(currentTime)
         : projectId === 'atc-signs-showcase'
         ? getActiveAtcSignsAct(currentTime)
+        : projectId === 'efs-xtreme-studio'
+        ? getActiveEfsXtremeAct(currentTime)
         : getActiveResistanceAct(currentTime),
     [projectId, currentTime]
   );
@@ -4190,6 +4283,72 @@ export default function App() {
               </div>
             )}
 
+            {/* Project 33 (EFS X-Treme: Obsidian Studio Shock Reveal) Quick Action Bar */}
+            {projectId === 'efs-xtreme-studio' && (
+              <div className="bg-[#0B0B0F] border border-zinc-800/80 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2 min-w-0">
+                  <button
+                    type="button"
+                    onClick={handleToggleBoesmanMusic}
+                    className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      audioSource === 'original'
+                        ? 'bg-blue-500/20 text-blue-300 border border-blue-500/50 hover:bg-blue-500/30'
+                        : 'bg-blue-600 text-white hover:bg-blue-500'
+                    }`}
+                  >
+                    <Music className="w-3.5 h-3.5" />
+                    {audioSource === 'original' ? 'Original Blues-Rock On' : 'Play Original Track'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setAudioSource((prev) => (prev === 'synth' ? 'muted' : 'synth'))
+                    }
+                    className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      audioSource === 'synth'
+                        ? 'bg-zinc-100 text-zinc-950 border-white'
+                        : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800'
+                    }`}
+                  >
+                    {audioSource === 'synth' ? 'Synth Stomp On' : 'Synth Stomp'}
+                  </button>
+                  <span className="text-[11px] font-mono text-zinc-400 px-1.5">
+                    Real EFS X-Treme Cutout · 9:16 Native · 11.23s
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <label className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border border-zinc-700/80 bg-zinc-900 hover:bg-zinc-800 text-zinc-200 cursor-pointer transition-colors whitespace-nowrap">
+                    <Upload className="w-3.5 h-3.5" />
+                    {efsXtremeShockUrl ? 'Custom PNG Active' : 'Swap Shock PNG'}
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      onChange={(e) => {
+                        const f = e.target.files?.[0];
+                        if (f) handleUploadEfsXtremeShock(f);
+                        e.target.value = '';
+                      }}
+                    />
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveTab((prev) => (prev === 'compare' ? 'recreation' : 'compare'));
+                      setAspectMode('9:16');
+                    }}
+                    className={`px-3 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap cursor-pointer ${
+                      activeTab === 'compare'
+                        ? 'bg-white text-zinc-950 border-white'
+                        : 'bg-zinc-900 text-zinc-200 hover:text-white border-zinc-700/80'
+                    }`}
+                  >
+                    {activeTab === 'compare' ? 'Exit Side-by-Side' : 'Side-by-Side vs Original'}
+                  </button>
+                </div>
+              </div>
+            )}
+
             <div
               onDragOver={(e) => {
                 if (
@@ -4666,6 +4825,13 @@ export default function App() {
               atcSignsPhotos={atcSignsPhotos}
               onUploadAtcSignsPhotos={handleUploadAtcSignsPhotos}
               onClearAtcSignsPhotos={handleClearAtcSignsPhotos}
+              efsXtremeLayers={efsXtremeLayers}
+              onToggleEfsXtremeLayer={handleToggleEfsXtremeLayer}
+              efsXtremeCopy={efsXtremeCopy}
+              onChangeEfsXtremeCopy={handleChangeEfsXtremeCopy}
+              efsXtremeShockUrl={efsXtremeShockUrl}
+              onUploadEfsXtremeShock={handleUploadEfsXtremeShock}
+              onClearEfsXtremeShock={handleClearEfsXtremeShock}
               onResetCurrent={handleResetCurrent}
             />
           </div>
