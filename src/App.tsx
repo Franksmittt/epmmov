@@ -110,6 +110,18 @@ import {
   PowerOfLightSoundEngine,
   renderPowerOfLightOfflineAudioBuffer,
 } from './audio/powerOfLightSoundEngine';
+import {
+  AnyCaseSoundEngine,
+  renderAnyCaseOfflineAudioBuffer,
+} from './audio/anyCaseSoundEngine';
+import {
+  RicoShowcaseSoundEngine,
+  renderRicoShowcaseOfflineAudioBuffer,
+} from './audio/ricoShowcaseSoundEngine';
+import {
+  AtcSignsSoundEngine,
+  renderAtcSignsOfflineAudioBuffer,
+} from './audio/atcSignsSoundEngine';
 import { BreakdownMonograph } from './components/BreakdownMonograph';
 import { CanvasStage } from './components/CanvasStage';
 import { ExportModal } from './components/ExportModal';
@@ -142,6 +154,9 @@ import { renderVerticalIndexFrame } from './engine/verticalIndexRenderer';
 import { renderGeneralConditionFrame } from './engine/generalConditionRenderer';
 import { renderKdpCleanSealFrame } from './engine/kdpCleanSealRenderer';
 import { renderPowerOfLightFrame } from './engine/powerOfLightRenderer';
+import { renderAnyCaseFrame } from './engine/anyCaseRenderer';
+import { renderRicoShowcaseFrame } from './engine/ricoShowcaseRenderer';
+import { renderAtcSignsFrame } from './engine/atcSignsRenderer';
 import {
   AspectMode,
   CustomCopy,
@@ -347,6 +362,29 @@ import {
   PowerOfLightLayerFlags,
   getActivePowerOfLightAct,
 } from './engine/powerOfLightTimeline';
+import {
+  ANY_CASE_REFERENCE_URL,
+  AnyCaseCustomCopy,
+  AnyCaseLayerFlags,
+  DEFAULT_ANY_CASE_COPY,
+  DEFAULT_ANY_CASE_LAYERS,
+  getActiveAnyCaseAct,
+} from './engine/anyCaseTimeline';
+import {
+  DEFAULT_RICO_SHOWCASE_COPY,
+  DEFAULT_RICO_SHOWCASE_LAYERS,
+  RICO_SHOWCASE_REFERENCE_URL,
+  RicoShowcaseCustomCopy,
+  RicoShowcaseLayerFlags,
+  getActiveRicoShowcaseAct,
+} from './engine/ricoShowcaseTimeline';
+import {
+  AtcSignsCustomCopy,
+  AtcSignsLayerFlags,
+  DEFAULT_ATC_SIGNS_COPY,
+  DEFAULT_ATC_SIGNS_LAYERS,
+  getActiveAtcSignsAct,
+} from './engine/atcSignsTimeline';
 import { getProjectById, ProjectId, STUDIO_LIBRARY } from './engine/projects';
 import {
   BOESMAN_DEFAULT_FOLDER_URL,
@@ -362,10 +400,10 @@ type StudioTab = 'recreation' | 'compare' | 'mix-match';
 type AudioSource = 'synth' | 'original' | 'muted';
 
 export default function App() {
-  // Default to Project 29 ("Power of Light: Chromatic Slit & Orb"), preserving Projects 01–28 intact
-  const [projectId, setProjectId] = useState<ProjectId>('power-of-light');
+  // Default to Project 32 ("Alberton Tyre Clinic: 6 Signs To Visit Us"), preserving Projects 01–31 intact
+  const [projectId, setProjectId] = useState<ProjectId>('atc-signs-showcase');
   const [activeTab, setActiveTab] = useState<StudioTab>('recreation');
-  const [aspectMode, setAspectMode] = useState<AspectMode>('1:1');
+  const [aspectMode, setAspectMode] = useState<AspectMode>('4:5');
   const [isPlaying, setIsPlaying] = useState(true);
   const [speed, setSpeed] = useState<number>(1);
   const [currentTime, setCurrentTime] = useState<number>(0);
@@ -571,6 +609,34 @@ export default function App() {
     DEFAULT_POWER_OF_LIGHT_COPY
   );
 
+  // Project 30: Any Case / Any Need: 3D Obsidian Ring (4.82s Seamless 9:16 Loop)
+  const [anyCaseLayers, setAnyCaseLayers] = useState<AnyCaseLayerFlags>(
+    DEFAULT_ANY_CASE_LAYERS
+  );
+  const [anyCaseCopy, setAnyCaseCopy] = useState<AnyCaseCustomCopy>(
+    DEFAULT_ANY_CASE_COPY
+  );
+
+  // Project 31: Rico® Showcase 08: Swiss Portfolio Grid (10.00s Seamless 4:5 Loop)
+  const [ricoShowcaseLayers, setRicoShowcaseLayers] = useState<RicoShowcaseLayerFlags>(
+    DEFAULT_RICO_SHOWCASE_LAYERS
+  );
+  const [ricoShowcaseCopy, setRicoShowcaseCopy] = useState<RicoShowcaseCustomCopy>(
+    DEFAULT_RICO_SHOWCASE_COPY
+  );
+  const [ricoShowcasePhotos, setRicoShowcasePhotos] = useState<LoadedDrivePhoto[]>([]);
+  const ricoShowcasePhotosRef = useRef<LoadedDrivePhoto[]>([]);
+
+  // Project 32: Alberton Tyre Clinic — 6 Signs To Visit Us (18.00s 4:5 Swiss Grid)
+  const [atcSignsLayers, setAtcSignsLayers] = useState<AtcSignsLayerFlags>(
+    DEFAULT_ATC_SIGNS_LAYERS
+  );
+  const [atcSignsCopy, setAtcSignsCopy] = useState<AtcSignsCustomCopy>(
+    DEFAULT_ATC_SIGNS_COPY
+  );
+  const [atcSignsPhotos, setAtcSignsPhotos] = useState<LoadedDrivePhoto[]>([]);
+  const atcSignsPhotosRef = useRef<LoadedDrivePhoto[]>([]);
+
   const replaceResistancePhotos = useCallback((nextPhotos: LoadedDrivePhoto[]) => {
     setResistancePhotos((prev) => {
       for (const old of prev) {
@@ -655,6 +721,30 @@ export default function App() {
     });
   }, []);
 
+  const replaceRicoShowcasePhotos = useCallback((nextPhotos: LoadedDrivePhoto[]) => {
+    setRicoShowcasePhotos((prev) => {
+      for (const old of prev) {
+        if (!nextPhotos.some((n) => n.objectUrl === old.objectUrl)) {
+          URL.revokeObjectURL(old.objectUrl);
+        }
+      }
+      ricoShowcasePhotosRef.current = nextPhotos;
+      return nextPhotos;
+    });
+  }, []);
+
+  const replaceAtcSignsPhotos = useCallback((nextPhotos: LoadedDrivePhoto[]) => {
+    setAtcSignsPhotos((prev) => {
+      for (const old of prev) {
+        if (!nextPhotos.some((n) => n.objectUrl === old.objectUrl)) {
+          URL.revokeObjectURL(old.objectUrl);
+        }
+      }
+      atcSignsPhotosRef.current = nextPhotos;
+      return nextPhotos;
+    });
+  }, []);
+
   const replaceWagtailPhotos = useCallback((nextPhotos: LoadedDrivePhoto[]) => {
     setWagtailDrivePhotos((prev) => {
       for (const old of prev) {
@@ -702,6 +792,12 @@ export default function App() {
       for (const item of generalConditionPhotosRef.current) {
         URL.revokeObjectURL(item.objectUrl);
       }
+      for (const item of ricoShowcasePhotosRef.current) {
+        URL.revokeObjectURL(item.objectUrl);
+      }
+      for (const item of atcSignsPhotosRef.current) {
+        URL.revokeObjectURL(item.objectUrl);
+      }
       if (customAudioUrlRef.current) {
         URL.revokeObjectURL(customAudioUrlRef.current);
       }
@@ -737,6 +833,9 @@ export default function App() {
   const generalConditionSoundRef = useRef<GeneralConditionSoundEngine | null>(null);
   const kdpCleanSealSoundRef = useRef<KdpCleanSealSoundEngine | null>(null);
   const powerOfLightSoundRef = useRef<PowerOfLightSoundEngine | null>(null);
+  const anyCaseSoundRef = useRef<AnyCaseSoundEngine | null>(null);
+  const ricoShowcaseSoundRef = useRef<RicoShowcaseSoundEngine | null>(null);
+  const atcSignsSoundRef = useRef<AtcSignsSoundEngine | null>(null);
   const rafRef = useRef<number | null>(null);
   const lastFrameRef = useRef<number | null>(null);
   const timeRef = useRef<number>(0);
@@ -781,6 +880,15 @@ export default function App() {
   if (!powerOfLightSoundRef.current) {
     powerOfLightSoundRef.current = new PowerOfLightSoundEngine();
   }
+  if (!anyCaseSoundRef.current) {
+    anyCaseSoundRef.current = new AnyCaseSoundEngine();
+  }
+  if (!ricoShowcaseSoundRef.current) {
+    ricoShowcaseSoundRef.current = new RicoShowcaseSoundEngine();
+  }
+  if (!atcSignsSoundRef.current) {
+    atcSignsSoundRef.current = new AtcSignsSoundEngine();
+  }
 
   // Sync synth mute states across all sound engines
   useEffect(() => {
@@ -819,6 +927,12 @@ export default function App() {
       projectId === 'kdp-clean-seal-paint' && audioSource !== 'muted';
     const playPowerOfLight =
       audioSource === 'synth' && projectId === 'power-of-light';
+    const playAnyCase =
+      audioSource === 'synth' && projectId === 'any-case-orbit';
+    const playRicoShowcase =
+      audioSource === 'synth' && projectId === 'rico-showcase-08';
+    const playAtcSigns =
+      audioSource === 'synth' && projectId === 'atc-signs-showcase';
     aestheticSoundRef.current?.setMuted(!playAesthetic);
     googleSoundRef.current?.setMuted(!playGoogle);
     stompSoundRef.current?.setMuted(!playStomp);
@@ -848,6 +962,9 @@ export default function App() {
     kdpCleanSealSoundRef.current?.setLayered(audioSource === 'original');
     kdpCleanSealSoundRef.current?.setMuted(!playKdpCleanSeal);
     powerOfLightSoundRef.current?.setMuted(!playPowerOfLight);
+    anyCaseSoundRef.current?.setMuted(!playAnyCase);
+    ricoShowcaseSoundRef.current?.setMuted(!playRicoShowcase);
+    atcSignsSoundRef.current?.setMuted(!playAtcSigns);
   }, [audioSource, projectId]);
 
   // Switch projects cleanly while preserving each project's independent state
@@ -886,6 +1003,9 @@ export default function App() {
     generalConditionSoundRef.current?.resetEvents();
     kdpCleanSealSoundRef.current?.resetEvents();
     powerOfLightSoundRef.current?.resetEvents();
+    anyCaseSoundRef.current?.resetEvents();
+    ricoShowcaseSoundRef.current?.resetEvents();
+    atcSignsSoundRef.current?.resetEvents();
   }, []);
 
   // 60fps Master Playback Loop
@@ -965,6 +1085,12 @@ export default function App() {
         kdpCleanSealSoundRef.current?.update(nextT, true);
       } else if (projectId === 'power-of-light') {
         powerOfLightSoundRef.current?.update(nextT, true);
+      } else if (projectId === 'any-case-orbit') {
+        anyCaseSoundRef.current?.update(nextT, true);
+      } else if (projectId === 'rico-showcase-08') {
+        ricoShowcaseSoundRef.current?.update(nextT, true);
+      } else if (projectId === 'atc-signs-showcase') {
+        atcSignsSoundRef.current?.update(nextT, true);
       } else {
         resistanceSoundRef.current?.update(nextT, true);
       }
@@ -1013,6 +1139,9 @@ export default function App() {
       generalConditionSoundRef.current?.resetEvents();
       kdpCleanSealSoundRef.current?.resetEvents();
       powerOfLightSoundRef.current?.resetEvents();
+      anyCaseSoundRef.current?.resetEvents();
+      ricoShowcaseSoundRef.current?.resetEvents();
+      atcSignsSoundRef.current?.resetEvents();
       if (realAudioRef.current) {
         const durAudio = realAudioRef.current.duration;
         realAudioRef.current.currentTime =
@@ -1447,6 +1576,17 @@ export default function App() {
     } else if (projectId === 'power-of-light') {
       setPowerOfLightLayers(DEFAULT_POWER_OF_LIGHT_LAYERS);
       setPowerOfLightCopy(DEFAULT_POWER_OF_LIGHT_COPY);
+    } else if (projectId === 'any-case-orbit') {
+      setAnyCaseLayers(DEFAULT_ANY_CASE_LAYERS);
+      setAnyCaseCopy(DEFAULT_ANY_CASE_COPY);
+    } else if (projectId === 'rico-showcase-08') {
+      setRicoShowcaseLayers(DEFAULT_RICO_SHOWCASE_LAYERS);
+      setRicoShowcaseCopy(DEFAULT_RICO_SHOWCASE_COPY);
+      replaceRicoShowcasePhotos([]);
+    } else if (projectId === 'atc-signs-showcase') {
+      setAtcSignsLayers(DEFAULT_ATC_SIGNS_LAYERS);
+      setAtcSignsCopy(DEFAULT_ATC_SIGNS_COPY);
+      replaceAtcSignsPhotos([]);
     } else {
       setResistanceLayers(DEFAULT_RESISTANCE_LAYERS);
       setResistanceCopy(DEFAULT_RESISTANCE_COPY);
@@ -1462,6 +1602,8 @@ export default function App() {
     replaceCambridgeAudioPhotos,
     replaceVerticalIndexPhotos,
     replaceGeneralConditionPhotos,
+    replaceRicoShowcasePhotos,
+    replaceAtcSignsPhotos,
   ]);
 
   const handleToggleTurntableLayer = useCallback((key: keyof TurntableLayerFlags) => {
@@ -2104,6 +2246,114 @@ export default function App() {
     setPowerOfLightCopy((prev) => ({ ...prev, ...patch }));
   }, []);
 
+  const handleToggleAnyCaseLayer = useCallback((key: keyof AnyCaseLayerFlags) => {
+    setAnyCaseLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+  }, []);
+
+  const handleChangeAnyCaseCopy = useCallback((patch: Partial<AnyCaseCustomCopy>) => {
+    setAnyCaseCopy((prev) => ({ ...prev, ...patch }));
+  }, []);
+
+  const handleToggleRicoShowcaseLayer = useCallback((key: keyof RicoShowcaseLayerFlags) => {
+    setRicoShowcaseLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+  }, []);
+
+  const handleChangeRicoShowcaseCopy = useCallback((patch: Partial<RicoShowcaseCustomCopy>) => {
+    setRicoShowcaseCopy((prev) => ({ ...prev, ...patch }));
+  }, []);
+
+  const handleUploadRicoShowcasePhotos = useCallback(
+    async (files: FileList) => {
+      const fileArr = Array.from(files).filter((f) => f.type.startsWith('image/')).slice(0, 12);
+      if (fileArr.length === 0) return;
+      const loaded: LoadedDrivePhoto[] = [];
+      for (const file of fileArr) {
+        const objectUrl = URL.createObjectURL(file);
+        const img = await new Promise<HTMLImageElement | null>((resolve) => {
+          const el = new Image();
+          el.decoding = 'async';
+          el.onload = () => resolve(el);
+          el.onerror = () => {
+            URL.revokeObjectURL(objectUrl);
+            resolve(null);
+          };
+          el.src = objectUrl;
+        });
+        if (img) {
+          loaded.push({
+            id: `rs-${file.name}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+            name: file.name,
+            objectUrl,
+            image: img,
+          });
+        }
+      }
+      if (loaded.length > 0) {
+        replaceRicoShowcasePhotos([...ricoShowcasePhotosRef.current, ...loaded].slice(0, 12));
+      }
+    },
+    [replaceRicoShowcasePhotos]
+  );
+
+  const handleClearRicoShowcasePhotos = useCallback(() => {
+    replaceRicoShowcasePhotos([]);
+  }, [replaceRicoShowcasePhotos]);
+
+  const ricoShowcaseCustomImages = useMemo(
+    () => ricoShowcasePhotos.map((p) => p.image),
+    [ricoShowcasePhotos]
+  );
+
+  const handleToggleAtcSignsLayer = useCallback((key: keyof AtcSignsLayerFlags) => {
+    setAtcSignsLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+  }, []);
+
+  const handleChangeAtcSignsCopy = useCallback((patch: Partial<AtcSignsCustomCopy>) => {
+    setAtcSignsCopy((prev) => ({ ...prev, ...patch }));
+  }, []);
+
+  const handleUploadAtcSignsPhotos = useCallback(
+    async (files: FileList) => {
+      const fileArr = Array.from(files).filter((f) => f.type.startsWith('image/')).slice(0, 6);
+      if (fileArr.length === 0) return;
+      const loaded: LoadedDrivePhoto[] = [];
+      for (const file of fileArr) {
+        const objectUrl = URL.createObjectURL(file);
+        const img = await new Promise<HTMLImageElement | null>((resolve) => {
+          const el = new Image();
+          el.decoding = 'async';
+          el.onload = () => resolve(el);
+          el.onerror = () => {
+            URL.revokeObjectURL(objectUrl);
+            resolve(null);
+          };
+          el.src = objectUrl;
+        });
+        if (img) {
+          loaded.push({
+            id: `atc-${file.name}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+            name: file.name,
+            objectUrl,
+            image: img,
+          });
+        }
+      }
+      if (loaded.length > 0) {
+        replaceAtcSignsPhotos([...atcSignsPhotosRef.current, ...loaded].slice(0, 6));
+      }
+    },
+    [replaceAtcSignsPhotos]
+  );
+
+  const handleClearAtcSignsPhotos = useCallback(() => {
+    replaceAtcSignsPhotos([]);
+  }, [replaceAtcSignsPhotos]);
+
+  const atcSignsCustomImages = useMemo(
+    () => atcSignsPhotos.map((p) => p.image),
+    [atcSignsPhotos]
+  );
+
   const handleJumpToHeroFrame = useCallback(
     (timeSeconds: number) => {
       setIsPlaying(false);
@@ -2129,6 +2379,8 @@ export default function App() {
     projectId === 'generalcondition-exhibition' ||
     projectId === 'kdp-clean-seal-paint' ||
     projectId === 'power-of-light' ||
+    projectId === 'any-case-orbit' ||
+    projectId === 'rico-showcase-08' ||
     (isKdpCampaign && Boolean(customAudioUrl));
   const defaultProjectTrackUrl =
     projectId === 'boesman-lc79-resistance'
@@ -2145,6 +2397,10 @@ export default function App() {
       ? KDP_CLEAN_SEAL_AUDIO_URL
       : projectId === 'power-of-light'
       ? POWER_OF_LIGHT_REFERENCE_URL
+      : projectId === 'any-case-orbit'
+      ? ANY_CASE_REFERENCE_URL
+      : projectId === 'rico-showcase-08'
+      ? RICO_SHOWCASE_REFERENCE_URL
       : BOESMAN_ORIGINAL_AUDIO_URL;
   const activeRealTrackUrl = customAudioUrl ?? defaultProjectTrackUrl;
 
@@ -2540,6 +2796,35 @@ export default function App() {
           powerOfLightLayers,
           powerOfLightCopy
         );
+      } else if (projectId === 'any-case-orbit') {
+        renderAnyCaseFrame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          anyCaseLayers,
+          anyCaseCopy
+        );
+      } else if (projectId === 'rico-showcase-08') {
+        renderRicoShowcaseFrame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          ricoShowcaseLayers,
+          ricoShowcaseCopy,
+          ricoShowcaseCustomImages
+        );
+      } else if (projectId === 'atc-signs-showcase') {
+        renderAtcSignsFrame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          atcSignsLayers,
+          atcSignsCopy,
+          atcSignsCustomImages
+        );
       } else {
         renderResistanceFrame(
           ctx,
@@ -2632,6 +2917,14 @@ export default function App() {
       kdpCleanSealCopy,
       powerOfLightLayers,
       powerOfLightCopy,
+      anyCaseLayers,
+      anyCaseCopy,
+      ricoShowcaseLayers,
+      ricoShowcaseCopy,
+      ricoShowcaseCustomImages,
+      atcSignsLayers,
+      atcSignsCopy,
+      atcSignsCustomImages,
     ]
   );
 
@@ -2760,6 +3053,33 @@ export default function App() {
           sampleRate
         ).catch(() => renderPowerOfLightOfflineAudioBuffer(loops, sampleRate));
       }
+      if (projectId === 'any-case-orbit') {
+        return renderAudioTrackOfflineBuffer(
+          activeRealTrackUrl,
+          project.duration,
+          loops,
+          sampleRate
+        ).catch(() => renderAnyCaseOfflineAudioBuffer(loops, sampleRate));
+      }
+      if (projectId === 'rico-showcase-08') {
+        return renderAudioTrackOfflineBuffer(
+          activeRealTrackUrl,
+          project.duration,
+          loops,
+          sampleRate
+        ).catch(() => renderRicoShowcaseOfflineAudioBuffer(loops, sampleRate));
+      }
+      if (projectId === 'atc-signs-showcase') {
+        if (customAudioUrl) {
+          return renderAudioTrackOfflineBuffer(
+            customAudioUrl,
+            project.duration,
+            loops,
+            sampleRate
+          ).catch(() => renderAtcSignsOfflineAudioBuffer(loops, sampleRate));
+        }
+        return renderAtcSignsOfflineAudioBuffer(loops, sampleRate);
+      }
       if (
         projectId === 'wagtail-opener' ||
         projectId === 'boesman-lc79-wagtail' ||
@@ -2842,6 +3162,12 @@ export default function App() {
         ? getActiveKdpCleanSealAct(currentTime)
         : projectId === 'power-of-light'
         ? getActivePowerOfLightAct(currentTime)
+        : projectId === 'any-case-orbit'
+        ? getActiveAnyCaseAct(currentTime)
+        : projectId === 'rico-showcase-08'
+        ? getActiveRicoShowcaseAct(currentTime)
+        : projectId === 'atc-signs-showcase'
+        ? getActiveAtcSignsAct(currentTime)
         : getActiveResistanceAct(currentTime),
     [projectId, currentTime]
   );
@@ -2993,6 +3319,17 @@ export default function App() {
             {/* Aspect Ratio Toggle */}
             {activeTab === 'recreation' && (
               <div className="inline-flex items-center p-1 bg-[#0B0B0F] border border-zinc-800/80 rounded-lg">
+                <button
+                  type="button"
+                  onClick={() => setAspectMode('4:5')}
+                  className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    aspectMode === '4:5'
+                      ? 'bg-zinc-800 text-white'
+                      : 'text-zinc-400 hover:text-zinc-200'
+                  }`}
+                >
+                  4:5 Editorial
+                </button>
                 <button
                   type="button"
                   onClick={() => setAspectMode('1:1')}
@@ -3690,6 +4027,169 @@ export default function App() {
               </div>
             )}
 
+            {/* Project 30 (Any Case / Any Need: 3D Obsidian Ring) Quick Audio & Side-by-Side Bar */}
+            {projectId === 'any-case-orbit' && (
+              <div className="bg-[#0B0B0F] border border-zinc-800/80 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2 min-w-0">
+                  <button
+                    type="button"
+                    onClick={handleToggleBoesmanMusic}
+                    className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      audioSource === 'original'
+                        ? 'bg-blue-500/20 text-blue-300 border border-blue-500/50 hover:bg-blue-500/30'
+                        : 'bg-blue-600 text-white hover:bg-blue-500'
+                    }`}
+                  >
+                    <Music className="w-3.5 h-3.5" />
+                    {audioSource === 'original'
+                      ? 'Playing Original Audio'
+                      : 'Play Original Audio'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setAudioSource((prev) => (prev === 'synth' ? 'muted' : 'synth'))
+                    }
+                    className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      audioSource === 'synth'
+                        ? 'bg-zinc-100 text-zinc-950 border-white'
+                        : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800'
+                    }`}
+                  >
+                    {audioSource === 'synth' ? 'Procedural SFX On' : 'Procedural SFX'}
+                  </button>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveTab((prev) => (prev === 'compare' ? 'recreation' : 'compare'));
+                      setAspectMode('9:16');
+                    }}
+                    className={`px-3 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap cursor-pointer ${
+                      activeTab === 'compare'
+                        ? 'bg-white text-zinc-950 border-white'
+                        : 'bg-zinc-900 text-zinc-200 hover:text-white border-zinc-700/80'
+                    }`}
+                  >
+                    {activeTab === 'compare' ? 'Exit Side-by-Side' : 'Side-by-Side vs Original'}
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* Project 31 (Rico® Showcase 08: Swiss Portfolio Grid) Quick Audio & Photo Bar */}
+            {projectId === 'rico-showcase-08' && (
+              <div className="bg-[#0B0B0F] border border-zinc-800/80 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2 min-w-0">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setAudioSource((prev) => (prev === 'synth' ? 'muted' : 'synth'))
+                    }
+                    className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      audioSource === 'synth'
+                        ? 'bg-blue-500/20 text-blue-300 border border-blue-500/50 hover:bg-blue-500/30'
+                        : 'bg-blue-600 text-white hover:bg-blue-500'
+                    }`}
+                  >
+                    <Music className="w-3.5 h-3.5" />
+                    {audioSource === 'synth'
+                      ? 'Playing Swiss Percussion Audio'
+                      : 'Play Swiss Percussion Audio'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleToggleBoesmanMusic}
+                    className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      audioSource === 'original'
+                        ? 'bg-zinc-100 text-zinc-950 border-white'
+                        : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800'
+                    }`}
+                  >
+                    {audioSource === 'original' ? 'Original Audio On' : 'Original Track'}
+                  </button>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <label className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border border-zinc-700/80 bg-zinc-900 hover:bg-zinc-800 text-zinc-200 cursor-pointer transition-colors whitespace-nowrap">
+                    <Upload className="w-3.5 h-3.5" />
+                    {ricoShowcasePhotos.length > 0
+                      ? `${ricoShowcasePhotos.length} Portfolio Photos`
+                      : 'Swap Grid Photos'}
+                    <input
+                      type="file"
+                      accept="image/*"
+                      multiple
+                      className="hidden"
+                      onChange={(e) => {
+                        if (e.target.files?.length) handleUploadRicoShowcasePhotos(e.target.files);
+                        e.target.value = '';
+                      }}
+                    />
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveTab((prev) => (prev === 'compare' ? 'recreation' : 'compare'));
+                      setAspectMode('4:5');
+                    }}
+                    className={`px-3 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap cursor-pointer ${
+                      activeTab === 'compare'
+                        ? 'bg-white text-zinc-950 border-white'
+                        : 'bg-zinc-900 text-zinc-200 hover:text-white border-zinc-700/80'
+                    }`}
+                  >
+                    {activeTab === 'compare' ? 'Exit Side-by-Side' : 'Side-by-Side'}
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* Project 32 (Alberton Tyre Clinic: 6 Signs To Visit Us) Quick Action Bar */}
+            {projectId === 'atc-signs-showcase' && (
+              <div className="bg-[#0B0B0F] border border-zinc-800/80 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2 min-w-0">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setAudioSource((prev) => (prev === 'synth' ? 'muted' : 'synth'))
+                    }
+                    className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      audioSource === 'synth'
+                        ? 'bg-blue-500/20 text-blue-300 border border-blue-500/50 hover:bg-blue-500/30'
+                        : 'bg-blue-600 text-white hover:bg-blue-500'
+                    }`}
+                  >
+                    <Music className="w-3.5 h-3.5" />
+                    {audioSource === 'synth'
+                      ? 'Playing Swiss Percussion Audio'
+                      : 'Play Swiss Percussion Audio'}
+                  </button>
+                  <span className="text-[11px] font-mono text-zinc-400 px-1.5">
+                    6 Real ATC Photos · 4:5 Native · 15.0s
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <label className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border border-zinc-700/80 bg-zinc-900 hover:bg-zinc-800 text-zinc-200 cursor-pointer transition-colors whitespace-nowrap">
+                    <Upload className="w-3.5 h-3.5" />
+                    {atcSignsPhotos.length > 0
+                      ? `${atcSignsPhotos.length} Custom Photos`
+                      : 'Swap Sign Photos'}
+                    <input
+                      type="file"
+                      accept="image/*"
+                      multiple
+                      className="hidden"
+                      onChange={(e) => {
+                        if (e.target.files?.length) handleUploadAtcSignsPhotos(e.target.files);
+                        e.target.value = '';
+                      }}
+                    />
+                  </label>
+                </div>
+              </div>
+            )}
+
             <div
               onDragOver={(e) => {
                 if (
@@ -3700,6 +4200,8 @@ export default function App() {
                   projectId !== 'cambridge-audio-carousel' &&
                   projectId !== 'vertical-accordion-index' &&
                   projectId !== 'generalcondition-exhibition' &&
+                  projectId !== 'rico-showcase-08' &&
+                  projectId !== 'atc-signs-showcase' &&
                   !isKdpCampaign
                 )
                   return;
@@ -3715,6 +4217,8 @@ export default function App() {
                   projectId !== 'cambridge-audio-carousel' &&
                   projectId !== 'vertical-accordion-index' &&
                   projectId !== 'generalcondition-exhibition' &&
+                  projectId !== 'rico-showcase-08' &&
+                  projectId !== 'atc-signs-showcase' &&
                   !isKdpCampaign
                 )
                   return;
@@ -3731,6 +4235,8 @@ export default function App() {
                   projectId !== 'cambridge-audio-carousel' &&
                   projectId !== 'vertical-accordion-index' &&
                   projectId !== 'generalcondition-exhibition' &&
+                  projectId !== 'rico-showcase-08' &&
+                  projectId !== 'atc-signs-showcase' &&
                   !isKdpCampaign
                 )
                   return;
@@ -3746,7 +4252,11 @@ export default function App() {
                 }
                 const hasImages = Array.from(dropped).some((f) => f.type.startsWith('image/'));
                 if (hasImages) {
-                  if (projectId === 'generalcondition-exhibition') {
+                  if (projectId === 'atc-signs-showcase') {
+                    handleUploadAtcSignsPhotos(dropped);
+                  } else if (projectId === 'rico-showcase-08') {
+                    handleUploadRicoShowcasePhotos(dropped);
+                  } else if (projectId === 'generalcondition-exhibition') {
                     handleUploadGeneralConditionPhotos(dropped);
                   } else if (projectId === 'vertical-accordion-index') {
                     handleUploadVerticalIndexPhotos(dropped);
@@ -4138,6 +4648,24 @@ export default function App() {
               onTogglePowerOfLightLayer={handleTogglePowerOfLightLayer}
               powerOfLightCopy={powerOfLightCopy}
               onChangePowerOfLightCopy={handleChangePowerOfLightCopy}
+              anyCaseLayers={anyCaseLayers}
+              onToggleAnyCaseLayer={handleToggleAnyCaseLayer}
+              anyCaseCopy={anyCaseCopy}
+              onChangeAnyCaseCopy={handleChangeAnyCaseCopy}
+              ricoShowcaseLayers={ricoShowcaseLayers}
+              onToggleRicoShowcaseLayer={handleToggleRicoShowcaseLayer}
+              ricoShowcaseCopy={ricoShowcaseCopy}
+              onChangeRicoShowcaseCopy={handleChangeRicoShowcaseCopy}
+              ricoShowcasePhotos={ricoShowcasePhotos}
+              onUploadRicoShowcasePhotos={handleUploadRicoShowcasePhotos}
+              onClearRicoShowcasePhotos={handleClearRicoShowcasePhotos}
+              atcSignsLayers={atcSignsLayers}
+              onToggleAtcSignsLayer={handleToggleAtcSignsLayer}
+              atcSignsCopy={atcSignsCopy}
+              onChangeAtcSignsCopy={handleChangeAtcSignsCopy}
+              atcSignsPhotos={atcSignsPhotos}
+              onUploadAtcSignsPhotos={handleUploadAtcSignsPhotos}
+              onClearAtcSignsPhotos={handleClearAtcSignsPhotos}
               onResetCurrent={handleResetCurrent}
             />
           </div>

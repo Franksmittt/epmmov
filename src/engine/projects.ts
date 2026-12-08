@@ -137,6 +137,23 @@ import {
   POWER_OF_LIGHT_REFERENCE_URL,
   POWER_OF_LIGHT_TOTAL_FRAMES,
 } from './powerOfLightTimeline';
+import {
+  ANY_CASE_ACTS,
+  ANY_CASE_DURATION,
+  ANY_CASE_REFERENCE_URL,
+  ANY_CASE_TOTAL_FRAMES,
+} from './anyCaseTimeline';
+import {
+  RICO_SHOWCASE_ACTS,
+  RICO_SHOWCASE_DURATION,
+  RICO_SHOWCASE_REFERENCE_URL,
+  RICO_SHOWCASE_TOTAL_FRAMES,
+} from './ricoShowcaseTimeline';
+import {
+  ATC_SIGNS_ACTS,
+  ATC_SIGNS_DURATION,
+  ATC_SIGNS_TOTAL_FRAMES,
+} from './atcSignsTimeline';
 
 export type ProjectId =
   | 'aesthetic-therapy'
@@ -167,7 +184,10 @@ export type ProjectId =
   | 'vertical-accordion-index'
   | 'generalcondition-exhibition'
   | 'kdp-clean-seal-paint'
-  | 'power-of-light';
+  | 'power-of-light'
+  | 'any-case-orbit'
+  | 'rico-showcase-08'
+  | 'atc-signs-showcase';
 
 export interface ProjectMeta {
   id: ProjectId;
@@ -838,6 +858,72 @@ export const STUDIO_LIBRARY: ProjectMeta[] = [
     },
     description:
       '1:1 frame-accurate 20.00-second recreation of the "Light is doing more work than you think" no-plugins After Effects study: unified R=187px master circle governing orbital trim-paths, inscribed 45° glass-lit diamond, additive 3-channel RGB-dispersed volumetric aperture cones with automatic polarity inversion, true beam-luminance text reveals ("This is the power", "of light", "revealing details"), rotating cobalt-cyan-amber orb ("in motion"), monochrome upward stage trapezoid & anamorphic horizon bloom ("neuronfx.com"), apex-pinned laser pivot, and monochrome shutter finale ("start creating").',
+  },
+  {
+    id: 'any-case-orbit',
+    index: '30',
+    title: 'Any Case / Any Need: 3D Obsidian Ring',
+    tagline: '60fps seamless 4.82s loop: rotating dual-lobe obsidian tiles, 3D occlusion yaw & liquid-silver arrow',
+    duration: ANY_CASE_DURATION,
+    totalFrames: ANY_CASE_TOTAL_FRAMES,
+    defaultAspect: '9:16',
+    nativeResolution: '720×1280',
+    referenceVideoUrl: ANY_CASE_REFERENCE_URL,
+    acts: ANY_CASE_ACTS,
+    heroJumpTimes: {
+      'ac-act-1': 0.28,
+      'ac-act-2': 0.78,
+      'ac-act-3': 1.52,
+      'ac-act-4': 2.35,
+      'ac-act-5': 3.22,
+      'ac-act-6': 4.05,
+      'ac-act-7': 4.42,
+    },
+    description:
+      '1:1 Trio reverse-engineered 4.82-second (289 frames @ 60fps) seamless 9:16 vertical motion loop: expanding electric-indigo portal torus launching 6 jet-black obsidian squircles with orbiting dual-lobe cobalt/magenta-white and amber-gold/ice-lilac rim shaders, hidden 7.5× blurred background ghost text, 3D Y-axis carousel flip with true Z-depth occlusion (Eye & Flower passing cleanly across center to mask the "Any case" → "Any Need" swap), 12 bespoke animated multi-stop gradient icons, radial exit isolating the "..." tile, multi-stage blue→indigo→violet aura charge, and 1-frame snap into a 3D bevelled liquid-silver ↑ arrow.',
+  },
+  {
+    id: 'rico-showcase-08',
+    index: '31',
+    title: 'Rico® Showcase 08: Swiss Portfolio Grid',
+    tagline: '4:5 Swiss matte wall, 2.45× glyph zoom (Ä→A.→Û), 3D porcelain hand, Outter AI globe & GROW pan',
+    duration: RICO_SHOWCASE_DURATION,
+    totalFrames: RICO_SHOWCASE_TOTAL_FRAMES,
+    defaultAspect: '4:5',
+    nativeResolution: '720×900',
+    referenceVideoUrl: RICO_SHOWCASE_REFERENCE_URL,
+    acts: RICO_SHOWCASE_ACTS,
+    heroJumpTimes: {
+      'rs-act-1': 0.95,
+      'rs-act-2': 2.65,
+      'rs-act-3': 4.1,
+      'rs-act-4': 5.65,
+      'rs-act-5': 7.15,
+      'rs-act-6': 8.85,
+    },
+    description:
+      '1:1 Trio reverse-engineered 10.00-second (600 frames @ 60fps) seamless 4:5 Swiss editorial portfolio showcase: opens on a 3-row gallery grid floating over giant behind-card "SHOWCASE 08" on #E2E2E2 matte with 4-corner RICO / JITTER · VIDEO · TEMPLATE micro-chrome, punches 2.45× into the pure-white stop-motion diacritic glyph card (Ä → A.), slides in a sculptural 3D porcelain hand with a floating pastel-green "Hello! 17:47" chat bubble that drifts left to uncover "CASE 08", whip-swaps to the Klein-blue "Outter AI" checkerboard wireframe globe poster (13.01.2025) and fiery scarlet "I WANT TO ___ JAKE PAUL" kinetic boxing poster, pulls cleanly back to the 3-row wall ("Û"), and glides horizontally across Editorial Spread #2 (GROW×4, cornrow portrait, crimson-LED Porsche rear, bald turtleneck portrait & giant S plate).',
+  },
+  {
+    id: 'atc-signs-showcase',
+    index: '32',
+    title: 'Alberton Tyre Clinic: 6 Signs To Visit Us',
+    tagline: 'Almost-black #0B0B0D Swiss 4:5 grid: 6 rounded tyre cards, clean below-image headings & clinic CTA',
+    duration: ATC_SIGNS_DURATION,
+    totalFrames: ATC_SIGNS_TOTAL_FRAMES,
+    defaultAspect: '4:5',
+    nativeResolution: '720×900',
+    referenceVideoUrl: RICO_SHOWCASE_REFERENCE_URL,
+    acts: ATC_SIGNS_ACTS,
+    heroJumpTimes: {
+      'atc-act-1': 1.45,
+      'atc-act-2': 2.85,
+      'atc-act-3': 6.1,
+      'atc-act-4': 9.35,
+      'atc-act-5': 12.65,
+    },
+    description:
+      '15.00-second (900 frames @ 60fps) native 4:5 dark-studio commercial for Alberton Tyre Clinic inspired by the Rico® Showcase 08 motion craft: set on solid almost-black (#0B0B0D) with balanced framing and no wasted voids, opens on a tight 3×2 grid of all 6 unique rounded-corner tyre photos (no center card), converges all 6 cards together to form the bold "6 SIGNS TO VISIT US" card, whip-slides unobstructed through all 6 large 548px rounded tyre photos with crisp numbered headings seated directly below each image, and resolves onto the crisp white Alberton Tyre Clinic visit & contact card before fanning seamlessly back out to the 6-card grid.',
   },
 ];
 

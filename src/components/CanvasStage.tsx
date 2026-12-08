@@ -42,8 +42,18 @@ export const CanvasStage: React.FC<CanvasStageProps> = ({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const targetW = effectiveAspect === '1:1' ? 720 : effectiveAspect === '9:16' ? 720 : 1280;
-    const targetH = effectiveAspect === '1:1' ? 720 : effectiveAspect === '9:16' ? 1280 : 720;
+    const targetW =
+      effectiveAspect === '1:1' || effectiveAspect === '4:5' || effectiveAspect === '9:16'
+        ? 720
+        : 1280;
+    const targetH =
+      effectiveAspect === '1:1'
+        ? 720
+        : effectiveAspect === '4:5'
+        ? 900
+        : effectiveAspect === '9:16'
+        ? 1280
+        : 720;
 
     if (canvas.width !== targetW || canvas.height !== targetH) {
       canvas.width = targetW;
@@ -89,21 +99,26 @@ export const CanvasStage: React.FC<CanvasStageProps> = ({
 
   if (compareMode) {
     const isPortrait = project.defaultAspect === '9:16';
+    const isFourFive = project.defaultAspect === '4:5';
     const isSquare = project.defaultAspect === '1:1';
     const boxSizeClass = isSquare
       ? 'max-w-[420px] aspect-square'
+      : isFourFive
+      ? 'max-w-[400px] aspect-[4/5]'
       : isPortrait
       ? 'max-w-[360px] aspect-[9/16]'
       : 'max-w-[720px] aspect-video';
     const headerMaxClass = isSquare
       ? 'max-w-[420px]'
+      : isFourFive
+      ? 'max-w-[400px]'
       : isPortrait
       ? 'max-w-[360px]'
       : 'max-w-[720px]';
     return (
       <div
         className={`w-full grid gap-6 items-start justify-items-center ${
-          isPortrait || isSquare ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1'
+          isPortrait || isFourFive || isSquare ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1'
         }`}
       >
         {/* Live Coded Canvas */}
@@ -159,6 +174,8 @@ export const CanvasStage: React.FC<CanvasStageProps> = ({
         className={`relative bg-black rounded-xl overflow-hidden border border-zinc-800/90 shadow-2xl transition-[max-width] duration-300 ${
           effectiveAspect === '1:1'
             ? 'w-full max-w-[540px] aspect-square'
+            : effectiveAspect === '4:5'
+            ? 'w-full max-w-[460px] aspect-[4/5]'
             : effectiveAspect === '9:16'
             ? 'w-full max-w-[378px] aspect-[9/16]'
             : 'w-full max-w-[880px] aspect-video'

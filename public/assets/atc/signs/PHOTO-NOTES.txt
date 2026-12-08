@@ -1,0 +1,39 @@
+Alberton Tyre Clinic — six sign photos used in the studio film (atc-sign-split)
+All six are portrait JPEGs, 1856 × 2304.
+The film reads them from studio/public/assets/atc/signs/
+
+1. CRACKS
+File: cracks.jpg
+http://localhost:3000/assets/atc/signs/cracks.jpg
+C:\Users\User1\Desktop\Endpoint_Studio\studio\public\assets\atc\signs\cracks.jpg
+A close, slightly high angle of a dirty black tyre on a rusty steel wheel. A bare, grimy hand comes in from the top right and a finger points at a web of cracks in the sidewall, just under the tread. The rubber is grey with dust. The size marking 175/70R13 is moulded into the sidewall. The wheel is corroded, with round holes. The background is a soft workshop yard. This is the cracked-sidewall photo.
+
+2. BULGE
+File: bulge.jpg
+http://localhost:3000/assets/atc/signs/bulge.jpg
+C:\Users\User1\Desktop\Endpoint_Studio\studio\public\assets\atc\signs\bulge.jpg
+Sidewall of a black tyre with a round bubble pushed out of the rubber, cracked on the surface. Tread runs across the top. Below the bubble is a clean silver alloy wheel and a rusty brake disc behind the spokes. Moulded lettering sits on the sidewall (a partial ECT mark and a size line). No hand. This is the bulge photo.
+
+3. WORN OUT
+File: wear-bar.jpg
+http://localhost:3000/assets/atc/signs/wear-bar.jpg
+C:\Users\User1\Desktop\Endpoint_Studio\studio\public\assets\atc\signs\wear-bar.jpg
+Looking down the tread. The grooves are shallow and the small wear bars sit level with the rubber. A hand in a dirty white knit glove points at one of those bars. Behind the tyre is a pale wall and paving. This is the worn-to-the-bars photo.
+
+4. ONE EDGE
+File: uneven.jpg
+http://localhost:3000/assets/atc/signs/uneven.jpg
+C:\Users\User1\Desktop\Endpoint_Studio\studio\public\assets\atc\signs\uneven.jpg
+A tyre still on a grey car, shot from outside the wheel arch. The tread on the inner edge (toward the car) is worn smoother than the outer edge. Asphalt under the tyre, a silver wheel and the dark arch on the right. No hand. This is the one-edge / alignment photo.
+
+5. A NAIL
+File: screw.jpg
+http://localhost:3000/assets/atc/signs/screw.jpg
+C:\Users\User1\Desktop\Endpoint_Studio\studio\public\assets\atc\signs\screw.jpg
+Tread filling the bottom of the frame, with a metal bolt standing in a groove. Hex head, washer, dust on the blocks. Above the tyre is the wheel arch: a coil spring, wishbone and a dirty underbody. No hand. This is the nail / puncture photo. It is a bolt, not a thin nail.
+
+6. BAD VALVE
+File: valve.jpg
+http://localhost:3000/assets/atc/signs/valve.jpg
+C:\Users\User1\Desktop\Endpoint_Studio\studio\public\assets\atc\signs\valve.jpg
+A hand pinches a black rubber valve stem. The stem is split and perished where it leaves the rim. Steel wheel with oval holes, brake dust, a bit of the tyre at the top right. Daylight. This is the cracked-valve photo.

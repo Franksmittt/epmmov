@@ -169,6 +169,24 @@ import {
   PowerOfLightCustomCopy,
   PowerOfLightLayerFlags,
 } from '../engine/powerOfLightTimeline';
+import {
+  AnyCaseCustomCopy,
+  AnyCaseLayerFlags,
+  DEFAULT_ANY_CASE_COPY,
+  DEFAULT_ANY_CASE_LAYERS,
+} from '../engine/anyCaseTimeline';
+import {
+  DEFAULT_RICO_SHOWCASE_COPY,
+  DEFAULT_RICO_SHOWCASE_LAYERS,
+  RicoShowcaseCustomCopy,
+  RicoShowcaseLayerFlags,
+} from '../engine/ricoShowcaseTimeline';
+import {
+  AtcSignsCustomCopy,
+  AtcSignsLayerFlags,
+  DEFAULT_ATC_SIGNS_COPY,
+  DEFAULT_ATC_SIGNS_LAYERS,
+} from '../engine/atcSignsTimeline';
 import { LoadedDrivePhoto } from '../services/googleDriveBoesman';
 
 interface InspectorPanelProps {
@@ -371,6 +389,27 @@ interface InspectorPanelProps {
   onTogglePowerOfLightLayer: (key: keyof PowerOfLightLayerFlags) => void;
   powerOfLightCopy: PowerOfLightCustomCopy;
   onChangePowerOfLightCopy: (patch: Partial<PowerOfLightCustomCopy>) => void;
+  // Project 30: Any Case / Any Need: 3D Obsidian Ring
+  anyCaseLayers: AnyCaseLayerFlags;
+  onToggleAnyCaseLayer: (key: keyof AnyCaseLayerFlags) => void;
+  anyCaseCopy: AnyCaseCustomCopy;
+  onChangeAnyCaseCopy: (patch: Partial<AnyCaseCustomCopy>) => void;
+  // Project 31: Rico® Showcase 08: Swiss Portfolio Grid
+  ricoShowcaseLayers: RicoShowcaseLayerFlags;
+  onToggleRicoShowcaseLayer: (key: keyof RicoShowcaseLayerFlags) => void;
+  ricoShowcaseCopy: RicoShowcaseCustomCopy;
+  onChangeRicoShowcaseCopy: (patch: Partial<RicoShowcaseCustomCopy>) => void;
+  ricoShowcasePhotos: LoadedDrivePhoto[];
+  onUploadRicoShowcasePhotos: (files: FileList) => void;
+  onClearRicoShowcasePhotos: () => void;
+  // Project 32: Alberton Tyre Clinic: 6 Signs To Visit Us
+  atcSignsLayers: AtcSignsLayerFlags;
+  onToggleAtcSignsLayer: (key: keyof AtcSignsLayerFlags) => void;
+  atcSignsCopy: AtcSignsCustomCopy;
+  onChangeAtcSignsCopy: (patch: Partial<AtcSignsCustomCopy>) => void;
+  atcSignsPhotos: LoadedDrivePhoto[];
+  onUploadAtcSignsPhotos: (files: FileList) => void;
+  onClearAtcSignsPhotos: () => void;
   onResetCurrent: () => void;
 }
 
@@ -645,6 +684,33 @@ const POWER_OF_LIGHT_LAYER_ITEMS: { key: keyof PowerOfLightLayerFlags; label: st
   { key: 'voidVignette', label: 'Deep Midnight Void Vignette', detail: 'Subtle #000202 → #00040C lower-center depth wash' },
 ];
 
+const ANY_CASE_LAYER_ITEMS: { key: keyof AnyCaseLayerFlags; label: string; detail: string }[] = [
+  { key: 'portalTorus', label: 'Expanding Portal Torus Halo', detail: 'Hollow-core indigo ring launching Cool tiles from f000–f040' },
+  { key: 'ghostEchoType', label: 'Hidden 7.5× Blurred Ghost Type', detail: 'Subliminal Gaussian-blurred "Any case" background depth echo' },
+  { key: 'obsidianTiles', label: 'Obsidian Dual-Lobe Rim Tiles', detail: 'Jet-black squircles with orbiting cobalt/magenta & amber/lilac bevels' },
+  { key: 'animatedIcons', label: '12 Animated Neon Gradient Icons', detail: 'Photo, Eye, Search, Wave, Sparkle, Note, Flower, Flame, Heart, Chat, Dots & Gem' },
+  { key: 'centerTypography', label: 'Z-Occluded Staggered Typography', detail: 'Out-of-order letter fade, brightness shimmer & Flower-masked swap' },
+  { key: 'auraAndArrow', label: 'Multi-Stage Aura & Glass Arrow', detail: 'Blue → indigo → violet charge aura & 3D bevelled liquid-silver ↑ arrow' },
+  { key: 'watermark', label: 'Top-Right Reference Watermark', detail: 'Optional subtle "youmotion" reference corner mark (toggle off for clean export)' },
+];
+
+const RICO_SHOWCASE_LAYER_ITEMS: { key: keyof RicoShowcaseLayerFlags; label: string; detail: string }[] = [
+  { key: 'cornerChrome', label: '4-Corner Swiss Chrome', detail: 'Persistent RICO, SHOWCASE 08 & JITTER · VIDEO · TEMPLATE micro-marks' },
+  { key: 'behindTitle', label: 'Behind-Card SHOWCASE 08', detail: 'Giant centered display title occluded dynamically by hero cards & hand' },
+  { key: 'galleryGridRows', label: '3-Row Swiss Portfolio Grid', detail: 'Top/middle/bottom editorial spreads with rightward parallax pan' },
+  { key: 'heroZoomCards', label: '2.45× Zoom & Kinetic Glyph Card', detail: 'Exponential zoom onto pure-white Ä → A. → Û stop-motion specimen' },
+  { key: 'sculptureHandAndChat', label: '3D Porcelain Hand & Hello! Pill', detail: 'Sculptural ivory ceramic hand + pastel-green 17:47 bubble drift' },
+  { key: 'kineticPosters', label: 'Outter AI & Scarlet Boxing Posters', detail: 'Klein-blue wireframe globe (13.01.2025) & scarlet Jake Paul slot poster' },
+  { key: 'subtlePaperTone', label: 'Archival #E2E2E2 Matte Grade', detail: 'Soft Swiss studio paper tone & edge warmth across gallery backdrop' },
+];
+
+const ATC_SIGNS_LAYER_ITEMS: { key: keyof AtcSignsLayerFlags; label: string; detail: string }[] = [
+  { key: 'cornerChrome', label: '4-Corner ATC Swiss Chrome', detail: 'Persistent ATC, 6 SIGNS & ALBERTON · TYRE CLINIC · FREE CHECK marks' },
+  { key: 'galleryGridRows', label: '6-Photo Swiss Warning Grid', detail: 'Tight 3×2 rounded-corner grid of all 6 photos that converges into the 6 SIGNS card' },
+  { key: 'signHeadings', label: 'Below-Image Sign Headings', detail: 'Clean numbered Swiss headings seated beneath each unobstructed photo' },
+  { key: 'subtleCardBorder', label: '1px Rounded Frame Hairlines', detail: 'Subtle white perimeter rules framing rounded cards against #0B0B0D' },
+];
+
 export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   projectId,
   aestheticLayers,
@@ -818,6 +884,24 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   onTogglePowerOfLightLayer,
   powerOfLightCopy,
   onChangePowerOfLightCopy,
+  anyCaseLayers,
+  onToggleAnyCaseLayer,
+  anyCaseCopy,
+  onChangeAnyCaseCopy,
+  ricoShowcaseLayers,
+  onToggleRicoShowcaseLayer,
+  ricoShowcaseCopy,
+  onChangeRicoShowcaseCopy,
+  ricoShowcasePhotos,
+  onUploadRicoShowcasePhotos,
+  onClearRicoShowcasePhotos,
+  atcSignsLayers,
+  onToggleAtcSignsLayer,
+  atcSignsCopy,
+  onChangeAtcSignsCopy,
+  atcSignsPhotos,
+  onUploadAtcSignsPhotos,
+  onClearAtcSignsPhotos,
   onResetCurrent,
 }) => {
   const isModified =
@@ -925,6 +1009,17 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
       : projectId === 'power-of-light'
       ? JSON.stringify(powerOfLightLayers) !== JSON.stringify(DEFAULT_POWER_OF_LIGHT_LAYERS) ||
         JSON.stringify(powerOfLightCopy) !== JSON.stringify(DEFAULT_POWER_OF_LIGHT_COPY)
+      : projectId === 'any-case-orbit'
+      ? JSON.stringify(anyCaseLayers) !== JSON.stringify(DEFAULT_ANY_CASE_LAYERS) ||
+        JSON.stringify(anyCaseCopy) !== JSON.stringify(DEFAULT_ANY_CASE_COPY)
+      : projectId === 'rico-showcase-08'
+      ? JSON.stringify(ricoShowcaseLayers) !== JSON.stringify(DEFAULT_RICO_SHOWCASE_LAYERS) ||
+        JSON.stringify(ricoShowcaseCopy) !== JSON.stringify(DEFAULT_RICO_SHOWCASE_COPY) ||
+        ricoShowcasePhotos.length > 0
+      : projectId === 'atc-signs-showcase'
+      ? JSON.stringify(atcSignsLayers) !== JSON.stringify(DEFAULT_ATC_SIGNS_LAYERS) ||
+        JSON.stringify(atcSignsCopy) !== JSON.stringify(DEFAULT_ATC_SIGNS_COPY) ||
+        atcSignsPhotos.length > 0
       : JSON.stringify(resistanceLayers) !== JSON.stringify(DEFAULT_RESISTANCE_LAYERS) ||
         JSON.stringify(resistanceCopy) !== JSON.stringify(DEFAULT_RESISTANCE_COPY) ||
         resistanceCustomPhotos.length > 0;
@@ -1263,6 +1358,36 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 item.detail,
                 powerOfLightLayers[item.key],
                 () => onTogglePowerOfLightLayer(item.key)
+              )
+            )
+          : projectId === 'any-case-orbit'
+          ? ANY_CASE_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                anyCaseLayers[item.key],
+                () => onToggleAnyCaseLayer(item.key)
+              )
+            )
+          : projectId === 'rico-showcase-08'
+          ? RICO_SHOWCASE_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                ricoShowcaseLayers[item.key],
+                () => onToggleRicoShowcaseLayer(item.key)
+              )
+            )
+          : projectId === 'atc-signs-showcase'
+          ? ATC_SIGNS_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                atcSignsLayers[item.key],
+                () => onToggleAtcSignsLayer(item.key)
               )
             )
           : WAGTAIL_LAYER_ITEMS.map((item) =>
@@ -4259,6 +4384,336 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
               />
             </label>
           </div>
+        ) : projectId === 'any-case-orbit' ? (
+          <div className="grid grid-cols-1 gap-2">
+            <label className="flex flex-col gap-1">
+              <span className="text-[11px] text-zinc-500">Ring 01 Cool Copy (& Ghost Echo)</span>
+              <input
+                type="text"
+                value={anyCaseCopy.phrase1}
+                maxLength={24}
+                onChange={(e) => onChangeAnyCaseCopy({ phrase1: e.target.value })}
+                className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+              />
+            </label>
+            <label className="flex flex-col gap-1">
+              <span className="text-[11px] text-zinc-500">Ring 02 Warm Copy (Flower-Masked Swap)</span>
+              <input
+                type="text"
+                value={anyCaseCopy.phrase2}
+                maxLength={24}
+                onChange={(e) => onChangeAnyCaseCopy({ phrase2: e.target.value })}
+                className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+              />
+            </label>
+            <label className="flex flex-col gap-1">
+              <span className="text-[11px] text-zinc-500">Corner Watermark Label</span>
+              <input
+                type="text"
+                value={anyCaseCopy.watermarkText}
+                maxLength={20}
+                onChange={(e) => onChangeAnyCaseCopy({ watermarkText: e.target.value })}
+                className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+              />
+            </label>
+          </div>
+        ) : projectId === 'rico-showcase-08' ? (
+          <>
+            <div className="flex flex-col gap-2 pb-3 border-b border-zinc-800/70">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-medium text-zinc-300">
+                  Custom Editorial Grid Plates
+                </span>
+                <span className="text-[10px] font-mono tabular-nums text-zinc-500">
+                  {ricoShowcasePhotos.length > 0
+                    ? `${ricoShowcasePhotos.length} Custom Active`
+                    : '14 Built-In Studio Plates'}
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <label className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg border border-zinc-700/80 bg-zinc-900 hover:bg-zinc-800 text-[11px] font-medium text-zinc-200 cursor-pointer transition-colors">
+                  <Upload className="w-3.5 h-3.5" />
+                  {ricoShowcasePhotos.length > 0
+                    ? 'Add / Swap Portfolio Photos'
+                    : 'Upload Portfolio Photos'}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    multiple
+                    className="hidden"
+                    onChange={(e) => {
+                      if (e.target.files?.length) onUploadRicoShowcasePhotos(e.target.files);
+                      e.target.value = '';
+                    }}
+                  />
+                </label>
+                {ricoShowcasePhotos.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={onClearRicoShowcasePhotos}
+                    className="px-2.5 py-2 rounded-lg border border-zinc-800 bg-black/70 text-[11px] text-zinc-400 hover:text-white cursor-pointer"
+                    title="Clear custom portfolio photos"
+                  >
+                    Clear
+                  </button>
+                )}
+              </div>
+              {ricoShowcasePhotos.length > 0 && (
+                <div className="grid grid-cols-5 gap-1.5 pt-1">
+                  {ricoShowcasePhotos.slice(0, 10).map((photo) => (
+                    <div
+                      key={photo.id}
+                      className="aspect-square rounded border border-zinc-800 overflow-hidden bg-black"
+                      title={photo.name}
+                    >
+                      <img
+                        src={photo.objectUrl}
+                        alt={photo.name}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className="grid grid-cols-2 gap-2">
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Top-Left Wordmark</span>
+                <input
+                  type="text"
+                  value={ricoShowcaseCopy.brandWordmark}
+                  maxLength={14}
+                  onChange={(e) => onChangeRicoShowcaseCopy({ brandWordmark: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Behind-Card Title</span>
+                <input
+                  type="text"
+                  value={ricoShowcaseCopy.showcaseTitle}
+                  maxLength={16}
+                  onChange={(e) => onChangeRicoShowcaseCopy({ showcaseTitle: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Chat Bubble Text</span>
+                <input
+                  type="text"
+                  value={ricoShowcaseCopy.chatText}
+                  maxLength={14}
+                  onChange={(e) => onChangeRicoShowcaseCopy({ chatText: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Chat Timestamp</span>
+                <input
+                  type="text"
+                  value={ricoShowcaseCopy.chatTime}
+                  maxLength={8}
+                  onChange={(e) => onChangeRicoShowcaseCopy({ chatTime: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Blue Poster Brand</span>
+                <input
+                  type="text"
+                  value={ricoShowcaseCopy.bluePosterBrand}
+                  maxLength={18}
+                  onChange={(e) => onChangeRicoShowcaseCopy({ bluePosterBrand: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Blue Poster Date</span>
+                <input
+                  type="text"
+                  value={ricoShowcaseCopy.bluePosterDate}
+                  maxLength={12}
+                  onChange={(e) => onChangeRicoShowcaseCopy({ bluePosterDate: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Red Poster Top</span>
+                <input
+                  type="text"
+                  value={ricoShowcaseCopy.redPosterTop}
+                  maxLength={14}
+                  onChange={(e) => onChangeRicoShowcaseCopy({ redPosterTop: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Red Poster Bottom</span>
+                <input
+                  type="text"
+                  value={ricoShowcaseCopy.redPosterBottom}
+                  maxLength={16}
+                  onChange={(e) => onChangeRicoShowcaseCopy({ redPosterBottom: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+            </div>
+          </>
+        ) : projectId === 'atc-signs-showcase' ? (
+          <>
+            <div className="flex flex-col gap-2 pb-3 border-b border-zinc-800/70">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-medium text-zinc-300">
+                  6 Real Tyre Warning Photos
+                </span>
+                <span className="text-[10px] font-mono tabular-nums text-zinc-500">
+                  {atcSignsPhotos.length > 0
+                    ? `${atcSignsPhotos.length} Custom Active`
+                    : '6 Built-In ATC Sign Photos'}
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <label className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg border border-zinc-700/80 bg-zinc-900 hover:bg-zinc-800 text-[11px] font-medium text-zinc-200 cursor-pointer transition-colors">
+                  <Upload className="w-3.5 h-3.5" />
+                  {atcSignsPhotos.length > 0 ? 'Add / Swap Sign Photos' : 'Override Sign Photos'}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    multiple
+                    className="hidden"
+                    onChange={(e) => {
+                      if (e.target.files?.length) onUploadAtcSignsPhotos(e.target.files);
+                      e.target.value = '';
+                    }}
+                  />
+                </label>
+                {atcSignsPhotos.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={onClearAtcSignsPhotos}
+                    className="px-2.5 py-2 rounded-lg border border-zinc-800 bg-black/70 text-[11px] text-zinc-400 hover:text-white cursor-pointer"
+                    title="Restore built-in ATC sign photos"
+                  >
+                    Restore
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2">
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Top-Right Tag</span>
+                <input
+                  type="text"
+                  value={atcSignsCopy.topRightTag}
+                  maxLength={14}
+                  onChange={(e) => onChangeAtcSignsCopy({ topRightTag: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Opener Subtitle</span>
+                <input
+                  type="text"
+                  value={atcSignsCopy.openerSubtitle}
+                  maxLength={22}
+                  onChange={(e) => onChangeAtcSignsCopy({ openerSubtitle: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">01 Cracks Title</span>
+                <input
+                  type="text"
+                  value={atcSignsCopy.sign1Title}
+                  maxLength={24}
+                  onChange={(e) => onChangeAtcSignsCopy({ sign1Title: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">02 Bulge Title</span>
+                <input
+                  type="text"
+                  value={atcSignsCopy.sign2Title}
+                  maxLength={24}
+                  onChange={(e) => onChangeAtcSignsCopy({ sign2Title: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">03 Worn Bars Title</span>
+                <input
+                  type="text"
+                  value={atcSignsCopy.sign3Title}
+                  maxLength={24}
+                  onChange={(e) => onChangeAtcSignsCopy({ sign3Title: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">04 Alignment Title</span>
+                <input
+                  type="text"
+                  value={atcSignsCopy.sign4Title}
+                  maxLength={24}
+                  onChange={(e) => onChangeAtcSignsCopy({ sign4Title: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">05 Bolt Title</span>
+                <input
+                  type="text"
+                  value={atcSignsCopy.sign5Title}
+                  maxLength={24}
+                  onChange={(e) => onChangeAtcSignsCopy({ sign5Title: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">06 Valve Title</span>
+                <input
+                  type="text"
+                  value={atcSignsCopy.sign6Title}
+                  maxLength={24}
+                  onChange={(e) => onChangeAtcSignsCopy({ sign6Title: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="col-span-2 flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Clinic Address</span>
+                <input
+                  type="text"
+                  value={atcSignsCopy.addressLine}
+                  maxLength={40}
+                  onChange={(e) => onChangeAtcSignsCopy({ addressLine: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="col-span-2 flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Phone · WhatsApp</span>
+                <input
+                  type="text"
+                  value={atcSignsCopy.phoneLine}
+                  maxLength={40}
+                  onChange={(e) => onChangeAtcSignsCopy({ phoneLine: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="col-span-2 flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Clinic CTA Line</span>
+                <input
+                  type="text"
+                  value={atcSignsCopy.ctaLine}
+                  maxLength={36}
+                  onChange={(e) => onChangeAtcSignsCopy({ ctaLine: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+            </div>
+          </>
         ) : projectId === 'illuzion-resistance' || projectId === 'boesman-lc79-resistance' ? (
           <>
             {/* Custom Photo Override for Brand Adaptation */}
