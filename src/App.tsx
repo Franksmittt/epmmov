@@ -126,6 +126,10 @@ import {
   EfsXtremeSoundEngine,
   renderEfsXtremeOfflineAudioBuffer,
 } from './audio/efsXtremeSoundEngine';
+import {
+  AorLogoSoundEngine,
+  renderAorLogoOfflineAudioBuffer,
+} from './audio/aorLogoSoundEngine';
 import { BreakdownMonograph } from './components/BreakdownMonograph';
 import { CanvasStage } from './components/CanvasStage';
 import { ExportModal } from './components/ExportModal';
@@ -162,6 +166,7 @@ import { renderAnyCaseFrame } from './engine/anyCaseRenderer';
 import { renderRicoShowcaseFrame } from './engine/ricoShowcaseRenderer';
 import { renderAtcSignsFrame } from './engine/atcSignsRenderer';
 import { renderEfsXtremeFrame } from './engine/efsXtremeRenderer';
+import { renderAorLogoFrame } from './engine/aorLogoRenderer';
 import {
   AspectMode,
   CustomCopy,
@@ -398,6 +403,14 @@ import {
   EfsXtremeLayerFlags,
   getActiveEfsXtremeAct,
 } from './engine/efsXtremeTimeline';
+import {
+  AOR_LOGO_REFERENCE_URL,
+  AorLogoCustomCopy,
+  AorLogoLayerFlags,
+  DEFAULT_AOR_LOGO_COPY,
+  DEFAULT_AOR_LOGO_LAYERS,
+  getActiveAorLogoAct,
+} from './engine/aorLogoTimeline';
 import { getProjectById, ProjectId, STUDIO_LIBRARY } from './engine/projects';
 import {
   BOESMAN_DEFAULT_FOLDER_URL,
@@ -413,8 +426,8 @@ type StudioTab = 'recreation' | 'compare' | 'mix-match';
 type AudioSource = 'synth' | 'original' | 'muted';
 
 export default function App() {
-  // Default to Project 33 ("EFS X-Treme: Obsidian Studio Shock Reveal"), preserving Projects 01–32 intact
-  const [projectId, setProjectId] = useState<ProjectId>('efs-xtreme-studio');
+  // Default to Project 34 ("Absolute Offroad (AOR): Kinetic Monogram Reveal"), preserving Projects 01–33 intact
+  const [projectId, setProjectId] = useState<ProjectId>('aor-logo-reveal');
   const [activeTab, setActiveTab] = useState<StudioTab>('recreation');
   const [aspectMode, setAspectMode] = useState<AspectMode>('9:16');
   const [isPlaying, setIsPlaying] = useState(true);
@@ -660,6 +673,16 @@ export default function App() {
   const [efsXtremeShockImg, setEfsXtremeShockImg] = useState<HTMLImageElement | null>(null);
   const [efsXtremeShockUrl, setEfsXtremeShockUrl] = useState<string | null>(null);
 
+  // Project 34: Absolute Offroad (AOR) — Kinetic Monogram Reveal (5.07s 9:16 Minimalist Loop)
+  const [aorLogoLayers, setAorLogoLayers] = useState<AorLogoLayerFlags>(
+    DEFAULT_AOR_LOGO_LAYERS
+  );
+  const [aorLogoCopy, setAorLogoCopy] = useState<AorLogoCustomCopy>(
+    DEFAULT_AOR_LOGO_COPY
+  );
+  const [aorLogoCustomImg, setAorLogoCustomImg] = useState<HTMLImageElement | null>(null);
+  const [aorLogoCustomUrl, setAorLogoCustomUrl] = useState<string | null>(null);
+
   const replaceResistancePhotos = useCallback((nextPhotos: LoadedDrivePhoto[]) => {
     setResistancePhotos((prev) => {
       for (const old of prev) {
@@ -860,6 +883,7 @@ export default function App() {
   const ricoShowcaseSoundRef = useRef<RicoShowcaseSoundEngine | null>(null);
   const atcSignsSoundRef = useRef<AtcSignsSoundEngine | null>(null);
   const efsXtremeSoundRef = useRef<EfsXtremeSoundEngine | null>(null);
+  const aorLogoSoundRef = useRef<AorLogoSoundEngine | null>(null);
   const rafRef = useRef<number | null>(null);
   const lastFrameRef = useRef<number | null>(null);
   const timeRef = useRef<number>(0);
@@ -916,6 +940,9 @@ export default function App() {
   if (!efsXtremeSoundRef.current) {
     efsXtremeSoundRef.current = new EfsXtremeSoundEngine();
   }
+  if (!aorLogoSoundRef.current) {
+    aorLogoSoundRef.current = new AorLogoSoundEngine();
+  }
 
   // Sync synth mute states across all sound engines
   useEffect(() => {
@@ -962,6 +989,8 @@ export default function App() {
       audioSource === 'synth' && projectId === 'atc-signs-showcase';
     const playEfsXtreme =
       audioSource === 'synth' && projectId === 'efs-xtreme-studio';
+    const playAorLogo =
+      audioSource === 'synth' && projectId === 'aor-logo-reveal';
     aestheticSoundRef.current?.setMuted(!playAesthetic);
     googleSoundRef.current?.setMuted(!playGoogle);
     stompSoundRef.current?.setMuted(!playStomp);
@@ -995,6 +1024,7 @@ export default function App() {
     ricoShowcaseSoundRef.current?.setMuted(!playRicoShowcase);
     atcSignsSoundRef.current?.setMuted(!playAtcSigns);
     efsXtremeSoundRef.current?.setMuted(!playEfsXtreme);
+    aorLogoSoundRef.current?.setMuted(!playAorLogo);
   }, [audioSource, projectId]);
 
   // Switch projects cleanly while preserving each project's independent state
@@ -1037,6 +1067,7 @@ export default function App() {
     ricoShowcaseSoundRef.current?.resetEvents();
     atcSignsSoundRef.current?.resetEvents();
     efsXtremeSoundRef.current?.resetEvents();
+    aorLogoSoundRef.current?.resetEvents();
   }, []);
 
   // 60fps Master Playback Loop
@@ -1124,6 +1155,8 @@ export default function App() {
         atcSignsSoundRef.current?.update(nextT, true);
       } else if (projectId === 'efs-xtreme-studio') {
         efsXtremeSoundRef.current?.update(nextT, true);
+      } else if (projectId === 'aor-logo-reveal') {
+        aorLogoSoundRef.current?.update(nextT, true);
       } else {
         resistanceSoundRef.current?.update(nextT, true);
       }
@@ -1176,6 +1209,7 @@ export default function App() {
       ricoShowcaseSoundRef.current?.resetEvents();
       atcSignsSoundRef.current?.resetEvents();
       efsXtremeSoundRef.current?.resetEvents();
+      aorLogoSoundRef.current?.resetEvents();
       if (realAudioRef.current) {
         const durAudio = realAudioRef.current.duration;
         realAudioRef.current.currentTime =
@@ -1626,6 +1660,11 @@ export default function App() {
       setEfsXtremeCopy(DEFAULT_EFS_XTREME_COPY);
       setEfsXtremeShockImg(null);
       setEfsXtremeShockUrl(null);
+    } else if (projectId === 'aor-logo-reveal') {
+      setAorLogoLayers(DEFAULT_AOR_LOGO_LAYERS);
+      setAorLogoCopy(DEFAULT_AOR_LOGO_COPY);
+      setAorLogoCustomImg(null);
+      setAorLogoCustomUrl(null);
     } else {
       setResistanceLayers(DEFAULT_RESISTANCE_LAYERS);
       setResistanceCopy(DEFAULT_RESISTANCE_COPY);
@@ -2421,6 +2460,34 @@ export default function App() {
     setEfsXtremeShockUrl(null);
   }, []);
 
+  const handleToggleAorLogoLayer = useCallback((key: keyof AorLogoLayerFlags) => {
+    setAorLogoLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+  }, []);
+
+  const handleChangeAorLogoCopy = useCallback((patch: Partial<AorLogoCustomCopy>) => {
+    setAorLogoCopy((prev) => ({ ...prev, ...patch }));
+  }, []);
+
+  const handleUploadAorLogo = useCallback((file: File) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = typeof reader.result === 'string' ? reader.result : null;
+      if (!dataUrl) return;
+      const img = new Image();
+      img.onload = () => {
+        setAorLogoCustomImg(img);
+        setAorLogoCustomUrl(dataUrl);
+      };
+      img.src = dataUrl;
+    };
+    reader.readAsDataURL(file);
+  }, []);
+
+  const handleClearAorLogo = useCallback(() => {
+    setAorLogoCustomImg(null);
+    setAorLogoCustomUrl(null);
+  }, []);
+
   const handleJumpToHeroFrame = useCallback(
     (timeSeconds: number) => {
       setIsPlaying(false);
@@ -2449,6 +2516,7 @@ export default function App() {
     projectId === 'any-case-orbit' ||
     projectId === 'rico-showcase-08' ||
     projectId === 'efs-xtreme-studio' ||
+    projectId === 'aor-logo-reveal' ||
     (isKdpCampaign && Boolean(customAudioUrl));
   const defaultProjectTrackUrl =
     projectId === 'boesman-lc79-resistance'
@@ -2471,6 +2539,8 @@ export default function App() {
       ? RICO_SHOWCASE_REFERENCE_URL
       : projectId === 'efs-xtreme-studio'
       ? EFS_XTREME_REFERENCE_URL
+      : projectId === 'aor-logo-reveal'
+      ? AOR_LOGO_REFERENCE_URL
       : BOESMAN_ORIGINAL_AUDIO_URL;
   const activeRealTrackUrl = customAudioUrl ?? defaultProjectTrackUrl;
 
@@ -2905,6 +2975,16 @@ export default function App() {
           efsXtremeCopy,
           efsXtremeShockImg
         );
+      } else if (projectId === 'aor-logo-reveal') {
+        renderAorLogoFrame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          aorLogoLayers,
+          aorLogoCopy,
+          aorLogoCustomImg
+        );
       } else {
         renderResistanceFrame(
           ctx,
@@ -3008,6 +3088,9 @@ export default function App() {
       efsXtremeLayers,
       efsXtremeCopy,
       efsXtremeShockImg,
+      aorLogoLayers,
+      aorLogoCopy,
+      aorLogoCustomImg,
     ]
   );
 
@@ -3171,6 +3254,14 @@ export default function App() {
           sampleRate
         ).catch(() => renderEfsXtremeOfflineAudioBuffer(loops, sampleRate));
       }
+      if (projectId === 'aor-logo-reveal') {
+        return renderAudioTrackOfflineBuffer(
+          activeRealTrackUrl,
+          project.duration,
+          loops,
+          sampleRate
+        ).catch(() => renderAorLogoOfflineAudioBuffer(loops, sampleRate));
+      }
       if (
         projectId === 'wagtail-opener' ||
         projectId === 'boesman-lc79-wagtail' ||
@@ -3261,6 +3352,8 @@ export default function App() {
         ? getActiveAtcSignsAct(currentTime)
         : projectId === 'efs-xtreme-studio'
         ? getActiveEfsXtremeAct(currentTime)
+        : projectId === 'aor-logo-reveal'
+        ? getActiveAorLogoAct(currentTime)
         : getActiveResistanceAct(currentTime),
     [projectId, currentTime]
   );
@@ -4349,6 +4442,66 @@ export default function App() {
               </div>
             )}
 
+            {/* Project 34 (Absolute Offroad AOR: Kinetic Monogram Reveal) Quick Action Bar */}
+            {projectId === 'aor-logo-reveal' && (
+              <div className="bg-[#0B0B0F] border border-zinc-800/80 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2 min-w-0">
+                  <button
+                    type="button"
+                    onClick={handleToggleBoesmanMusic}
+                    className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      audioSource === 'original'
+                        ? 'bg-blue-500/20 text-blue-300 border border-blue-500/50 hover:bg-blue-500/30'
+                        : 'bg-blue-600 text-white hover:bg-blue-500'
+                    }`}
+                  >
+                    <Music className="w-3.5 h-3.5" />
+                    {audioSource === 'original' ? 'Original Audio On' : 'Play Original Track'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setAudioSource((prev) => (prev === 'synth' ? 'muted' : 'synth'))
+                    }
+                    className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      audioSource === 'synth'
+                        ? 'bg-zinc-100 text-zinc-950 border-white'
+                        : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800'
+                    }`}
+                  >
+                    {audioSource === 'synth' ? 'Synth Sting On' : 'Synth Sting'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleToggleAorLogoLayer('darkStudioInvert')}
+                    className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      aorLogoLayers.darkStudioInvert
+                        ? 'bg-zinc-100 text-zinc-950 border-white'
+                        : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800'
+                    }`}
+                  >
+                    {aorLogoLayers.darkStudioInvert ? 'Theme: Dark Invert' : 'Theme: Pure White'}
+                  </button>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveTab((prev) => (prev === 'compare' ? 'recreation' : 'compare'));
+                      setAspectMode('9:16');
+                    }}
+                    className={`px-3 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap cursor-pointer ${
+                      activeTab === 'compare'
+                        ? 'bg-white text-zinc-950 border-white'
+                        : 'bg-zinc-900 text-zinc-200 hover:text-white border-zinc-700/80'
+                    }`}
+                  >
+                    {activeTab === 'compare' ? 'Exit Side-by-Side' : 'Side-by-Side vs Original'}
+                  </button>
+                </div>
+              </div>
+            )}
+
             <div
               onDragOver={(e) => {
                 if (
@@ -4832,6 +4985,13 @@ export default function App() {
               efsXtremeShockUrl={efsXtremeShockUrl}
               onUploadEfsXtremeShock={handleUploadEfsXtremeShock}
               onClearEfsXtremeShock={handleClearEfsXtremeShock}
+              aorLogoLayers={aorLogoLayers}
+              onToggleAorLogoLayer={handleToggleAorLogoLayer}
+              aorLogoCopy={aorLogoCopy}
+              onChangeAorLogoCopy={handleChangeAorLogoCopy}
+              aorLogoCustomUrl={aorLogoCustomUrl}
+              onUploadAorLogo={handleUploadAorLogo}
+              onClearAorLogo={handleClearAorLogo}
               onResetCurrent={handleResetCurrent}
             />
           </div>

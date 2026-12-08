@@ -193,6 +193,12 @@ import {
   EfsXtremeCustomCopy,
   EfsXtremeLayerFlags,
 } from '../engine/efsXtremeTimeline';
+import {
+  AorLogoCustomCopy,
+  AorLogoLayerFlags,
+  DEFAULT_AOR_LOGO_COPY,
+  DEFAULT_AOR_LOGO_LAYERS,
+} from '../engine/aorLogoTimeline';
 import { LoadedDrivePhoto } from '../services/googleDriveBoesman';
 
 interface InspectorPanelProps {
@@ -424,6 +430,14 @@ interface InspectorPanelProps {
   efsXtremeShockUrl: string | null;
   onUploadEfsXtremeShock: (file: File) => void;
   onClearEfsXtremeShock: () => void;
+  // Project 34: Absolute Offroad (AOR): Kinetic Monogram Reveal
+  aorLogoLayers: AorLogoLayerFlags;
+  onToggleAorLogoLayer: (key: keyof AorLogoLayerFlags) => void;
+  aorLogoCopy: AorLogoCustomCopy;
+  onChangeAorLogoCopy: (patch: Partial<AorLogoCustomCopy>) => void;
+  aorLogoCustomUrl: string | null;
+  onUploadAorLogo: (file: File) => void;
+  onClearAorLogo: () => void;
   onResetCurrent: () => void;
 }
 
@@ -733,6 +747,15 @@ const EFS_XTREME_LAYER_ITEMS: { key: keyof EfsXtremeLayerFlags; label: string; d
   { key: 'crimsonRimBounce', label: 'Crimson Clearcoat Bounce', detail: 'Subtle EFS red specular warmth on shadow rims & outro accent' },
 ];
 
+const AOR_LOGO_LAYER_ITEMS: { key: keyof AorLogoLayerFlags; label: string; detail: string }[] = [
+  { key: 'introStrokeDance', label: 'Intro Dual Stroke Dance', detail: '180°-symmetric bold diagonals -> chevrons -> parallel // -> center \\\\ seed lock' },
+  { key: 'centerOutUnfold', label: 'Center-Outward A|O|R Unfold', detail: 'Surgical 3-part bevel slide unfolding real A wing, O ring & R wing from center' },
+  { key: 'subtitleRipple', label: 'Center-Outward Wordmark Ripple', detail: 'Symmetric center-to-edge reveal on the real ABSOLUTE OFFROAD typography' },
+  { key: 'reverseCollapseLoop', label: 'Reverse Collapse Seamless Loop', detail: 'Symmetric inward retraction back to twin \\\\ slashes & clean white exit' },
+  { key: 'darkStudioInvert', label: 'Dark Obsidian Invert Mode', detail: 'Switch between crisp Black-on-White studio & pure White-on-Obsidian dark reveal' },
+  { key: 'subtleBreathScale', label: 'Studio Optical Breath', detail: 'Whisper-subtle 1.4% push across the confident 2.48s brand hold' },
+];
+
 export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   projectId,
   aestheticLayers,
@@ -931,6 +954,13 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   efsXtremeShockUrl,
   onUploadEfsXtremeShock,
   onClearEfsXtremeShock,
+  aorLogoLayers,
+  onToggleAorLogoLayer,
+  aorLogoCopy,
+  onChangeAorLogoCopy,
+  aorLogoCustomUrl,
+  onUploadAorLogo,
+  onClearAorLogo,
   onResetCurrent,
 }) => {
   const isModified =
@@ -1053,6 +1083,10 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
       ? JSON.stringify(efsXtremeLayers) !== JSON.stringify(DEFAULT_EFS_XTREME_LAYERS) ||
         JSON.stringify(efsXtremeCopy) !== JSON.stringify(DEFAULT_EFS_XTREME_COPY) ||
         Boolean(efsXtremeShockUrl)
+      : projectId === 'aor-logo-reveal'
+      ? JSON.stringify(aorLogoLayers) !== JSON.stringify(DEFAULT_AOR_LOGO_LAYERS) ||
+        JSON.stringify(aorLogoCopy) !== JSON.stringify(DEFAULT_AOR_LOGO_COPY) ||
+        Boolean(aorLogoCustomUrl)
       : JSON.stringify(resistanceLayers) !== JSON.stringify(DEFAULT_RESISTANCE_LAYERS) ||
         JSON.stringify(resistanceCopy) !== JSON.stringify(DEFAULT_RESISTANCE_COPY) ||
         resistanceCustomPhotos.length > 0;
@@ -1431,6 +1465,16 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 item.detail,
                 efsXtremeLayers[item.key],
                 () => onToggleEfsXtremeLayer(item.key)
+              )
+            )
+          : projectId === 'aor-logo-reveal'
+          ? AOR_LOGO_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                aorLogoLayers[item.key],
+                () => onToggleAorLogoLayer(item.key)
               )
             )
           : WAGTAIL_LAYER_ITEMS.map((item) =>
@@ -4825,6 +4869,70 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                   maxLength={28}
                   placeholder="Leave blank for stark logo-only outro"
                   onChange={(e) => onChangeEfsXtremeCopy({ tagline: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+            </div>
+          </>
+        ) : projectId === 'aor-logo-reveal' ? (
+          <>
+            <div className="flex flex-col gap-2 pb-3 border-b border-zinc-800/70">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-medium text-zinc-300">
+                  AOR Logo Asset (PNG RGBA)
+                </span>
+                <span className="text-[10px] font-mono tabular-nums text-zinc-500">
+                  {aorLogoCustomUrl ? 'Custom Logo Active' : 'Built-In AOR PNG (1812×744)'}
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <label className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg border border-zinc-700/80 bg-zinc-900 hover:bg-zinc-800 text-[11px] font-medium text-zinc-200 cursor-pointer transition-colors">
+                  <Upload className="w-3.5 h-3.5" />
+                  {aorLogoCustomUrl ? 'Swap Logo PNG' : 'Override Logo PNG'}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) => {
+                      const f = e.target.files?.[0];
+                      if (f) onUploadAorLogo(f);
+                      e.target.value = '';
+                    }}
+                  />
+                </label>
+                {aorLogoCustomUrl && (
+                  <button
+                    type="button"
+                    onClick={onClearAorLogo}
+                    className="px-2.5 py-2 rounded-lg border border-zinc-800 bg-black/70 text-[11px] text-zinc-400 hover:text-white cursor-pointer"
+                    title="Restore built-in Absolute Offroad AOR PNG"
+                  >
+                    Restore
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-2">
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Subtitle Override (optional)</span>
+                <input
+                  type="text"
+                  value={aorLogoCopy.customSubtitle}
+                  maxLength={26}
+                  placeholder="Leave blank to use real ABSOLUTE OFFROAD PNG"
+                  onChange={(e) => onChangeAorLogoCopy({ customSubtitle: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Optional Micro Tag Below Logo</span>
+                <input
+                  type="text"
+                  value={aorLogoCopy.microTag}
+                  maxLength={28}
+                  placeholder="e.g. 4×4 FITMENT & SUSPENSION"
+                  onChange={(e) => onChangeAorLogoCopy({ microTag: e.target.value })}
                   className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
                 />
               </label>

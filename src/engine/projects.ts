@@ -160,6 +160,12 @@ import {
   EFS_XTREME_REFERENCE_URL,
   EFS_XTREME_TOTAL_FRAMES,
 } from './efsXtremeTimeline';
+import {
+  AOR_LOGO_ACTS,
+  AOR_LOGO_DURATION,
+  AOR_LOGO_REFERENCE_URL,
+  AOR_LOGO_TOTAL_FRAMES,
+} from './aorLogoTimeline';
 
 export type ProjectId =
   | 'aesthetic-therapy'
@@ -194,7 +200,8 @@ export type ProjectId =
   | 'any-case-orbit'
   | 'rico-showcase-08'
   | 'atc-signs-showcase'
-  | 'efs-xtreme-studio';
+  | 'efs-xtreme-studio'
+  | 'aor-logo-reveal';
 
 export interface ProjectMeta {
   id: ProjectId;
@@ -952,6 +959,26 @@ export const STUDIO_LIBRARY: ProjectMeta[] = [
     },
     description:
       '1:1 forensic reverse-engineered 11.23-second (674 frames @ 60fps) native 9:16 obsidian dark-studio commercial built around the real EFS X-Treme shock absorber cutout: opens on an upright hero shock centered cleanly in pitch-black void with a sweeping cylindrical softbox strip light, sweeps two massive anti-parallel macro shocks in from outer edges into a co-rotating clockwise diagonal glide (0° → +14.5°), hard-cuts at 4.63s to floating twin shocks drifting through +9° → +20.5°, hard-cuts at 6.30s to an upright macro push-in locked on the EFS X-Treme decal with a left-to-right light sweep, and extinguishes studio lights to pure #000000 void leaving the illuminated EFS / X-TREME signature glowing stark and clean.',
+  },
+  {
+    id: 'aor-logo-reveal',
+    index: '34',
+    title: 'Absolute Offroad (AOR): Kinetic Monogram Reveal',
+    tagline: 'Minimalist 5.07s 9:16 brand sting: symmetric stroke dance, center-outward A|O|R unfold & clean reverse loop',
+    duration: AOR_LOGO_DURATION,
+    totalFrames: AOR_LOGO_TOTAL_FRAMES,
+    defaultAspect: '9:16',
+    nativeResolution: '720×1280',
+    referenceVideoUrl: AOR_LOGO_REFERENCE_URL,
+    acts: AOR_LOGO_ACTS,
+    heroJumpTimes: {
+      'aor-act-1': 0.48,
+      'aor-act-2': 1.38,
+      'aor-act-3': 2.65,
+      'aor-act-4': 4.48,
+    },
+    description:
+      '1:1 forensic reverse-engineered 5.07-second (304 frames @ 60fps) native 9:16 minimalist kinetic logo reveal adapted for Absolute Offroad (AOR) using the authentic 1812×744 RGBA vector cutout: opens with opposing 180°-symmetric bold strokes folding through geometric chevrons and parallel slashes into a dead-center twin diagonal seed, unfolds the real A wing, O ring, and R wing outward along their exact bevel channels alongside a center-outward letter ripple on ABSOLUTE OFFROAD, holds razor-sharp for 2.48s, and collapses symmetrically back to pure white for a seamless loop (with 1-click Dark Mode invert).',
   },
 ];
 
