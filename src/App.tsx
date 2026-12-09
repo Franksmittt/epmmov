@@ -130,6 +130,18 @@ import {
   AorLogoSoundEngine,
   renderAorLogoOfflineAudioBuffer,
 } from './audio/aorLogoSoundEngine';
+import {
+  MetalCardsSoundEngine,
+  renderMetalCardsOfflineAudioBuffer,
+} from './audio/metalCardsSoundEngine';
+import {
+  VariantWheelSoundEngine,
+  renderVariantWheelOfflineAudioBuffer,
+} from './audio/variantWheelSoundEngine';
+import {
+  FuelCovertSoundEngine,
+  renderFuelCovertOfflineAudioBuffer,
+} from './audio/fuelCovertSoundEngine';
 import { BreakdownMonograph } from './components/BreakdownMonograph';
 import { CanvasStage } from './components/CanvasStage';
 import { ExportModal } from './components/ExportModal';
@@ -167,6 +179,9 @@ import { renderRicoShowcaseFrame } from './engine/ricoShowcaseRenderer';
 import { renderAtcSignsFrame } from './engine/atcSignsRenderer';
 import { renderEfsXtremeFrame } from './engine/efsXtremeRenderer';
 import { renderAorLogoFrame } from './engine/aorLogoRenderer';
+import { renderMetalCardsFrame } from './engine/metalCardsRenderer';
+import { renderVariantWheelFrame } from './engine/variantWheelRenderer';
+import { renderFuelCovertFrame } from './engine/fuelCovertRenderer';
 import {
   AspectMode,
   CustomCopy,
@@ -411,6 +426,40 @@ import {
   DEFAULT_AOR_LOGO_LAYERS,
   getActiveAorLogoAct,
 } from './engine/aorLogoTimeline';
+import {
+  DEFAULT_METAL_CARDS_COPY,
+  DEFAULT_METAL_CARDS_LAYERS,
+  METAL_CARDS_AUDIO_OFFSET,
+  METAL_CARDS_AUDIO_URL,
+  MetalCardsCustomCopy,
+  MetalCardsImages,
+  MetalCardsLayerFlags,
+  MetalCardsSlotKey,
+  MetalCardsUrls,
+  getActiveMetalCardsAct,
+} from './engine/metalCardsTimeline';
+import {
+  DEFAULT_VARIANT_WHEEL_COPY,
+  DEFAULT_VARIANT_WHEEL_LAYERS,
+  VARIANT_WHEEL_REFERENCE_URL,
+  VariantWheelCustomCopy,
+  VariantWheelImages,
+  VariantWheelLayerFlags,
+  VariantWheelSlotKey,
+  VariantWheelUrls,
+  getActiveVariantWheelAct,
+} from './engine/variantWheelTimeline';
+import {
+  DEFAULT_FUEL_COVERT_COPY,
+  DEFAULT_FUEL_COVERT_LAYERS,
+  FUEL_COVERT_AUDIO_URL,
+  FuelCovertCustomCopy,
+  FuelCovertImages,
+  FuelCovertLayerFlags,
+  FuelCovertSlotKey,
+  FuelCovertUrls,
+  getActiveFuelCovertAct,
+} from './engine/fuelCovertTimeline';
 import { getProjectById, ProjectId, STUDIO_LIBRARY } from './engine/projects';
 import {
   BOESMAN_DEFAULT_FOLDER_URL,
@@ -426,8 +475,8 @@ type StudioTab = 'recreation' | 'compare' | 'mix-match';
 type AudioSource = 'synth' | 'original' | 'muted';
 
 export default function App() {
-  // Default to Project 34 ("Absolute Offroad (AOR): Kinetic Monogram Reveal"), preserving Projects 01–33 intact
-  const [projectId, setProjectId] = useState<ProjectId>('aor-logo-reveal');
+  // Default to Project 37 ("Fuel Off-Road COVERT D694: Editorial Mag Drop"), preserving Projects 01–36 intact
+  const [projectId, setProjectId] = useState<ProjectId>('fuel-covert-editorial');
   const [activeTab, setActiveTab] = useState<StudioTab>('recreation');
   const [aspectMode, setAspectMode] = useState<AspectMode>('9:16');
   const [isPlaying, setIsPlaying] = useState(true);
@@ -540,6 +589,8 @@ export default function App() {
   const [customAudioName, setCustomAudioName] = useState<string | null>(null);
   const customAudioUrlRef = useRef<string | null>(null);
   const realAudioRef = useRef<HTMLAudioElement | null>(null);
+  const activeRealTrackOffset =
+    !customAudioUrl && projectId === 'metal-cards-3d' ? METAL_CARDS_AUDIO_OFFSET : 0;
   const [wagtailDrivePhotos, setWagtailDrivePhotos] = useState<LoadedDrivePhoto[]>([]);
   const wagtailDrivePhotosRef = useRef<LoadedDrivePhoto[]>([]);
   // Project 18: Illuzion × Zephyrtone: Resistance
@@ -682,6 +733,33 @@ export default function App() {
   );
   const [aorLogoCustomImg, setAorLogoCustomImg] = useState<HTMLImageElement | null>(null);
   const [aorLogoCustomUrl, setAorLogoCustomUrl] = useState<string | null>(null);
+  // Project 35: 3D Metallic Bank Cards Showcase (6 Front/Back JPEG slots)
+  const [metalCardsLayers, setMetalCardsLayers] = useState<MetalCardsLayerFlags>(
+    DEFAULT_METAL_CARDS_LAYERS
+  );
+  const [metalCardsCopy, setMetalCardsCopy] = useState<MetalCardsCustomCopy>(
+    DEFAULT_METAL_CARDS_COPY
+  );
+  const [metalCardsImages, setMetalCardsImages] = useState<MetalCardsImages>({});
+  const [metalCardsUrls, setMetalCardsUrls] = useState<MetalCardsUrls>({});
+  // Project 36: Variant HKN // 3P — 3D Forged Wheel Commercial (4 Custom Mag Image slots)
+  const [variantWheelLayers, setVariantWheelLayers] = useState<VariantWheelLayerFlags>(
+    DEFAULT_VARIANT_WHEEL_LAYERS
+  );
+  const [variantWheelCopy, setVariantWheelCopy] = useState<VariantWheelCustomCopy>(
+    DEFAULT_VARIANT_WHEEL_COPY
+  );
+  const [variantWheelImages, setVariantWheelImages] = useState<VariantWheelImages>({});
+  const [variantWheelUrls, setVariantWheelUrls] = useState<VariantWheelUrls>({});
+  // Project 37: Fuel Off-Road COVERT D694 — Real-Photo Editorial Mag Drop (2 real mag photo slots)
+  const [fuelCovertLayers, setFuelCovertLayers] = useState<FuelCovertLayerFlags>(
+    DEFAULT_FUEL_COVERT_LAYERS
+  );
+  const [fuelCovertCopy, setFuelCovertCopy] = useState<FuelCovertCustomCopy>(
+    DEFAULT_FUEL_COVERT_COPY
+  );
+  const [fuelCovertImages, setFuelCovertImages] = useState<FuelCovertImages>({});
+  const [fuelCovertUrls, setFuelCovertUrls] = useState<FuelCovertUrls>({});
 
   const replaceResistancePhotos = useCallback((nextPhotos: LoadedDrivePhoto[]) => {
     setResistancePhotos((prev) => {
@@ -884,6 +962,9 @@ export default function App() {
   const atcSignsSoundRef = useRef<AtcSignsSoundEngine | null>(null);
   const efsXtremeSoundRef = useRef<EfsXtremeSoundEngine | null>(null);
   const aorLogoSoundRef = useRef<AorLogoSoundEngine | null>(null);
+  const metalCardsSoundRef = useRef<MetalCardsSoundEngine | null>(null);
+  const variantWheelSoundRef = useRef<VariantWheelSoundEngine | null>(null);
+  const fuelCovertSoundRef = useRef<FuelCovertSoundEngine | null>(null);
   const rafRef = useRef<number | null>(null);
   const lastFrameRef = useRef<number | null>(null);
   const timeRef = useRef<number>(0);
@@ -943,6 +1024,15 @@ export default function App() {
   if (!aorLogoSoundRef.current) {
     aorLogoSoundRef.current = new AorLogoSoundEngine();
   }
+  if (!metalCardsSoundRef.current) {
+    metalCardsSoundRef.current = new MetalCardsSoundEngine();
+  }
+  if (!variantWheelSoundRef.current) {
+    variantWheelSoundRef.current = new VariantWheelSoundEngine();
+  }
+  if (!fuelCovertSoundRef.current) {
+    fuelCovertSoundRef.current = new FuelCovertSoundEngine();
+  }
 
   // Sync synth mute states across all sound engines
   useEffect(() => {
@@ -991,6 +1081,12 @@ export default function App() {
       audioSource === 'synth' && projectId === 'efs-xtreme-studio';
     const playAorLogo =
       audioSource === 'synth' && projectId === 'aor-logo-reveal';
+    const playMetalCards =
+      audioSource === 'synth' && projectId === 'metal-cards-3d';
+    const playVariantWheel =
+      audioSource === 'synth' && projectId === 'variant-wheel-3d';
+    const playFuelCovert =
+      audioSource === 'synth' && projectId === 'fuel-covert-editorial';
     aestheticSoundRef.current?.setMuted(!playAesthetic);
     googleSoundRef.current?.setMuted(!playGoogle);
     stompSoundRef.current?.setMuted(!playStomp);
@@ -1025,6 +1121,9 @@ export default function App() {
     atcSignsSoundRef.current?.setMuted(!playAtcSigns);
     efsXtremeSoundRef.current?.setMuted(!playEfsXtreme);
     aorLogoSoundRef.current?.setMuted(!playAorLogo);
+    metalCardsSoundRef.current?.setMuted(!playMetalCards);
+    variantWheelSoundRef.current?.setMuted(!playVariantWheel);
+    fuelCovertSoundRef.current?.setMuted(!playFuelCovert);
   }, [audioSource, projectId]);
 
   // Switch projects cleanly while preserving each project's independent state
@@ -1068,6 +1167,9 @@ export default function App() {
     atcSignsSoundRef.current?.resetEvents();
     efsXtremeSoundRef.current?.resetEvents();
     aorLogoSoundRef.current?.resetEvents();
+    metalCardsSoundRef.current?.resetCycle();
+    variantWheelSoundRef.current?.resetCycle();
+    fuelCovertSoundRef.current?.resetCycle();
   }, []);
 
   // 60fps Master Playback Loop
@@ -1157,6 +1259,12 @@ export default function App() {
         efsXtremeSoundRef.current?.update(nextT, true);
       } else if (projectId === 'aor-logo-reveal') {
         aorLogoSoundRef.current?.update(nextT, true);
+      } else if (projectId === 'metal-cards-3d') {
+        metalCardsSoundRef.current?.tick(nextT, true);
+      } else if (projectId === 'variant-wheel-3d') {
+        variantWheelSoundRef.current?.tick(nextT, true);
+      } else if (projectId === 'fuel-covert-editorial') {
+        fuelCovertSoundRef.current?.tick(nextT, true);
       } else {
         resistanceSoundRef.current?.update(nextT, true);
       }
@@ -1210,15 +1318,19 @@ export default function App() {
       atcSignsSoundRef.current?.resetEvents();
       efsXtremeSoundRef.current?.resetEvents();
       aorLogoSoundRef.current?.resetEvents();
+      metalCardsSoundRef.current?.resetCycle();
+      variantWheelSoundRef.current?.resetCycle();
+      fuelCovertSoundRef.current?.resetCycle();
       if (realAudioRef.current) {
         const durAudio = realAudioRef.current.duration;
+        const target = activeRealTrackOffset + wrapped;
         realAudioRef.current.currentTime =
           Number.isFinite(durAudio) && durAudio > 0
-            ? Math.min(wrapped, Math.max(0, durAudio - 0.05))
-            : wrapped;
+            ? Math.min(target, Math.max(0, durAudio - 0.05))
+            : target;
       }
     },
-    [project.duration]
+    [project.duration, activeRealTrackOffset]
   );
 
   const stepFrame = useCallback(
@@ -1665,6 +1777,21 @@ export default function App() {
       setAorLogoCopy(DEFAULT_AOR_LOGO_COPY);
       setAorLogoCustomImg(null);
       setAorLogoCustomUrl(null);
+    } else if (projectId === 'metal-cards-3d') {
+      setMetalCardsLayers(DEFAULT_METAL_CARDS_LAYERS);
+      setMetalCardsCopy(DEFAULT_METAL_CARDS_COPY);
+      setMetalCardsImages({});
+      setMetalCardsUrls({});
+    } else if (projectId === 'variant-wheel-3d') {
+      setVariantWheelLayers(DEFAULT_VARIANT_WHEEL_LAYERS);
+      setVariantWheelCopy(DEFAULT_VARIANT_WHEEL_COPY);
+      setVariantWheelImages({});
+      setVariantWheelUrls({});
+    } else if (projectId === 'fuel-covert-editorial') {
+      setFuelCovertLayers(DEFAULT_FUEL_COVERT_LAYERS);
+      setFuelCovertCopy(DEFAULT_FUEL_COVERT_COPY);
+      setFuelCovertImages({});
+      setFuelCovertUrls({});
     } else {
       setResistanceLayers(DEFAULT_RESISTANCE_LAYERS);
       setResistanceCopy(DEFAULT_RESISTANCE_COPY);
@@ -2488,6 +2615,90 @@ export default function App() {
     setAorLogoCustomUrl(null);
   }, []);
 
+  const handleToggleMetalCardsLayer = useCallback((key: keyof MetalCardsLayerFlags) => {
+    setMetalCardsLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+  }, []);
+
+  const handleChangeMetalCardsCopy = useCallback((patch: Partial<MetalCardsCustomCopy>) => {
+    setMetalCardsCopy((prev) => ({ ...prev, ...patch }));
+  }, []);
+
+  const handleUploadMetalCardSlot = useCallback((slot: MetalCardsSlotKey, file: File) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = typeof reader.result === 'string' ? reader.result : null;
+      if (!dataUrl) return;
+      const img = new Image();
+      img.onload = () => {
+        setMetalCardsImages((prev) => ({ ...prev, [slot]: img }));
+        setMetalCardsUrls((prev) => ({ ...prev, [slot]: dataUrl }));
+      };
+      img.src = dataUrl;
+    };
+    reader.readAsDataURL(file);
+  }, []);
+
+  const handleClearMetalCardSlot = useCallback((slot: MetalCardsSlotKey) => {
+    setMetalCardsImages((prev) => ({ ...prev, [slot]: null }));
+    setMetalCardsUrls((prev) => ({ ...prev, [slot]: null }));
+  }, []);
+
+  const handleToggleVariantWheelLayer = useCallback((key: keyof VariantWheelLayerFlags) => {
+    setVariantWheelLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+  }, []);
+
+  const handleChangeVariantWheelCopy = useCallback((patch: Partial<VariantWheelCustomCopy>) => {
+    setVariantWheelCopy((prev) => ({ ...prev, ...patch }));
+  }, []);
+
+  const handleUploadVariantWheelSlot = useCallback((slot: VariantWheelSlotKey, file: File) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = typeof reader.result === 'string' ? reader.result : null;
+      if (!dataUrl) return;
+      const img = new Image();
+      img.onload = () => {
+        setVariantWheelImages((prev) => ({ ...prev, [slot]: img }));
+        setVariantWheelUrls((prev) => ({ ...prev, [slot]: dataUrl }));
+      };
+      img.src = dataUrl;
+    };
+    reader.readAsDataURL(file);
+  }, []);
+
+  const handleClearVariantWheelSlot = useCallback((slot: VariantWheelSlotKey) => {
+    setVariantWheelImages((prev) => ({ ...prev, [slot]: null }));
+    setVariantWheelUrls((prev) => ({ ...prev, [slot]: null }));
+  }, []);
+
+  const handleToggleFuelCovertLayer = useCallback((key: keyof FuelCovertLayerFlags) => {
+    setFuelCovertLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+  }, []);
+
+  const handleChangeFuelCovertCopy = useCallback((patch: Partial<FuelCovertCustomCopy>) => {
+    setFuelCovertCopy((prev) => ({ ...prev, ...patch }));
+  }, []);
+
+  const handleUploadFuelCovertSlot = useCallback((slot: FuelCovertSlotKey, file: File) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = typeof reader.result === 'string' ? reader.result : null;
+      if (!dataUrl) return;
+      const img = new Image();
+      img.onload = () => {
+        setFuelCovertImages((prev) => ({ ...prev, [slot]: img }));
+        setFuelCovertUrls((prev) => ({ ...prev, [slot]: dataUrl }));
+      };
+      img.src = dataUrl;
+    };
+    reader.readAsDataURL(file);
+  }, []);
+
+  const handleClearFuelCovertSlot = useCallback((slot: FuelCovertSlotKey) => {
+    setFuelCovertImages((prev) => ({ ...prev, [slot]: null }));
+    setFuelCovertUrls((prev) => ({ ...prev, [slot]: null }));
+  }, []);
+
   const handleJumpToHeroFrame = useCallback(
     (timeSeconds: number) => {
       setIsPlaying(false);
@@ -2517,6 +2728,9 @@ export default function App() {
     projectId === 'rico-showcase-08' ||
     projectId === 'efs-xtreme-studio' ||
     projectId === 'aor-logo-reveal' ||
+    projectId === 'metal-cards-3d' ||
+    projectId === 'variant-wheel-3d' ||
+    projectId === 'fuel-covert-editorial' ||
     (isKdpCampaign && Boolean(customAudioUrl));
   const defaultProjectTrackUrl =
     projectId === 'boesman-lc79-resistance'
@@ -2541,6 +2755,12 @@ export default function App() {
       ? EFS_XTREME_REFERENCE_URL
       : projectId === 'aor-logo-reveal'
       ? AOR_LOGO_REFERENCE_URL
+      : projectId === 'metal-cards-3d'
+      ? METAL_CARDS_AUDIO_URL
+      : projectId === 'variant-wheel-3d'
+      ? VARIANT_WHEEL_REFERENCE_URL
+      : projectId === 'fuel-covert-editorial'
+      ? FUEL_COVERT_AUDIO_URL
       : BOESMAN_ORIGINAL_AUDIO_URL;
   const activeRealTrackUrl = customAudioUrl ?? defaultProjectTrackUrl;
 
@@ -2556,12 +2776,23 @@ export default function App() {
     const modTime = ((currentTime % project.duration) + project.duration) % project.duration;
     if (projectId === 'kdp-clean-seal-paint' && usesRealTrackPlayer) {
       audio.volume = musicBedGain(modTime);
+    } else if (projectId === 'metal-cards-3d' && usesRealTrackPlayer) {
+      // Smooth 1.2s tail polish right after the Bar 21 (29.43s) final slam
+      const tailRemaining = project.duration - modTime;
+      audio.volume = tailRemaining < 1.2 ? Math.max(0, Math.min(1, tailRemaining / 1.2)) : 1;
+    } else {
+      audio.volume = 1;
     }
 
     if (shouldPlay) {
       const durAudio = audio.duration;
+      const desiredTime = activeRealTrackOffset + modTime;
       const targetTime =
-        Number.isFinite(durAudio) && durAudio > 0 ? modTime % durAudio : modTime;
+        Number.isFinite(durAudio) && durAudio > 0
+          ? activeRealTrackOffset > 0
+            ? Math.min(desiredTime, Math.max(0, durAudio - 0.05))
+            : desiredTime % durAudio
+          : desiredTime;
       if (Math.abs(audio.currentTime - targetTime) > 0.22) {
         try {
           audio.currentTime = targetTime;
@@ -2584,6 +2815,7 @@ export default function App() {
     project.duration,
     projectId,
     activeRealTrackUrl,
+    activeRealTrackOffset,
   ]);
 
   const handleUploadCustomAudio = useCallback((file: File) => {
@@ -2626,9 +2858,10 @@ export default function App() {
       return;
     }
     if (audio) {
+      const nextOffset = projectId === 'metal-cards-3d' ? METAL_CARDS_AUDIO_OFFSET : 0;
       audio.src = defaultProjectTrackUrl;
       if (audioSource === 'original' && isPlaying) {
-        audio.currentTime = timeRef.current;
+        audio.currentTime = nextOffset + timeRef.current;
         audio.play().catch(() => {});
       }
     }
@@ -2645,7 +2878,7 @@ export default function App() {
         const audio = realAudioRef.current;
         if (audio) {
           try {
-            audio.currentTime = timeRef.current;
+            audio.currentTime = activeRealTrackOffset + timeRef.current;
           } catch {
             // ignore before load
           }
@@ -2661,7 +2894,7 @@ export default function App() {
       if (prev === 'synth' && activeTab === 'compare') return 'original';
       return 'muted';
     });
-  }, [activeTab, audioSource, usesRealTrackPlayer]);
+  }, [activeTab, audioSource, usesRealTrackPlayer, activeRealTrackOffset]);
 
   const handleToggleBoesmanMusic = useCallback(() => {
     if (audioSource === 'original') {
@@ -2673,7 +2906,7 @@ export default function App() {
       const audio = realAudioRef.current;
       if (audio) {
         try {
-          audio.currentTime = timeRef.current;
+          audio.currentTime = activeRealTrackOffset + timeRef.current;
         } catch {
           // ignore before metadata loads
         }
@@ -2681,7 +2914,7 @@ export default function App() {
         audio.play().catch(() => {});
       }
     }
-  }, [audioSource]);
+  }, [audioSource, activeRealTrackOffset]);
 
   useEffect(() => {
     if (!usesRealTrackPlayer && activeTab !== 'compare' && audioSource === 'original') {
@@ -2985,6 +3218,36 @@ export default function App() {
           aorLogoCopy,
           aorLogoCustomImg
         );
+      } else if (projectId === 'metal-cards-3d') {
+        renderMetalCardsFrame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          metalCardsLayers,
+          metalCardsCopy,
+          metalCardsImages
+        );
+      } else if (projectId === 'variant-wheel-3d') {
+        renderVariantWheelFrame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          variantWheelLayers,
+          variantWheelCopy,
+          variantWheelImages
+        );
+      } else if (projectId === 'fuel-covert-editorial') {
+        renderFuelCovertFrame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          fuelCovertLayers,
+          fuelCovertCopy,
+          fuelCovertImages
+        );
       } else {
         renderResistanceFrame(
           ctx,
@@ -3091,6 +3354,15 @@ export default function App() {
       aorLogoLayers,
       aorLogoCopy,
       aorLogoCustomImg,
+      metalCardsLayers,
+      metalCardsCopy,
+      metalCardsImages,
+      variantWheelLayers,
+      variantWheelCopy,
+      variantWheelImages,
+      fuelCovertLayers,
+      fuelCovertCopy,
+      fuelCovertImages,
     ]
   );
 
@@ -3262,6 +3534,40 @@ export default function App() {
           sampleRate
         ).catch(() => renderAorLogoOfflineAudioBuffer(loops, sampleRate));
       }
+      if (projectId === 'metal-cards-3d') {
+        if (audioSource === 'synth') {
+          return renderMetalCardsOfflineAudioBuffer(loops, sampleRate);
+        }
+        return renderAudioTrackOfflineBuffer(
+          activeRealTrackUrl,
+          project.duration,
+          loops,
+          sampleRate,
+          activeRealTrackOffset
+        ).catch(() => renderMetalCardsOfflineAudioBuffer(loops, sampleRate));
+      }
+      if (projectId === 'variant-wheel-3d') {
+        if (audioSource === 'synth') {
+          return renderVariantWheelOfflineAudioBuffer(loops, sampleRate);
+        }
+        return renderAudioTrackOfflineBuffer(
+          activeRealTrackUrl,
+          project.duration,
+          loops,
+          sampleRate
+        ).catch(() => renderVariantWheelOfflineAudioBuffer(loops, sampleRate));
+      }
+      if (projectId === 'fuel-covert-editorial') {
+        if (audioSource === 'synth') {
+          return renderFuelCovertOfflineAudioBuffer(loops, sampleRate);
+        }
+        return renderAudioTrackOfflineBuffer(
+          activeRealTrackUrl,
+          project.duration,
+          loops,
+          sampleRate
+        ).catch(() => renderFuelCovertOfflineAudioBuffer(loops, sampleRate));
+      }
       if (
         projectId === 'wagtail-opener' ||
         projectId === 'boesman-lc79-wagtail' ||
@@ -3283,7 +3589,7 @@ export default function App() {
       }
       return renderResistanceOfflineAudioBuffer(loops, sampleRate);
     },
-    [projectId, activeRealTrackUrl, customAudioUrl, project.duration]
+    [projectId, activeRealTrackUrl, activeRealTrackOffset, customAudioUrl, project.duration, audioSource]
   );
 
   const activeAct = useMemo(
@@ -3354,6 +3660,12 @@ export default function App() {
         ? getActiveEfsXtremeAct(currentTime)
         : projectId === 'aor-logo-reveal'
         ? getActiveAorLogoAct(currentTime)
+        : projectId === 'metal-cards-3d'
+        ? getActiveMetalCardsAct(currentTime)
+        : projectId === 'variant-wheel-3d'
+        ? getActiveVariantWheelAct(currentTime)
+        : projectId === 'fuel-covert-editorial'
+        ? getActiveFuelCovertAct(currentTime)
         : getActiveResistanceAct(currentTime),
     [projectId, currentTime]
   );
@@ -4502,6 +4814,176 @@ export default function App() {
               </div>
             )}
 
+            {/* Project 35 (3D Metallic Cards: Luxury Orbital Showcase) Quick Action Bar */}
+            {projectId === 'metal-cards-3d' && (
+              <div className="bg-[#0B0B0F] border border-zinc-800/80 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2 min-w-0">
+                  <button
+                    type="button"
+                    onClick={handleToggleBoesmanMusic}
+                    className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      audioSource === 'original'
+                        ? 'bg-amber-500/20 text-amber-200 border border-amber-400/50 hover:bg-amber-500/30'
+                        : 'bg-blue-600 text-white hover:bg-blue-500'
+                    }`}
+                  >
+                    <Music className="w-3.5 h-3.5" />
+                    {audioSource === 'original'
+                      ? 'Trap Track On · 106 BPM (15.85s Drop Cut)'
+                      : 'Play Trap Track · 106 BPM (15.85s Drop Cut)'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setAudioSource((prev) => (prev === 'synth' ? 'muted' : 'synth'))
+                    }
+                    className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      audioSource === 'synth'
+                        ? 'bg-zinc-100 text-zinc-950 border-white'
+                        : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800'
+                    }`}
+                  >
+                    {audioSource === 'synth' ? 'Synth Score On' : 'Synth Score'}
+                  </button>
+                  <span className="text-[11px] font-mono text-zinc-400 px-2">
+                    {Object.values(metalCardsUrls).filter(Boolean).length}/6 Custom JPEGs Loaded
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveTab((prev) => (prev === 'compare' ? 'recreation' : 'compare'));
+                      setAspectMode('9:16');
+                    }}
+                    className={`px-3 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap cursor-pointer ${
+                      activeTab === 'compare'
+                        ? 'bg-white text-zinc-950 border-white'
+                        : 'bg-zinc-900 text-zinc-200 hover:text-white border-zinc-700/80'
+                    }`}
+                  >
+                    {activeTab === 'compare' ? 'Exit Side-by-Side' : 'Side-by-Side vs Original'}
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* Project 36 (Variant HKN // 3P: 3D Forged Wheel Commercial) Quick Action Bar */}
+            {projectId === 'variant-wheel-3d' && (
+              <div className="bg-[#0B0B0F] border border-zinc-800/80 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2 min-w-0">
+                  <button
+                    type="button"
+                    onClick={handleToggleBoesmanMusic}
+                    className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      audioSource === 'original'
+                        ? 'bg-sky-500/20 text-sky-200 border border-sky-400/50 hover:bg-sky-500/30'
+                        : 'bg-blue-600 text-white hover:bg-blue-500'
+                    }`}
+                  >
+                    <Music className="w-3.5 h-3.5" />
+                    {audioSource === 'original'
+                      ? 'Original Track On · 125 BPM'
+                      : 'Play Original Track · 125 BPM'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setAudioSource((prev) => (prev === 'synth' ? 'muted' : 'synth'))
+                    }
+                    className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      audioSource === 'synth'
+                        ? 'bg-zinc-100 text-zinc-950 border-white'
+                        : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800'
+                    }`}
+                  >
+                    {audioSource === 'synth' ? 'Synth Score On' : 'Synth Score'}
+                  </button>
+                  <span className="text-[11px] font-mono text-zinc-400 px-2">
+                    {variantWheelUrls.frontFace ? 'Custom Mag Active' : 'Fuel Covert D694 · 6.70s Intro'}
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveTab((prev) => (prev === 'compare' ? 'recreation' : 'compare'));
+                      setAspectMode('9:16');
+                    }}
+                    className={`px-3 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap cursor-pointer ${
+                      activeTab === 'compare'
+                        ? 'bg-white text-zinc-950 border-white'
+                        : 'bg-zinc-900 text-zinc-200 hover:text-white border-zinc-700/80'
+                    }`}
+                  >
+                    {activeTab === 'compare' ? 'Exit Side-by-Side' : 'Side-by-Side vs Original'}
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* Project 37 (Fuel Off-Road COVERT D694: Editorial Mag Drop) Quick Action Bar */}
+            {projectId === 'fuel-covert-editorial' && (
+              <div className="bg-[#0B0B0F] border border-zinc-800/80 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2 min-w-0">
+                  <button
+                    type="button"
+                    onClick={handleToggleBoesmanMusic}
+                    className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      audioSource === 'original'
+                        ? 'bg-sky-500/20 text-sky-200 border border-sky-400/50 hover:bg-sky-500/30'
+                        : 'bg-blue-600 text-white hover:bg-blue-500'
+                    }`}
+                  >
+                    <Music className="w-3.5 h-3.5" />
+                    {audioSource === 'original'
+                      ? '125 BPM Track On'
+                      : 'Play 125 BPM Track'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setAudioSource((prev) => (prev === 'synth' ? 'muted' : 'synth'))
+                    }
+                    className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      audioSource === 'synth'
+                        ? 'bg-zinc-100 text-zinc-950 border-white'
+                        : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800'
+                    }`}
+                  >
+                    {audioSource === 'synth' ? 'Drop SFX On' : 'Drop SFX'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleToggleFuelCovertLayer('darkStudioMode')}
+                    className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      fuelCovertLayers.darkStudioMode
+                        ? 'bg-zinc-100 text-zinc-950 border-white'
+                        : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800'
+                    }`}
+                  >
+                    {fuelCovertLayers.darkStudioMode ? 'Gallery White' : 'Dark Studio'}
+                  </button>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveTab((prev) => (prev === 'compare' ? 'recreation' : 'compare'));
+                      setAspectMode('9:16');
+                    }}
+                    className={`px-3 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap cursor-pointer ${
+                      activeTab === 'compare'
+                        ? 'bg-white text-zinc-950 border-white'
+                        : 'bg-zinc-900 text-zinc-200 hover:text-white border-zinc-700/80'
+                    }`}
+                  >
+                    {activeTab === 'compare' ? 'Exit Side-by-Side' : 'Compare vs Reference Poster'}
+                  </button>
+                </div>
+              </div>
+            )}
+
             <div
               onDragOver={(e) => {
                 if (
@@ -4763,6 +5245,10 @@ export default function App() {
                       : audioSource === 'original'
                       ? customAudioName && usesRealTrackPlayer
                         ? 'Custom Audio'
+                        : projectId === 'metal-cards-3d'
+                        ? 'Trap Track · 106 BPM'
+                        : projectId === 'variant-wheel-3d' || projectId === 'fuel-covert-editorial'
+                        ? '125 BPM Track'
                         : 'Original Soundtrack'
                       : 'Synth Audio'}
                   </button>
@@ -4992,6 +5478,27 @@ export default function App() {
               aorLogoCustomUrl={aorLogoCustomUrl}
               onUploadAorLogo={handleUploadAorLogo}
               onClearAorLogo={handleClearAorLogo}
+              metalCardsLayers={metalCardsLayers}
+              onToggleMetalCardsLayer={handleToggleMetalCardsLayer}
+              metalCardsCopy={metalCardsCopy}
+              onChangeMetalCardsCopy={handleChangeMetalCardsCopy}
+              metalCardsUrls={metalCardsUrls}
+              onUploadMetalCardSlot={handleUploadMetalCardSlot}
+              onClearMetalCardSlot={handleClearMetalCardSlot}
+              variantWheelLayers={variantWheelLayers}
+              onToggleVariantWheelLayer={handleToggleVariantWheelLayer}
+              variantWheelCopy={variantWheelCopy}
+              onChangeVariantWheelCopy={handleChangeVariantWheelCopy}
+              variantWheelUrls={variantWheelUrls}
+              onUploadVariantWheelSlot={handleUploadVariantWheelSlot}
+              onClearVariantWheelSlot={handleClearVariantWheelSlot}
+              fuelCovertLayers={fuelCovertLayers}
+              onToggleFuelCovertLayer={handleToggleFuelCovertLayer}
+              fuelCovertCopy={fuelCovertCopy}
+              onChangeFuelCovertCopy={handleChangeFuelCovertCopy}
+              fuelCovertUrls={fuelCovertUrls}
+              onUploadFuelCovertSlot={handleUploadFuelCovertSlot}
+              onClearFuelCovertSlot={handleClearFuelCovertSlot}
               onResetCurrent={handleResetCurrent}
             />
           </div>

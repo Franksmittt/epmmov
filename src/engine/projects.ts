@@ -166,6 +166,24 @@ import {
   AOR_LOGO_REFERENCE_URL,
   AOR_LOGO_TOTAL_FRAMES,
 } from './aorLogoTimeline';
+import {
+  METAL_CARDS_ACTS,
+  METAL_CARDS_DURATION,
+  METAL_CARDS_REFERENCE_URL,
+  METAL_CARDS_TOTAL_FRAMES,
+} from './metalCardsTimeline';
+import {
+  VARIANT_WHEEL_ACTS,
+  VARIANT_WHEEL_DURATION,
+  VARIANT_WHEEL_REFERENCE_URL,
+  VARIANT_WHEEL_TOTAL_FRAMES,
+} from './variantWheelTimeline';
+import {
+  FUEL_COVERT_ACTS,
+  FUEL_COVERT_DURATION,
+  FUEL_COVERT_POSTER_REF_URL,
+  FUEL_COVERT_TOTAL_FRAMES,
+} from './fuelCovertTimeline';
 
 export type ProjectId =
   | 'aesthetic-therapy'
@@ -201,7 +219,10 @@ export type ProjectId =
   | 'rico-showcase-08'
   | 'atc-signs-showcase'
   | 'efs-xtreme-studio'
-  | 'aor-logo-reveal';
+  | 'aor-logo-reveal'
+  | 'metal-cards-3d'
+  | 'variant-wheel-3d'
+  | 'fuel-covert-editorial';
 
 export interface ProjectMeta {
   id: ProjectId;
@@ -979,6 +1000,69 @@ export const STUDIO_LIBRARY: ProjectMeta[] = [
     },
     description:
       '1:1 forensic reverse-engineered 5.07-second (304 frames @ 60fps) native 9:16 minimalist kinetic logo reveal adapted for Absolute Offroad (AOR) using the authentic 1812×744 RGBA vector cutout: opens with opposing 180°-symmetric bold strokes folding through geometric chevrons and parallel slashes into a dead-center twin diagonal seed, unfolds the real A wing, O ring, and R wing outward along their exact bevel channels alongside a center-outward letter ripple on ABSOLUTE OFFROAD, holds razor-sharp for 2.48s, and collapses symmetrically back to pure white for a seamless loop (with 1-click Dark Mode invert).',
+  },
+  {
+    id: 'metal-cards-3d',
+    index: '35',
+    title: 'Khalas Card Holders: Founders · Crew · Black Card',
+    tagline: '30.75s 106-BPM Trap commercial: Pre-Drop Intro, 3D PBR Showcase, 3 Beat-Locked Card Spotlights & Final Slam Outro',
+    duration: METAL_CARDS_DURATION,
+    totalFrames: METAL_CARDS_TOTAL_FRAMES,
+    defaultAspect: '9:16',
+    nativeResolution: '720×1280',
+    referenceVideoUrl: METAL_CARDS_REFERENCE_URL,
+    acts: METAL_CARDS_ACTS,
+    heroJumpTimes: {
+      'mc-act-0': 1.35,
+      'mc-act-1': 3.55,
+      'mc-act-2': 4.95,
+      'mc-act-3': 6.95,
+      'mc-act-4': 10.15,
+      'mc-act-5': 13.45,
+      'mc-act-6': 18.0,
+      'mc-act-7': 22.55,
+      'mc-act-8': 28.2,
+    },
+    description:
+      'High-energy 30.75-second (1,845 frames @ 60fps) mobile-first 9:16 commercial for Khalas Card Holders cut directly to the 15.85s–46.60s peak drop & climax of the uploaded 106-BPM trap track: rides the 1-bar pre-drop build into the 18.11s brass/808 drop for the 3D WebGL metallic showcase, slams each card solo on exact 2-bar downbeats — Crew (Free), Founders (R499), and Black Card (R299/yr on the monster Bar 17 climax) — and resolves on the track\'s real 45.28s final slam.',
+  },
+  {
+    id: 'variant-wheel-3d',
+    index: '36',
+    title: 'Fuel Off-Road COVERT D694: Studio Canyon 3D Intro',
+    tagline: '6.70s 9:16 standalone 3D wheel intro: Photogrammetric Fuel Covert D694 Matte Black with mirrored canyon rims & depth-occluded typography',
+    duration: VARIANT_WHEEL_DURATION,
+    totalFrames: VARIANT_WHEEL_TOTAL_FRAMES,
+    defaultAspect: '9:16',
+    nativeResolution: '720×1280',
+    referenceVideoUrl: VARIANT_WHEEL_REFERENCE_URL,
+    acts: VARIANT_WHEEL_ACTS,
+    heroJumpTimes: {
+      'vw-act-1': 3.5,
+    },
+    description:
+      'Focused 6.70-second (402 frames @ 60fps) standalone 9:16 3D intro built exclusively around the real Fuel Off-Road Covert D694 Matte Black wheel: opens in a crisp bright white studio canyon framed top & bottom by giant mirrored slowly rotating 3D Covert rims as the center hero wheel pushes forward (26% → 70% width), sweeping smoothly from right-3/4 deep-dish barrel (+68°) through dead-on straight front (3.50s) to aggressive left-3/4 (-48°) across depth-occluded FUEL COVERT // D694 typography. Preserves every authentic detail — 20 scalloped beadlock pockets, 22 physical 3D matte-black hex bolts, 12 & 6 o\'clock FUEL ring debossing, 10 volumetric deep-concave split-Y spokes with 2:30 FUEL debossing, 6 gleaming 3D chrome lug nuts, protruding silver F-shield center cap, and chrome valve stem.',
+  },
+  {
+    id: 'fuel-covert-editorial',
+    index: '37',
+    title: 'Fuel Off-Road COVERT D694: Editorial Mag Drop + Macro Half-Moon',
+    tagline: '13.50s 9:16 real-photo poster & macro detail video: Left mag top-drop, Right mag bottom-rise → seamless full-height Half-Moon zoom & slow spin',
+    duration: FUEL_COVERT_DURATION,
+    totalFrames: FUEL_COVERT_TOTAL_FRAMES,
+    defaultAspect: '9:16',
+    nativeResolution: '720×1280',
+    referenceVideoUrl: FUEL_COVERT_POSTER_REF_URL,
+    acts: FUEL_COVERT_ACTS,
+    heroJumpTimes: {
+      'fc-act-1': 0.55,
+      'fc-act-2': 1.65,
+      'fc-act-3': 4.0,
+      'fc-act-4': 6.45,
+      'fc-act-5': 9.6,
+    },
+    description:
+      'Pure-photography 13.50-second (810 frames @ 60fps) two-scene editorial automotive motion poster built from your real Fuel Off-Road COVERT D694 Matte Black photos + a pixel-exact 1024×1024 straight-front HD master (zero CGI): Scene 1 reveals the giant rotated D694 spine, drops the left 3/4 deep-dish mag from the top with dynamic contact shadow, and rises the right straight-front mag from the bottom; at 5.65s the left mag drops cleanly off the bottom while the right mag NEVER leaves—zooming smoothly until its outer beadlock ring touches both top and bottom of the frame with half the wheel off the right edge (full Half-Moon), slowly spinning so every pocket, hex bolt, debossed FUEL logo, lug nut, and valve stem shines in razor-sharp macro.',
   },
 ];
 

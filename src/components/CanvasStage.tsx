@@ -145,23 +145,39 @@ export const CanvasStage: React.FC<CanvasStageProps> = ({
           <div
             className={`w-full flex items-center justify-between mb-2 text-xs text-zinc-400 ${headerMaxClass}`}
           >
-            <span className="font-medium text-zinc-200">Reference Video</span>
+            <span className="font-medium text-zinc-200">
+              {/\.(png|jpe?g|webp)$/i.test(project.referenceVideoUrl)
+                ? 'Reference Poster'
+                : 'Reference Video'}
+            </span>
             <span className="font-mono tabular-nums text-zinc-500">
-              Original MP4 · {project.nativeResolution}
+              {/\.(png|jpe?g|webp)$/i.test(project.referenceVideoUrl)
+                ? `Original Layout · ${project.nativeResolution}`
+                : `Original MP4 · ${project.nativeResolution}`}
             </span>
           </div>
           <div
             className={`w-full bg-black rounded-xl overflow-hidden border border-zinc-800/90 shadow-2xl ${boxSizeClass}`}
           >
-            <video
-              key={project.referenceVideoUrl}
-              ref={videoRef}
-              src={project.referenceVideoUrl}
-              playsInline
-              loop
-              preload="auto"
-              className="w-full h-full block object-contain"
-            />
+            {/\.(png|jpe?g|webp)$/i.test(project.referenceVideoUrl) ? (
+              <img
+                key={project.referenceVideoUrl}
+                src={project.referenceVideoUrl}
+                alt={project.title}
+                referrerPolicy="no-referrer"
+                className="w-full h-full block object-contain bg-white"
+              />
+            ) : (
+              <video
+                key={project.referenceVideoUrl}
+                ref={videoRef}
+                src={project.referenceVideoUrl}
+                playsInline
+                loop
+                preload="auto"
+                className="w-full h-full block object-contain"
+              />
+            )}
           </div>
         </div>
       </div>

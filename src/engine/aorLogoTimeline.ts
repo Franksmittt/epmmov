@@ -41,7 +41,7 @@ export interface AorLogoCustomCopy {
 
 export const DEFAULT_AOR_LOGO_COPY: AorLogoCustomCopy = {
   customSubtitle: '',
-  microTag: '',
+  microTag: '079 507 0901',
 };
 
 export const AOR_LOGO_ACTS: ActDefinition[] = [

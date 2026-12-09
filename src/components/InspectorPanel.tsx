@@ -199,6 +199,35 @@ import {
   DEFAULT_AOR_LOGO_COPY,
   DEFAULT_AOR_LOGO_LAYERS,
 } from '../engine/aorLogoTimeline';
+import {
+  DEFAULT_METAL_CARDS_COPY,
+  DEFAULT_METAL_CARDS_LAYERS,
+  METAL_CARDS_SLOTS,
+  MetalCardsCustomCopy,
+  MetalCardsLayerFlags,
+  MetalCardsSlotKey,
+  MetalCardsUrls,
+} from '../engine/metalCardsTimeline';
+import {
+  DEFAULT_VARIANT_WHEEL_COPY,
+  DEFAULT_VARIANT_WHEEL_LAYERS,
+  VARIANT_WHEEL_SLOTS,
+  VariantWheelCustomCopy,
+  VariantWheelLayerFlags,
+  VariantWheelSlotKey,
+  VariantWheelUrls,
+  WheelLipFinish,
+  WheelSpokeFinish,
+} from '../engine/variantWheelTimeline';
+import {
+  DEFAULT_FUEL_COVERT_COPY,
+  DEFAULT_FUEL_COVERT_LAYERS,
+  FUEL_COVERT_SLOTS,
+  FuelCovertCustomCopy,
+  FuelCovertLayerFlags,
+  FuelCovertSlotKey,
+  FuelCovertUrls,
+} from '../engine/fuelCovertTimeline';
 import { LoadedDrivePhoto } from '../services/googleDriveBoesman';
 
 interface InspectorPanelProps {
@@ -438,6 +467,30 @@ interface InspectorPanelProps {
   aorLogoCustomUrl: string | null;
   onUploadAorLogo: (file: File) => void;
   onClearAorLogo: () => void;
+  // Project 35: 3D Metallic Bank Cards Showcase
+  metalCardsLayers: MetalCardsLayerFlags;
+  onToggleMetalCardsLayer: (key: keyof MetalCardsLayerFlags) => void;
+  metalCardsCopy: MetalCardsCustomCopy;
+  onChangeMetalCardsCopy: (patch: Partial<MetalCardsCustomCopy>) => void;
+  metalCardsUrls: MetalCardsUrls;
+  onUploadMetalCardSlot: (slot: MetalCardsSlotKey, file: File) => void;
+  onClearMetalCardSlot: (slot: MetalCardsSlotKey) => void;
+  // Project 36: Variant HKN // 3P — 3D Forged Wheel Commercial
+  variantWheelLayers: VariantWheelLayerFlags;
+  onToggleVariantWheelLayer: (key: keyof VariantWheelLayerFlags) => void;
+  variantWheelCopy: VariantWheelCustomCopy;
+  onChangeVariantWheelCopy: (patch: Partial<VariantWheelCustomCopy>) => void;
+  variantWheelUrls: VariantWheelUrls;
+  onUploadVariantWheelSlot: (slot: VariantWheelSlotKey, file: File) => void;
+  onClearVariantWheelSlot: (slot: VariantWheelSlotKey) => void;
+  // Project 37: Fuel Off-Road COVERT D694 — Editorial Mag Drop
+  fuelCovertLayers: FuelCovertLayerFlags;
+  onToggleFuelCovertLayer: (key: keyof FuelCovertLayerFlags) => void;
+  fuelCovertCopy: FuelCovertCustomCopy;
+  onChangeFuelCovertCopy: (patch: Partial<FuelCovertCustomCopy>) => void;
+  fuelCovertUrls: FuelCovertUrls;
+  onUploadFuelCovertSlot: (slot: FuelCovertSlotKey, file: File) => void;
+  onClearFuelCovertSlot: (slot: FuelCovertSlotKey) => void;
   onResetCurrent: () => void;
 }
 
@@ -756,6 +809,58 @@ const AOR_LOGO_LAYER_ITEMS: { key: keyof AorLogoLayerFlags; label: string; detai
   { key: 'subtleBreathScale', label: 'Studio Optical Breath', detail: 'Whisper-subtle 1.4% push across the confident 2.48s brand hold' },
 ];
 
+const METAL_CARDS_LAYER_ITEMS: { key: keyof MetalCardsLayerFlags; label: string; detail: string }[] = [
+  { key: 'soloSpotlights', label: '3 Solo Card Spotlights (Price & Perks)', detail: 'Cycles Crew (Free), Founders (R499), and Black Card (R299/yr) solo in 3D with clear benefits' },
+  { key: 'introAndOutro', label: 'High-Energy Intro & Outro', detail: '2.5s kinetic slam intro ("3 Cards. 1 Club.") & mobile-first Join the Crew closing endcard' },
+  { key: 'headerAndFooter', label: 'Top Heading & Bottom Footer', detail: 'Big mobile-readable titles above & clean club framing below the 9.83s 3D showcase' },
+  { key: 'anisotropicMetal', label: 'Conic Brushed-Metal Anisotropy', detail: 'Radial bow-tie specular sunburst reflection across card faces' },
+  { key: 'studioKeySweep', label: 'Sweeping Studio Key Softbox', detail: 'Dynamic overhead softbox glide illuminating cards across Acts I–VII' },
+  { key: 'crimsonBackdrop', label: 'Dynamic Studio Mood Vignette', detail: 'Oxblood studio backdrop during 3D showcase shifting to Silver/Gold/Yellow during solo spotlights' },
+  { key: 'metallicBevelRim', label: 'Physical Extruded Bevel Rim', detail: 'Solid metallic card thickness & razor edge glints during 3D flips' },
+  { key: 'customArtworkSheen', label: 'Metallic Sheen on Custom JPEGs', detail: 'Blends subtle satin brushed-metal reflections over your uploaded Front & Back JPEGs' },
+];
+
+const VARIANT_WHEEL_LAYER_ITEMS: {
+  key: keyof VariantWheelLayerFlags;
+  label: string;
+  detail: string;
+}[] = [
+  { key: 'mirroredFrameRims', label: 'Mirrored Top & Bottom 3D Rims', detail: 'Giant slowly rotating Fuel Covert D694 rims framing the studio canyon top & bottom' },
+  { key: 'hardwareBolts', label: '3D Beadlock Bolts, Chrome Lugs & Valve', detail: '22 matte-black hex beadlock bolts, 6 mirror-chrome lug nuts & 5:30 chrome valve stem' },
+  { key: 'studioReflections', label: 'Matte-Black Softbox Studio Env', detail: 'Wrap-around white studio softbox & negative-fill reflections sculpting concave bevels' },
+  { key: 'typographyOverlay', label: 'Depth-Occluded Studio Typography', detail: 'Architectural FUEL COVERT // D694 titles sitting physically behind the 3D hero wheel' },
+  { key: 'autoKnockoutWhiteBg', label: 'Auto-Knockout White Studio BG', detail: 'Strips white background automatically if you upload a different mag JPG' },
+];
+
+const WHEEL_SPOKE_FINISHES: { id: WheelSpokeFinish; label: string; swatch: string }[] = [
+  { id: 'matte-black', label: 'Matte Black', swatch: '#17191e' },
+  { id: 'satin-gunmetal', label: 'Gunmetal', swatch: '#3f454f' },
+  { id: 'matte-bronze', label: 'Bronze', swatch: '#6e5034' },
+  { id: 'machined-silver', label: 'Machined', swatch: '#b9c0ca' },
+];
+
+const WHEEL_LIP_FINISHES: { id: WheelLipFinish; label: string; swatch: string }[] = [
+  { id: 'matte-black', label: 'Matte Black', swatch: '#16181d' },
+  { id: 'satin-black', label: 'Satin Black', swatch: '#22262e' },
+  { id: 'gloss-black', label: 'Gloss Black', swatch: '#0e1014' },
+  { id: 'chrome', label: 'Mirror Chrome', swatch: '#e5ebf2' },
+];
+
+const FUEL_COVERT_LAYER_ITEMS: {
+  key: keyof FuelCovertLayerFlags;
+  label: string;
+  detail: string;
+}[] = [
+  { key: 'monumentalWatermark', label: 'Vertical Center Spine Watermark', detail: 'Giant 90°-rotated silver-grey D694 typography anchoring the poster center' },
+  { key: 'editorialTypography', label: 'Rotated Brand & Collection Copy', detail: 'Top-right slanted FUEL + bottom-left COVERT SERIES vertical lockups' },
+  { key: 'dynamicFloorShadows', label: 'Height-Coupled Floor Contact Shadows', detail: 'Grounded studio shadows that tighten & darken as each mag touches down' },
+  { key: 'rightWheelSpin', label: 'Right Mag Upright Roll-In', detail: 'Smooth rotational roll locking 12 o\'clock FUEL upright as it rises' },
+  { key: 'studioSheenSweep', label: 'Studio Softbox Sheen Sweep', detail: 'Subtle diagonal light glide across the mags during both poster hold & macro spin' },
+  { key: 'macroHalfMoonScene', label: 'Scene 2: Full-Height Half-Moon Spin', detail: 'Right 1024px HD mag zooms to touch top & bottom, moves half off-screen & slowly spins' },
+  { key: 'seamlessLoopExit', label: 'Clean Seamless Loop Exit', detail: 'Glides off cleanly at 12.25s to loop seamlessly (turn off to keep spinning)' },
+  { key: 'darkStudioMode', label: 'Obsidian Dark Studio Mode', detail: 'Switches the gallery-white cyclorama to deep matte obsidian' },
+];
+
 export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   projectId,
   aestheticLayers,
@@ -961,6 +1066,27 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   aorLogoCustomUrl,
   onUploadAorLogo,
   onClearAorLogo,
+  metalCardsLayers,
+  onToggleMetalCardsLayer,
+  metalCardsCopy,
+  onChangeMetalCardsCopy,
+  metalCardsUrls,
+  onUploadMetalCardSlot,
+  onClearMetalCardSlot,
+  variantWheelLayers,
+  onToggleVariantWheelLayer,
+  variantWheelCopy,
+  onChangeVariantWheelCopy,
+  variantWheelUrls,
+  onUploadVariantWheelSlot,
+  onClearVariantWheelSlot,
+  fuelCovertLayers,
+  onToggleFuelCovertLayer,
+  fuelCovertCopy,
+  onChangeFuelCovertCopy,
+  fuelCovertUrls,
+  onUploadFuelCovertSlot,
+  onClearFuelCovertSlot,
   onResetCurrent,
 }) => {
   const isModified =
@@ -1087,6 +1213,18 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
       ? JSON.stringify(aorLogoLayers) !== JSON.stringify(DEFAULT_AOR_LOGO_LAYERS) ||
         JSON.stringify(aorLogoCopy) !== JSON.stringify(DEFAULT_AOR_LOGO_COPY) ||
         Boolean(aorLogoCustomUrl)
+      : projectId === 'metal-cards-3d'
+      ? JSON.stringify(metalCardsLayers) !== JSON.stringify(DEFAULT_METAL_CARDS_LAYERS) ||
+        JSON.stringify(metalCardsCopy) !== JSON.stringify(DEFAULT_METAL_CARDS_COPY) ||
+        Object.values(metalCardsUrls).some(Boolean)
+      : projectId === 'variant-wheel-3d'
+      ? JSON.stringify(variantWheelLayers) !== JSON.stringify(DEFAULT_VARIANT_WHEEL_LAYERS) ||
+        JSON.stringify(variantWheelCopy) !== JSON.stringify(DEFAULT_VARIANT_WHEEL_COPY) ||
+        Object.values(variantWheelUrls).some(Boolean)
+      : projectId === 'fuel-covert-editorial'
+      ? JSON.stringify(fuelCovertLayers) !== JSON.stringify(DEFAULT_FUEL_COVERT_LAYERS) ||
+        JSON.stringify(fuelCovertCopy) !== JSON.stringify(DEFAULT_FUEL_COVERT_COPY) ||
+        Object.values(fuelCovertUrls).some(Boolean)
       : JSON.stringify(resistanceLayers) !== JSON.stringify(DEFAULT_RESISTANCE_LAYERS) ||
         JSON.stringify(resistanceCopy) !== JSON.stringify(DEFAULT_RESISTANCE_COPY) ||
         resistanceCustomPhotos.length > 0;
@@ -1475,6 +1613,36 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 item.detail,
                 aorLogoLayers[item.key],
                 () => onToggleAorLogoLayer(item.key)
+              )
+            )
+          : projectId === 'metal-cards-3d'
+          ? METAL_CARDS_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                metalCardsLayers[item.key],
+                () => onToggleMetalCardsLayer(item.key)
+              )
+            )
+          : projectId === 'variant-wheel-3d'
+          ? VARIANT_WHEEL_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                variantWheelLayers[item.key],
+                () => onToggleVariantWheelLayer(item.key)
+              )
+            )
+          : projectId === 'fuel-covert-editorial'
+          ? FUEL_COVERT_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                fuelCovertLayers[item.key],
+                () => onToggleFuelCovertLayer(item.key)
               )
             )
           : WAGTAIL_LAYER_ITEMS.map((item) =>
@@ -4926,13 +5094,496 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 />
               </label>
               <label className="flex flex-col gap-1">
-                <span className="text-[11px] text-zinc-500">Optional Micro Tag Below Logo</span>
+                <span className="text-[11px] text-zinc-500">Contact Number Below Logo</span>
                 <input
                   type="text"
                   value={aorLogoCopy.microTag}
                   maxLength={28}
-                  placeholder="e.g. 4×4 FITMENT & SUSPENSION"
+                  placeholder="e.g. 079 507 0901"
                   onChange={(e) => onChangeAorLogoCopy({ microTag: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+            </div>
+          </>
+        ) : projectId === 'metal-cards-3d' ? (
+          <>
+            {/* 6 Dedicated Front & Back JPEG Upload Slots (3 Cards × Front & Back) */}
+            <div className="flex flex-col gap-3 pb-3.5 border-b border-zinc-800/70">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-semibold text-zinc-200">
+                  Card Artwork JPEGs (Front &amp; Back)
+                </span>
+                <span className="text-[10px] font-mono tabular-nums text-zinc-400">
+                  {Object.values(metalCardsUrls).filter(Boolean).length}/6 Custom
+                </span>
+              </div>
+              <p className="text-[10px] leading-relaxed text-zinc-500">
+                Upload your designed Front &amp; Back JPEGs (ISO credit card ratio 1.586:1, e.g. 1024×646 or 1586×1000). Each image maps 1:1 edge-to-edge onto the rounded 3D card face with live PBR lighting.
+              </p>
+
+              {([1, 2, 3] as const).map((cardNum) => {
+                const pair = METAL_CARDS_SLOTS.filter((s) => s.cardIndex === cardNum);
+                const head = pair[0];
+                return (
+                  <div
+                    key={cardNum}
+                    className="rounded-lg border border-zinc-800/80 bg-black/40 p-2.5 flex flex-col gap-2"
+                  >
+                    <div className="flex items-center gap-2">
+                      <span
+                        className="w-2.5 h-2.5 rounded-full shrink-0 border border-white/20"
+                        style={{ backgroundColor: head.accentHex }}
+                      />
+                      <span className="text-[11px] font-medium text-zinc-200 truncate">
+                        {head.cardLabel}
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-2 gap-2">
+                      {pair.map((slot) => {
+                        const url = metalCardsUrls[slot.key] ?? null;
+                        return (
+                          <div key={slot.key} className="flex flex-col gap-1.5">
+                            {url && (
+                              <div className="relative aspect-[1.586/1] w-full rounded overflow-hidden border border-zinc-700/80 bg-zinc-950">
+                                <img
+                                  src={url}
+                                  alt={`${slot.cardLabel} ${slot.side}`}
+                                  className="w-full h-full object-cover"
+                                />
+                              </div>
+                            )}
+                            <div className="flex items-center gap-1">
+                              <label className="flex-1 inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-md border border-zinc-700/80 bg-zinc-900 hover:bg-zinc-800 text-[10px] font-medium text-zinc-200 cursor-pointer transition-colors truncate">
+                                <Upload className="w-3 h-3 shrink-0" />
+                                <span>{url ? `Swap ${slot.side}` : `${slot.side} JPEG`}</span>
+                                <input
+                                  type="file"
+                                  accept="image/*"
+                                  className="hidden"
+                                  onChange={(e) => {
+                                    const f = e.target.files?.[0];
+                                    if (f) onUploadMetalCardSlot(slot.key, f);
+                                    e.target.value = '';
+                                  }}
+                                />
+                              </label>
+                              {url && (
+                                <button
+                                  type="button"
+                                  onClick={() => onClearMetalCardSlot(slot.key)}
+                                  className="p-1.5 rounded-md border border-zinc-800 bg-black/70 text-zinc-400 hover:text-white cursor-pointer"
+                                  title={`Restore default ${slot.side} artwork`}
+                                >
+                                  <X className="w-3 h-3" />
+                                </button>
+                              )}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Live Khalas Card Copy Overrides (applies to faces without a custom JPEG) */}
+            <div className="grid grid-cols-2 gap-2">
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Brand Wordmark</span>
+                <input
+                  type="text"
+                  value={metalCardsCopy.brandName}
+                  maxLength={18}
+                  onChange={(e) => onChangeMetalCardsCopy({ brandName: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Founders Serial</span>
+                <input
+                  type="text"
+                  value={metalCardsCopy.cardNumber}
+                  maxLength={16}
+                  onChange={(e) => onChangeMetalCardsCopy({ cardNumber: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs font-mono text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1 col-span-2">
+                <span className="text-[11px] text-zinc-500">Paid Cards Tagline</span>
+                <input
+                  type="text"
+                  value={metalCardsCopy.networkLabel}
+                  maxLength={32}
+                  onChange={(e) => onChangeMetalCardsCopy({ networkLabel: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1 col-span-2">
+                <span className="text-[11px] text-zinc-500">Brand Lifestyle Line</span>
+                <input
+                  type="text"
+                  value={metalCardsCopy.serviceLine}
+                  maxLength={44}
+                  onChange={(e) => onChangeMetalCardsCopy({ serviceLine: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Black Card Expiry</span>
+                <input
+                  type="text"
+                  value={metalCardsCopy.validThru}
+                  maxLength={8}
+                  onChange={(e) => onChangeMetalCardsCopy({ validThru: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs font-mono text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Crew Member #</span>
+                <input
+                  type="text"
+                  value={metalCardsCopy.cvv}
+                  maxLength={8}
+                  onChange={(e) => onChangeMetalCardsCopy({ cvv: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs font-mono text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1 col-span-2">
+                <span className="text-[11px] text-zinc-500">Intro Subtitle</span>
+                <input
+                  type="text"
+                  value={metalCardsCopy.introSubtitle}
+                  maxLength={44}
+                  onChange={(e) => onChangeMetalCardsCopy({ introSubtitle: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Outro CTA Button</span>
+                <input
+                  type="text"
+                  value={metalCardsCopy.outroCta}
+                  maxLength={22}
+                  onChange={(e) => onChangeMetalCardsCopy({ outroCta: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Outro Website</span>
+                <input
+                  type="text"
+                  value={metalCardsCopy.outroWebsite}
+                  maxLength={28}
+                  onChange={(e) => onChangeMetalCardsCopy({ outroWebsite: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs font-mono text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+            </div>
+          </>
+        ) : projectId === 'variant-wheel-3d' ? (
+          <>
+            {/* Fuel Covert D694 Active Wheel / Custom Mag Front Face Swap */}
+            <div className="flex flex-col gap-3 pb-3.5 border-b border-zinc-800/70">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-semibold text-zinc-200">
+                  3D Mag Wheel Artwork
+                </span>
+                <span className="text-[10px] font-mono tabular-nums text-zinc-400">
+                  {variantWheelUrls.frontFace ? 'Custom Mag Active' : 'Fuel Covert D694'}
+                </span>
+              </div>
+              <p className="text-[10px] leading-relaxed text-zinc-500">
+                Your real Fuel Off-Road Covert D694 Matte Black PNG is pre-loaded onto the 3D deep-concave mesh with 12-layer extruded spoke depth, 22 beadlock bolts, 6 chrome lug nuts, and chrome valve stem.
+              </p>
+
+              <div className="flex flex-col gap-2">
+                {VARIANT_WHEEL_SLOTS.map((slot) => {
+                  const url = variantWheelUrls[slot.key] ?? null;
+                  return (
+                    <div
+                      key={slot.key}
+                      className="rounded-lg border border-zinc-800/80 bg-black/40 p-2.5 flex flex-col gap-2"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span
+                            className="w-2.5 h-2.5 rounded-full shrink-0 border border-white/20"
+                            style={{ backgroundColor: slot.accentHex }}
+                          />
+                          <div className="min-w-0">
+                            <div className="text-[11px] font-medium text-zinc-200 truncate">
+                              {slot.label}
+                            </div>
+                            <div className="text-[10px] text-zinc-500 leading-snug mt-0.5">
+                              {slot.roleHint}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        {url && (
+                          <div className="w-11 h-11 rounded-md overflow-hidden border border-zinc-700/80 bg-zinc-950 shrink-0">
+                            <img
+                              src={url}
+                              alt={slot.label}
+                              className="w-full h-full object-contain"
+                            />
+                          </div>
+                        )}
+                        <label className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-md border border-zinc-700/80 bg-zinc-900 hover:bg-zinc-800 text-[11px] font-medium text-zinc-200 cursor-pointer transition-colors truncate">
+                          <Upload className="w-3 h-3 shrink-0" />
+                          <span>{url ? 'Swap Mag Image' : 'Override Mag PNG / JPG'}</span>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            className="hidden"
+                            onChange={(e) => {
+                              const f = e.target.files?.[0];
+                              if (f) onUploadVariantWheelSlot(slot.key, f);
+                              e.target.value = '';
+                            }}
+                          />
+                        </label>
+                        {url && (
+                          <button
+                            type="button"
+                            onClick={() => onClearVariantWheelSlot(slot.key)}
+                            className="p-1.5 rounded-md border border-zinc-800 bg-black/70 text-zinc-400 hover:text-white cursor-pointer"
+                            title="Restore Fuel Covert D694 Matte Black"
+                          >
+                            <X className="w-3.5 h-3.5" />
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Face & Barrel PBR Finish Swatches */}
+            <div className="flex flex-col gap-3 pb-3.5 border-b border-zinc-800/70">
+              <div className="flex flex-col gap-1.5">
+                <span className="text-[11px] font-medium text-zinc-300">Face Finish Tint</span>
+                <div className="grid grid-cols-4 gap-1.5">
+                  {WHEEL_SPOKE_FINISHES.map((fin) => {
+                    const active = variantWheelCopy.spokeFinish === fin.id;
+                    return (
+                      <button
+                        key={fin.id}
+                        type="button"
+                        onClick={() => onChangeVariantWheelCopy({ spokeFinish: fin.id })}
+                        title={fin.label}
+                        className={`flex flex-col items-center gap-1 p-1.5 rounded-lg border text-[9px] transition-colors cursor-pointer ${
+                          active
+                            ? 'border-blue-500 bg-blue-500/10 text-zinc-100'
+                            : 'border-zinc-800 bg-black/40 text-zinc-400 hover:border-zinc-700'
+                        }`}
+                      >
+                        <span
+                          className="w-5 h-5 rounded-full border border-white/20"
+                          style={{ backgroundColor: fin.swatch }}
+                        />
+                        <span className="truncate w-full text-center">
+                          {fin.label.split(' ')[0]}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <span className="text-[11px] font-medium text-zinc-300">Outer Barrel Finish</span>
+                <div className="grid grid-cols-4 gap-1.5">
+                  {WHEEL_LIP_FINISHES.map((fin) => {
+                    const active = variantWheelCopy.lipFinish === fin.id;
+                    return (
+                      <button
+                        key={fin.id}
+                        type="button"
+                        onClick={() => onChangeVariantWheelCopy({ lipFinish: fin.id })}
+                        title={fin.label}
+                        className={`flex flex-col items-center gap-1 p-1.5 rounded-lg border text-[9px] transition-colors cursor-pointer ${
+                          active
+                            ? 'border-blue-500 bg-blue-500/10 text-zinc-100'
+                            : 'border-zinc-800 bg-black/40 text-zinc-400 hover:border-zinc-700'
+                        }`}
+                      >
+                        <span
+                          className="w-5 h-5 rounded-full border border-white/25"
+                          style={{ backgroundColor: fin.swatch }}
+                        />
+                        <span className="truncate w-full text-center">
+                          {fin.label.split(' ')[0]}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            {/* Live Brand & Model Typography Overrides */}
+            <div className="grid grid-cols-2 gap-2">
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Top-Right Brand</span>
+                <input
+                  type="text"
+                  value={variantWheelCopy.brandName}
+                  maxLength={18}
+                  onChange={(e) => onChangeVariantWheelCopy({ brandName: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Model Code</span>
+                <input
+                  type="text"
+                  value={variantWheelCopy.modelCode}
+                  maxLength={18}
+                  onChange={(e) => onChangeVariantWheelCopy({ modelCode: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs font-mono text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1 col-span-2">
+                <span className="text-[11px] text-zinc-500">Bottom-Left Series</span>
+                <input
+                  type="text"
+                  value={variantWheelCopy.collectionName}
+                  maxLength={28}
+                  onChange={(e) => onChangeVariantWheelCopy({ collectionName: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1 col-span-2">
+                <span className="text-[11px] text-zinc-500">By-Line Credit</span>
+                <input
+                  type="text"
+                  value={variantWheelCopy.subCredit}
+                  maxLength={36}
+                  onChange={(e) => onChangeVariantWheelCopy({ subCredit: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+            </div>
+          </>
+        ) : projectId === 'fuel-covert-editorial' ? (
+          <>
+            {/* 2 Real Photographic Wheel Swap Slots */}
+            <div className="flex flex-col gap-3 pb-3.5 border-b border-zinc-800/70">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-semibold text-zinc-200">
+                  Real Photographic Mag Assets
+                </span>
+                <span className="text-[10px] font-mono tabular-nums text-zinc-400">
+                  {Object.values(fuelCovertUrls).filter(Boolean).length > 0
+                    ? `${Object.values(fuelCovertUrls).filter(Boolean).length}/2 Custom`
+                    : 'Fuel Covert D694'}
+                </span>
+              </div>
+              <p className="text-[10px] leading-relaxed text-zinc-500">
+                Uses your authentic 3/4 Fuel Off-Road COVERT D694 photo paired with a pixel-exact 1024×1024 HD straight-front master (zero CGI) so the full-height Half-Moon macro spin stays razor-sharp. Drop in any other 3/4 + front wheel pair to adapt instantly.
+              </p>
+
+              <div className="flex flex-col gap-2">
+                {FUEL_COVERT_SLOTS.map((slot) => {
+                  const url = fuelCovertUrls[slot.key] ?? null;
+                  return (
+                    <div
+                      key={slot.key}
+                      className="rounded-lg border border-zinc-800/80 bg-black/40 p-2.5 flex flex-col gap-2"
+                    >
+                      <div className="min-w-0">
+                        <div className="text-[11px] font-medium text-zinc-200 truncate">
+                          {slot.label}
+                        </div>
+                        <div className="text-[10px] text-zinc-500 leading-snug mt-0.5">
+                          {slot.roleHint}
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        {url && (
+                          <div className="w-11 h-11 rounded-md overflow-hidden border border-zinc-700/80 bg-white shrink-0">
+                            <img
+                              src={url}
+                              alt={slot.label}
+                              className="w-full h-full object-contain"
+                            />
+                          </div>
+                        )}
+                        <label className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-md border border-zinc-700/80 bg-zinc-900 hover:bg-zinc-800 text-[11px] font-medium text-zinc-200 cursor-pointer transition-colors truncate">
+                          <Upload className="w-3 h-3 shrink-0" />
+                          <span>{url ? 'Swap Photo' : 'Override Photo'}</span>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            className="hidden"
+                            onChange={(e) => {
+                              const f = e.target.files?.[0];
+                              if (f) onUploadFuelCovertSlot(slot.key, f);
+                              e.target.value = '';
+                            }}
+                          />
+                        </label>
+                        {url && (
+                          <button
+                            type="button"
+                            onClick={() => onClearFuelCovertSlot(slot.key)}
+                            className="p-1.5 rounded-md border border-zinc-800 bg-black/70 text-zinc-400 hover:text-white cursor-pointer"
+                            title="Restore default Fuel Covert D694 photo"
+                          >
+                            <X className="w-3.5 h-3.5" />
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Live Editorial Poster Copy Overrides */}
+            <div className="grid grid-cols-2 gap-2">
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Giant Spine Code</span>
+                <input
+                  type="text"
+                  value={fuelCovertCopy.watermarkCode}
+                  maxLength={10}
+                  onChange={(e) => onChangeFuelCovertCopy({ watermarkCode: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs font-mono text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Top-Right Brand</span>
+                <input
+                  type="text"
+                  value={fuelCovertCopy.brandName}
+                  maxLength={16}
+                  onChange={(e) => onChangeFuelCovertCopy({ brandName: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1 col-span-2">
+                <span className="text-[11px] text-zinc-500">Bottom-Left Series Title</span>
+                <input
+                  type="text"
+                  value={fuelCovertCopy.collectionTitle}
+                  maxLength={24}
+                  onChange={(e) => onChangeFuelCovertCopy({ collectionTitle: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1 col-span-2">
+                <span className="text-[11px] text-zinc-500">By-Line Credit</span>
+                <input
+                  type="text"
+                  value={fuelCovertCopy.subCredit}
+                  maxLength={34}
+                  onChange={(e) => onChangeFuelCovertCopy({ subCredit: e.target.value })}
                   className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
                 />
               </label>

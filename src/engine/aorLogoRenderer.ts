@@ -21,7 +21,7 @@ const REF_H = 1280;
 const LOGO_DRAW_W = 584; // generous balanced width inside 720px portrait frame (68px side margins)
 const LOGO_ASPECT = 1812 / 744; // 2.4355
 const LOGO_DRAW_H = LOGO_DRAW_W / LOGO_ASPECT; // ~239.8px
-const MONOGRAM_CENTER_Y = REF_H * 0.5 - 12; // slightly above vertical midpoint so full lockup balances visually
+const MONOGRAM_CENTER_Y = REF_H * 0.5 - 32; // balanced vertical center including contact number below
 
 function easeInOutQuart(t: number): number {
   const c = clamp(t, 0, 1);
@@ -492,16 +492,29 @@ function drawKineticAorMonogram(
     ctx.restore();
   }
 
-  // Optional subtle micro-tagline below ABSOLUTE OFFROAD if user types one
-  const micro = customCopy.microTag.trim();
-  if (micro && p > 0.35) {
+  // Clean, high-contrast, easy-to-read Contact Number below ABSOLUTE OFFROAD (e.g. "079 507 0901")
+  const contactText = customCopy.microTag.trim();
+  if (contactText && p > 0.25) {
+    const numP = easeOutCubic(invLerp(0.28, 0.92, p));
+    const ruleHalfW = lerp(0, 42, numP);
+    const slideY = lerp(8, 0, numP);
+
     ctx.save();
-    ctx.globalAlpha = easeOutCubic(invLerp(0.35, 0.92, p)) * 0.58;
+    // Subtle minimalist divider rule expanding from center
+    ctx.globalAlpha = numP * 0.24;
     ctx.fillStyle = inkColor;
-    ctx.font = '600 11.5px "Inter", "Helvetica Neue", Arial, sans-serif';
+    ctx.fillRect(-ruleHalfW, top + h + 30, ruleHalfW * 2, 1.5);
+
+    // Bold, crisp, full-contrast phone number (natural spacing for instant mobile readability)
+    ctx.globalAlpha = numP;
+    ctx.fillStyle = inkColor;
+    ctx.font = '700 32px "Inter", "Helvetica Neue", Arial, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
-    ctx.fillText(micro.toUpperCase().split('').join(' '), 0, top + h + 26);
+    if ('letterSpacing' in ctx) {
+      (ctx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = '2.5px';
+    }
+    ctx.fillText(contactText.toUpperCase(), 0, top + h + 52 + slideY);
     ctx.restore();
   }
 
