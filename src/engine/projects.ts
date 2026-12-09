@@ -184,6 +184,12 @@ import {
   FUEL_COVERT_POSTER_REF_URL,
   FUEL_COVERT_TOTAL_FRAMES,
 } from './fuelCovertTimeline';
+import {
+  ALINE_DESTINY_ACTS,
+  ALINE_DESTINY_DURATION,
+  ALINE_DESTINY_REF_POSTER_URL,
+  ALINE_DESTINY_TOTAL_FRAMES,
+} from './alineDestinyTimeline';
 
 export type ProjectId =
   | 'aesthetic-therapy'
@@ -222,7 +228,8 @@ export type ProjectId =
   | 'aor-logo-reveal'
   | 'metal-cards-3d'
   | 'variant-wheel-3d'
-  | 'fuel-covert-editorial';
+  | 'fuel-covert-editorial'
+  | 'aline-destiny-showcase';
 
 export interface ProjectMeta {
   id: ProjectId;
@@ -1063,6 +1070,26 @@ export const STUDIO_LIBRARY: ProjectMeta[] = [
     },
     description:
       'Pure-photography 13.50-second (810 frames @ 60fps) two-scene editorial automotive motion poster built from your real Fuel Off-Road COVERT D694 Matte Black photos + a pixel-exact 1024×1024 straight-front HD master (zero CGI): Scene 1 reveals the giant rotated D694 spine, drops the left 3/4 deep-dish mag from the top with dynamic contact shadow, and rises the right straight-front mag from the bottom; at 5.65s the left mag drops cleanly off the bottom while the right mag NEVER leaves—zooming smoothly until its outer beadlock ring touches both top and bottom of the frame with half the wheel off the right edge (full Half-Moon), slowly spinning so every pocket, hex bolt, debossed FUEL logo, lug nut, and valve stem shines in razor-sharp macro.',
+  },
+  {
+    id: 'aline-destiny-showcase',
+    index: '38',
+    title: 'Team A-Line DESTINY (BKMF): Ink · Alloy · Street',
+    tagline: '14.50s 9:16 Intro + 3 Main Scenes (Outro open): Obsidian blueprint intro → Ink-to-Alloy laser morph → Swiss spec wall & X-ray pulse → Fitted street stance reveal',
+    duration: ALINE_DESTINY_DURATION,
+    totalFrames: ALINE_DESTINY_TOTAL_FRAMES,
+    defaultAspect: '9:16',
+    nativeResolution: '720×1280',
+    referenceVideoUrl: ALINE_DESTINY_REF_POSTER_URL,
+    acts: ALINE_DESTINY_ACTS,
+    heroJumpTimes: {
+      'ad-act-1': 1.65,
+      'ad-act-2': 4.42,
+      'ad-act-3': 8.55,
+      'ad-act-4': 12.6,
+    },
+    description:
+      '14.50-second (870 frames @ 60fps) editorial automotive commercial for the Team A-Line DESTINY in Black Machine Face (BKMF), built strictly with an Intro + 3 Main Scenes (leaving the outro open for you): opens with a dark obsidian spec sheet where the 2K white-ink drawing rises from shadow; wipes into gallery white where a 24° diamond-cut laser beam transforms the pixel-aligned ink illustration live into the real 2K BKMF photo; locks into a Swiss brutalist DESTINY // BKMF parallax wall with mirrored bottom echo rim and radial ink X-ray pulse; and bursts via a hub-anchored radial aperture match-cut directly onto the real low-angle street photograph of the Destiny BKMF fitted on the slammed black Golf.',
   },
 ];
 

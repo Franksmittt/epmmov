@@ -142,6 +142,10 @@ import {
   FuelCovertSoundEngine,
   renderFuelCovertOfflineAudioBuffer,
 } from './audio/fuelCovertSoundEngine';
+import {
+  AlineDestinySoundEngine,
+  renderAlineDestinyOfflineAudioBuffer,
+} from './audio/alineDestinySoundEngine';
 import { BreakdownMonograph } from './components/BreakdownMonograph';
 import { CanvasStage } from './components/CanvasStage';
 import { ExportModal } from './components/ExportModal';
@@ -182,6 +186,7 @@ import { renderAorLogoFrame } from './engine/aorLogoRenderer';
 import { renderMetalCardsFrame } from './engine/metalCardsRenderer';
 import { renderVariantWheelFrame } from './engine/variantWheelRenderer';
 import { renderFuelCovertFrame } from './engine/fuelCovertRenderer';
+import { renderAlineDestinyFrame } from './engine/alineDestinyRenderer';
 import {
   AspectMode,
   CustomCopy,
@@ -460,6 +465,17 @@ import {
   FuelCovertUrls,
   getActiveFuelCovertAct,
 } from './engine/fuelCovertTimeline';
+import {
+  ALINE_DESTINY_AUDIO_URL,
+  AlineDestinyCustomCopy,
+  AlineDestinyImages,
+  AlineDestinyLayerFlags,
+  AlineDestinySlotKey,
+  AlineDestinyUrls,
+  DEFAULT_ALINE_DESTINY_COPY,
+  DEFAULT_ALINE_DESTINY_LAYERS,
+  getActiveAlineDestinyAct,
+} from './engine/alineDestinyTimeline';
 import { getProjectById, ProjectId, STUDIO_LIBRARY } from './engine/projects';
 import {
   BOESMAN_DEFAULT_FOLDER_URL,
@@ -475,8 +491,8 @@ type StudioTab = 'recreation' | 'compare' | 'mix-match';
 type AudioSource = 'synth' | 'original' | 'muted';
 
 export default function App() {
-  // Default to Project 37 ("Fuel Off-Road COVERT D694: Editorial Mag Drop"), preserving Projects 01–36 intact
-  const [projectId, setProjectId] = useState<ProjectId>('fuel-covert-editorial');
+  // Default to Project 38 ("Team A-Line DESTINY BKMF: Ink · Alloy · Street"), preserving Projects 01–37 intact
+  const [projectId, setProjectId] = useState<ProjectId>('aline-destiny-showcase');
   const [activeTab, setActiveTab] = useState<StudioTab>('recreation');
   const [aspectMode, setAspectMode] = useState<AspectMode>('9:16');
   const [isPlaying, setIsPlaying] = useState(true);
@@ -760,6 +776,15 @@ export default function App() {
   );
   const [fuelCovertImages, setFuelCovertImages] = useState<FuelCovertImages>({});
   const [fuelCovertUrls, setFuelCovertUrls] = useState<FuelCovertUrls>({});
+  // Project 38: Team A-Line DESTINY (BKMF) — Intro + 3 Main Scenes (Ink · Alloy · Street)
+  const [alineDestinyLayers, setAlineDestinyLayers] = useState<AlineDestinyLayerFlags>(
+    DEFAULT_ALINE_DESTINY_LAYERS
+  );
+  const [alineDestinyCopy, setAlineDestinyCopy] = useState<AlineDestinyCustomCopy>(
+    DEFAULT_ALINE_DESTINY_COPY
+  );
+  const [alineDestinyImages, setAlineDestinyImages] = useState<AlineDestinyImages>({});
+  const [alineDestinyUrls, setAlineDestinyUrls] = useState<AlineDestinyUrls>({});
 
   const replaceResistancePhotos = useCallback((nextPhotos: LoadedDrivePhoto[]) => {
     setResistancePhotos((prev) => {
@@ -965,6 +990,7 @@ export default function App() {
   const metalCardsSoundRef = useRef<MetalCardsSoundEngine | null>(null);
   const variantWheelSoundRef = useRef<VariantWheelSoundEngine | null>(null);
   const fuelCovertSoundRef = useRef<FuelCovertSoundEngine | null>(null);
+  const alineDestinySoundRef = useRef<AlineDestinySoundEngine | null>(null);
   const rafRef = useRef<number | null>(null);
   const lastFrameRef = useRef<number | null>(null);
   const timeRef = useRef<number>(0);
@@ -1033,6 +1059,9 @@ export default function App() {
   if (!fuelCovertSoundRef.current) {
     fuelCovertSoundRef.current = new FuelCovertSoundEngine();
   }
+  if (!alineDestinySoundRef.current) {
+    alineDestinySoundRef.current = new AlineDestinySoundEngine();
+  }
 
   // Sync synth mute states across all sound engines
   useEffect(() => {
@@ -1087,6 +1116,8 @@ export default function App() {
       audioSource === 'synth' && projectId === 'variant-wheel-3d';
     const playFuelCovert =
       audioSource === 'synth' && projectId === 'fuel-covert-editorial';
+    const playAlineDestiny =
+      audioSource === 'synth' && projectId === 'aline-destiny-showcase';
     aestheticSoundRef.current?.setMuted(!playAesthetic);
     googleSoundRef.current?.setMuted(!playGoogle);
     stompSoundRef.current?.setMuted(!playStomp);
@@ -1124,6 +1155,7 @@ export default function App() {
     metalCardsSoundRef.current?.setMuted(!playMetalCards);
     variantWheelSoundRef.current?.setMuted(!playVariantWheel);
     fuelCovertSoundRef.current?.setMuted(!playFuelCovert);
+    alineDestinySoundRef.current?.setMuted(!playAlineDestiny);
   }, [audioSource, projectId]);
 
   // Switch projects cleanly while preserving each project's independent state
@@ -1170,6 +1202,7 @@ export default function App() {
     metalCardsSoundRef.current?.resetCycle();
     variantWheelSoundRef.current?.resetCycle();
     fuelCovertSoundRef.current?.resetCycle();
+    alineDestinySoundRef.current?.resetCycle();
   }, []);
 
   // 60fps Master Playback Loop
@@ -1265,6 +1298,8 @@ export default function App() {
         variantWheelSoundRef.current?.tick(nextT, true);
       } else if (projectId === 'fuel-covert-editorial') {
         fuelCovertSoundRef.current?.tick(nextT, true);
+      } else if (projectId === 'aline-destiny-showcase') {
+        alineDestinySoundRef.current?.tick(nextT, true);
       } else {
         resistanceSoundRef.current?.update(nextT, true);
       }
@@ -1321,6 +1356,7 @@ export default function App() {
       metalCardsSoundRef.current?.resetCycle();
       variantWheelSoundRef.current?.resetCycle();
       fuelCovertSoundRef.current?.resetCycle();
+      alineDestinySoundRef.current?.resetCycle();
       if (realAudioRef.current) {
         const durAudio = realAudioRef.current.duration;
         const target = activeRealTrackOffset + wrapped;
@@ -1792,6 +1828,11 @@ export default function App() {
       setFuelCovertCopy(DEFAULT_FUEL_COVERT_COPY);
       setFuelCovertImages({});
       setFuelCovertUrls({});
+    } else if (projectId === 'aline-destiny-showcase') {
+      setAlineDestinyLayers(DEFAULT_ALINE_DESTINY_LAYERS);
+      setAlineDestinyCopy(DEFAULT_ALINE_DESTINY_COPY);
+      setAlineDestinyImages({});
+      setAlineDestinyUrls({});
     } else {
       setResistanceLayers(DEFAULT_RESISTANCE_LAYERS);
       setResistanceCopy(DEFAULT_RESISTANCE_COPY);
@@ -2699,6 +2740,34 @@ export default function App() {
     setFuelCovertUrls((prev) => ({ ...prev, [slot]: null }));
   }, []);
 
+  const handleToggleAlineDestinyLayer = useCallback((key: keyof AlineDestinyLayerFlags) => {
+    setAlineDestinyLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+  }, []);
+
+  const handleChangeAlineDestinyCopy = useCallback((patch: Partial<AlineDestinyCustomCopy>) => {
+    setAlineDestinyCopy((prev) => ({ ...prev, ...patch }));
+  }, []);
+
+  const handleUploadAlineDestinySlot = useCallback((slot: AlineDestinySlotKey, file: File) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = typeof reader.result === 'string' ? reader.result : null;
+      if (!dataUrl) return;
+      const img = new Image();
+      img.onload = () => {
+        setAlineDestinyImages((prev) => ({ ...prev, [slot]: img }));
+        setAlineDestinyUrls((prev) => ({ ...prev, [slot]: dataUrl }));
+      };
+      img.src = dataUrl;
+    };
+    reader.readAsDataURL(file);
+  }, []);
+
+  const handleClearAlineDestinySlot = useCallback((slot: AlineDestinySlotKey) => {
+    setAlineDestinyImages((prev) => ({ ...prev, [slot]: null }));
+    setAlineDestinyUrls((prev) => ({ ...prev, [slot]: null }));
+  }, []);
+
   const handleJumpToHeroFrame = useCallback(
     (timeSeconds: number) => {
       setIsPlaying(false);
@@ -2731,6 +2800,7 @@ export default function App() {
     projectId === 'metal-cards-3d' ||
     projectId === 'variant-wheel-3d' ||
     projectId === 'fuel-covert-editorial' ||
+    projectId === 'aline-destiny-showcase' ||
     (isKdpCampaign && Boolean(customAudioUrl));
   const defaultProjectTrackUrl =
     projectId === 'boesman-lc79-resistance'
@@ -2761,6 +2831,8 @@ export default function App() {
       ? VARIANT_WHEEL_REFERENCE_URL
       : projectId === 'fuel-covert-editorial'
       ? FUEL_COVERT_AUDIO_URL
+      : projectId === 'aline-destiny-showcase'
+      ? ALINE_DESTINY_AUDIO_URL
       : BOESMAN_ORIGINAL_AUDIO_URL;
   const activeRealTrackUrl = customAudioUrl ?? defaultProjectTrackUrl;
 
@@ -3248,6 +3320,16 @@ export default function App() {
           fuelCovertCopy,
           fuelCovertImages
         );
+      } else if (projectId === 'aline-destiny-showcase') {
+        renderAlineDestinyFrame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          alineDestinyLayers,
+          alineDestinyCopy,
+          alineDestinyImages
+        );
       } else {
         renderResistanceFrame(
           ctx,
@@ -3363,6 +3445,9 @@ export default function App() {
       fuelCovertLayers,
       fuelCovertCopy,
       fuelCovertImages,
+      alineDestinyLayers,
+      alineDestinyCopy,
+      alineDestinyImages,
     ]
   );
 
@@ -3568,6 +3653,17 @@ export default function App() {
           sampleRate
         ).catch(() => renderFuelCovertOfflineAudioBuffer(loops, sampleRate));
       }
+      if (projectId === 'aline-destiny-showcase') {
+        if (audioSource === 'synth') {
+          return renderAlineDestinyOfflineAudioBuffer(loops, sampleRate);
+        }
+        return renderAudioTrackOfflineBuffer(
+          activeRealTrackUrl,
+          project.duration,
+          loops,
+          sampleRate
+        ).catch(() => renderAlineDestinyOfflineAudioBuffer(loops, sampleRate));
+      }
       if (
         projectId === 'wagtail-opener' ||
         projectId === 'boesman-lc79-wagtail' ||
@@ -3666,6 +3762,8 @@ export default function App() {
         ? getActiveVariantWheelAct(currentTime)
         : projectId === 'fuel-covert-editorial'
         ? getActiveFuelCovertAct(currentTime)
+        : projectId === 'aline-destiny-showcase'
+        ? getActiveAlineDestinyAct(currentTime)
         : getActiveResistanceAct(currentTime),
     [projectId, currentTime]
   );
@@ -4984,6 +5082,61 @@ export default function App() {
               </div>
             )}
 
+            {/* Project 38 (Team A-Line DESTINY BKMF: Ink · Alloy · Street) Quick Action Bar */}
+            {projectId === 'aline-destiny-showcase' && (
+              <div className="bg-[#0B0B0F] border border-zinc-800/80 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2 min-w-0">
+                  <button
+                    type="button"
+                    onClick={handleToggleBoesmanMusic}
+                    className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      audioSource === 'original'
+                        ? 'bg-sky-500/20 text-sky-200 border border-sky-400/50 hover:bg-sky-500/30'
+                        : 'bg-blue-600 text-white hover:bg-blue-500'
+                    }`}
+                  >
+                    <Music className="w-3.5 h-3.5" />
+                    {audioSource === 'original'
+                      ? '125 BPM Track On'
+                      : 'Play 125 BPM Track'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setAudioSource((prev) => (prev === 'synth' ? 'muted' : 'synth'))
+                    }
+                    className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      audioSource === 'synth'
+                        ? 'bg-zinc-100 text-zinc-950 border-white'
+                        : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800'
+                    }`}
+                  >
+                    {audioSource === 'synth' ? 'Laser & Iris SFX On' : 'Laser & Iris SFX'}
+                  </button>
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                  {[
+                    { label: 'Intro', t: 1.5 },
+                    { label: '1 · Laser Morph', t: 4.35 },
+                    { label: '2 · Swiss X-Ray', t: 8.45 },
+                    { label: '3 · On Car', t: 12.2 },
+                  ].map((jump) => (
+                    <button
+                      key={jump.label}
+                      type="button"
+                      onClick={() => {
+                        seekTo(jump.t);
+                        setIsPlaying(true);
+                      }}
+                      className="px-2.5 py-1.5 text-[11px] font-medium rounded-lg border border-zinc-800 bg-zinc-900/90 text-zinc-300 hover:text-white hover:border-zinc-700 transition-colors cursor-pointer"
+                    >
+                      {jump.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
             <div
               onDragOver={(e) => {
                 if (
@@ -5247,7 +5400,9 @@ export default function App() {
                         ? 'Custom Audio'
                         : projectId === 'metal-cards-3d'
                         ? 'Trap Track · 106 BPM'
-                        : projectId === 'variant-wheel-3d' || projectId === 'fuel-covert-editorial'
+                        : projectId === 'variant-wheel-3d' ||
+                          projectId === 'fuel-covert-editorial' ||
+                          projectId === 'aline-destiny-showcase'
                         ? '125 BPM Track'
                         : 'Original Soundtrack'
                       : 'Synth Audio'}
@@ -5499,6 +5654,13 @@ export default function App() {
               fuelCovertUrls={fuelCovertUrls}
               onUploadFuelCovertSlot={handleUploadFuelCovertSlot}
               onClearFuelCovertSlot={handleClearFuelCovertSlot}
+              alineDestinyLayers={alineDestinyLayers}
+              onToggleAlineDestinyLayer={handleToggleAlineDestinyLayer}
+              alineDestinyCopy={alineDestinyCopy}
+              onChangeAlineDestinyCopy={handleChangeAlineDestinyCopy}
+              alineDestinyUrls={alineDestinyUrls}
+              onUploadAlineDestinySlot={handleUploadAlineDestinySlot}
+              onClearAlineDestinySlot={handleClearAlineDestinySlot}
               onResetCurrent={handleResetCurrent}
             />
           </div>

@@ -228,6 +228,15 @@ import {
   FuelCovertSlotKey,
   FuelCovertUrls,
 } from '../engine/fuelCovertTimeline';
+import {
+  ALINE_DESTINY_SLOTS,
+  AlineDestinyCustomCopy,
+  AlineDestinyLayerFlags,
+  AlineDestinySlotKey,
+  AlineDestinyUrls,
+  DEFAULT_ALINE_DESTINY_COPY,
+  DEFAULT_ALINE_DESTINY_LAYERS,
+} from '../engine/alineDestinyTimeline';
 import { LoadedDrivePhoto } from '../services/googleDriveBoesman';
 
 interface InspectorPanelProps {
@@ -491,6 +500,13 @@ interface InspectorPanelProps {
   fuelCovertUrls: FuelCovertUrls;
   onUploadFuelCovertSlot: (slot: FuelCovertSlotKey, file: File) => void;
   onClearFuelCovertSlot: (slot: FuelCovertSlotKey) => void;
+  alineDestinyLayers: AlineDestinyLayerFlags;
+  onToggleAlineDestinyLayer: (key: keyof AlineDestinyLayerFlags) => void;
+  alineDestinyCopy: AlineDestinyCustomCopy;
+  onChangeAlineDestinyCopy: (patch: Partial<AlineDestinyCustomCopy>) => void;
+  alineDestinyUrls: AlineDestinyUrls;
+  onUploadAlineDestinySlot: (slot: AlineDestinySlotKey, file: File) => void;
+  onClearAlineDestinySlot: (slot: AlineDestinySlotKey) => void;
   onResetCurrent: () => void;
 }
 
@@ -861,6 +877,20 @@ const FUEL_COVERT_LAYER_ITEMS: {
   { key: 'darkStudioMode', label: 'Obsidian Dark Studio Mode', detail: 'Switches the gallery-white cyclorama to deep matte obsidian' },
 ];
 
+const ALINE_DESTINY_LAYER_ITEMS: {
+  key: keyof AlineDestinyLayerFlags;
+  label: string;
+  detail: string;
+}[] = [
+  { key: 'obsidianIntro', label: 'Intro · Obsidian Spec Sheet', detail: 'Dark luxury spec header with 2K white-ink drawing emerging from shadow' },
+  { key: 'inkToAlloyLaser', label: 'Scene 1 · Ink-to-Alloy Laser Wipe', detail: '24° diagonal diamond-cut beam morphing ink drawing into real BKMF photo' },
+  { key: 'swissKineticBackdrop', label: 'Scene 2 · Swiss Spec Wall & Echo Rim', detail: 'Depth-occluded DESTINY // BKMF parallax typography + bottom echo rim' },
+  { key: 'blueprintXrayPulse', label: 'Scene 2 · Blueprint X-Ray Ring', detail: 'Radial ink line-art scan wave across the split 5-spoke geometry' },
+  { key: 'streetMatchCut', label: 'Scene 3 · Hub Aperture Street Match-Cut', detail: 'Ink lock bursting from the center cap onto the fitted black Golf shot' },
+  { key: 'streetSpecHud', label: 'Scene 3 · Sky-Zone Editorial Stamp', detail: 'Minimal brand header over overcast sky & asphalt engineering spec footer' },
+  { key: 'studioSheenSweep', label: 'Diamond-Cut Metallic Sheen', detail: 'Diagonal specular light glides across machined silver spokes & outer lip' },
+];
+
 export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   projectId,
   aestheticLayers,
@@ -1087,6 +1117,13 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   fuelCovertUrls,
   onUploadFuelCovertSlot,
   onClearFuelCovertSlot,
+  alineDestinyLayers,
+  onToggleAlineDestinyLayer,
+  alineDestinyCopy,
+  onChangeAlineDestinyCopy,
+  alineDestinyUrls,
+  onUploadAlineDestinySlot,
+  onClearAlineDestinySlot,
   onResetCurrent,
 }) => {
   const isModified =
@@ -1225,6 +1262,10 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
       ? JSON.stringify(fuelCovertLayers) !== JSON.stringify(DEFAULT_FUEL_COVERT_LAYERS) ||
         JSON.stringify(fuelCovertCopy) !== JSON.stringify(DEFAULT_FUEL_COVERT_COPY) ||
         Object.values(fuelCovertUrls).some(Boolean)
+      : projectId === 'aline-destiny-showcase'
+      ? JSON.stringify(alineDestinyLayers) !== JSON.stringify(DEFAULT_ALINE_DESTINY_LAYERS) ||
+        JSON.stringify(alineDestinyCopy) !== JSON.stringify(DEFAULT_ALINE_DESTINY_COPY) ||
+        Object.values(alineDestinyUrls).some(Boolean)
       : JSON.stringify(resistanceLayers) !== JSON.stringify(DEFAULT_RESISTANCE_LAYERS) ||
         JSON.stringify(resistanceCopy) !== JSON.stringify(DEFAULT_RESISTANCE_COPY) ||
         resistanceCustomPhotos.length > 0;
@@ -1643,6 +1684,16 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 item.detail,
                 fuelCovertLayers[item.key],
                 () => onToggleFuelCovertLayer(item.key)
+              )
+            )
+          : projectId === 'aline-destiny-showcase'
+          ? ALINE_DESTINY_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                alineDestinyLayers[item.key],
+                () => onToggleAlineDestinyLayer(item.key)
               )
             )
           : WAGTAIL_LAYER_ITEMS.map((item) =>
@@ -5585,6 +5636,153 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                   maxLength={34}
                   onChange={(e) => onChangeFuelCovertCopy({ subCredit: e.target.value })}
                   className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+            </div>
+          </>
+        ) : projectId === 'aline-destiny-showcase' ? (
+          <>
+            <div className="flex flex-col gap-2.5 pb-3 border-b border-zinc-800/70">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-medium text-zinc-200">
+                  Team A-Line Destiny Media Slots
+                </span>
+                <span className="text-[10px] font-mono tabular-nums text-zinc-400">
+                  {Object.values(alineDestinyUrls).filter(Boolean).length > 0
+                    ? `${Object.values(alineDestinyUrls).filter(Boolean).length}/3 Custom`
+                    : 'Destiny BKMF'}
+                </span>
+              </div>
+              <p className="text-[10px] leading-relaxed text-zinc-500">
+                1:1 pixel-registered Original 2K BKMF photo + Ink illustration + Real fitted street photo (Intro + 3 Main Scenes, outro left open for you). Swap any slot to reuse the same motion template on another mag.
+              </p>
+
+              <div className="flex flex-col gap-2">
+                {ALINE_DESTINY_SLOTS.map((slot) => {
+                  const url = alineDestinyUrls[slot.key] ?? null;
+                  return (
+                    <div
+                      key={slot.key}
+                      className="rounded-lg border border-zinc-800/80 bg-black/40 p-2.5 flex flex-col gap-2"
+                    >
+                      <div className="min-w-0">
+                        <div className="text-[11px] font-medium text-zinc-200 truncate">
+                          {slot.label}
+                        </div>
+                        <div className="text-[10px] text-zinc-500 leading-snug mt-0.5">
+                          {slot.roleHint}
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        {url && (
+                          <div className="w-11 h-11 rounded-md overflow-hidden border border-zinc-700/80 bg-zinc-950 shrink-0">
+                            <img
+                              src={url}
+                              alt={slot.label}
+                              className="w-full h-full object-contain"
+                            />
+                          </div>
+                        )}
+                        <label className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-md border border-zinc-700/80 bg-zinc-900 hover:bg-zinc-800 text-[11px] font-medium text-zinc-200 cursor-pointer transition-colors truncate">
+                          <Upload className="w-3 h-3 shrink-0" />
+                          <span>{url ? 'Swap Asset' : 'Override Asset'}</span>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            className="hidden"
+                            onChange={(e) => {
+                              const f = e.target.files?.[0];
+                              if (f) onUploadAlineDestinySlot(slot.key, f);
+                              e.target.value = '';
+                            }}
+                          />
+                        </label>
+                        {url && (
+                          <button
+                            type="button"
+                            onClick={() => onClearAlineDestinySlot(slot.key)}
+                            className="p-1.5 rounded-md border border-zinc-800 bg-black/70 text-zinc-400 hover:text-white cursor-pointer"
+                            title="Restore default Team A-Line Destiny asset"
+                          >
+                            <X className="w-3.5 h-3.5" />
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2">
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Brand Name</span>
+                <input
+                  type="text"
+                  value={alineDestinyCopy.brandName}
+                  maxLength={18}
+                  onChange={(e) => onChangeAlineDestinyCopy({ brandName: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Model Name</span>
+                <input
+                  type="text"
+                  value={alineDestinyCopy.modelName}
+                  maxLength={16}
+                  onChange={(e) => onChangeAlineDestinyCopy({ modelName: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Finish Code</span>
+                <input
+                  type="text"
+                  value={alineDestinyCopy.finishCode}
+                  maxLength={10}
+                  onChange={(e) => onChangeAlineDestinyCopy({ finishCode: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs font-mono text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Street Badge</span>
+                <input
+                  type="text"
+                  value={alineDestinyCopy.streetTag}
+                  maxLength={24}
+                  onChange={(e) => onChangeAlineDestinyCopy({ streetTag: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1 col-span-2">
+                <span className="text-[11px] text-zinc-500">Finish Description</span>
+                <input
+                  type="text"
+                  value={alineDestinyCopy.finishLabel}
+                  maxLength={28}
+                  onChange={(e) => onChangeAlineDestinyCopy({ finishLabel: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1 col-span-2">
+                <span className="text-[11px] text-zinc-500">Design Spec Line</span>
+                <input
+                  type="text"
+                  value={alineDestinyCopy.designSpec}
+                  maxLength={40}
+                  onChange={(e) => onChangeAlineDestinyCopy({ designSpec: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1 col-span-2">
+                <span className="text-[11px] text-zinc-500">Intro Spec Bar</span>
+                <input
+                  type="text"
+                  value={alineDestinyCopy.fitmentBar}
+                  maxLength={44}
+                  onChange={(e) => onChangeAlineDestinyCopy({ fitmentBar: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs font-mono text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
                 />
               </label>
             </div>
