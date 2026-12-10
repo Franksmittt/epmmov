@@ -146,6 +146,26 @@ import {
   AlineDestinySoundEngine,
   renderAlineDestinyOfflineAudioBuffer,
 } from './audio/alineDestinySoundEngine';
+import {
+  OrbitalCollapseSoundEngine,
+  renderOrbitalCollapseOfflineAudioBuffer,
+} from './audio/orbitalCollapseSoundEngine';
+import {
+  HellaAntaresSoundEngine,
+  renderHellaAntaresOfflineAudioBuffer,
+} from './audio/hellaAntaresSoundEngine';
+import {
+  StickmanWalkSoundEngine,
+  renderStickmanWalkOfflineAudioBuffer,
+} from './audio/stickmanWalkSoundEngine';
+import {
+  SaBriefingSoundEngine,
+  renderSaBriefingOfflineAudioBuffer,
+} from './audio/saBriefingSoundEngine';
+import {
+  RoyalMileSoundEngine,
+  renderRoyalMileOfflineAudioBuffer,
+} from './engine/royalMileSoundEngine';
 import { BreakdownMonograph } from './components/BreakdownMonograph';
 import { CanvasStage } from './components/CanvasStage';
 import { ExportModal } from './components/ExportModal';
@@ -187,6 +207,15 @@ import { renderMetalCardsFrame } from './engine/metalCardsRenderer';
 import { renderVariantWheelFrame } from './engine/variantWheelRenderer';
 import { renderFuelCovertFrame } from './engine/fuelCovertRenderer';
 import { renderAlineDestinyFrame } from './engine/alineDestinyRenderer';
+import { renderOrbitalCollapseFrame } from './engine/orbitalCollapseRenderer';
+import { renderHellaAntaresFrame } from './engine/hellaAntaresRenderer';
+import { renderStickmanWalkFrame } from './engine/stickmanWalkRenderer';
+import { renderSaBriefingFrame } from './engine/saBriefingRenderer';
+import { renderHelloFlipFrame } from './engine/helloFlipRenderer';
+import { renderComingStretchFrame } from './engine/comingStretchRenderer';
+import { renderComingRibbonsFrame } from './engine/comingRibbonsRenderer';
+import { renderMaxxisRibbonFrame } from './engine/maxxisRibbonRenderer';
+import { renderRoyalMileFrame } from './engine/royalMileRenderer';
 import {
   AspectMode,
   CustomCopy,
@@ -476,6 +505,74 @@ import {
   DEFAULT_ALINE_DESTINY_LAYERS,
   getActiveAlineDestinyAct,
 } from './engine/alineDestinyTimeline';
+import {
+  DEFAULT_ORBITAL_COLLAPSE_COPY,
+  DEFAULT_ORBITAL_COLLAPSE_LAYERS,
+  ORBITAL_COLLAPSE_REFERENCE_URL,
+  OrbitalCollapseCustomCopy,
+  OrbitalCollapseLayerFlags,
+  getActiveOrbitalCollapseAct,
+} from './engine/orbitalCollapseTimeline';
+import {
+  DEFAULT_HELLA_ANTARES_COPY,
+  DEFAULT_HELLA_ANTARES_LAYERS,
+  HELLA_ANTARES_ASSET_PATHS,
+  HellaAntaresCustomCopy,
+  HellaAntaresImages,
+  HellaAntaresLayerFlags,
+  getActiveHellaAntaresAct,
+} from './engine/hellaAntaresTimeline';
+import {
+  DEFAULT_STICKMAN_WALK_COPY,
+  DEFAULT_STICKMAN_WALK_LAYERS,
+  StickmanWalkCustomCopy,
+  StickmanWalkLayerFlags,
+  getActiveStickmanWalkAct,
+} from './engine/stickmanWalkTimeline';
+import {
+  DEFAULT_SA_BRIEFING_COPY,
+  DEFAULT_SA_BRIEFING_LAYERS,
+  SaBriefingCustomCopy,
+  SaBriefingLayerFlags,
+  getActiveSaBriefingAct,
+} from './engine/saBriefingTimeline';
+import {
+  DEFAULT_HELLO_FLIP_COPY,
+  DEFAULT_HELLO_FLIP_LAYERS,
+  HelloFlipCustomCopy,
+  HelloFlipLayerFlags,
+  getActiveHelloFlipAct,
+} from './engine/helloFlipTimeline';
+import {
+  ComingStretchCustomCopy,
+  ComingStretchLayerFlags,
+  DEFAULT_COMING_STRETCH_COPY,
+  DEFAULT_COMING_STRETCH_LAYERS,
+  getActiveComingStretchAct,
+} from './engine/comingStretchTimeline';
+import {
+  ComingRibbonsCustomCopy,
+  ComingRibbonsLayerFlags,
+  DEFAULT_COMING_RIBBONS_COPY,
+  DEFAULT_COMING_RIBBONS_LAYERS,
+  getActiveComingRibbonsAct,
+} from './engine/comingRibbonsTimeline';
+import {
+  DEFAULT_MAXXIS_RIBBON_COPY,
+  DEFAULT_MAXXIS_RIBBON_LAYERS,
+  MaxxisRibbonCustomCopy,
+  MaxxisRibbonLayerFlags,
+  getActiveMaxxisRibbonAct,
+} from './engine/maxxisRibbonTimeline';
+import {
+  DEFAULT_ROYAL_MILE_COPY,
+  DEFAULT_ROYAL_MILE_LAYERS,
+  RoyalMileCustomCopy,
+  RoyalMileCustomUrls,
+  RoyalMileLayerFlags,
+  RoyalMileSlotKey,
+  getActiveRoyalMileAct,
+} from './engine/royalMileTimeline';
 import { getProjectById, ProjectId, STUDIO_LIBRARY } from './engine/projects';
 import {
   BOESMAN_DEFAULT_FOLDER_URL,
@@ -491,8 +588,8 @@ type StudioTab = 'recreation' | 'compare' | 'mix-match';
 type AudioSource = 'synth' | 'original' | 'muted';
 
 export default function App() {
-  // Default to Project 38 ("Team A-Line DESTINY BKMF: Ink · Alloy · Street"), preserving Projects 01–37 intact
-  const [projectId, setProjectId] = useState<ProjectId>('aline-destiny-showcase');
+  // Default to Project 47 ("Royal Black Royal Mile: 15s Kinetic Ad"), preserving Projects 01–46 intact
+  const [projectId, setProjectId] = useState<ProjectId>('royal-black-mile');
   const [activeTab, setActiveTab] = useState<StudioTab>('recreation');
   const [aspectMode, setAspectMode] = useState<AspectMode>('9:16');
   const [isPlaying, setIsPlaying] = useState(true);
@@ -785,6 +882,94 @@ export default function App() {
   );
   const [alineDestinyImages, setAlineDestinyImages] = useState<AlineDestinyImages>({});
   const [alineDestinyUrls, setAlineDestinyUrls] = useState<AlineDestinyUrls>({});
+  // Project 39: Orbital Collapse — Exact 8.67s Gravity Supernova Seamless Loop
+  const [orbitalCollapseLayers, setOrbitalCollapseLayers] = useState<OrbitalCollapseLayerFlags>(
+    DEFAULT_ORBITAL_COLLAPSE_LAYERS
+  );
+  const [orbitalCollapseCopy, setOrbitalCollapseCopy] = useState<OrbitalCollapseCustomCopy>(
+    DEFAULT_ORBITAL_COLLAPSE_COPY
+  );
+  // Project 40: HELLA Antares 9-Inch LED Spotlight — Intro + 3 Main Scenes
+  const [hellaAntaresLayers, setHellaAntaresLayers] = useState<HellaAntaresLayerFlags>(
+    DEFAULT_HELLA_ANTARES_LAYERS
+  );
+  const [hellaAntaresCopy, setHellaAntaresCopy] = useState<HellaAntaresCustomCopy>(
+    DEFAULT_HELLA_ANTARES_COPY
+  );
+  const [hellaAntaresImages, setHellaAntaresImages] = useState<HellaAntaresImages>({});
+
+  useEffect(() => {
+    let cancelled = false;
+    const keys = Object.keys(HELLA_ANTARES_ASSET_PATHS) as Array<
+      keyof typeof HELLA_ANTARES_ASSET_PATHS
+    >;
+    keys.forEach((key) => {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => {
+        if (!cancelled) {
+          setHellaAntaresImages((prev) => ({ ...prev, [key]: img }));
+        }
+      };
+      img.src = HELLA_ANTARES_ASSET_PATHS[key];
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+  // Project 41: Hand-Drawn Stickman 5-Pose Walk Cycle (1:1 Forensic Reverse-Engineered Loop)
+  const [stickmanWalkLayers, setStickmanWalkLayers] = useState<StickmanWalkLayerFlags>(
+    DEFAULT_STICKMAN_WALK_LAYERS
+  );
+  const [stickmanWalkCopy, setStickmanWalkCopy] = useState<StickmanWalkCustomCopy>(
+    DEFAULT_STICKMAN_WALK_COPY
+  );
+  // Project 42: SA Daily Briefing — 10s Interactive Stickman News Prototype
+  const [saBriefingLayers, setSaBriefingLayers] = useState<SaBriefingLayerFlags>(
+    DEFAULT_SA_BRIEFING_LAYERS
+  );
+  const [saBriefingCopy, setSaBriefingCopy] = useState<SaBriefingCustomCopy>(
+    DEFAULT_SA_BRIEFING_COPY
+  );
+  // Project 43: 3D Kinetic Type — Flipping HELLO Prism Stack
+  const [helloFlipLayers, setHelloFlipLayers] = useState<HelloFlipLayerFlags>(
+    DEFAULT_HELLO_FLIP_LAYERS
+  );
+  const [helloFlipCopy, setHelloFlipCopy] = useState<HelloFlipCustomCopy>(
+    DEFAULT_HELLO_FLIP_COPY
+  );
+  // Project 44: Variable Kinetic Type — Elastic COMING SOON Stretch
+  const [comingStretchLayers, setComingStretchLayers] = useState<ComingStretchLayerFlags>(
+    DEFAULT_COMING_STRETCH_LAYERS
+  );
+  const [comingStretchCopy, setComingStretchCopy] = useState<ComingStretchCustomCopy>(
+    DEFAULT_COMING_STRETCH_COPY
+  );
+  // Project 45: 3D Kinetic Ribbons — Intersecting Tilted COMING SOON Rings
+  const [comingRibbonsLayers, setComingRibbonsLayers] = useState<ComingRibbonsLayerFlags>(
+    DEFAULT_COMING_RIBBONS_LAYERS
+  );
+  const [comingRibbonsCopy, setComingRibbonsCopy] = useState<ComingRibbonsCustomCopy>(
+    DEFAULT_COMING_RIBBONS_COPY
+  );
+  // Project 46: Maxxis RAZR AT811 — 3D Through-Tyre Single Interlocked Ribbon
+  const [maxxisRibbonLayers, setMaxxisRibbonLayers] = useState<MaxxisRibbonLayerFlags>(
+    DEFAULT_MAXXIS_RIBBON_LAYERS
+  );
+  const [maxxisRibbonCopy, setMaxxisRibbonCopy] = useState<MaxxisRibbonCustomCopy>(
+    DEFAULT_MAXXIS_RIBBON_COPY
+  );
+  // Project 47: Royal Black Royal Mile — 15s Editorial Kinetic Commercial + 3 Swappable Product Plates
+  const [royalMileLayers, setRoyalMileLayers] = useState<RoyalMileLayerFlags>(
+    DEFAULT_ROYAL_MILE_LAYERS
+  );
+  const [royalMileCopy, setRoyalMileCopy] = useState<RoyalMileCustomCopy>(
+    DEFAULT_ROYAL_MILE_COPY
+  );
+  const [royalMileUrls, setRoyalMileUrls] = useState<RoyalMileCustomUrls>({});
+  const [royalMileImages, setRoyalMileImages] = useState<
+    Partial<Record<RoyalMileSlotKey, HTMLImageElement>>
+  >({});
 
   const replaceResistancePhotos = useCallback((nextPhotos: LoadedDrivePhoto[]) => {
     setResistancePhotos((prev) => {
@@ -991,6 +1176,11 @@ export default function App() {
   const variantWheelSoundRef = useRef<VariantWheelSoundEngine | null>(null);
   const fuelCovertSoundRef = useRef<FuelCovertSoundEngine | null>(null);
   const alineDestinySoundRef = useRef<AlineDestinySoundEngine | null>(null);
+  const orbitalCollapseSoundRef = useRef<OrbitalCollapseSoundEngine | null>(null);
+  const hellaAntaresSoundRef = useRef<HellaAntaresSoundEngine | null>(null);
+  const stickmanWalkSoundRef = useRef<StickmanWalkSoundEngine | null>(null);
+  const saBriefingSoundRef = useRef<SaBriefingSoundEngine | null>(null);
+  const royalMileSoundRef = useRef<RoyalMileSoundEngine | null>(null);
   const rafRef = useRef<number | null>(null);
   const lastFrameRef = useRef<number | null>(null);
   const timeRef = useRef<number>(0);
@@ -1062,6 +1252,21 @@ export default function App() {
   if (!alineDestinySoundRef.current) {
     alineDestinySoundRef.current = new AlineDestinySoundEngine();
   }
+  if (!orbitalCollapseSoundRef.current) {
+    orbitalCollapseSoundRef.current = new OrbitalCollapseSoundEngine();
+  }
+  if (!hellaAntaresSoundRef.current) {
+    hellaAntaresSoundRef.current = new HellaAntaresSoundEngine();
+  }
+  if (!stickmanWalkSoundRef.current) {
+    stickmanWalkSoundRef.current = new StickmanWalkSoundEngine();
+  }
+  if (!saBriefingSoundRef.current) {
+    saBriefingSoundRef.current = new SaBriefingSoundEngine();
+  }
+  if (!royalMileSoundRef.current) {
+    royalMileSoundRef.current = new RoyalMileSoundEngine();
+  }
 
   // Sync synth mute states across all sound engines
   useEffect(() => {
@@ -1118,6 +1323,16 @@ export default function App() {
       audioSource === 'synth' && projectId === 'fuel-covert-editorial';
     const playAlineDestiny =
       audioSource === 'synth' && projectId === 'aline-destiny-showcase';
+    const playOrbitalCollapse =
+      audioSource === 'synth' && projectId === 'orbital-collapse-loop';
+    const playHellaAntares =
+      audioSource === 'synth' && projectId === 'hella-antares-showcase';
+    const playStickmanWalk =
+      audioSource === 'synth' && projectId === 'stickman-walk-loop';
+    const playSaBriefing =
+      audioSource === 'synth' && projectId === 'sa-stickman-briefing';
+    const playRoyalMile =
+      audioSource === 'synth' && projectId === 'royal-black-mile';
     aestheticSoundRef.current?.setMuted(!playAesthetic);
     googleSoundRef.current?.setMuted(!playGoogle);
     stompSoundRef.current?.setMuted(!playStomp);
@@ -1156,6 +1371,11 @@ export default function App() {
     variantWheelSoundRef.current?.setMuted(!playVariantWheel);
     fuelCovertSoundRef.current?.setMuted(!playFuelCovert);
     alineDestinySoundRef.current?.setMuted(!playAlineDestiny);
+    orbitalCollapseSoundRef.current?.setMuted(!playOrbitalCollapse);
+    hellaAntaresSoundRef.current?.setMuted(!playHellaAntares);
+    stickmanWalkSoundRef.current?.setMuted(!playStickmanWalk);
+    saBriefingSoundRef.current?.setMuted(!playSaBriefing);
+    royalMileSoundRef.current?.setMuted(!playRoyalMile);
   }, [audioSource, projectId]);
 
   // Switch projects cleanly while preserving each project's independent state
@@ -1203,6 +1423,11 @@ export default function App() {
     variantWheelSoundRef.current?.resetCycle();
     fuelCovertSoundRef.current?.resetCycle();
     alineDestinySoundRef.current?.resetCycle();
+    orbitalCollapseSoundRef.current?.resetCycle();
+    hellaAntaresSoundRef.current?.resetCycle();
+    stickmanWalkSoundRef.current?.resetCycle();
+    saBriefingSoundRef.current?.resetCycle();
+    royalMileSoundRef.current?.resetEvents();
   }, []);
 
   // 60fps Master Playback Loop
@@ -1300,6 +1525,23 @@ export default function App() {
         fuelCovertSoundRef.current?.tick(nextT, true);
       } else if (projectId === 'aline-destiny-showcase') {
         alineDestinySoundRef.current?.tick(nextT, true);
+      } else if (projectId === 'orbital-collapse-loop') {
+        orbitalCollapseSoundRef.current?.tick(nextT, true);
+      } else if (projectId === 'hella-antares-showcase') {
+        hellaAntaresSoundRef.current?.tick(nextT, true);
+      } else if (projectId === 'stickman-walk-loop') {
+        stickmanWalkSoundRef.current?.tick(nextT, true);
+      } else if (projectId === 'sa-stickman-briefing') {
+        saBriefingSoundRef.current?.tick(nextT, true);
+      } else if (projectId === 'royal-black-mile') {
+        royalMileSoundRef.current?.tick(nextT, true);
+      } else if (
+        projectId === 'hello-flip-stack' ||
+        projectId === 'coming-soon-stretch' ||
+        projectId === 'coming-soon-ribbons' ||
+        projectId === 'maxxis-razr-ribbon'
+      ) {
+        // Pure kinetic typography studies — no procedural synth bed unless user supplies custom audio
       } else {
         resistanceSoundRef.current?.update(nextT, true);
       }
@@ -1357,6 +1599,11 @@ export default function App() {
       variantWheelSoundRef.current?.resetCycle();
       fuelCovertSoundRef.current?.resetCycle();
       alineDestinySoundRef.current?.resetCycle();
+      orbitalCollapseSoundRef.current?.resetCycle();
+      hellaAntaresSoundRef.current?.resetCycle();
+      stickmanWalkSoundRef.current?.resetCycle();
+      saBriefingSoundRef.current?.resetCycle();
+      royalMileSoundRef.current?.resetEvents();
       if (realAudioRef.current) {
         const durAudio = realAudioRef.current.duration;
         const target = activeRealTrackOffset + wrapped;
@@ -1833,6 +2080,40 @@ export default function App() {
       setAlineDestinyCopy(DEFAULT_ALINE_DESTINY_COPY);
       setAlineDestinyImages({});
       setAlineDestinyUrls({});
+    } else if (projectId === 'orbital-collapse-loop') {
+      setOrbitalCollapseLayers(DEFAULT_ORBITAL_COLLAPSE_LAYERS);
+      setOrbitalCollapseCopy(DEFAULT_ORBITAL_COLLAPSE_COPY);
+    } else if (projectId === 'hella-antares-showcase') {
+      setHellaAntaresLayers(DEFAULT_HELLA_ANTARES_LAYERS);
+      setHellaAntaresCopy(DEFAULT_HELLA_ANTARES_COPY);
+    } else if (projectId === 'stickman-walk-loop') {
+      setStickmanWalkLayers(DEFAULT_STICKMAN_WALK_LAYERS);
+      setStickmanWalkCopy(DEFAULT_STICKMAN_WALK_COPY);
+    } else if (projectId === 'sa-stickman-briefing') {
+      setSaBriefingLayers(DEFAULT_SA_BRIEFING_LAYERS);
+      setSaBriefingCopy(DEFAULT_SA_BRIEFING_COPY);
+    } else if (projectId === 'hello-flip-stack') {
+      setHelloFlipLayers(DEFAULT_HELLO_FLIP_LAYERS);
+      setHelloFlipCopy(DEFAULT_HELLO_FLIP_COPY);
+    } else if (projectId === 'coming-soon-stretch') {
+      setComingStretchLayers(DEFAULT_COMING_STRETCH_LAYERS);
+      setComingStretchCopy(DEFAULT_COMING_STRETCH_COPY);
+    } else if (projectId === 'coming-soon-ribbons') {
+      setComingRibbonsLayers(DEFAULT_COMING_RIBBONS_LAYERS);
+      setComingRibbonsCopy(DEFAULT_COMING_RIBBONS_COPY);
+    } else if (projectId === 'maxxis-razr-ribbon') {
+      setMaxxisRibbonLayers(DEFAULT_MAXXIS_RIBBON_LAYERS);
+      setMaxxisRibbonCopy(DEFAULT_MAXXIS_RIBBON_COPY);
+    } else if (projectId === 'royal-black-mile') {
+      setRoyalMileLayers(DEFAULT_ROYAL_MILE_LAYERS);
+      setRoyalMileCopy(DEFAULT_ROYAL_MILE_COPY);
+      setRoyalMileUrls((prev) => {
+        Object.values(prev).forEach((u) => {
+          if (u && u.startsWith('blob:')) URL.revokeObjectURL(u);
+        });
+        return {};
+      });
+      setRoyalMileImages({});
     } else {
       setResistanceLayers(DEFAULT_RESISTANCE_LAYERS);
       setResistanceCopy(DEFAULT_RESISTANCE_COPY);
@@ -2768,6 +3049,155 @@ export default function App() {
     setAlineDestinyUrls((prev) => ({ ...prev, [slot]: null }));
   }, []);
 
+  const handleToggleOrbitalCollapseLayer = useCallback(
+    (key: keyof OrbitalCollapseLayerFlags) => {
+      setOrbitalCollapseLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+    },
+    []
+  );
+
+  const handleChangeOrbitalCollapseCopy = useCallback(
+    (patch: Partial<OrbitalCollapseCustomCopy>) => {
+      setOrbitalCollapseCopy((prev) => ({ ...prev, ...patch }));
+    },
+    []
+  );
+
+  const handleToggleHellaAntaresLayer = useCallback(
+    (key: keyof HellaAntaresLayerFlags) => {
+      setHellaAntaresLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+    },
+    []
+  );
+
+  const handleChangeHellaAntaresCopy = useCallback(
+    (patch: Partial<HellaAntaresCustomCopy>) => {
+      setHellaAntaresCopy((prev) => ({ ...prev, ...patch }));
+    },
+    []
+  );
+
+  const handleToggleStickmanWalkLayer = useCallback(
+    (key: keyof StickmanWalkLayerFlags) => {
+      setStickmanWalkLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+    },
+    []
+  );
+
+  const handleChangeStickmanWalkCopy = useCallback(
+    (patch: Partial<StickmanWalkCustomCopy>) => {
+      setStickmanWalkCopy((prev) => ({ ...prev, ...patch }));
+    },
+    []
+  );
+
+  const handleToggleSaBriefingLayer = useCallback(
+    (key: keyof SaBriefingLayerFlags) => {
+      setSaBriefingLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+    },
+    []
+  );
+
+  const handleChangeSaBriefingCopy = useCallback(
+    (patch: Partial<SaBriefingCustomCopy>) => {
+      setSaBriefingCopy((prev) => ({ ...prev, ...patch }));
+    },
+    []
+  );
+
+  const handleToggleHelloFlipLayer = useCallback((key: keyof HelloFlipLayerFlags) => {
+    setHelloFlipLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+  }, []);
+
+  const handleChangeHelloFlipCopy = useCallback((patch: Partial<HelloFlipCustomCopy>) => {
+    setHelloFlipCopy((prev) => ({ ...prev, ...patch }));
+  }, []);
+
+  const handleToggleComingStretchLayer = useCallback(
+    (key: keyof ComingStretchLayerFlags) => {
+      setComingStretchLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+    },
+    []
+  );
+
+  const handleChangeComingStretchCopy = useCallback(
+    (patch: Partial<ComingStretchCustomCopy>) => {
+      setComingStretchCopy((prev) => ({ ...prev, ...patch }));
+    },
+    []
+  );
+
+  const handleToggleComingRibbonsLayer = useCallback(
+    (key: keyof ComingRibbonsLayerFlags) => {
+      setComingRibbonsLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+    },
+    []
+  );
+
+  const handleChangeComingRibbonsCopy = useCallback(
+    (patch: Partial<ComingRibbonsCustomCopy>) => {
+      setComingRibbonsCopy((prev) => ({ ...prev, ...patch }));
+    },
+    []
+  );
+
+  const handleToggleMaxxisRibbonLayer = useCallback(
+    (key: keyof MaxxisRibbonLayerFlags) => {
+      setMaxxisRibbonLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+    },
+    []
+  );
+
+  const handleChangeMaxxisRibbonCopy = useCallback(
+    (patch: Partial<MaxxisRibbonCustomCopy>) => {
+      setMaxxisRibbonCopy((prev) => ({ ...prev, ...patch }));
+    },
+    []
+  );
+
+  const handleToggleRoyalMileLayer = useCallback(
+    (key: keyof RoyalMileLayerFlags) => {
+      setRoyalMileLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+    },
+    []
+  );
+
+  const handleChangeRoyalMileCopy = useCallback(
+    (patch: Partial<RoyalMileCustomCopy>) => {
+      setRoyalMileCopy((prev) => ({ ...prev, ...patch }));
+    },
+    []
+  );
+
+  const handleUploadRoyalMileImage = useCallback((key: RoyalMileSlotKey, file: File) => {
+    const url = URL.createObjectURL(file);
+    setRoyalMileUrls((prev) => {
+      const old = prev[key];
+      if (old && old.startsWith('blob:')) URL.revokeObjectURL(old);
+      return { ...prev, [key]: url };
+    });
+    const img = new Image();
+    img.onload = () => {
+      setRoyalMileImages((prev) => ({ ...prev, [key]: img }));
+    };
+    img.src = url;
+  }, []);
+
+  const handleClearRoyalMileImage = useCallback((key: RoyalMileSlotKey) => {
+    setRoyalMileUrls((prev) => {
+      const old = prev[key];
+      if (old && old.startsWith('blob:')) URL.revokeObjectURL(old);
+      const next = { ...prev };
+      delete next[key];
+      return next;
+    });
+    setRoyalMileImages((prev) => {
+      const next = { ...prev };
+      delete next[key];
+      return next;
+    });
+  }, []);
+
   const handleJumpToHeroFrame = useCallback(
     (timeSeconds: number) => {
       setIsPlaying(false);
@@ -2801,7 +3231,8 @@ export default function App() {
     projectId === 'variant-wheel-3d' ||
     projectId === 'fuel-covert-editorial' ||
     projectId === 'aline-destiny-showcase' ||
-    (isKdpCampaign && Boolean(customAudioUrl));
+    projectId === 'orbital-collapse-loop' ||
+    ((isKdpCampaign || projectId === 'sa-stickman-briefing') && Boolean(customAudioUrl));
   const defaultProjectTrackUrl =
     projectId === 'boesman-lc79-resistance'
       ? BOESMAN_STOMP_ROCK_AUDIO_URL
@@ -2833,6 +3264,8 @@ export default function App() {
       ? FUEL_COVERT_AUDIO_URL
       : projectId === 'aline-destiny-showcase'
       ? ALINE_DESTINY_AUDIO_URL
+      : projectId === 'orbital-collapse-loop'
+      ? ORBITAL_COLLAPSE_REFERENCE_URL
       : BOESMAN_ORIGINAL_AUDIO_URL;
   const activeRealTrackUrl = customAudioUrl ?? defaultProjectTrackUrl;
 
@@ -3330,6 +3763,89 @@ export default function App() {
           alineDestinyCopy,
           alineDestinyImages
         );
+      } else if (projectId === 'orbital-collapse-loop') {
+        renderOrbitalCollapseFrame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          orbitalCollapseLayers,
+          orbitalCollapseCopy
+        );
+      } else if (projectId === 'hella-antares-showcase') {
+        renderHellaAntaresFrame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          hellaAntaresLayers,
+          hellaAntaresCopy,
+          hellaAntaresImages
+        );
+      } else if (projectId === 'stickman-walk-loop') {
+        renderStickmanWalkFrame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          stickmanWalkLayers,
+          stickmanWalkCopy
+        );
+      } else if (projectId === 'sa-stickman-briefing') {
+        renderSaBriefingFrame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          saBriefingLayers,
+          saBriefingCopy
+        );
+      } else if (projectId === 'hello-flip-stack') {
+        renderHelloFlipFrame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          helloFlipLayers,
+          helloFlipCopy
+        );
+      } else if (projectId === 'coming-soon-stretch') {
+        renderComingStretchFrame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          comingStretchLayers,
+          comingStretchCopy
+        );
+      } else if (projectId === 'coming-soon-ribbons') {
+        renderComingRibbonsFrame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          comingRibbonsLayers,
+          comingRibbonsCopy
+        );
+      } else if (projectId === 'maxxis-razr-ribbon') {
+        renderMaxxisRibbonFrame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          maxxisRibbonLayers,
+          maxxisRibbonCopy
+        );
+      } else if (projectId === 'royal-black-mile') {
+        renderRoyalMileFrame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          royalMileLayers,
+          royalMileCopy,
+          royalMileImages
+        );
       } else {
         renderResistanceFrame(
           ctx,
@@ -3448,6 +3964,26 @@ export default function App() {
       alineDestinyLayers,
       alineDestinyCopy,
       alineDestinyImages,
+      orbitalCollapseLayers,
+      orbitalCollapseCopy,
+      hellaAntaresLayers,
+      hellaAntaresCopy,
+      hellaAntaresImages,
+      stickmanWalkLayers,
+      stickmanWalkCopy,
+      saBriefingLayers,
+      saBriefingCopy,
+      helloFlipLayers,
+      helloFlipCopy,
+      comingStretchLayers,
+      comingStretchCopy,
+      comingRibbonsLayers,
+      comingRibbonsCopy,
+      maxxisRibbonLayers,
+      maxxisRibbonCopy,
+      royalMileLayers,
+      royalMileCopy,
+      royalMileImages,
     ]
   );
 
@@ -3664,6 +4200,63 @@ export default function App() {
           sampleRate
         ).catch(() => renderAlineDestinyOfflineAudioBuffer(loops, sampleRate));
       }
+      if (projectId === 'orbital-collapse-loop') {
+        if (audioSource === 'synth') {
+          return renderOrbitalCollapseOfflineAudioBuffer(loops, sampleRate);
+        }
+        return renderAudioTrackOfflineBuffer(
+          activeRealTrackUrl,
+          project.duration,
+          loops,
+          sampleRate
+        ).catch(() => renderOrbitalCollapseOfflineAudioBuffer(loops, sampleRate));
+      }
+      if (projectId === 'hella-antares-showcase') {
+        return renderHellaAntaresOfflineAudioBuffer(loops, sampleRate);
+      }
+      if (projectId === 'stickman-walk-loop') {
+        return renderStickmanWalkOfflineAudioBuffer(loops, sampleRate);
+      }
+      if (projectId === 'sa-stickman-briefing') {
+        if (customAudioUrl && audioSource === 'original') {
+          return renderAudioTrackOfflineBuffer(
+            customAudioUrl,
+            project.duration,
+            loops,
+            sampleRate
+          ).catch(() => renderSaBriefingOfflineAudioBuffer(loops, sampleRate));
+        }
+        return renderSaBriefingOfflineAudioBuffer(loops, sampleRate);
+      }
+      if (projectId === 'royal-black-mile') {
+        if (customAudioUrl) {
+          return renderAudioTrackOfflineBuffer(
+            customAudioUrl,
+            project.duration,
+            loops,
+            sampleRate
+          ).catch(() => renderRoyalMileOfflineAudioBuffer(loops, sampleRate));
+        }
+        return renderRoyalMileOfflineAudioBuffer(loops, sampleRate);
+      }
+      if (
+        projectId === 'hello-flip-stack' ||
+        projectId === 'coming-soon-stretch' ||
+        projectId === 'coming-soon-ribbons' ||
+        projectId === 'maxxis-razr-ribbon'
+      ) {
+        if (customAudioUrl) {
+          return renderAudioTrackOfflineBuffer(
+            customAudioUrl,
+            project.duration,
+            loops,
+            sampleRate
+          );
+        }
+        const totalFrames = Math.max(1, Math.round(project.duration * loops * sampleRate));
+        const offline = new OfflineAudioContext(2, totalFrames, sampleRate);
+        return offline.startRendering();
+      }
       if (
         projectId === 'wagtail-opener' ||
         projectId === 'boesman-lc79-wagtail' ||
@@ -3764,6 +4357,24 @@ export default function App() {
         ? getActiveFuelCovertAct(currentTime)
         : projectId === 'aline-destiny-showcase'
         ? getActiveAlineDestinyAct(currentTime)
+        : projectId === 'orbital-collapse-loop'
+        ? getActiveOrbitalCollapseAct(currentTime)
+        : projectId === 'hella-antares-showcase'
+        ? getActiveHellaAntaresAct(currentTime)
+        : projectId === 'stickman-walk-loop'
+        ? getActiveStickmanWalkAct(currentTime)
+        : projectId === 'sa-stickman-briefing'
+        ? getActiveSaBriefingAct(currentTime)
+        : projectId === 'hello-flip-stack'
+        ? getActiveHelloFlipAct(currentTime)
+        : projectId === 'coming-soon-stretch'
+        ? getActiveComingStretchAct(currentTime)
+        : projectId === 'coming-soon-ribbons'
+        ? getActiveComingRibbonsAct(currentTime)
+        : projectId === 'maxxis-razr-ribbon'
+        ? getActiveMaxxisRibbonAct(currentTime)
+        : projectId === 'royal-black-mile'
+        ? getActiveRoyalMileAct(currentTime)
         : getActiveResistanceAct(currentTime),
     [projectId, currentTime]
   );
@@ -5137,6 +5748,342 @@ export default function App() {
               </div>
             )}
 
+            {/* Project 39 (Orbital Collapse: Gravity Supernova Loop) Quick Action Bar */}
+            {projectId === 'orbital-collapse-loop' && (
+              <div className="bg-[#0B0B0F] border border-zinc-800/80 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2 min-w-0">
+                  <button
+                    type="button"
+                    onClick={handleToggleBoesmanMusic}
+                    className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      audioSource === 'original'
+                        ? 'bg-sky-500/20 text-sky-200 border border-sky-400/50 hover:bg-sky-500/30'
+                        : 'bg-blue-600 text-white hover:bg-blue-500'
+                    }`}
+                  >
+                    <Music className="w-3.5 h-3.5" />
+                    {audioSource === 'original'
+                      ? 'Original Audio On'
+                      : 'Play Original Audio'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setAudioSource((prev) => (prev === 'synth' ? 'muted' : 'synth'))
+                    }
+                    className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      audioSource === 'synth'
+                        ? 'bg-zinc-100 text-zinc-950 border-white'
+                        : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800'
+                    }`}
+                  >
+                    {audioSource === 'synth' ? 'Cosmic SFX On' : 'Cosmic SFX'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveTab((prev) => (prev === 'compare' ? 'recreation' : 'compare'));
+                      setAspectMode('9:16');
+                    }}
+                    className={`px-3 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap cursor-pointer ${
+                      activeTab === 'compare'
+                        ? 'bg-white text-zinc-950 border-white'
+                        : 'bg-zinc-900 text-zinc-200 hover:text-white border-zinc-700/80'
+                    }`}
+                  >
+                    {activeTab === 'compare' ? 'Exit Side-by-Side' : 'Side-by-Side vs Original'}
+                  </button>
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                  {[
+                    { label: 'Plunge', t: 0.9 },
+                    { label: '2.68s Burst', t: 2.66 },
+                    { label: 'Binary Blur', t: 4.2 },
+                    { label: 'Moons', t: 5.5 },
+                  ].map((jump) => (
+                    <button
+                      key={jump.label}
+                      type="button"
+                      onClick={() => {
+                        seekTo(jump.t);
+                        setIsPlaying(true);
+                      }}
+                      className="px-2.5 py-1.5 text-[11px] font-medium rounded-lg border border-zinc-800 bg-zinc-900/90 text-zinc-300 hover:text-white hover:border-zinc-700 transition-colors cursor-pointer"
+                    >
+                      {jump.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Project 40 (HELLA Antares 9" LED Spotlight) Quick Action Bar */}
+            {projectId === 'hella-antares-showcase' && (
+              <div className="bg-[#0B0B0F] border border-zinc-800/80 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2 min-w-0">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setHellaAntaresLayers((prev) => ({
+                        ...prev,
+                        silkParticleIntro: !prev.silkParticleIntro,
+                        supernovaIntro: prev.silkParticleIntro,
+                      }))
+                    }
+                    className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      hellaAntaresLayers.silkParticleIntro
+                        ? 'bg-white text-zinc-950'
+                        : 'bg-zinc-900 text-zinc-200 hover:text-white border border-zinc-700/80'
+                    }`}
+                  >
+                    {hellaAntaresLayers.silkParticleIntro ? 'Intro: Silk Particles' : 'Intro: Supernova'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setAudioSource((prev) => (prev === 'synth' ? 'muted' : 'synth'))
+                    }
+                    className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      audioSource === 'synth'
+                        ? 'bg-white text-zinc-950'
+                        : 'bg-zinc-900 text-zinc-200 hover:text-white border border-zinc-700/80'
+                    }`}
+                  >
+                    <Music className="w-3.5 h-3.5" />
+                    {audioSource === 'synth' ? 'Antares SFX On' : 'Play Antares SFX'}
+                  </button>
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                  {[
+                    { label: '01 · Terrain', t: 0.45 },
+                    { label: '02 · Vortex Ring', t: 1.92 },
+                    { label: '03 · Morph Lock', t: 3.25 },
+                    { label: '04 · Materialize', t: 3.78 },
+                    { label: 'Scene 1 · Cover Off', t: 4.55 },
+                    { label: 'Scene 2 · 3/4 Optics', t: 8.1 },
+                    { label: 'Scene 3 · 800m+ Pair', t: 11.45 },
+                  ].map((jump) => (
+                    <button
+                      key={jump.label}
+                      type="button"
+                      onClick={() => {
+                        seekTo(jump.t);
+                        setIsPlaying(true);
+                      }}
+                      className="px-2.5 py-1.5 text-[11px] font-medium rounded-lg border border-zinc-800 bg-zinc-900/90 text-zinc-300 hover:text-white hover:border-zinc-700 transition-colors cursor-pointer whitespace-nowrap"
+                    >
+                      {jump.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Project 41 (Hand-Drawn Stickman 5-Pose Walk Cycle) Quick Action Bar */}
+            {projectId === 'stickman-walk-loop' && (
+              <div className="bg-[#0B0B0F] border border-zinc-800/80 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2 min-w-0">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveTab((prev) => (prev === 'compare' ? 'recreation' : 'compare'));
+                      setAspectMode('9:16');
+                    }}
+                    className={`px-3.5 py-2 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap cursor-pointer ${
+                      activeTab === 'compare'
+                        ? 'bg-white text-zinc-950 border-white'
+                        : 'bg-zinc-900 text-zinc-200 hover:text-white border-zinc-700/80'
+                    }`}
+                  >
+                    {activeTab === 'compare' ? 'Exit Side-by-Side' : 'Side-by-Side vs Original'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setAudioSource((prev) => (prev === 'synth' ? 'muted' : 'synth'))
+                    }
+                    className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      audioSource === 'synth'
+                        ? 'bg-zinc-100 text-zinc-950 border-white'
+                        : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800'
+                    }`}
+                  >
+                    <Music className="w-3.5 h-3.5" />
+                    {audioSource === 'synth' ? 'Step Pulse On' : 'Step Pulse'}
+                  </button>
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                  {[
+                    { label: '1 · Contact', t: 0.02 },
+                    { label: '2 · Down', t: 0.12 },
+                    { label: '3 · Pass', t: 0.22 },
+                    { label: '4 · Peak', t: 0.32 },
+                    { label: '5 · Reach', t: 0.42 },
+                  ].map((jump) => (
+                    <button
+                      key={jump.label}
+                      type="button"
+                      onClick={() => {
+                        setIsPlaying(false);
+                        seekTo(jump.t);
+                      }}
+                      className="px-2.5 py-1.5 text-[11px] font-medium rounded-lg border border-zinc-800 bg-zinc-900/90 text-zinc-300 hover:text-white hover:border-zinc-700 transition-colors cursor-pointer"
+                    >
+                      {jump.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Project 42 (SA Daily Stickman Briefing 10s Prototype) Quick Action Bar */}
+            {projectId === 'sa-stickman-briefing' && (
+              <div className="bg-[#0B0B0F] border border-zinc-800/80 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2 min-w-0">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setAudioSource((prev) => (prev === 'synth' ? 'muted' : 'synth'))
+                    }
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      audioSource === 'synth'
+                        ? 'bg-white text-zinc-950 border-white'
+                        : 'bg-zinc-900 text-zinc-200 hover:text-white border-zinc-700/80'
+                    }`}
+                  >
+                    <Music className="w-3.5 h-3.5" />
+                    {audioSource === 'synth' ? 'Chalk SFX On' : 'Play Chalk SFX'}
+                  </button>
+                  <label className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-300 hover:text-white hover:border-zinc-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer">
+                    <input
+                      type="file"
+                      accept="audio/*"
+                      className="hidden"
+                      onChange={(e) => {
+                        const f = e.target.files?.[0];
+                        if (f) handleUploadCustomAudio(f);
+                        e.currentTarget.value = '';
+                      }}
+                    />
+                    {customAudioUrl && audioSource === 'original'
+                      ? 'Voiceover Active (Replace)'
+                      : 'Upload Voiceover'}
+                  </label>
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                  {[
+                    { label: '1 · Parliament', t: 1.45 },
+                    { label: '2 · Commission', t: 3.35 },
+                    { label: '3 · R9.5B', t: 6.85 },
+                    { label: '4 · Metro Centre', t: 8.55 },
+                  ].map((jump) => (
+                    <button
+                      key={jump.label}
+                      type="button"
+                      onClick={() => {
+                        seekTo(jump.t);
+                        setIsPlaying(true);
+                      }}
+                      className="px-2.5 py-1.5 text-[11px] font-medium rounded-lg border border-zinc-800 bg-zinc-900/90 text-zinc-300 hover:text-white hover:border-zinc-700 transition-colors cursor-pointer"
+                    >
+                      {jump.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Projects 43–46 (Kinetic Typography & Maxxis Through-Tyre Ribbon) Quick Action Bar */}
+            {(projectId === 'hello-flip-stack' ||
+              projectId === 'coming-soon-stretch' ||
+              projectId === 'coming-soon-ribbons' ||
+              projectId === 'maxxis-razr-ribbon') && (
+              <div className="bg-[#0B0B0F] border border-zinc-800/80 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                  {(
+                    [
+                      { id: 'hello-flip-stack', label: '01 · HELLO 3D Stack' },
+                      { id: 'coming-soon-stretch', label: '02 · COMING SOON Stretch' },
+                      { id: 'coming-soon-ribbons', label: '03 · 3D Intersecting Ribbons' },
+                      { id: 'maxxis-razr-ribbon', label: '04 · MAXXIS RAZR AT811' },
+                    ] as { id: ProjectId; label: string }[]
+                  ).map((item) => {
+                    const active = projectId === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => handleSelectProject(item.id)}
+                        className={`px-3 py-2 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                          active
+                            ? 'bg-white text-zinc-950 border-white'
+                            : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800 hover:border-zinc-700'
+                        }`}
+                      >
+                        {item.label}
+                      </button>
+                    );
+                  })}
+                </div>
+                {project.referenceVideoUrl && (
+                <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setActiveTab((prev) => (prev === 'compare' ? 'recreation' : 'compare'))
+                    }
+                    className={`px-3 py-1.5 text-[11px] font-semibold rounded-lg border transition-colors whitespace-nowrap cursor-pointer ${
+                      activeTab === 'compare'
+                        ? 'bg-white text-zinc-950 border-white'
+                        : 'bg-zinc-900 text-zinc-200 hover:text-white border-zinc-700/80'
+                    }`}
+                  >
+                    {activeTab === 'compare' ? 'Exit Side-by-Side' : 'Side-by-Side vs Original'}
+                  </button>
+                </div>
+                )}
+              </div>
+            )}
+
+            {/* Project 47 (Royal Black Royal Mile 15s Kinetic Commercial) Quick Scene Jump Bar */}
+            {projectId === 'royal-black-mile' && (
+              <div className="bg-[#0B0B0F] border border-zinc-800/80 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                  {(
+                    [
+                      { label: '01 · Hook Typewriter', t: 0.0, end: 2.6 },
+                      { label: '02 · Hero → Macro Wipe', t: 2.6, end: 6.0 },
+                      { label: '03 · Stairstep Slot-Roll', t: 6.0, end: 9.6 },
+                      { label: '04 · Wet Action + Roll', t: 9.6, end: 12.5 },
+                      { label: '05 · Royal Black Outro', t: 12.5, end: 15.1 },
+                    ] as { label: string; t: number; end: number }[]
+                  ).map((jump) => {
+                    const active = currentTime >= jump.t && currentTime < jump.end;
+                    return (
+                      <button
+                        key={jump.label}
+                        type="button"
+                        onClick={() => {
+                          seekTo(jump.t);
+                          setIsPlaying(true);
+                        }}
+                        className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                          active
+                            ? 'bg-white text-zinc-950 border-white'
+                            : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800 hover:border-zinc-700'
+                        }`}
+                      >
+                        {jump.label}
+                      </button>
+                    );
+                  })}
+                </div>
+                <span className="text-[11px] font-mono text-zinc-500 whitespace-nowrap">
+                  15.0s · Full-Bleed Plates in Inspector →
+                </span>
+              </div>
+            )}
+
             <div
               onDragOver={(e) => {
                 if (
@@ -5661,6 +6608,45 @@ export default function App() {
               alineDestinyUrls={alineDestinyUrls}
               onUploadAlineDestinySlot={handleUploadAlineDestinySlot}
               onClearAlineDestinySlot={handleClearAlineDestinySlot}
+              orbitalCollapseLayers={orbitalCollapseLayers}
+              onToggleOrbitalCollapseLayer={handleToggleOrbitalCollapseLayer}
+              orbitalCollapseCopy={orbitalCollapseCopy}
+              onChangeOrbitalCollapseCopy={handleChangeOrbitalCollapseCopy}
+              hellaAntaresLayers={hellaAntaresLayers}
+              onToggleHellaAntaresLayer={handleToggleHellaAntaresLayer}
+              hellaAntaresCopy={hellaAntaresCopy}
+              onChangeHellaAntaresCopy={handleChangeHellaAntaresCopy}
+              stickmanWalkLayers={stickmanWalkLayers}
+              onToggleStickmanWalkLayer={handleToggleStickmanWalkLayer}
+              stickmanWalkCopy={stickmanWalkCopy}
+              onChangeStickmanWalkCopy={handleChangeStickmanWalkCopy}
+              saBriefingLayers={saBriefingLayers}
+              onToggleSaBriefingLayer={handleToggleSaBriefingLayer}
+              saBriefingCopy={saBriefingCopy}
+              onChangeSaBriefingCopy={handleChangeSaBriefingCopy}
+              helloFlipLayers={helloFlipLayers}
+              onToggleHelloFlipLayer={handleToggleHelloFlipLayer}
+              helloFlipCopy={helloFlipCopy}
+              onChangeHelloFlipCopy={handleChangeHelloFlipCopy}
+              comingStretchLayers={comingStretchLayers}
+              onToggleComingStretchLayer={handleToggleComingStretchLayer}
+              comingStretchCopy={comingStretchCopy}
+              onChangeComingStretchCopy={handleChangeComingStretchCopy}
+              comingRibbonsLayers={comingRibbonsLayers}
+              onToggleComingRibbonsLayer={handleToggleComingRibbonsLayer}
+              comingRibbonsCopy={comingRibbonsCopy}
+              onChangeComingRibbonsCopy={handleChangeComingRibbonsCopy}
+              maxxisRibbonLayers={maxxisRibbonLayers}
+              onToggleMaxxisRibbonLayer={handleToggleMaxxisRibbonLayer}
+              maxxisRibbonCopy={maxxisRibbonCopy}
+              onChangeMaxxisRibbonCopy={handleChangeMaxxisRibbonCopy}
+              royalMileLayers={royalMileLayers}
+              onToggleRoyalMileLayer={handleToggleRoyalMileLayer}
+              royalMileCopy={royalMileCopy}
+              onChangeRoyalMileCopy={handleChangeRoyalMileCopy}
+              royalMileUrls={royalMileUrls}
+              onUploadRoyalMileImage={handleUploadRoyalMileImage}
+              onClearRoyalMileImage={handleClearRoyalMileImage}
               onResetCurrent={handleResetCurrent}
             />
           </div>

@@ -190,6 +190,55 @@ import {
   ALINE_DESTINY_REF_POSTER_URL,
   ALINE_DESTINY_TOTAL_FRAMES,
 } from './alineDestinyTimeline';
+import {
+  ORBITAL_COLLAPSE_ACTS,
+  ORBITAL_COLLAPSE_DURATION,
+  ORBITAL_COLLAPSE_REFERENCE_URL,
+  ORBITAL_COLLAPSE_TOTAL_FRAMES,
+} from './orbitalCollapseTimeline';
+import {
+  HELLA_ANTARES_ACTS,
+  HELLA_ANTARES_DURATION,
+  HELLA_ANTARES_TOTAL_FRAMES,
+} from './hellaAntaresTimeline';
+import {
+  STICKMAN_WALK_ACTS,
+  STICKMAN_WALK_DURATION,
+  STICKMAN_WALK_REFERENCE_URL,
+  STICKMAN_WALK_TOTAL_FRAMES,
+} from './stickmanWalkTimeline';
+import {
+  SA_BRIEFING_ACTS,
+  SA_BRIEFING_DURATION,
+  SA_BRIEFING_TOTAL_FRAMES,
+} from './saBriefingTimeline';
+import {
+  HELLO_FLIP_ACTS,
+  HELLO_FLIP_DURATION,
+  HELLO_FLIP_REFERENCE_URL,
+  HELLO_FLIP_TOTAL_FRAMES,
+} from './helloFlipTimeline';
+import {
+  COMING_STRETCH_ACTS,
+  COMING_STRETCH_DURATION,
+  COMING_STRETCH_REFERENCE_URL,
+  COMING_STRETCH_TOTAL_FRAMES,
+} from './comingStretchTimeline';
+import {
+  COMING_RIBBONS_ACTS,
+  COMING_RIBBONS_DURATION,
+  COMING_RIBBONS_REFERENCE_URL,
+  COMING_RIBBONS_TOTAL_FRAMES,
+} from './comingRibbonsTimeline';
+import {
+  MAXXIS_RIBBON_ACTS,
+  MAXXIS_RIBBON_DURATION,
+} from './maxxisRibbonTimeline';
+import {
+  ROYAL_MILE_ACTS,
+  ROYAL_MILE_DURATION,
+  ROYAL_MILE_TOTAL_FRAMES,
+} from './royalMileTimeline';
 
 export type ProjectId =
   | 'aesthetic-therapy'
@@ -229,7 +278,16 @@ export type ProjectId =
   | 'metal-cards-3d'
   | 'variant-wheel-3d'
   | 'fuel-covert-editorial'
-  | 'aline-destiny-showcase';
+  | 'aline-destiny-showcase'
+  | 'orbital-collapse-loop'
+  | 'hella-antares-showcase'
+  | 'stickman-walk-loop'
+  | 'sa-stickman-briefing'
+  | 'hello-flip-stack'
+  | 'coming-soon-stretch'
+  | 'coming-soon-ribbons'
+  | 'maxxis-razr-ribbon'
+  | 'royal-black-mile';
 
 export interface ProjectMeta {
   id: ProjectId;
@@ -1090,6 +1148,181 @@ export const STUDIO_LIBRARY: ProjectMeta[] = [
     },
     description:
       '14.50-second (870 frames @ 60fps) editorial automotive commercial for the Team A-Line DESTINY in Black Machine Face (BKMF), built strictly with an Intro + 3 Main Scenes (leaving the outro open for you): opens with a dark obsidian spec sheet where the 2K white-ink drawing rises from shadow; wipes into gallery white where a 24° diamond-cut laser beam transforms the pixel-aligned ink illustration live into the real 2K BKMF photo; locks into a Swiss brutalist DESTINY // BKMF parallax wall with mirrored bottom echo rim and radial ink X-ray pulse; and bursts via a hub-anchored radial aperture match-cut directly onto the real low-angle street photograph of the Destiny BKMF fitted on the slammed black Golf.',
+  },
+  {
+    id: 'orbital-collapse-loop',
+    index: '39',
+    title: 'Orbital Collapse: Gravity Supernova Loop',
+    tagline: '8.67s 9:16 exact seamless loop recreation: Final satellite plunge → 1.14s critical-mass hold → 158-particle supernova starburst → real N-body gravity accretion with shutter capsule blur',
+    duration: ORBITAL_COLLAPSE_DURATION,
+    totalFrames: ORBITAL_COLLAPSE_TOTAL_FRAMES,
+    defaultAspect: '9:16',
+    nativeResolution: '720×1280',
+    referenceVideoUrl: ORBITAL_COLLAPSE_REFERENCE_URL,
+    acts: ORBITAL_COLLAPSE_ACTS,
+    heroJumpTimes: {
+      'oc-act-1': 1.95,
+      'oc-act-2': 2.74,
+      'oc-act-3': 4.45,
+      'oc-act-4': 6.15,
+    },
+    description:
+      'Forensically reverse-engineered 8.67-second (520 frames @ 60fps) seamless loop recreating the exact first-cycle physics of the uploaded monochrome gravity video in razor-sharp HD with zero pixelation: opens with the lone straggler moon plunging into the velvety lunar orb at 1.54s, holding complete critical mass at (0.54, 0.39) until the exact 2.68s supernova detonation into 158 radial shutter-blurred rays across the square arena (y ∈ [9%, 75%]), pulling back together via real 2D Newtonian N-body gravity with high-velocity binary capsule motion blur and orbiting moon sweeps before handoff back to frame 001.',
+  },
+  {
+    id: 'hella-antares-showcase',
+    index: '40',
+    title: 'HELLA ANTARES 9": Silk Particles · Ignition · 800m+',
+    tagline: '14.00s 9:16 Intro + 3 Main Scenes: 52k WebGL silk particle-to-product morph → Cover off & 52-LED ignition → 3/4 optics & heatsink → Twin pair 800m+ beam punch',
+    duration: HELLA_ANTARES_DURATION,
+    totalFrames: HELLA_ANTARES_TOTAL_FRAMES,
+    defaultAspect: '9:16',
+    nativeResolution: '720×1280',
+    referenceVideoUrl: '',
+    acts: HELLA_ANTARES_ACTS,
+    heroJumpTimes: {
+      'ha-act-1': 2.05,
+      'ha-act-2': 5.85,
+      'ha-act-3': 8.65,
+      'ha-act-4': 12.15,
+    },
+    description:
+      '14.00-second (840 frames @ 60fps) 9:16 vertical product commercial for the HELLA Antares 9-Inch LED Spotlight powered by a 51,984-point WebGL 3-in-1 Silk Particle-to-Product Intro: opens with oblique depth-occluded liquid-chalk terrain waves, swings into a spinning silk torus ring with a traveling C-arc dissolve sweep, elastically crystallizes pixel-for-pixel onto the real Antares silhouette (^ chevron, HELLA badge, twin glass lenses & U-bracket), and wipes into the HD covered lamp via a radial optical ignition wave before lifting the cover to ignite all 52 LEDs, turning through 3/4 optics & die-cast heatsink, and firing dual 800m+ night beams.',
+  },
+  {
+    id: 'stickman-walk-loop',
+    index: '41',
+    title: 'Hand-Drawn Stickman: 5-Pose Walk Cycle',
+    tagline: '12.00s 9:16 1:1 forensic recreation: Strict 10fps (on 3s) 5-cel cartoon walk with boxy fists, hollow D-shoes & 2.00s clipped pebble/dash ground loop',
+    duration: STICKMAN_WALK_DURATION,
+    totalFrames: STICKMAN_WALK_TOTAL_FRAMES,
+    defaultAspect: '9:16',
+    nativeResolution: '576×1024',
+    referenceVideoUrl: STICKMAN_WALK_REFERENCE_URL,
+    acts: STICKMAN_WALK_ACTS,
+    heroJumpTimes: {
+      'swl-act-1': 0.0,
+      'swl-act-2': 3.1,
+      'swl-act-3': 6.3,
+      'swl-act-4': 9.4,
+    },
+    description:
+      'Forensically reverse-engineered 12.00-second (720 frames @ 60fps) infinite-resolution vector recreation of the uploaded hand-drawn white-on-black stickman walk loop (music ignored): reproduces all 5 hand-inked animation cels held strictly on 3s (10.00 fps / 0.100s per pose = 120 BPM stride) — Contact with jaunty scooped arm & heel-strike oval shoe, lowest-head Down recoil with 90° rear kickback, Rising Pass, tallest Peak Pass, and hovering Reach — complete with sketchy overlapped head circle, boxy mitten fists, hollow flat-bottomed D-shoes, and the exact floating white horizon bar (y = 55.08%, x ∈ [23.4%, 76.4%]) with its alternating 6px pebble & 20px road dash marching left at 19.2px per step in a seamless 2.00s cycle.',
+  },
+  {
+    id: 'sa-stickman-briefing',
+    index: '42',
+    title: 'SA Daily Briefing: 10s Stickman News Prototype',
+    tagline: '10.00s 9:16 interactive TikTok pilot: 10fps multi-character chalk scenes (Parliament & AGOA → Commission Intercept → R9.5B Boulder & Metro Centre) with live editable script & voiceover upload',
+    duration: SA_BRIEFING_DURATION,
+    totalFrames: SA_BRIEFING_TOTAL_FRAMES,
+    defaultAspect: '9:16',
+    nativeResolution: '576×1024',
+    referenceVideoUrl: '',
+    acts: SA_BRIEFING_ACTS,
+    heroJumpTimes: {
+      'sab-act-1': 1.85,
+      'sab-act-2': 4.65,
+      'sab-act-3': 7.45,
+    },
+    description:
+      'Interactive 10.00-second (600 frames @ 60fps) TikTok prototype adapting the 10fps hand-drawn white-chalk-on-black stickman style into a repeatable South African news, politics & history briefing format: Beat 1 opens with the walking host panning into a National Assembly podium (tie, mic, seated MPs & sliding JAN 1 AGOA cargo crate); Beat 2 animates a 3-character Pretoria commission sprint, mid-frame intercept burst, and SECURITY TIGHTENED padlock snap; Beat 3 contrasts a briefcase-carrying mayor against a giant R9.5B chalk boulder before sliding to a fire-hit Metro Centre sketch with 3,000 staff marching back in. Supports live editable captions, character tags, subtext numbers, procedural chalk SFX, and custom voiceover upload.',
+  },
+  {
+    id: 'hello-flip-stack',
+    index: '43',
+    title: '3D Kinetic Type: Flipping HELLO Prism Stack',
+    tagline: '6.00s 9:16 Three.js 3-bar alternating Black/White square prisms with 1px edges, cascading stagger & 12× speed-ramp burst',
+    duration: HELLO_FLIP_DURATION,
+    totalFrames: HELLO_FLIP_TOTAL_FRAMES,
+    defaultAspect: '9:16',
+    nativeResolution: '720×1280',
+    referenceVideoUrl: HELLO_FLIP_REFERENCE_URL,
+    acts: HELLO_FLIP_ACTS,
+    heroJumpTimes: {
+      'hf-act-1': 0.25,
+      'hf-act-2': 1.23,
+      'hf-act-3': 2.55,
+    },
+    description:
+      'Forensically reverse-engineered 6.00-second (2 × 3.00s seamless cycles @ 60fps) Three.js WebGL recreation of the stacked 3D HELLO flip-sign: 3 horizontal square-section prisms (72% width × 39.5% height) with alternating pure Black/White/Black polarity, crisp 1px wireframe edge rules, cascading Bottom→Middle→Top rotational stagger, and an exact integrated S-curve velocity burst surging 12× at t = 1.23s before settling smoothly back into slow cruise.',
+  },
+  {
+    id: 'coming-soon-stretch',
+    index: '44',
+    title: 'Variable Kinetic Type: COMING SOON Stretch',
+    tagline: '4.00s 1:1 zero-sum parametric vector stretch: stadium O ↔ solid-slab I (top) & O1 ↔ narrow O2 + thick-stem N (bottom)',
+    duration: COMING_STRETCH_DURATION,
+    totalFrames: COMING_STRETCH_TOTAL_FRAMES,
+    defaultAspect: '1:1',
+    nativeResolution: '720×720',
+    referenceVideoUrl: COMING_STRETCH_REFERENCE_URL,
+    acts: COMING_STRETCH_ACTS,
+    heroJumpTimes: {
+      'cs-act-1': 0.2,
+      'cs-act-2': 1.15,
+      'cs-act-3': 1.72,
+    },
+    description:
+      'Forensically reverse-engineered 4.00-second (2 × 2.00s seamless cycles @ 60fps) parametric vector recreation of the COMING SOON variable-width stretch: exact 0.40s dead-still holds alternating with 0.58s hydraulic S-curve snaps while locking both lines to 80.0% width (zero outer edge movement). Uses custom constant-stroke-weight stadium capsule paths (zero arc distortion), solid white slab expansion on I, and compressed O2 + +40px thick left-stem N expansion.',
+  },
+  {
+    id: 'coming-soon-ribbons',
+    index: '45',
+    title: '3D Kinetic Ribbons: Intersecting COMING SOON',
+    tagline: '4.50s 1:1 Three.js dual ±31° tilted cylinders: solid white front arcs, hollow outline back (Ring A) & solid grey back (Ring B)',
+    duration: COMING_RIBBONS_DURATION,
+    totalFrames: COMING_RIBBONS_TOTAL_FRAMES,
+    defaultAspect: '1:1',
+    nativeResolution: '720×720',
+    referenceVideoUrl: COMING_RIBBONS_REFERENCE_URL,
+    acts: COMING_RIBBONS_ACTS,
+    heroJumpTimes: {
+      'cr-act-1': 0.5,
+      'cr-act-2': 2.0,
+      'cr-act-3': 3.6,
+    },
+    description:
+      'Forensically reverse-engineered 4.50-second (270 frames @ 60fps) Three.js WebGL recreation of the dual intersecting COMING SOON 3D text ribbons: two co-centered open cylinders tilted ±31° roll and +14.5° pitch rotating at exact constant linear velocity (120° per 4.50s matching 3× circumferential repeats seamlessly). Ring A renders solid pure-white front with hollow stroked-outline back; Ring B renders solid white front with muted grey back and true alpha-tested 3D Z-buffer X-occlusion.',
+  },
+  {
+    id: 'maxxis-razr-ribbon',
+    index: '46',
+    title: 'Maxxis RAZR AT811: 3D Through-Tyre Ribbon',
+    tagline: '4.50s 1:1 Three.js single MAXXIS RAZR AT811 ribbon looping straight through the transparent tyre bore & across the front tread',
+    duration: MAXXIS_RIBBON_DURATION,
+    totalFrames: Math.round(MAXXIS_RIBBON_DURATION * 60),
+    defaultAspect: '1:1',
+    nativeResolution: '1080×1080',
+    referenceVideoUrl: '',
+    acts: MAXXIS_RIBBON_ACTS,
+    heroJumpTimes: {
+      'front-sweep': 0.6,
+      'bore-return': 2.8,
+    },
+    description:
+      'Custom 4.50-second seamless 3D product kinetic showcase featuring the cleaned Maxxis RAZR AT811 tyre (studio background, floor shadow, and center bore cleanly removed) interlocked with a single continuous all-caps MAXXIS RAZR AT811 3D text cylinder. Uses a true 3-layer composite (BackSide hollow-outline/grey ribbon visible through the open center bore → transparent tyre cutout with live tread-clipped ribbon contact shadow → razor-sharp FrontSide pure white ribbon sweeping across the front tread blocks).',
+  },
+  {
+    id: 'royal-black-mile',
+    index: '47',
+    title: 'Royal Black Royal Mile: 15s Kinetic Ad',
+    tagline: '15.00s 9:16 pure monochrome kinetic typography + full-bleed edge-to-edge photography (bar-wipe Hero → Macro, monumental stairstep slot-roll & wet action roll)',
+    duration: ROYAL_MILE_DURATION,
+    totalFrames: ROYAL_MILE_TOTAL_FRAMES,
+    defaultAspect: '9:16',
+    nativeResolution: '1080×1920',
+    referenceVideoUrl: '',
+    acts: ROYAL_MILE_ACTS,
+    heroJumpTimes: {
+      'rm-act-1': 0.80,
+      'rm-act-2': 3.55,
+      'rm-act-3': 8.05,
+      'rm-act-4': 10.60,
+      'rm-act-5': 14.30,
+    },
+    description:
+      'Original 15.00-second (900 frames @ 60fps) monochrome editorial commercial for the Royal Black Royal Mile summer touring tyre: opens with an oversized 2-line re-centering blurred typewriter hook, sweeps a full-height vertical bar directly across full-bleed Plate 01 (Hero 3/4 Tyre) into Plate 02 (4-Groove Wet Tread Macro), punches into a monumental 4-row staggered Swiss slot-roll, cuts to full-bleed Plate 03 (Wet Road Action) behind a bold vertical suffix roll, and closes with a pure condensed ROYAL BLACK · ROYAL MILE typographic sign-off.',
   },
 ];
 

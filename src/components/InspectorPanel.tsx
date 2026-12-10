@@ -237,6 +237,67 @@ import {
   DEFAULT_ALINE_DESTINY_COPY,
   DEFAULT_ALINE_DESTINY_LAYERS,
 } from '../engine/alineDestinyTimeline';
+import {
+  DEFAULT_ORBITAL_COLLAPSE_COPY,
+  DEFAULT_ORBITAL_COLLAPSE_LAYERS,
+  LunarToneMode,
+  ORBITAL_COLLAPSE_SEEDS,
+  OrbitalCollapseCustomCopy,
+  OrbitalCollapseLayerFlags,
+} from '../engine/orbitalCollapseTimeline';
+import {
+  DEFAULT_HELLA_ANTARES_COPY,
+  DEFAULT_HELLA_ANTARES_LAYERS,
+  HellaAntaresCustomCopy,
+  HellaAntaresLayerFlags,
+} from '../engine/hellaAntaresTimeline';
+import {
+  DEFAULT_STICKMAN_WALK_COPY,
+  DEFAULT_STICKMAN_WALK_LAYERS,
+  StickmanColorTheme,
+  StickmanWalkCustomCopy,
+  StickmanWalkLayerFlags,
+} from '../engine/stickmanWalkTimeline';
+import {
+  DEFAULT_HELLO_FLIP_COPY,
+  DEFAULT_HELLO_FLIP_LAYERS,
+  HelloFlipCustomCopy,
+  HelloFlipLayerFlags,
+} from '../engine/helloFlipTimeline';
+import {
+  ComingStretchCustomCopy,
+  ComingStretchLayerFlags,
+  DEFAULT_COMING_STRETCH_COPY,
+  DEFAULT_COMING_STRETCH_LAYERS,
+} from '../engine/comingStretchTimeline';
+import {
+  ComingRibbonsCustomCopy,
+  ComingRibbonsLayerFlags,
+  DEFAULT_COMING_RIBBONS_COPY,
+  DEFAULT_COMING_RIBBONS_LAYERS,
+} from '../engine/comingRibbonsTimeline';
+import {
+  DEFAULT_MAXXIS_RIBBON_COPY,
+  DEFAULT_MAXXIS_RIBBON_LAYERS,
+  MaxxisRibbonCustomCopy,
+  MaxxisRibbonLayerFlags,
+} from '../engine/maxxisRibbonTimeline';
+import {
+  DEFAULT_ROYAL_MILE_COPY,
+  DEFAULT_ROYAL_MILE_LAYERS,
+  ROYAL_MILE_SLOTS,
+  RoyalMileCustomCopy,
+  RoyalMileCustomUrls,
+  RoyalMileLayerFlags,
+  RoyalMileSlotKey,
+} from '../engine/royalMileTimeline';
+import {
+  DEFAULT_SA_BRIEFING_COPY,
+  DEFAULT_SA_BRIEFING_LAYERS,
+  SaBriefingCustomCopy,
+  SaBriefingLayerFlags,
+  SaBriefingTheme,
+} from '../engine/saBriefingTimeline';
 import { LoadedDrivePhoto } from '../services/googleDriveBoesman';
 
 interface InspectorPanelProps {
@@ -507,6 +568,45 @@ interface InspectorPanelProps {
   alineDestinyUrls: AlineDestinyUrls;
   onUploadAlineDestinySlot: (slot: AlineDestinySlotKey, file: File) => void;
   onClearAlineDestinySlot: (slot: AlineDestinySlotKey) => void;
+  orbitalCollapseLayers: OrbitalCollapseLayerFlags;
+  onToggleOrbitalCollapseLayer: (key: keyof OrbitalCollapseLayerFlags) => void;
+  orbitalCollapseCopy: OrbitalCollapseCustomCopy;
+  onChangeOrbitalCollapseCopy: (patch: Partial<OrbitalCollapseCustomCopy>) => void;
+  hellaAntaresLayers: HellaAntaresLayerFlags;
+  onToggleHellaAntaresLayer: (key: keyof HellaAntaresLayerFlags) => void;
+  hellaAntaresCopy: HellaAntaresCustomCopy;
+  onChangeHellaAntaresCopy: (patch: Partial<HellaAntaresCustomCopy>) => void;
+  stickmanWalkLayers: StickmanWalkLayerFlags;
+  onToggleStickmanWalkLayer: (key: keyof StickmanWalkLayerFlags) => void;
+  stickmanWalkCopy: StickmanWalkCustomCopy;
+  onChangeStickmanWalkCopy: (patch: Partial<StickmanWalkCustomCopy>) => void;
+  saBriefingLayers: SaBriefingLayerFlags;
+  onToggleSaBriefingLayer: (key: keyof SaBriefingLayerFlags) => void;
+  saBriefingCopy: SaBriefingCustomCopy;
+  onChangeSaBriefingCopy: (patch: Partial<SaBriefingCustomCopy>) => void;
+  helloFlipLayers: HelloFlipLayerFlags;
+  onToggleHelloFlipLayer: (key: keyof HelloFlipLayerFlags) => void;
+  helloFlipCopy: HelloFlipCustomCopy;
+  onChangeHelloFlipCopy: (patch: Partial<HelloFlipCustomCopy>) => void;
+  comingStretchLayers: ComingStretchLayerFlags;
+  onToggleComingStretchLayer: (key: keyof ComingStretchLayerFlags) => void;
+  comingStretchCopy: ComingStretchCustomCopy;
+  onChangeComingStretchCopy: (patch: Partial<ComingStretchCustomCopy>) => void;
+  comingRibbonsLayers: ComingRibbonsLayerFlags;
+  onToggleComingRibbonsLayer: (key: keyof ComingRibbonsLayerFlags) => void;
+  comingRibbonsCopy: ComingRibbonsCustomCopy;
+  onChangeComingRibbonsCopy: (patch: Partial<ComingRibbonsCustomCopy>) => void;
+  maxxisRibbonLayers: MaxxisRibbonLayerFlags;
+  onToggleMaxxisRibbonLayer: (key: keyof MaxxisRibbonLayerFlags) => void;
+  maxxisRibbonCopy: MaxxisRibbonCustomCopy;
+  onChangeMaxxisRibbonCopy: (patch: Partial<MaxxisRibbonCustomCopy>) => void;
+  royalMileLayers: RoyalMileLayerFlags;
+  onToggleRoyalMileLayer: (key: keyof RoyalMileLayerFlags) => void;
+  royalMileCopy: RoyalMileCustomCopy;
+  onChangeRoyalMileCopy: (patch: Partial<RoyalMileCustomCopy>) => void;
+  royalMileUrls: RoyalMileCustomUrls;
+  onUploadRoyalMileImage: (key: RoyalMileSlotKey, file: File) => void;
+  onClearRoyalMileImage: (key: RoyalMileSlotKey) => void;
   onResetCurrent: () => void;
 }
 
@@ -891,6 +991,113 @@ const ALINE_DESTINY_LAYER_ITEMS: {
   { key: 'studioSheenSweep', label: 'Diamond-Cut Metallic Sheen', detail: 'Diagonal specular light glides across machined silver spokes & outer lip' },
 ];
 
+const ORBITAL_COLLAPSE_LAYER_ITEMS: {
+  key: keyof OrbitalCollapseLayerFlags;
+  label: string;
+  detail: string;
+}[] = [
+  { key: 'atmosphericHalo', label: '2.35× Exponential Lunar Halo', detail: 'Exact measured wide velvety atmospheric bloom around every orb & star' },
+  { key: 'shutterMotionBlur', label: '180° Shutter Capsule Motion Blur', detail: 'Multi-tap velocity streaks on fast binary slingshots & plunging moons' },
+  { key: 'radialExplosionStreaks', label: '2.68s Supernova Radial Rays', detail: 'Razor-sharp 360° starburst streak lines & core bloom on detonation' },
+  { key: 'orbitalAccretionMoons', label: 'Keplerian Orbiting Satellites', detail: 'Swirling outer moons spiraling in around the dominant orb from 5.0–7.5s' },
+  { key: 'autoDynamicFraming', label: 'Impact Auto-Framing Zoom', detail: 'Smooth radius & center settle (42px → 49.5px) after the 1.54s straggler hit' },
+  { key: 'subtleFilmGrain', label: 'Subtle Darkroom Film Grain', detail: 'Optional fine monochrome analog grain (off by default for pristine HD)' },
+];
+
+const HELLA_ANTARES_LAYER_ITEMS: {
+  key: keyof HellaAntaresLayerFlags;
+  label: string;
+  detail: string;
+}[] = [
+  { key: 'silkParticleIntro', label: 'Intro · 3-in-1 Silk Particle Morph', detail: '51,984 WebGL points: Terrain waves → Torus C-arc → Image-sampled Antares lock' },
+  { key: 'supernovaIntro', label: 'Intro · Pure-White Supernova (Alt)', detail: 'Toggle Silk Particles off to switch back to the Newtonian white star blast' },
+  { key: 'coverLiftReveal', label: 'Scene 1 · Protective Cover Lift', detail: '1:1 pixel-registered matte cover gliding off to reveal the glowing ^ DRL' },
+  { key: 'stagedLedIgnition', label: 'Scene 1 · 52-LED Staged Ignition', detail: 'Staggered optical glints across all 7 umbrella reflectors & twin projector domes' },
+  { key: 'studioRimLighting', label: 'Studio Overhead Rim Lighting', detail: 'Sweeping dark-slate specular lighting on the 3/4 optics & die-cast heatsink' },
+  { key: 'volumetricBeams', label: 'Scene 3 · Dual 800m+ Beam Cones', detail: 'Additive 5,700K twin volumetric beams & night atmosphere particles' },
+  { key: 'specTypography', label: 'Swiss Editorial Spec Figures', detail: 'Clean unboxed 8,500 LM, 52 LEDs, 5,700K, 215W & 800m+ typography' },
+];
+
+const STICKMAN_WALK_LAYER_ITEMS: {
+  key: keyof StickmanWalkLayerFlags;
+  label: string;
+  detail: string;
+}[] = [
+  { key: 'handDrawnStickman', label: '5-Cel Hand-Drawn Stickman', detail: 'Forensically traced Contact → Down → Pass → Peak → Reach poses' },
+  { key: 'cartoonShoesAndFists', label: 'Boxy Mitten Fists & D-Shoes', detail: 'Authentic hollow rounded-square fists & cartoon wedge shoes' },
+  { key: 'groundLine', label: 'Floating White Ground Rule', detail: '53%-width horizontal horizon bar anchored at y = 55.08%' },
+  { key: 'scrollingPebbles', label: 'Scrolling Pebbles & Road Dash', detail: 'Alternating 6px pebble & 20px dash marching left at 19.2px/step' },
+  { key: 'stepped10fpsTiming', label: 'Strict 10fps Stepped Ground', detail: 'Lock ground scroll to 0.10s animation steps (off = silky 60fps scroll)' },
+  { key: 'subtleInkBoil', label: 'Subtle Hand-Inked Line Boil', detail: 'Optional fine organic frame-to-frame chalk tremor' },
+];
+
+const SA_BRIEFING_LAYER_ITEMS: {
+  key: keyof SaBriefingLayerFlags;
+  label: string;
+  detail: string;
+}[] = [
+  { key: 'stickmanActors', label: '10fps Multi-Character Stickmen', detail: 'Walking host, podium speaker, seated MPs, sprinter, interceptor & staff' },
+  { key: 'characterLabels', label: 'Floating Role Labels', detail: 'Clean minimal tags above speakers, institutions & municipal leaders' },
+  { key: 'chalkSubtextProps', label: 'Chalk Visual Subtext Props', detail: 'JAN 1 AGOA cargo crate, security padlock, R9.5B boulder & Metro Centre' },
+  { key: 'syncedCaptions', label: 'Lower-Third Spoken Captions', detail: 'Clean 2-line TikTok-readable headlines synced to each story beat' },
+  { key: 'headerKicker', label: 'Top Channel Kicker & Progress', detail: 'Minimal briefing title, beat number & 10-second progress rule' },
+  { key: 'subtleInkBoil', label: '10fps Hand-Drawn Ink Boil', detail: 'Authentic subtle hand-inked chalk jitter matching Study 41' },
+];
+
+const HELLO_FLIP_LAYER_ITEMS: {
+  key: keyof HelloFlipLayerFlags;
+  label: string;
+  detail: string;
+}[] = [
+  { key: 'alternatingPolarity', label: 'Alternating Black / White / Black', detail: 'Middle prism inverted pure white (#FFFFFF) with black text' },
+  { key: 'wireframeEdges', label: 'Crisp 1px Prism Edge Borders', detail: 'Subtle architectural hairline edges separating black prisms from void' },
+  { key: 'phaseCascade', label: 'Staggered Wave Cascade', detail: 'Bottom → Middle → Top rotational phase lead creating mechanical ripple' },
+  { key: 'speedRampBurst', label: '12× S-Curve Speed-Ramp Burst', detail: 'Slow cruise surging at 1.23s then settling cleanly (off = constant spin)' },
+];
+
+const COMING_STRETCH_LAYER_ITEMS: {
+  key: keyof ComingStretchLayerFlags;
+  label: string;
+  detail: string;
+}[] = [
+  { key: 'constantStrokeVectors', label: 'Constant-Stroke Parametric Paths', detail: 'True stadium-capsule O curves without scaleX distortion' },
+  { key: 'solidStemSlabExpansion', label: 'Solid-Slab I & Thick-Stem N', detail: 'Exact reference block-I expansion + +40px left-stem N expansion' },
+  { key: 'zeroSumLockGuides', label: 'Zero-Sum Rail Guides', detail: 'Show hairline vertical guides proving outer edges stay 100% frozen' },
+  { key: 'footerCreditLine', label: 'Muted Ochre Footer Tag', detail: 'Optional minimal caption anchored at y = 87.5%' },
+];
+
+const COMING_RIBBONS_LAYER_ITEMS: {
+  key: keyof ComingRibbonsLayerFlags;
+  label: string;
+  detail: string;
+}[] = [
+  { key: 'hollowOutlineBackRing', label: 'Ring A · Hollow Outline Back', detail: 'Back half of top-left→bottom-right cylinder rendered as crisp vector stroke' },
+  { key: 'solidGreyBackRing', label: 'Ring B · Dimmed Grey Back', detail: 'Back half of bottom-left→top-right cylinder rendered in solid #707070 grey' },
+  { key: 'true3dDepthOcclusion', label: 'True 3D X-Crossing Z-Occlusion', detail: 'Alpha-tested WebGL depth write cleanly layering intersecting front bands' },
+  { key: 'footerHandle', label: 'Tracked Bottom Caption', detail: 'Minimal wide-tracked uppercase label below the 3D ribbon orb' },
+];
+
+const MAXXIS_RIBBON_LAYER_ITEMS: {
+  key: keyof MaxxisRibbonLayerFlags;
+  label: string;
+  detail: string;
+}[] = [
+  { key: 'backRibbonPass', label: 'Back Ribbon (Through Center Bore)', detail: '3D BackSide pass visible curving straight through the transparent tyre hole' },
+  { key: 'hollowOutlineBack', label: 'Hollow Outline Back (vs Dimmed Grey)', detail: 'Toggle between crisp stroked outline and muted grey on the rear ribbon arc' },
+  { key: 'treadContactShadow', label: 'Live Tread Contact Shadow', detail: 'Soft studio shadow cast by the front ribbon strictly onto the rubber tread' },
+  { key: 'studioVignette', label: 'Obsidian Studio Vignette', detail: 'Subtle dark radial backdrop lift behind the matte charcoal tyre' },
+];
+
+const ROYAL_MILE_LAYER_ITEMS: {
+  key: keyof RoyalMileLayerFlags;
+  label: string;
+  detail: string;
+}[] = [
+  { key: 'directionalMotionBlur', label: '180° Directional Shutter Blur', detail: 'Authentic horizontal/vertical 24fps motion smear on backspaces, bar wipes & slot-rolls' },
+  { key: 'fullBleedPhotography', label: 'Full-Bleed Product Photography', detail: 'Edge-to-edge Hero Tyre, 4-Groove Macro & Wet Road plates behind editorial typography' },
+  { key: 'subtleFilmGrain', label: 'Subtle 24fps Film Grain', detail: 'Fine monochrome optical grain unifying typography & dark studio photography' },
+];
+
 export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   projectId,
   aestheticLayers,
@@ -1124,6 +1331,45 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   alineDestinyUrls,
   onUploadAlineDestinySlot,
   onClearAlineDestinySlot,
+  orbitalCollapseLayers,
+  onToggleOrbitalCollapseLayer,
+  orbitalCollapseCopy,
+  onChangeOrbitalCollapseCopy,
+  hellaAntaresLayers,
+  onToggleHellaAntaresLayer,
+  hellaAntaresCopy,
+  onChangeHellaAntaresCopy,
+  stickmanWalkLayers,
+  onToggleStickmanWalkLayer,
+  stickmanWalkCopy,
+  onChangeStickmanWalkCopy,
+  saBriefingLayers,
+  onToggleSaBriefingLayer,
+  saBriefingCopy,
+  onChangeSaBriefingCopy,
+  helloFlipLayers,
+  onToggleHelloFlipLayer,
+  helloFlipCopy,
+  onChangeHelloFlipCopy,
+  comingStretchLayers,
+  onToggleComingStretchLayer,
+  comingStretchCopy,
+  onChangeComingStretchCopy,
+  comingRibbonsLayers,
+  onToggleComingRibbonsLayer,
+  comingRibbonsCopy,
+  onChangeComingRibbonsCopy,
+  maxxisRibbonLayers,
+  onToggleMaxxisRibbonLayer,
+  maxxisRibbonCopy,
+  onChangeMaxxisRibbonCopy,
+  royalMileLayers,
+  onToggleRoyalMileLayer,
+  royalMileCopy,
+  onChangeRoyalMileCopy,
+  royalMileUrls,
+  onUploadRoyalMileImage,
+  onClearRoyalMileImage,
   onResetCurrent,
 }) => {
   const isModified =
@@ -1266,6 +1512,34 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
       ? JSON.stringify(alineDestinyLayers) !== JSON.stringify(DEFAULT_ALINE_DESTINY_LAYERS) ||
         JSON.stringify(alineDestinyCopy) !== JSON.stringify(DEFAULT_ALINE_DESTINY_COPY) ||
         Object.values(alineDestinyUrls).some(Boolean)
+      : projectId === 'orbital-collapse-loop'
+      ? JSON.stringify(orbitalCollapseLayers) !== JSON.stringify(DEFAULT_ORBITAL_COLLAPSE_LAYERS) ||
+        JSON.stringify(orbitalCollapseCopy) !== JSON.stringify(DEFAULT_ORBITAL_COLLAPSE_COPY)
+      : projectId === 'hella-antares-showcase'
+      ? JSON.stringify(hellaAntaresLayers) !== JSON.stringify(DEFAULT_HELLA_ANTARES_LAYERS) ||
+        JSON.stringify(hellaAntaresCopy) !== JSON.stringify(DEFAULT_HELLA_ANTARES_COPY)
+      : projectId === 'stickman-walk-loop'
+      ? JSON.stringify(stickmanWalkLayers) !== JSON.stringify(DEFAULT_STICKMAN_WALK_LAYERS) ||
+        JSON.stringify(stickmanWalkCopy) !== JSON.stringify(DEFAULT_STICKMAN_WALK_COPY)
+      : projectId === 'sa-stickman-briefing'
+      ? JSON.stringify(saBriefingLayers) !== JSON.stringify(DEFAULT_SA_BRIEFING_LAYERS) ||
+        JSON.stringify(saBriefingCopy) !== JSON.stringify(DEFAULT_SA_BRIEFING_COPY)
+      : projectId === 'hello-flip-stack'
+      ? JSON.stringify(helloFlipLayers) !== JSON.stringify(DEFAULT_HELLO_FLIP_LAYERS) ||
+        JSON.stringify(helloFlipCopy) !== JSON.stringify(DEFAULT_HELLO_FLIP_COPY)
+      : projectId === 'coming-soon-stretch'
+      ? JSON.stringify(comingStretchLayers) !== JSON.stringify(DEFAULT_COMING_STRETCH_LAYERS) ||
+        JSON.stringify(comingStretchCopy) !== JSON.stringify(DEFAULT_COMING_STRETCH_COPY)
+      : projectId === 'coming-soon-ribbons'
+      ? JSON.stringify(comingRibbonsLayers) !== JSON.stringify(DEFAULT_COMING_RIBBONS_LAYERS) ||
+        JSON.stringify(comingRibbonsCopy) !== JSON.stringify(DEFAULT_COMING_RIBBONS_COPY)
+      : projectId === 'maxxis-razr-ribbon'
+      ? JSON.stringify(maxxisRibbonLayers) !== JSON.stringify(DEFAULT_MAXXIS_RIBBON_LAYERS) ||
+        JSON.stringify(maxxisRibbonCopy) !== JSON.stringify(DEFAULT_MAXXIS_RIBBON_COPY)
+      : projectId === 'royal-black-mile'
+      ? JSON.stringify(royalMileLayers) !== JSON.stringify(DEFAULT_ROYAL_MILE_LAYERS) ||
+        JSON.stringify(royalMileCopy) !== JSON.stringify(DEFAULT_ROYAL_MILE_COPY) ||
+        Object.keys(royalMileUrls).length > 0
       : JSON.stringify(resistanceLayers) !== JSON.stringify(DEFAULT_RESISTANCE_LAYERS) ||
         JSON.stringify(resistanceCopy) !== JSON.stringify(DEFAULT_RESISTANCE_COPY) ||
         resistanceCustomPhotos.length > 0;
@@ -1694,6 +1968,96 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 item.detail,
                 alineDestinyLayers[item.key],
                 () => onToggleAlineDestinyLayer(item.key)
+              )
+            )
+          : projectId === 'orbital-collapse-loop'
+          ? ORBITAL_COLLAPSE_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                orbitalCollapseLayers[item.key],
+                () => onToggleOrbitalCollapseLayer(item.key)
+              )
+            )
+          : projectId === 'hella-antares-showcase'
+          ? HELLA_ANTARES_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                hellaAntaresLayers[item.key],
+                () => onToggleHellaAntaresLayer(item.key)
+              )
+            )
+          : projectId === 'stickman-walk-loop'
+          ? STICKMAN_WALK_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                stickmanWalkLayers[item.key],
+                () => onToggleStickmanWalkLayer(item.key)
+              )
+            )
+          : projectId === 'sa-stickman-briefing'
+          ? SA_BRIEFING_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                saBriefingLayers[item.key],
+                () => onToggleSaBriefingLayer(item.key)
+              )
+            )
+          : projectId === 'hello-flip-stack'
+          ? HELLO_FLIP_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                helloFlipLayers[item.key],
+                () => onToggleHelloFlipLayer(item.key)
+              )
+            )
+          : projectId === 'coming-soon-stretch'
+          ? COMING_STRETCH_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                comingStretchLayers[item.key],
+                () => onToggleComingStretchLayer(item.key)
+              )
+            )
+          : projectId === 'coming-soon-ribbons'
+          ? COMING_RIBBONS_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                comingRibbonsLayers[item.key],
+                () => onToggleComingRibbonsLayer(item.key)
+              )
+            )
+          : projectId === 'maxxis-razr-ribbon'
+          ? MAXXIS_RIBBON_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                maxxisRibbonLayers[item.key],
+                () => onToggleMaxxisRibbonLayer(item.key)
+              )
+            )
+          : projectId === 'royal-black-mile'
+          ? ROYAL_MILE_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                royalMileLayers[item.key],
+                () => onToggleRoyalMileLayer(item.key)
               )
             )
           : WAGTAIL_LAYER_ITEMS.map((item) =>
@@ -5783,6 +6147,797 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                   maxLength={44}
                   onChange={(e) => onChangeAlineDestinyCopy({ fitmentBar: e.target.value })}
                   className="w-full px-2.5 py-1.5 text-xs font-mono text-zinc-100 bg-black/70 border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
+                />
+              </label>
+            </div>
+          </>
+        ) : projectId === 'orbital-collapse-loop' ? (
+          <>
+            <div className="flex flex-col gap-3">
+              <div className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-zinc-400 font-medium">Physics Trajectory Seed</span>
+                <div className="grid grid-cols-2 gap-1.5">
+                  {ORBITAL_COLLAPSE_SEEDS.map((item, idx) => {
+                    const active = orbitalCollapseCopy.seedIndex === idx;
+                    return (
+                      <button
+                        key={item.seed}
+                        type="button"
+                        onClick={() => onChangeOrbitalCollapseCopy({ seedIndex: idx })}
+                        className={`px-2.5 py-2 rounded-lg border text-[11px] font-medium text-left transition-colors cursor-pointer ${
+                          active
+                            ? 'border-blue-500 bg-blue-500/10 text-zinc-100'
+                            : 'border-zinc-800 bg-black/40 text-zinc-400 hover:border-zinc-700'
+                        }`}
+                      >
+                        {item.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-zinc-400 font-medium">Lunar Luminance Grade</span>
+                <div className="grid grid-cols-3 gap-1.5">
+                  {(
+                    [
+                      { id: 'pure-white', label: 'Bright White' },
+                      { id: 'cold-silver', label: 'Cold Silver' },
+                      { id: 'authentic-matte', label: 'Matte Grey' },
+                    ] as { id: LunarToneMode; label: string }[]
+                  ).map((mode) => {
+                    const active = orbitalCollapseCopy.toneMode === mode.id;
+                    return (
+                      <button
+                        key={mode.id}
+                        type="button"
+                        onClick={() => onChangeOrbitalCollapseCopy({ toneMode: mode.id })}
+                        className={`px-2 py-2 rounded-lg border text-[11px] font-medium transition-colors cursor-pointer ${
+                          active
+                            ? 'border-blue-500 bg-blue-500/10 text-zinc-100'
+                            : 'border-zinc-800 bg-black/40 text-zinc-400 hover:border-zinc-700'
+                        }`}
+                      >
+                        {mode.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <label className="flex flex-col gap-1">
+                <div className="flex items-center justify-between text-[11px]">
+                  <span className="text-zinc-400">Supernova Particle Count</span>
+                  <span className="font-mono text-zinc-300 tabular-nums">
+                    {orbitalCollapseCopy.particleCount}
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  min={80}
+                  max={210}
+                  step={6}
+                  value={orbitalCollapseCopy.particleCount}
+                  onChange={(e) =>
+                    onChangeOrbitalCollapseCopy({ particleCount: Number(e.target.value) })
+                  }
+                  className="w-full accent-blue-500 cursor-pointer"
+                />
+              </label>
+
+              <label className="flex flex-col gap-1">
+                <div className="flex items-center justify-between text-[11px]">
+                  <span className="text-zinc-400">Atmospheric Halo Bloom</span>
+                  <span className="font-mono text-zinc-300 tabular-nums">
+                    {Math.round(orbitalCollapseCopy.haloIntensity * 100)}%
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  min={0.4}
+                  max={1.5}
+                  step={0.05}
+                  value={orbitalCollapseCopy.haloIntensity}
+                  onChange={(e) =>
+                    onChangeOrbitalCollapseCopy({ haloIntensity: Number(e.target.value) })
+                  }
+                  className="w-full accent-blue-500 cursor-pointer"
+                />
+              </label>
+            </div>
+          </>
+        ) : projectId === 'hella-antares-showcase' ? (
+          <>
+            <div className="flex flex-col gap-2.5">
+              <div className="grid grid-cols-2 gap-2">
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Brand</span>
+                  <input
+                    type="text"
+                    value={hellaAntaresCopy.brandName}
+                    onChange={(e) => onChangeHellaAntaresCopy({ brandName: e.target.value })}
+                    className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Model</span>
+                  <input
+                    type="text"
+                    value={hellaAntaresCopy.modelName}
+                    onChange={(e) => onChangeHellaAntaresCopy({ modelName: e.target.value })}
+                    className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                  />
+                </label>
+              </div>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Size Subtitle</span>
+                <input
+                  type="text"
+                  value={hellaAntaresCopy.sizeTag}
+                  onChange={(e) => onChangeHellaAntaresCopy({ sizeTag: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                />
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Lumens</span>
+                  <input
+                    type="text"
+                    value={hellaAntaresCopy.lumensValue}
+                    onChange={(e) => onChangeHellaAntaresCopy({ lumensValue: e.target.value })}
+                    className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">LED Count</span>
+                  <input
+                    type="text"
+                    value={hellaAntaresCopy.ledCountValue}
+                    onChange={(e) => onChangeHellaAntaresCopy({ ledCountValue: e.target.value })}
+                    className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Color Temp</span>
+                  <input
+                    type="text"
+                    value={hellaAntaresCopy.kelvinValue}
+                    onChange={(e) => onChangeHellaAntaresCopy({ kelvinValue: e.target.value })}
+                    className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Power</span>
+                  <input
+                    type="text"
+                    value={hellaAntaresCopy.wattsValue}
+                    onChange={(e) => onChangeHellaAntaresCopy({ wattsValue: e.target.value })}
+                    className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Beam Reach</span>
+                  <input
+                    type="text"
+                    value={hellaAntaresCopy.reachValue}
+                    onChange={(e) => onChangeHellaAntaresCopy({ reachValue: e.target.value })}
+                    className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Beam Spread</span>
+                  <input
+                    type="text"
+                    value={hellaAntaresCopy.spreadValue}
+                    onChange={(e) => onChangeHellaAntaresCopy({ spreadValue: e.target.value })}
+                    className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                  />
+                </label>
+              </div>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Rating & Approval Line</span>
+                <input
+                  type="text"
+                  value={hellaAntaresCopy.ratingLine}
+                  onChange={(e) => onChangeHellaAntaresCopy({ ratingLine: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                />
+              </label>
+            </div>
+          </>
+        ) : projectId === 'stickman-walk-loop' ? (
+          <>
+            <div className="flex flex-col gap-3">
+              <div className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-zinc-400 font-medium">Ink & Paper Theme</span>
+                <div className="grid grid-cols-2 gap-1.5">
+                  {(
+                    [
+                      { id: 'classic-noir', label: 'Original Black' },
+                      { id: 'sketch-paper', label: 'Sketch Paper' },
+                      { id: 'cyan-blueprint', label: 'Blueprint' },
+                      { id: 'amber-crt', label: 'Amber CRT' },
+                    ] as { id: StickmanColorTheme; label: string }[]
+                  ).map((mode) => {
+                    const active = stickmanWalkCopy.colorTheme === mode.id;
+                    return (
+                      <button
+                        key={mode.id}
+                        type="button"
+                        onClick={() => onChangeStickmanWalkCopy({ colorTheme: mode.id })}
+                        className={`px-2.5 py-2 rounded-lg border text-[11px] font-medium text-left transition-colors cursor-pointer ${
+                          active
+                            ? 'border-blue-500 bg-blue-500/10 text-zinc-100'
+                            : 'border-zinc-800 bg-black/40 text-zinc-400 hover:border-zinc-700'
+                        }`}
+                      >
+                        {mode.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <label className="flex flex-col gap-1">
+                <div className="flex items-center justify-between text-[11px]">
+                  <span className="text-zinc-400">Cel Cadence (Original = 10 fps)</span>
+                  <span className="font-mono text-zinc-300 tabular-nums">
+                    {stickmanWalkCopy.cadenceFps} fps
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  min={5}
+                  max={20}
+                  step={1}
+                  value={stickmanWalkCopy.cadenceFps}
+                  onChange={(e) =>
+                    onChangeStickmanWalkCopy({ cadenceFps: Number(e.target.value) })
+                  }
+                  className="w-full accent-blue-500 cursor-pointer"
+                />
+              </label>
+
+              <label className="flex flex-col gap-1">
+                <div className="flex items-center justify-between text-[11px]">
+                  <span className="text-zinc-400">Ink Stroke Weight</span>
+                  <span className="font-mono text-zinc-300 tabular-nums">
+                    {Math.round(stickmanWalkCopy.strokeScale * 100)}%
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  min={0.6}
+                  max={1.8}
+                  step={0.05}
+                  value={stickmanWalkCopy.strokeScale}
+                  onChange={(e) =>
+                    onChangeStickmanWalkCopy({ strokeScale: Number(e.target.value) })
+                  }
+                  className="w-full accent-blue-500 cursor-pointer"
+                />
+              </label>
+
+              <label className="flex flex-col gap-1">
+                <div className="flex items-center justify-between text-[11px]">
+                  <span className="text-zinc-400">Character Scale</span>
+                  <span className="font-mono text-zinc-300 tabular-nums">
+                    {Math.round(stickmanWalkCopy.walkScale * 100)}%
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  min={0.7}
+                  max={1.8}
+                  step={0.05}
+                  value={stickmanWalkCopy.walkScale}
+                  onChange={(e) =>
+                    onChangeStickmanWalkCopy({ walkScale: Number(e.target.value) })
+                  }
+                  className="w-full accent-blue-500 cursor-pointer"
+                />
+              </label>
+            </div>
+          </>
+        ) : projectId === 'sa-stickman-briefing' ? (
+          <>
+            <div className="flex flex-col gap-3">
+              <div className="flex flex-col gap-1.5">
+                <span className="text-[11px] text-zinc-400 font-medium">Canvas Theme</span>
+                <div className="grid grid-cols-3 gap-1.5">
+                  {(
+                    [
+                      { id: 'classic-noir', label: 'Chalk Black' },
+                      { id: 'news-slate', label: 'News Slate' },
+                      { id: 'sketch-paper', label: 'Paper Ink' },
+                    ] as { id: SaBriefingTheme; label: string }[]
+                  ).map((mode) => {
+                    const active = saBriefingCopy.theme === mode.id;
+                    return (
+                      <button
+                        key={mode.id}
+                        type="button"
+                        onClick={() => onChangeSaBriefingCopy({ theme: mode.id })}
+                        className={`px-2 py-2 rounded-lg border text-[11px] font-medium transition-colors cursor-pointer ${
+                          active
+                            ? 'border-blue-500 bg-blue-500/10 text-zinc-100'
+                            : 'border-zinc-800 bg-black/40 text-zinc-400 hover:border-zinc-700'
+                        }`}
+                      >
+                        {mode.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Channel Header</span>
+                <input
+                  type="text"
+                  value={saBriefingCopy.channelHeader}
+                  onChange={(e) => onChangeSaBriefingCopy({ channelHeader: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                />
+              </label>
+
+              <div className="pt-2 border-t border-zinc-800/70 flex flex-col gap-2">
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
+                  Beat 1 · Parliament & Trade (0.0–3.2s)
+                </span>
+                <div className="grid grid-cols-2 gap-2">
+                  <input
+                    type="text"
+                    value={saBriefingCopy.beat1SpeakerLabel}
+                    onChange={(e) => onChangeSaBriefingCopy({ beat1SpeakerLabel: e.target.value })}
+                    placeholder="Speaker Label"
+                    className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                  />
+                  <input
+                    type="text"
+                    value={saBriefingCopy.beat1PropLabel}
+                    onChange={(e) => onChangeSaBriefingCopy({ beat1PropLabel: e.target.value })}
+                    placeholder="Subtext Prop"
+                    className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                  />
+                </div>
+                <input
+                  type="text"
+                  value={saBriefingCopy.beat1CaptionTop}
+                  onChange={(e) => onChangeSaBriefingCopy({ beat1CaptionTop: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                />
+                <input
+                  type="text"
+                  value={saBriefingCopy.beat1CaptionBot}
+                  onChange={(e) => onChangeSaBriefingCopy({ beat1CaptionBot: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                />
+              </div>
+
+              <div className="pt-2 border-t border-zinc-800/70 flex flex-col gap-2">
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
+                  Beat 2 · Commission Intercept (3.2–6.6s)
+                </span>
+                <div className="grid grid-cols-2 gap-2">
+                  <input
+                    type="text"
+                    value={saBriefingCopy.beat2LeftLabel}
+                    onChange={(e) => onChangeSaBriefingCopy({ beat2LeftLabel: e.target.value })}
+                    className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                  />
+                  <input
+                    type="text"
+                    value={saBriefingCopy.beat2LockLabel}
+                    onChange={(e) => onChangeSaBriefingCopy({ beat2LockLabel: e.target.value })}
+                    className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                  />
+                </div>
+                <input
+                  type="text"
+                  value={saBriefingCopy.beat2CaptionTop}
+                  onChange={(e) => onChangeSaBriefingCopy({ beat2CaptionTop: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                />
+                <input
+                  type="text"
+                  value={saBriefingCopy.beat2CaptionBot}
+                  onChange={(e) => onChangeSaBriefingCopy({ beat2CaptionBot: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                />
+              </div>
+
+              <div className="pt-2 border-t border-zinc-800/70 flex flex-col gap-2">
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
+                  Beat 3 · Municipalities (6.6–10.0s)
+                </span>
+                <div className="grid grid-cols-2 gap-2">
+                  <input
+                    type="text"
+                    value={saBriefingCopy.beat3BoulderStat}
+                    onChange={(e) => onChangeSaBriefingCopy({ beat3BoulderStat: e.target.value })}
+                    placeholder="Boulder Number"
+                    className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                  />
+                  <input
+                    type="text"
+                    value={saBriefingCopy.beat3BuildingStat}
+                    onChange={(e) => onChangeSaBriefingCopy({ beat3BuildingStat: e.target.value })}
+                    placeholder="Building Stat"
+                    className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                  />
+                </div>
+                <input
+                  type="text"
+                  value={saBriefingCopy.beat3CaptionTop}
+                  onChange={(e) => onChangeSaBriefingCopy({ beat3CaptionTop: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                />
+                <input
+                  type="text"
+                  value={saBriefingCopy.beat3CaptionBot}
+                  onChange={(e) => onChangeSaBriefingCopy({ beat3CaptionBot: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                />
+              </div>
+            </div>
+          </>
+        ) : projectId === 'hello-flip-stack' ? (
+          <>
+            <div className="flex flex-col gap-2.5">
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Top Prism Word</span>
+                <input
+                  type="text"
+                  value={helloFlipCopy.topWord}
+                  onChange={(e) => onChangeHelloFlipCopy({ topWord: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Middle Prism Word (Inverted)</span>
+                <input
+                  type="text"
+                  value={helloFlipCopy.middleWord}
+                  onChange={(e) => onChangeHelloFlipCopy({ middleWord: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Bottom Prism Word</span>
+                <input
+                  type="text"
+                  value={helloFlipCopy.bottomWord}
+                  onChange={(e) => onChangeHelloFlipCopy({ bottomWord: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1 pt-1">
+                <div className="flex items-center justify-between text-[11px] text-zinc-500">
+                  <span>3D Camera Perspective (FOV)</span>
+                  <span className="font-mono tabular-nums text-zinc-300">
+                    {helloFlipCopy.perspectiveFov}°
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  min={26}
+                  max={56}
+                  step={1}
+                  value={helloFlipCopy.perspectiveFov}
+                  onChange={(e) =>
+                    onChangeHelloFlipCopy({ perspectiveFov: Number(e.target.value) })
+                  }
+                  className="w-full accent-blue-500 cursor-pointer"
+                />
+              </label>
+            </div>
+          </>
+        ) : projectId === 'coming-soon-stretch' ? (
+          <>
+            <div className="flex flex-col gap-2.5">
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Top Row Word</span>
+                <input
+                  type="text"
+                  value={comingStretchCopy.topLine}
+                  onChange={(e) => onChangeComingStretchCopy({ topLine: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Bottom Row Word</span>
+                <input
+                  type="text"
+                  value={comingStretchCopy.bottomLine}
+                  onChange={(e) => onChangeComingStretchCopy({ bottomLine: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Footer Credit Tag</span>
+                <input
+                  type="text"
+                  value={comingStretchCopy.footerTag}
+                  onChange={(e) => onChangeComingStretchCopy({ footerTag: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1 pt-1">
+                <div className="flex items-center justify-between text-[11px] text-zinc-500">
+                  <span>Elastic Snap Sharpness</span>
+                  <span className="font-mono tabular-nums text-zinc-300">
+                    {comingStretchCopy.snapSharpness.toFixed(2)}×
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  min={0.55}
+                  max={1.5}
+                  step={0.05}
+                  value={comingStretchCopy.snapSharpness}
+                  onChange={(e) =>
+                    onChangeComingStretchCopy({ snapSharpness: Number(e.target.value) })
+                  }
+                  className="w-full accent-blue-500 cursor-pointer"
+                />
+              </label>
+            </div>
+          </>
+        ) : projectId === 'coming-soon-ribbons' ? (
+          <>
+            <div className="flex flex-col gap-2.5">
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Ring A Phrase (\ Diagonal · Outline Back)</span>
+                <input
+                  type="text"
+                  value={comingRibbonsCopy.ribbonAText}
+                  onChange={(e) => onChangeComingRibbonsCopy({ ribbonAText: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Ring B Phrase (/ Diagonal · Grey Back)</span>
+                <input
+                  type="text"
+                  value={comingRibbonsCopy.ribbonBText}
+                  onChange={(e) => onChangeComingRibbonsCopy({ ribbonBText: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Footer Label</span>
+                <input
+                  type="text"
+                  value={comingRibbonsCopy.footerHandle}
+                  onChange={(e) => onChangeComingRibbonsCopy({ footerHandle: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1 pt-1">
+                <div className="flex items-center justify-between text-[11px] text-zinc-500">
+                  <span>Ribbon Tilt Angle</span>
+                  <span className="font-mono tabular-nums text-zinc-300">
+                    ±{comingRibbonsCopy.tiltAngleDeg}°
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  min={18}
+                  max={44}
+                  step={1}
+                  value={comingRibbonsCopy.tiltAngleDeg}
+                  onChange={(e) =>
+                    onChangeComingRibbonsCopy({ tiltAngleDeg: Number(e.target.value) })
+                  }
+                  className="w-full accent-blue-500 cursor-pointer"
+                />
+              </label>
+            </div>
+          </>
+        ) : projectId === 'maxxis-razr-ribbon' ? (
+          <>
+            <div className="flex flex-col gap-2.5">
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Single Ribbon Phrase (All Caps)</span>
+                <input
+                  type="text"
+                  value={maxxisRibbonCopy.ribbonText}
+                  onChange={(e) =>
+                    onChangeMaxxisRibbonCopy({ ribbonText: e.target.value.toUpperCase() })
+                  }
+                  className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500 uppercase"
+                />
+              </label>
+              <label className="flex flex-col gap-1 pt-1">
+                <div className="flex items-center justify-between text-[11px] text-zinc-500">
+                  <span>Text Size</span>
+                  <span className="font-mono tabular-nums text-zinc-300">
+                    {Math.round(maxxisRibbonCopy.textScale * 100)}%
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  min={0.65}
+                  max={1.45}
+                  step={0.05}
+                  value={maxxisRibbonCopy.textScale}
+                  onChange={(e) =>
+                    onChangeMaxxisRibbonCopy({ textScale: Number(e.target.value) })
+                  }
+                  className="w-full accent-blue-500 cursor-pointer"
+                />
+              </label>
+              <label className="flex flex-col gap-1 pt-1">
+                <div className="flex items-center justify-between text-[11px] text-zinc-500">
+                  <span>Diagonal Roll Tilt</span>
+                  <span className="font-mono tabular-nums text-zinc-300">
+                    {maxxisRibbonCopy.tiltAngleDeg}°
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  min={-30}
+                  max={30}
+                  step={1}
+                  value={maxxisRibbonCopy.tiltAngleDeg}
+                  onChange={(e) =>
+                    onChangeMaxxisRibbonCopy({ tiltAngleDeg: Number(e.target.value) })
+                  }
+                  className="w-full accent-blue-500 cursor-pointer"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <div className="flex items-center justify-between text-[11px] text-zinc-500">
+                  <span>3D Perspective Pitch</span>
+                  <span className="font-mono tabular-nums text-zinc-300">
+                    {maxxisRibbonCopy.pitchAngleDeg}°
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  min={6}
+                  max={26}
+                  step={1}
+                  value={maxxisRibbonCopy.pitchAngleDeg}
+                  onChange={(e) =>
+                    onChangeMaxxisRibbonCopy({ pitchAngleDeg: Number(e.target.value) })
+                  }
+                  className="w-full accent-blue-500 cursor-pointer"
+                />
+              </label>
+            </div>
+          </>
+        ) : projectId === 'royal-black-mile' ? (
+          <>
+            {/* 3 Swappable Product Photo Plates */}
+            <div className="flex flex-col gap-2 pb-3 border-b border-zinc-800/70">
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-semibold text-zinc-300">
+                  Product Photo Plates (3 Slots)
+                </span>
+                <span className="text-[10px] font-mono text-zinc-500">
+                  Click any slot to swap
+                </span>
+              </div>
+              <div className="flex flex-col gap-2">
+                {ROYAL_MILE_SLOTS.map((slot) => {
+                  const customUrl = royalMileUrls[slot.key];
+                  const activeUrl = customUrl || slot.defaultUrl;
+                  return (
+                    <div
+                      key={slot.key}
+                      className="flex items-center gap-2.5 p-2 rounded-lg bg-black/40 border border-zinc-800/80"
+                    >
+                      <img
+                        src={activeUrl}
+                        alt={slot.label}
+                        className="w-12 h-12 rounded object-cover border border-zinc-800 bg-black shrink-0"
+                      />
+                      <div className="flex-1 min-w-0">
+                        <div className="text-[11px] font-medium text-zinc-200 truncate">
+                          {slot.label}
+                        </div>
+                        <div className="text-[10px] text-zinc-500 truncate">{slot.sceneHint}</div>
+                        <div className="flex items-center gap-1.5 mt-1">
+                          <label className="px-2 py-0.5 text-[10px] font-medium rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-100 cursor-pointer">
+                            Upload Photo
+                            <input
+                              type="file"
+                              accept="image/*"
+                              className="hidden"
+                              onChange={(e) => {
+                                const f = e.target.files?.[0];
+                                if (f) onUploadRoyalMileImage(slot.key, f);
+                                e.target.value = '';
+                              }}
+                            />
+                          </label>
+                          {customUrl && (
+                            <button
+                              type="button"
+                              onClick={() => onClearRoyalMileImage(slot.key)}
+                              className="px-2 py-0.5 text-[10px] rounded bg-zinc-900 border border-zinc-700 text-zinc-400 hover:text-white cursor-pointer"
+                            >
+                              Reset
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Editable Commercial Copy (Zero Prices) */}
+            <div className="flex flex-col gap-2.5 pt-2">
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Act 1 · Hook Top Line</span>
+                <input
+                  type="text"
+                  value={royalMileCopy.hookTop}
+                  onChange={(e) => onChangeRoyalMileCopy({ hookTop: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                />
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Hook Bold A</span>
+                  <input
+                    type="text"
+                    value={royalMileCopy.hookBoldA}
+                    onChange={(e) => onChangeRoyalMileCopy({ hookBoldA: e.target.value })}
+                    className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Hook Swap B</span>
+                  <input
+                    type="text"
+                    value={royalMileCopy.hookBoldB}
+                    onChange={(e) => onChangeRoyalMileCopy({ hookBoldB: e.target.value })}
+                    className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                  />
+                </label>
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Brand Name</span>
+                  <input
+                    type="text"
+                    value={royalMileCopy.brandName}
+                    onChange={(e) => onChangeRoyalMileCopy({ brandName: e.target.value })}
+                    className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Model Name</span>
+                  <input
+                    type="text"
+                    value={royalMileCopy.modelName}
+                    onChange={(e) => onChangeRoyalMileCopy({ modelName: e.target.value })}
+                    className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                  />
+                </label>
+              </div>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Act 5 · Closing Callback</span>
+                <input
+                  type="text"
+                  value={royalMileCopy.payoffLine}
+                  onChange={(e) => onChangeRoyalMileCopy({ payoffLine: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Outro Spec Line</span>
+                <input
+                  type="text"
+                  value={royalMileCopy.specFooter}
+                  onChange={(e) => onChangeRoyalMileCopy({ specFooter: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
                 />
               </label>
             </div>
