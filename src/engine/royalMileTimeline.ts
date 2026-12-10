@@ -25,21 +25,21 @@ export interface RoyalMilePhotoSlot {
 export const ROYAL_MILE_SLOTS: RoyalMilePhotoSlot[] = [
   {
     key: 'heroTyre',
-    label: 'Plate 01 · Hero 3/4 Tyre',
-    sceneHint: 'Act 2A (2.6–4.2s) · Full-bleed vertical bar reveal',
-    defaultUrl: '/assets/royal-mile-hero.jpg',
+    label: 'Plate 01 · Hero 3/4 Hollow Tyre',
+    sceneHint: 'Act 2A (2.6–4.2s) · Authentic Royal Black 9:16 studio hero',
+    defaultUrl: '/assets/royal-mile-hero.jpg?v=2',
   },
   {
     key: 'treadMacro',
-    label: 'Plate 02 · 4-Groove Tread Macro',
-    sceneHint: 'Act 2B (4.2–6.0s) · Direct bar-wipe split from Hero',
-    defaultUrl: '/assets/royal-mile-tread.jpg',
+    label: 'Plate 02 · 4-Groove Wet Tread Macro',
+    sceneHint: 'Act 2B (4.2–6.0s) · Exact Royal Mile asymmetric tread macro',
+    defaultUrl: '/assets/royal-mile-tread.jpg?v=2',
   },
   {
     key: 'wetRoad',
-    label: 'Plate 03 · Wet Road Action',
-    sceneHint: 'Act 4 (9.6–12.5s) · Full-bleed behind vertical slot-roll',
-    defaultUrl: '/assets/royal-mile-road.jpg',
+    label: 'Plate 03 · Wet Road Groove Action',
+    sceneHint: 'Act 4 (9.6–12.5s) · Low-angle rear-tread water evacuation',
+    defaultUrl: '/assets/royal-mile-road.jpg?v=2',
   },
 ];
 

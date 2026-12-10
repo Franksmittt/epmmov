@@ -427,9 +427,9 @@ export function renderRoyalMileFrame(
 
       if (layers.fullBleedPhotography) {
         const heroImg = getSlotImage('heroTyre', customImages);
-        const zoom1 = lerp(1.06, 1.15, invLerp(2.60, 4.64, t));
-        drawFullBleedPhoto(ctx, heroImg, width, height, zoom1, 0, -0.04);
-        drawEditorialScrim(ctx, width, height, 0.50, 0.92);
+        const zoom1 = lerp(1.00, 1.07, invLerp(2.60, 4.64, t));
+        drawFullBleedPhoto(ctx, heroImg, width, height, zoom1, 0, -0.055);
+        drawEditorialScrim(ctx, width, height, 0.56, 0.90);
       }
 
       const titleSize = fitFontSize(
@@ -478,10 +478,10 @@ export function renderRoyalMileFrame(
 
       if (layers.fullBleedPhotography) {
         const treadImg = getSlotImage('treadMacro', customImages);
-        const zoom2 = lerp(1.08, 1.18, invLerp(4.18, 6.00, t));
-        const panY = lerp(-0.03, 0.03, invLerp(4.18, 6.00, t));
+        const zoom2 = lerp(1.01, 1.09, invLerp(4.18, 6.00, t));
+        const panY = lerp(-0.02, 0.02, invLerp(4.18, 6.00, t));
         drawFullBleedPhoto(ctx, treadImg, width, height, zoom2, 0, panY);
-        drawEditorialScrim(ctx, width, height, 0.46, 0.90);
+        drawEditorialScrim(ctx, width, height, 0.52, 0.88);
       }
 
       const lineSize = Math.round(minDim * 0.098);
@@ -666,9 +666,9 @@ export function renderRoyalMileFrame(
     // 100% Full-Bleed Wet Road Action Photography
     if (layers.fullBleedPhotography) {
       const roadImg = getSlotImage('wetRoad', customImages);
-      const zoom = lerp(1.04, 1.14, invLerp(9.60, 12.50, t));
-      drawFullBleedPhoto(ctx, roadImg, width, height, zoom, 0, -0.02);
-      drawEditorialScrim(ctx, width, height, 0.44, 0.90);
+      const zoom = lerp(1.01, 1.09, invLerp(9.60, 12.50, t));
+      drawFullBleedPhoto(ctx, roadImg, width, height, zoom, 0, -0.015);
+      drawEditorialScrim(ctx, width, height, 0.50, 0.88);
     }
 
     // Oversized 2-Line Editorial Lockup anchored cleanly on lower third

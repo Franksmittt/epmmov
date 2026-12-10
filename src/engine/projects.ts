@@ -239,6 +239,18 @@ import {
   ROYAL_MILE_DURATION,
   ROYAL_MILE_TOTAL_FRAMES,
 } from './royalMileTimeline';
+import {
+  ROYAL_SPEC_ACTS,
+  ROYAL_SPEC_DURATION,
+  ROYAL_SPEC_REFERENCE_URL,
+  ROYAL_SPEC_TOTAL_FRAMES,
+} from './royalSpecTimeline';
+import {
+  FIT15_ACTS,
+  FIT15_DURATION,
+  FIT15_REFERENCE_URL,
+  FIT15_TOTAL_FRAMES,
+} from './fitOneFiveTimeline';
 
 export type ProjectId =
   | 'aesthetic-therapy'
@@ -287,7 +299,9 @@ export type ProjectId =
   | 'coming-soon-stretch'
   | 'coming-soon-ribbons'
   | 'maxxis-razr-ribbon'
-  | 'royal-black-mile';
+  | 'royal-black-mile'
+  | 'royal-mile-spec-reel'
+  | 'fit-one-five-kinetic';
 
 export interface ProjectMeta {
   id: ProjectId;
@@ -1323,6 +1337,48 @@ export const STUDIO_LIBRARY: ProjectMeta[] = [
     },
     description:
       'Original 15.00-second (900 frames @ 60fps) monochrome editorial commercial for the Royal Black Royal Mile summer touring tyre: opens with an oversized 2-line re-centering blurred typewriter hook, sweeps a full-height vertical bar directly across full-bleed Plate 01 (Hero 3/4 Tyre) into Plate 02 (4-Groove Wet Tread Macro), punches into a monumental 4-row staggered Swiss slot-roll, cuts to full-bleed Plate 03 (Wet Road Action) behind a bold vertical suffix roll, and closes with a pure condensed ROYAL BLACK · ROYAL MILE typographic sign-off.',
+  },
+  {
+    id: 'royal-mile-spec-reel',
+    index: '48',
+    title: 'Royal Black Royal Mile: 10s Spec Reel',
+    tagline: '10.00s 9:16 reverse-engineered studio reel with real hollow Royal Black PNG cutouts, sticker pop, 4× cyan aquaplaning arrows & HUD specs',
+    duration: ROYAL_SPEC_DURATION,
+    totalFrames: ROYAL_SPEC_TOTAL_FRAMES,
+    defaultAspect: '9:16',
+    nativeResolution: '720×1280',
+    referenceVideoUrl: ROYAL_SPEC_REFERENCE_URL,
+    acts: ROYAL_SPEC_ACTS,
+    heroJumpTimes: {
+      'rs-act-1': 0.75,
+      'rs-act-2': 3.35,
+      'rs-act-3': 4.90,
+      'rs-act-4': 7.20,
+      'rs-act-5': 9.10,
+    },
+    description:
+      'Frame-accurate 10.00-second (600 frames @ 60fps) recreation of the Royal Black Royal Mile automotive technical spec reel built with 3 authentic hollow transparent PNG studio angles matched directly to the real Royal Black Royal Mile tyre (zero alloy mag rim, clean matte ribbed inner carcass, authentic ROYAL ◉ BLACK emblem & 4-groove asymmetric tread): white die-cut sticker hero pop & Touring Tyre slide, dead-front 4× electric-cyan water-evacuation groove streams locked pixel-for-pixel onto all 4 real grooves, macro whip-pan with 5-frequency variable pitch damped acoustic waveform, centered dual-sided engineering breakdown (Belt Sheet, Even Wear, Fuel D, Speed T-W, Rim 12"-16"), and hollow left-3/4 hero lockup.',
+  },
+  {
+    id: 'fit-one-five-kinetic',
+    index: '49',
+    title: 'Fit One Five: Nashville Kinetic Opener',
+    tagline: '16.00s 16:9 high-contrast monochrome kinetic typography with custom -11.5° geometric italic vector font, 8-strip zip-converge, 12.5Hz 3×3 strobe grid & rough ink-blob cut',
+    duration: FIT15_DURATION,
+    totalFrames: FIT15_TOTAL_FRAMES,
+    defaultAspect: '16:9',
+    nativeResolution: '1280×720',
+    referenceVideoUrl: FIT15_REFERENCE_URL,
+    acts: FIT15_ACTS,
+    heroJumpTimes: {
+      'f15-act-1': 0.55,
+      'f15-act-2': 5.08,
+      'f15-act-3': 6.75,
+      'f15-act-4': 10.22,
+      'f15-act-5': 14.40,
+    },
+    description:
+      'Frame-accurate 16.00-second (960 frames @ 60fps, 1280×720 16:9) reverse-engineered recreation of the Fit One Five Nashville kinetic typography promo built with a custom-drawn -11.5° geometric block-italic polygon typeface (3-bar stencil E, sharp square O/D/0, cut-bevel V): 8-strip horizontal raster zip-converge into NASHVILLE & WE’RE COMING with expanding outline echoes and jumping × marks, OPENING → 2020 escalating into an exact 12.5Hz B/W polarity strobe and 3×3 tiled strobe matrix, vertical shutter-blur FIT drop into solid-grey ONE ghosts and scrolling 8-row FIVE outline column, monumental 7-row COMMUNITY/DRIVEN outline stacks over 16mm film dust interrupted by a rough white hand-painted ink-blob stutter cut into FITNESS, counter-scrolling marquee bars, 8-strip URL zip, and the condensed FIT1FIVE logo housing the Tennessee Tri-Star emblem.',
   },
 ];
 

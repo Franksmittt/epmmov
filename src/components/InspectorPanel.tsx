@@ -292,6 +292,20 @@ import {
   RoyalMileSlotKey,
 } from '../engine/royalMileTimeline';
 import {
+  DEFAULT_ROYAL_SPEC_ASSETS,
+  DEFAULT_ROYAL_SPEC_COPY,
+  DEFAULT_ROYAL_SPEC_LAYERS,
+  RoyalSpecCustomCopy,
+  RoyalSpecCustomUrls,
+  RoyalSpecLayerFlags,
+} from '../engine/royalSpecTimeline';
+import {
+  DEFAULT_FIT15_COPY,
+  DEFAULT_FIT15_LAYERS,
+  FitOneFiveCustomCopy,
+  FitOneFiveLayerFlags,
+} from '../engine/fitOneFiveTimeline';
+import {
   DEFAULT_SA_BRIEFING_COPY,
   DEFAULT_SA_BRIEFING_LAYERS,
   SaBriefingCustomCopy,
@@ -607,6 +621,17 @@ interface InspectorPanelProps {
   royalMileUrls: RoyalMileCustomUrls;
   onUploadRoyalMileImage: (key: RoyalMileSlotKey, file: File) => void;
   onClearRoyalMileImage: (key: RoyalMileSlotKey) => void;
+  royalSpecLayers: RoyalSpecLayerFlags;
+  onToggleRoyalSpecLayer: (key: keyof RoyalSpecLayerFlags) => void;
+  royalSpecCopy: RoyalSpecCustomCopy;
+  onChangeRoyalSpecCopy: (patch: Partial<RoyalSpecCustomCopy>) => void;
+  royalSpecUrls: RoyalSpecCustomUrls;
+  onUploadRoyalSpecImage: (key: keyof RoyalSpecCustomUrls, file: File) => void;
+  onClearRoyalSpecImage: (key: keyof RoyalSpecCustomUrls) => void;
+  fit15Layers: FitOneFiveLayerFlags;
+  onToggleFit15Layer: (key: keyof FitOneFiveLayerFlags) => void;
+  fit15Copy: FitOneFiveCustomCopy;
+  onChangeFit15Copy: (patch: Partial<FitOneFiveCustomCopy>) => void;
   onResetCurrent: () => void;
 }
 
@@ -1098,6 +1123,32 @@ const ROYAL_MILE_LAYER_ITEMS: {
   { key: 'subtleFilmGrain', label: 'Subtle 24fps Film Grain', detail: 'Fine monochrome optical grain unifying typography & dark studio photography' },
 ];
 
+const ROYAL_SPEC_LAYER_ITEMS: {
+  key: keyof RoyalSpecLayerFlags;
+  label: string;
+  detail: string;
+}[] = [
+  { key: 'whiteStickerOutline', label: 'Act 1 · Die-Cut White Sticker Backing', detail: 'Bold smooth vinyl sticker silhouette framing the hollow right-3/4 tyre' },
+  { key: 'aquaplaningWaterFlow', label: 'Act 2 · 4× Cyan Aquaplaning Streams', detail: 'Electric-cyan water evacuation arrows aligned pixel-for-pixel to all 4 grooves' },
+  { key: 'acousticWaveform', label: 'Act 3–4 · Live Acoustic Waveform', detail: 'Damped 5-frequency road resonance cancellation wave under Silent Cabin Comfort' },
+  { key: 'technicalHudLines', label: 'Automotive HUD Reticles & Brackets', detail: 'Bullseye nodes, 45° leader elbows, corner framing brackets & diagonal hatch strips' },
+  { key: 'studioWallShadow', label: 'Directional Raking Wall Shadows', detail: 'Unified 46° soft studio shadow cast onto the matte charcoal cyclorama' },
+  { key: 'subtleFilmGrain', label: 'Fine Studio Sensor Grain', detail: 'Subtle matte grain unifying cutouts and vector telemetry on the dark slate wall' },
+];
+
+const FIT15_LAYER_ITEMS: {
+  key: keyof FitOneFiveLayerFlags;
+  label: string;
+  detail: string;
+}[] = [
+  { key: 'echoOutlines', label: 'Expanding Outline Echoes & Marquees', detail: '3-to-7 row geometric stroke stacks, solid-grey ONE ghosts, vertical column & ticker bars' },
+  { key: 'horizontalGlitchSlices', label: '8-Strip Horizontal Zip-Converge & Glitch', detail: 'Raster-slice horizontal scanline assembly on NASHVILLE, OPENING, 2020 & URL' },
+  { key: 'polarityStrobeGrid', label: '12.5Hz B/W Polarity Strobe & 3×3 Grid', detail: '40ms alternating white/black flash escalation & 3×3 tiled 2020 matrix (4.72–5.39s)' },
+  { key: 'inkSplatterTransition', label: 'Rough Hand-Painted Ink-Blob Stutter', detail: 'Organic jagged white brush-blob reveal & rapid COMMUNITY/DRIVEN flashback cuts (10.12–10.78s)' },
+  { key: 'dotGridsAndCrosses', label: 'Quadrant Dot Matrices & Jumping × Marks', detail: '6×6 monochrome dot grids and beat-synced white × accents across all 5 acts' },
+  { key: 'filmDustOverlay', label: 'Act 4 · 16mm Dark Film Dust & Speckles', detail: 'Warm #0C0E0D dark stock with subtle drifting white specks & hairlines behind COMMUNITY/DRIVEN' },
+];
+
 export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   projectId,
   aestheticLayers,
@@ -1370,6 +1421,17 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   royalMileUrls,
   onUploadRoyalMileImage,
   onClearRoyalMileImage,
+  royalSpecLayers,
+  onToggleRoyalSpecLayer,
+  royalSpecCopy,
+  onChangeRoyalSpecCopy,
+  royalSpecUrls,
+  onUploadRoyalSpecImage,
+  onClearRoyalSpecImage,
+  fit15Layers,
+  onToggleFit15Layer,
+  fit15Copy,
+  onChangeFit15Copy,
   onResetCurrent,
 }) => {
   const isModified =
@@ -1540,6 +1602,13 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
       ? JSON.stringify(royalMileLayers) !== JSON.stringify(DEFAULT_ROYAL_MILE_LAYERS) ||
         JSON.stringify(royalMileCopy) !== JSON.stringify(DEFAULT_ROYAL_MILE_COPY) ||
         Object.keys(royalMileUrls).length > 0
+      : projectId === 'royal-mile-spec-reel'
+      ? JSON.stringify(royalSpecLayers) !== JSON.stringify(DEFAULT_ROYAL_SPEC_LAYERS) ||
+        JSON.stringify(royalSpecCopy) !== JSON.stringify(DEFAULT_ROYAL_SPEC_COPY) ||
+        Object.keys(royalSpecUrls).length > 0
+      : projectId === 'fit-one-five-kinetic'
+      ? JSON.stringify(fit15Layers) !== JSON.stringify(DEFAULT_FIT15_LAYERS) ||
+        JSON.stringify(fit15Copy) !== JSON.stringify(DEFAULT_FIT15_COPY)
       : JSON.stringify(resistanceLayers) !== JSON.stringify(DEFAULT_RESISTANCE_LAYERS) ||
         JSON.stringify(resistanceCopy) !== JSON.stringify(DEFAULT_RESISTANCE_COPY) ||
         resistanceCustomPhotos.length > 0;
@@ -2058,6 +2127,26 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 item.detail,
                 royalMileLayers[item.key],
                 () => onToggleRoyalMileLayer(item.key)
+              )
+            )
+          : projectId === 'royal-mile-spec-reel'
+          ? ROYAL_SPEC_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                royalSpecLayers[item.key],
+                () => onToggleRoyalSpecLayer(item.key)
+              )
+            )
+          : projectId === 'fit-one-five-kinetic'
+          ? FIT15_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                fit15Layers[item.key],
+                () => onToggleFit15Layer(item.key)
               )
             )
           : WAGTAIL_LAYER_ITEMS.map((item) =>
@@ -6940,6 +7029,303 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                   className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
                 />
               </label>
+            </div>
+          </>
+        ) : projectId === 'royal-mile-spec-reel' ? (
+          <>
+            {/* 3 Authentic Hollow Transparent PNG Angle Cutouts */}
+            <div className="flex flex-col gap-2 pb-3 border-b border-zinc-800/70">
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-semibold text-zinc-300">
+                  Hollow Tyre PNG Angles (3 Cutouts)
+                </span>
+                <span className="text-[10px] font-mono text-zinc-500">
+                  Zero mag · Transparent PNG
+                </span>
+              </div>
+              <div className="flex flex-col gap-2">
+                {(
+                  [
+                    {
+                      key: 'right34',
+                      label: 'Angle 01 · Right 3/4 Hollow',
+                      hint: 'Act 1 Sticker Pop & Slide',
+                      defaultUrl: DEFAULT_ROYAL_SPEC_ASSETS.right34,
+                    },
+                    {
+                      key: 'frontTread',
+                      label: 'Angle 02 · Front 4-Groove Tread',
+                      hint: 'Acts 2–4 Aqua, Pitch & Specs',
+                      defaultUrl: DEFAULT_ROYAL_SPEC_ASSETS.frontTread,
+                    },
+                    {
+                      key: 'left34',
+                      label: 'Angle 03 · Left 3/4 Hollow',
+                      hint: 'Act 5 Hero Lockup',
+                      defaultUrl: DEFAULT_ROYAL_SPEC_ASSETS.left34,
+                    },
+                  ] as const
+                ).map((slot) => {
+                  const customUrl = royalSpecUrls[slot.key];
+                  const activeUrl = customUrl || slot.defaultUrl;
+                  return (
+                    <div
+                      key={slot.key}
+                      className="flex items-center gap-2.5 p-2 rounded-lg bg-black/40 border border-zinc-800/80"
+                    >
+                      <img
+                        src={activeUrl}
+                        alt={slot.label}
+                        className="w-12 h-12 rounded object-contain p-0.5 border border-zinc-800 bg-[#2d3235] shrink-0"
+                      />
+                      <div className="flex-1 min-w-0">
+                        <div className="text-[11px] font-medium text-zinc-200 truncate">
+                          {slot.label}
+                        </div>
+                        <div className="text-[10px] text-zinc-500 truncate">{slot.hint}</div>
+                        <div className="flex items-center gap-1.5 mt-1">
+                          <label className="px-2 py-0.5 text-[10px] font-medium rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-100 cursor-pointer">
+                            Swap PNG
+                            <input
+                              type="file"
+                              accept="image/*"
+                              className="hidden"
+                              onChange={(e) => {
+                                const f = e.target.files?.[0];
+                                if (f) onUploadRoyalSpecImage(slot.key, f);
+                                e.target.value = '';
+                              }}
+                            />
+                          </label>
+                          {customUrl && (
+                            <button
+                              type="button"
+                              onClick={() => onClearRoyalSpecImage(slot.key)}
+                              className="px-2 py-0.5 text-[10px] rounded bg-zinc-900 border border-zinc-700 text-zinc-400 hover:text-white cursor-pointer"
+                            >
+                              Reset
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Editable Spec Reel Typography */}
+            <div className="flex flex-col gap-2.5 pt-2">
+              <div className="grid grid-cols-2 gap-2">
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Brand Name</span>
+                  <input
+                    type="text"
+                    value={royalSpecCopy.brandName}
+                    onChange={(e) => onChangeRoyalSpecCopy({ brandName: e.target.value })}
+                    className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Model Name</span>
+                  <input
+                    type="text"
+                    value={royalSpecCopy.modelName}
+                    onChange={(e) => onChangeRoyalSpecCopy({ modelName: e.target.value })}
+                    className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                  />
+                </label>
+              </div>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Act 1 · Touring Subhead</span>
+                <input
+                  type="text"
+                  value={royalSpecCopy.touringSubhead}
+                  onChange={(e) => onChangeRoyalSpecCopy({ touringSubhead: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                />
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Fuel Rating</span>
+                  <input
+                    type="text"
+                    value={royalSpecCopy.fuelSpec}
+                    onChange={(e) => onChangeRoyalSpecCopy({ fuelSpec: e.target.value })}
+                    className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Speed Rating</span>
+                  <input
+                    type="text"
+                    value={royalSpecCopy.speedSpec}
+                    onChange={(e) => onChangeRoyalSpecCopy({ speedSpec: e.target.value })}
+                    className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                  />
+                </label>
+              </div>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Rim Size Range</span>
+                <input
+                  type="text"
+                  value={royalSpecCopy.rimSpec}
+                  onChange={(e) => onChangeRoyalSpecCopy({ rimSpec: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Act 5 · Outro Tagline</span>
+                <input
+                  type="text"
+                  value={royalSpecCopy.outroTagline}
+                  onChange={(e) => onChangeRoyalSpecCopy({ outroTagline: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                />
+              </label>
+            </div>
+          </>
+        ) : projectId === 'fit-one-five-kinetic' ? (
+          <>
+            <div className="flex flex-col gap-2.5">
+              <div className="grid grid-cols-2 gap-2">
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Act 1 · Opener Word</span>
+                  <input
+                    type="text"
+                    value={fit15Copy.cityWord}
+                    onChange={(e) => onChangeFit15Copy({ cityWord: e.target.value })}
+                    className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Act 1 · Subline</span>
+                  <input
+                    type="text"
+                    value={fit15Copy.comingWord}
+                    onChange={(e) => onChangeFit15Copy({ comingWord: e.target.value })}
+                    className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                  />
+                </label>
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Act 2 · Opening Word</span>
+                  <input
+                    type="text"
+                    value={fit15Copy.openingWord}
+                    onChange={(e) => onChangeFit15Copy({ openingWord: e.target.value })}
+                    className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Act 2 · Strobe Year</span>
+                  <input
+                    type="text"
+                    value={fit15Copy.yearWord}
+                    onChange={(e) => onChangeFit15Copy({ yearWord: e.target.value })}
+                    className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                  />
+                </label>
+              </div>
+              <div className="grid grid-cols-3 gap-2">
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Drop 1</span>
+                  <input
+                    type="text"
+                    value={fit15Copy.beatWord1}
+                    onChange={(e) => onChangeFit15Copy({ beatWord1: e.target.value })}
+                    className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Drop 2</span>
+                  <input
+                    type="text"
+                    value={fit15Copy.beatWord2}
+                    onChange={(e) => onChangeFit15Copy({ beatWord2: e.target.value })}
+                    className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Drop 3</span>
+                  <input
+                    type="text"
+                    value={fit15Copy.beatWord3}
+                    onChange={(e) => onChangeFit15Copy({ beatWord3: e.target.value })}
+                    className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                  />
+                </label>
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Act 4 · Stack 1</span>
+                  <input
+                    type="text"
+                    value={fit15Copy.stackWord1}
+                    onChange={(e) => onChangeFit15Copy({ stackWord1: e.target.value })}
+                    className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Act 4 · Stack 2</span>
+                  <input
+                    type="text"
+                    value={fit15Copy.stackWord2}
+                    onChange={(e) => onChangeFit15Copy({ stackWord2: e.target.value })}
+                    className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                  />
+                </label>
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Act 4 · Category</span>
+                  <input
+                    type="text"
+                    value={fit15Copy.categoryWord}
+                    onChange={(e) => onChangeFit15Copy({ categoryWord: e.target.value })}
+                    className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Act 5 · Marquee Name</span>
+                  <input
+                    type="text"
+                    value={fit15Copy.brandFullWord}
+                    onChange={(e) => onChangeFit15Copy({ brandFullWord: e.target.value })}
+                    className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                  />
+                </label>
+              </div>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Act 5 · Website URL</span>
+                <input
+                  type="text"
+                  value={fit15Copy.websiteUrl}
+                  onChange={(e) => onChangeFit15Copy({ websiteUrl: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                />
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Logo Left</span>
+                  <input
+                    type="text"
+                    value={fit15Copy.logoLeft}
+                    onChange={(e) => onChangeFit15Copy({ logoLeft: e.target.value })}
+                    className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Logo Right</span>
+                  <input
+                    type="text"
+                    value={fit15Copy.logoRight}
+                    onChange={(e) => onChangeFit15Copy({ logoRight: e.target.value })}
+                    className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                  />
+                </label>
+              </div>
             </div>
           </>
         ) : projectId === 'illuzion-resistance' || projectId === 'boesman-lc79-resistance' ? (

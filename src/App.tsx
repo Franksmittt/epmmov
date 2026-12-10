@@ -166,6 +166,14 @@ import {
   RoyalMileSoundEngine,
   renderRoyalMileOfflineAudioBuffer,
 } from './engine/royalMileSoundEngine';
+import {
+  RoyalSpecSoundEngine,
+  renderRoyalSpecOfflineAudioBuffer,
+} from './engine/royalSpecSoundEngine';
+import {
+  FitOneFiveSoundEngine,
+  renderFitOneFiveOfflineAudioBuffer,
+} from './engine/fitOneFiveSoundEngine';
 import { BreakdownMonograph } from './components/BreakdownMonograph';
 import { CanvasStage } from './components/CanvasStage';
 import { ExportModal } from './components/ExportModal';
@@ -216,6 +224,8 @@ import { renderComingStretchFrame } from './engine/comingStretchRenderer';
 import { renderComingRibbonsFrame } from './engine/comingRibbonsRenderer';
 import { renderMaxxisRibbonFrame } from './engine/maxxisRibbonRenderer';
 import { renderRoyalMileFrame } from './engine/royalMileRenderer';
+import { renderRoyalSpecFrame } from './engine/royalSpecRenderer';
+import { renderFitOneFiveFrame } from './engine/fitOneFiveRenderer';
 import {
   AspectMode,
   CustomCopy,
@@ -573,6 +583,22 @@ import {
   RoyalMileSlotKey,
   getActiveRoyalMileAct,
 } from './engine/royalMileTimeline';
+import {
+  DEFAULT_ROYAL_SPEC_COPY,
+  DEFAULT_ROYAL_SPEC_LAYERS,
+  RoyalSpecCustomCopy,
+  RoyalSpecCustomUrls,
+  RoyalSpecImages,
+  RoyalSpecLayerFlags,
+  getActiveRoyalSpecAct,
+} from './engine/royalSpecTimeline';
+import {
+  DEFAULT_FIT15_COPY,
+  DEFAULT_FIT15_LAYERS,
+  FitOneFiveCustomCopy,
+  FitOneFiveLayerFlags,
+  getActiveFit15Act,
+} from './engine/fitOneFiveTimeline';
 import { getProjectById, ProjectId, STUDIO_LIBRARY } from './engine/projects';
 import {
   BOESMAN_DEFAULT_FOLDER_URL,
@@ -588,10 +614,10 @@ type StudioTab = 'recreation' | 'compare' | 'mix-match';
 type AudioSource = 'synth' | 'original' | 'muted';
 
 export default function App() {
-  // Default to Project 47 ("Royal Black Royal Mile: 15s Kinetic Ad"), preserving Projects 01–46 intact
-  const [projectId, setProjectId] = useState<ProjectId>('royal-black-mile');
+  // Default to Project 49 ("Fit One Five: Nashville Kinetic Opener", 16.00s 16:9)
+  const [projectId, setProjectId] = useState<ProjectId>('fit-one-five-kinetic');
   const [activeTab, setActiveTab] = useState<StudioTab>('recreation');
-  const [aspectMode, setAspectMode] = useState<AspectMode>('9:16');
+  const [aspectMode, setAspectMode] = useState<AspectMode>('16:9');
   const [isPlaying, setIsPlaying] = useState(true);
   const [speed, setSpeed] = useState<number>(1);
   const [currentTime, setCurrentTime] = useState<number>(0);
@@ -970,6 +996,18 @@ export default function App() {
   const [royalMileImages, setRoyalMileImages] = useState<
     Partial<Record<RoyalMileSlotKey, HTMLImageElement>>
   >({});
+  // Project 48: Royal Black Royal Mile — 10s Technical Spec Reel (3 Hollow PNG Cutouts)
+  const [royalSpecLayers, setRoyalSpecLayers] = useState<RoyalSpecLayerFlags>(
+    DEFAULT_ROYAL_SPEC_LAYERS
+  );
+  const [royalSpecCopy, setRoyalSpecCopy] = useState<RoyalSpecCustomCopy>(
+    DEFAULT_ROYAL_SPEC_COPY
+  );
+  const [royalSpecUrls, setRoyalSpecUrls] = useState<RoyalSpecCustomUrls>({});
+  const [royalSpecImages, setRoyalSpecImages] = useState<RoyalSpecImages>({});
+  // Project 49: Fit One Five Nashville — 16s 16:9 Kinetic Typography Opener
+  const [fit15Layers, setFit15Layers] = useState<FitOneFiveLayerFlags>(DEFAULT_FIT15_LAYERS);
+  const [fit15Copy, setFit15Copy] = useState<FitOneFiveCustomCopy>(DEFAULT_FIT15_COPY);
 
   const replaceResistancePhotos = useCallback((nextPhotos: LoadedDrivePhoto[]) => {
     setResistancePhotos((prev) => {
@@ -1181,6 +1219,8 @@ export default function App() {
   const stickmanWalkSoundRef = useRef<StickmanWalkSoundEngine | null>(null);
   const saBriefingSoundRef = useRef<SaBriefingSoundEngine | null>(null);
   const royalMileSoundRef = useRef<RoyalMileSoundEngine | null>(null);
+  const royalSpecSoundRef = useRef<RoyalSpecSoundEngine | null>(null);
+  const fit15SoundRef = useRef<FitOneFiveSoundEngine | null>(null);
   const rafRef = useRef<number | null>(null);
   const lastFrameRef = useRef<number | null>(null);
   const timeRef = useRef<number>(0);
@@ -1267,6 +1307,12 @@ export default function App() {
   if (!royalMileSoundRef.current) {
     royalMileSoundRef.current = new RoyalMileSoundEngine();
   }
+  if (!royalSpecSoundRef.current) {
+    royalSpecSoundRef.current = new RoyalSpecSoundEngine();
+  }
+  if (!fit15SoundRef.current) {
+    fit15SoundRef.current = new FitOneFiveSoundEngine();
+  }
 
   // Sync synth mute states across all sound engines
   useEffect(() => {
@@ -1333,6 +1379,10 @@ export default function App() {
       audioSource === 'synth' && projectId === 'sa-stickman-briefing';
     const playRoyalMile =
       audioSource === 'synth' && projectId === 'royal-black-mile';
+    const playRoyalSpec =
+      audioSource === 'synth' && projectId === 'royal-mile-spec-reel';
+    const playFit15 =
+      audioSource === 'synth' && projectId === 'fit-one-five-kinetic';
     aestheticSoundRef.current?.setMuted(!playAesthetic);
     googleSoundRef.current?.setMuted(!playGoogle);
     stompSoundRef.current?.setMuted(!playStomp);
@@ -1376,6 +1426,8 @@ export default function App() {
     stickmanWalkSoundRef.current?.setMuted(!playStickmanWalk);
     saBriefingSoundRef.current?.setMuted(!playSaBriefing);
     royalMileSoundRef.current?.setMuted(!playRoyalMile);
+    royalSpecSoundRef.current?.setMuted(!playRoyalSpec);
+    fit15SoundRef.current?.setMuted(!playFit15);
   }, [audioSource, projectId]);
 
   // Switch projects cleanly while preserving each project's independent state
@@ -1428,6 +1480,8 @@ export default function App() {
     stickmanWalkSoundRef.current?.resetCycle();
     saBriefingSoundRef.current?.resetCycle();
     royalMileSoundRef.current?.resetEvents();
+    royalSpecSoundRef.current?.resetEvents();
+    fit15SoundRef.current?.resetEvents();
   }, []);
 
   // 60fps Master Playback Loop
@@ -1535,6 +1589,10 @@ export default function App() {
         saBriefingSoundRef.current?.tick(nextT, true);
       } else if (projectId === 'royal-black-mile') {
         royalMileSoundRef.current?.tick(nextT, true);
+      } else if (projectId === 'royal-mile-spec-reel') {
+        royalSpecSoundRef.current?.tick(nextT, true);
+      } else if (projectId === 'fit-one-five-kinetic') {
+        fit15SoundRef.current?.tick(nextT, true);
       } else if (
         projectId === 'hello-flip-stack' ||
         projectId === 'coming-soon-stretch' ||
@@ -1604,6 +1662,8 @@ export default function App() {
       stickmanWalkSoundRef.current?.resetCycle();
       saBriefingSoundRef.current?.resetCycle();
       royalMileSoundRef.current?.resetEvents();
+      royalSpecSoundRef.current?.resetEvents();
+      fit15SoundRef.current?.resetEvents();
       if (realAudioRef.current) {
         const durAudio = realAudioRef.current.duration;
         const target = activeRealTrackOffset + wrapped;
@@ -2114,6 +2174,19 @@ export default function App() {
         return {};
       });
       setRoyalMileImages({});
+    } else if (projectId === 'royal-mile-spec-reel') {
+      setRoyalSpecLayers(DEFAULT_ROYAL_SPEC_LAYERS);
+      setRoyalSpecCopy(DEFAULT_ROYAL_SPEC_COPY);
+      setRoyalSpecUrls((prev) => {
+        Object.values(prev).forEach((u) => {
+          if (u && u.startsWith('blob:')) URL.revokeObjectURL(u);
+        });
+        return {};
+      });
+      setRoyalSpecImages({});
+    } else if (projectId === 'fit-one-five-kinetic') {
+      setFit15Layers(DEFAULT_FIT15_LAYERS);
+      setFit15Copy(DEFAULT_FIT15_COPY);
     } else {
       setResistanceLayers(DEFAULT_RESISTANCE_LAYERS);
       setResistanceCopy(DEFAULT_RESISTANCE_COPY);
@@ -3198,6 +3271,66 @@ export default function App() {
     });
   }, []);
 
+  const handleToggleRoyalSpecLayer = useCallback(
+    (key: keyof RoyalSpecLayerFlags) => {
+      setRoyalSpecLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+    },
+    []
+  );
+
+  const handleChangeRoyalSpecCopy = useCallback(
+    (patch: Partial<RoyalSpecCustomCopy>) => {
+      setRoyalSpecCopy((prev) => ({ ...prev, ...patch }));
+    },
+    []
+  );
+
+  const handleUploadRoyalSpecImage = useCallback(
+    (key: keyof RoyalSpecCustomUrls, file: File) => {
+      const url = URL.createObjectURL(file);
+      setRoyalSpecUrls((prev) => {
+        const old = prev[key];
+        if (old && old.startsWith('blob:')) URL.revokeObjectURL(old);
+        return { ...prev, [key]: url };
+      });
+      const img = new Image();
+      img.onload = () => {
+        setRoyalSpecImages((prev) => ({ ...prev, [key]: img }));
+      };
+      img.src = url;
+    },
+    []
+  );
+
+  const handleClearRoyalSpecImage = useCallback((key: keyof RoyalSpecCustomUrls) => {
+    setRoyalSpecUrls((prev) => {
+      const old = prev[key];
+      if (old && old.startsWith('blob:')) URL.revokeObjectURL(old);
+      const next = { ...prev };
+      delete next[key];
+      return next;
+    });
+    setRoyalSpecImages((prev) => {
+      const next = { ...prev };
+      delete next[key];
+      return next;
+    });
+  }, []);
+
+  const handleToggleFit15Layer = useCallback(
+    (key: keyof FitOneFiveLayerFlags) => {
+      setFit15Layers((prev) => ({ ...prev, [key]: !prev[key] }));
+    },
+    []
+  );
+
+  const handleChangeFit15Copy = useCallback(
+    (patch: Partial<FitOneFiveCustomCopy>) => {
+      setFit15Copy((prev) => ({ ...prev, ...patch }));
+    },
+    []
+  );
+
   const handleJumpToHeroFrame = useCallback(
     (timeSeconds: number) => {
       setIsPlaying(false);
@@ -3846,6 +3979,27 @@ export default function App() {
           royalMileCopy,
           royalMileImages
         );
+      } else if (projectId === 'royal-mile-spec-reel') {
+        renderRoyalSpecFrame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          aspect,
+          royalSpecLayers,
+          royalSpecCopy,
+          royalSpecImages
+        );
+      } else if (projectId === 'fit-one-five-kinetic') {
+        renderFitOneFiveFrame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          aspect,
+          fit15Layers,
+          fit15Copy
+        );
       } else {
         renderResistanceFrame(
           ctx,
@@ -3984,6 +4138,11 @@ export default function App() {
       royalMileLayers,
       royalMileCopy,
       royalMileImages,
+      royalSpecLayers,
+      royalSpecCopy,
+      royalSpecImages,
+      fit15Layers,
+      fit15Copy,
     ]
   );
 
@@ -4239,6 +4398,36 @@ export default function App() {
         }
         return renderRoyalMileOfflineAudioBuffer(loops, sampleRate);
       }
+      if (projectId === 'royal-mile-spec-reel') {
+        if (customAudioUrl) {
+          return renderAudioTrackOfflineBuffer(
+            customAudioUrl,
+            project.duration,
+            loops,
+            sampleRate
+          ).catch(() => renderRoyalSpecOfflineAudioBuffer(sampleRate));
+        }
+        return renderRoyalSpecOfflineAudioBuffer(sampleRate);
+      }
+      if (projectId === 'fit-one-five-kinetic') {
+        if (customAudioUrl) {
+          return renderAudioTrackOfflineBuffer(
+            customAudioUrl,
+            project.duration,
+            loops,
+            sampleRate
+          ).catch(() => renderFitOneFiveOfflineAudioBuffer(sampleRate));
+        }
+        if (audioSource === 'original') {
+          return renderAudioTrackOfflineBuffer(
+            project.referenceVideoUrl,
+            project.duration,
+            loops,
+            sampleRate
+          ).catch(() => renderFitOneFiveOfflineAudioBuffer(sampleRate));
+        }
+        return renderFitOneFiveOfflineAudioBuffer(sampleRate);
+      }
       if (
         projectId === 'hello-flip-stack' ||
         projectId === 'coming-soon-stretch' ||
@@ -4375,6 +4564,10 @@ export default function App() {
         ? getActiveMaxxisRibbonAct(currentTime)
         : projectId === 'royal-black-mile'
         ? getActiveRoyalMileAct(currentTime)
+        : projectId === 'royal-mile-spec-reel'
+        ? getActiveRoyalSpecAct(currentTime)
+        : projectId === 'fit-one-five-kinetic'
+        ? getActiveFit15Act(currentTime)
         : getActiveResistanceAct(currentTime),
     [projectId, currentTime]
   );
@@ -6084,6 +6277,84 @@ export default function App() {
               </div>
             )}
 
+            {/* Project 48 (Royal Black Royal Mile 10s Technical Spec Reel) Quick Scene Jump Bar */}
+            {projectId === 'royal-mile-spec-reel' && (
+              <div className="bg-[#0B0B0F] border border-zinc-800/80 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                  {(
+                    [
+                      { label: '01 · Sticker Pop & Slide', t: 0.0, end: 2.0 },
+                      { label: '02 · 4× Aquaplaning', t: 2.0, end: 4.0 },
+                      { label: '03 · 5-Freq Pitch Wave', t: 4.0, end: 5.8 },
+                      { label: '04 · Spec Breakdown', t: 5.8, end: 8.0 },
+                      { label: '05 · Hollow Hero Lockup', t: 8.0, end: 10.1 },
+                    ] as { label: string; t: number; end: number }[]
+                  ).map((jump) => {
+                    const active = currentTime >= jump.t && currentTime < jump.end;
+                    return (
+                      <button
+                        key={jump.label}
+                        type="button"
+                        onClick={() => {
+                          seekTo(jump.t);
+                          setIsPlaying(true);
+                        }}
+                        className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                          active
+                            ? 'bg-sky-400 text-zinc-950 border-sky-300'
+                            : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800 hover:border-zinc-700'
+                        }`}
+                      >
+                        {jump.label}
+                      </button>
+                    );
+                  })}
+                </div>
+                <span className="text-[11px] font-mono text-zinc-500 whitespace-nowrap">
+                  10.0s · 3 Hollow PNG Angles · Side-by-Side Compare Ready
+                </span>
+              </div>
+            )}
+
+            {/* Project 49 (Fit One Five Nashville 16s Kinetic Typography Opener) Quick Scene Jump Bar */}
+            {projectId === 'fit-one-five-kinetic' && (
+              <div className="bg-[#0B0B0F] border border-zinc-800/80 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                  {(
+                    [
+                      { label: '01 · Nashville', t: 0.0, end: 2.08 },
+                      { label: '02 · 2020 Strobe', t: 2.08, end: 5.52 },
+                      { label: '03 · FIT ONE FIVE', t: 5.52, end: 8.08 },
+                      { label: '04 · Community / Ink', t: 8.08, end: 11.90 },
+                      { label: '05 · FIT1FIVE Logo', t: 11.90, end: 16.1 },
+                    ] as { label: string; t: number; end: number }[]
+                  ).map((jump) => {
+                    const active = currentTime >= jump.t && currentTime < jump.end;
+                    return (
+                      <button
+                        key={jump.label}
+                        type="button"
+                        onClick={() => {
+                          seekTo(jump.t);
+                          setIsPlaying(true);
+                        }}
+                        className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                          active
+                            ? 'bg-white text-black border-white'
+                            : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800 hover:border-zinc-700'
+                        }`}
+                      >
+                        {jump.label}
+                      </button>
+                    );
+                  })}
+                </div>
+                <span className="text-[11px] font-mono text-zinc-500 whitespace-nowrap">
+                  16.0s · 16:9 1280×720 · Side-by-Side Compare & Original Audio Ready
+                </span>
+              </div>
+            )}
+
             <div
               onDragOver={(e) => {
                 if (
@@ -6647,6 +6918,17 @@ export default function App() {
               royalMileUrls={royalMileUrls}
               onUploadRoyalMileImage={handleUploadRoyalMileImage}
               onClearRoyalMileImage={handleClearRoyalMileImage}
+              royalSpecLayers={royalSpecLayers}
+              onToggleRoyalSpecLayer={handleToggleRoyalSpecLayer}
+              royalSpecCopy={royalSpecCopy}
+              onChangeRoyalSpecCopy={handleChangeRoyalSpecCopy}
+              royalSpecUrls={royalSpecUrls}
+              onUploadRoyalSpecImage={handleUploadRoyalSpecImage}
+              onClearRoyalSpecImage={handleClearRoyalSpecImage}
+              fit15Layers={fit15Layers}
+              onToggleFit15Layer={handleToggleFit15Layer}
+              fit15Copy={fit15Copy}
+              onChangeFit15Copy={handleChangeFit15Copy}
               onResetCurrent={handleResetCurrent}
             />
           </div>
