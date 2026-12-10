@@ -2,10 +2,13 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   ArrowLeft,
   ArrowRight,
+  ChevronDown,
+  ChevronUp,
   Copy,
   Download,
   FileJson,
   ImagePlus,
+  Info,
   Music,
   Pause,
   Play,
@@ -27,8 +30,10 @@ import { ProjectMeta } from '../engine/projects';
 import { renderAudioTrackOfflineBuffer } from '../audio/customTrackEngine';
 import { ExportModal } from './ExportModal';
 import {
+  CATEGORY_META,
   ClientBrandKit,
   MixSceneInstance,
+  ModuleCategory,
   ROLE_META,
   SceneRole,
   TRANSITION_LIBRARY,
@@ -37,6 +42,7 @@ import {
   WARDROBE_MODULES,
   WardrobeModule,
   getTotalRecipeDuration,
+  getUniqueCoveredTemplateCount,
   getWardrobeModuleById,
 } from '../wardrobe/wardrobeRegistry';
 import {
@@ -61,11 +67,42 @@ interface ModulePreviewThumbProps {
   customPhotos: HTMLImageElement[];
 }
 
+const TECH_BADGE_STYLE: Record<WardrobeModule['renderTech'], string> = {
+  'Three.js 3D WebGL': 'bg-cyan-950/90 text-cyan-200 border-cyan-500/40',
+  '2D Physics': 'bg-violet-950/90 text-violet-200 border-violet-500/40',
+  '10fps Cel': 'bg-pink-950/90 text-pink-200 border-pink-500/40',
+  'Vector Font': 'bg-amber-950/90 text-amber-200 border-amber-500/40',
+  'Canvas 2D': 'bg-zinc-900/90 text-zinc-300 border-zinc-700/70',
+};
+
 const ModulePreviewThumb: React.FC<ModulePreviewThumbProps> = React.memo(
   ({ mod, kit, customPhotos }) => {
+    const wrapRef = useRef<HTMLDivElement | null>(null);
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
+    const [hasEntered, setHasEntered] = useState<boolean>(false);
 
     useEffect(() => {
+      const el = wrapRef.current;
+      if (!el || hasEntered) return;
+      if (typeof IntersectionObserver === 'undefined') {
+        setHasEntered(true);
+        return;
+      }
+      const obs = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            setHasEntered(true);
+            obs.disconnect();
+          }
+        },
+        { rootMargin: '260px' }
+      );
+      obs.observe(el);
+      return () => obs.disconnect();
+    }, [hasEntered]);
+
+    useEffect(() => {
+      if (!hasEntered) return;
       const canvas = canvasRef.current;
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
@@ -91,16 +128,20 @@ const ModulePreviewThumb: React.FC<ModulePreviewThumbProps> = React.memo(
           sampleInstance,
           kit,
           customPhotos,
-          mod.defaultDuration * 0.62,
-          0.62
+          mod.defaultDuration * 0.56,
+          0.56
         );
       };
 
-      draw();
-      // Re-draw briefly after assets/images settle
-      const t = window.setTimeout(draw, 220);
-      return () => window.clearTimeout(t);
+      const rafId = window.requestAnimationFrame(draw);
+      // Re-draw briefly after async image assets / fonts settle
+      const t = window.setTimeout(draw, 320);
+      return () => {
+        window.cancelAnimationFrame(rafId);
+        window.clearTimeout(t);
+      };
     }, [
+      hasEntered,
       mod.id,
       mod.defaultDuration,
       mod.defaultHeadline,
@@ -116,12 +157,19 @@ const ModulePreviewThumb: React.FC<ModulePreviewThumbProps> = React.memo(
     ]);
 
     return (
-      <canvas
-        ref={canvasRef}
-        width={320}
-        height={180}
-        className="w-full aspect-video rounded-lg bg-[#050507] border border-zinc-800/80 block"
-      />
+      <div ref={wrapRef} className="relative">
+        <canvas
+          ref={canvasRef}
+          width={320}
+          height={180}
+          className="w-full aspect-video rounded-lg bg-[#050507] border border-zinc-800/80 block"
+        />
+        <span
+          className={`absolute top-2 right-2 px-1.5 py-0.5 text-[10px] font-mono rounded border backdrop-blur-sm ${TECH_BADGE_STYLE[mod.renderTech]}`}
+        >
+          {mod.renderTech}
+        </span>
+      </div>
     );
   }
 );
@@ -177,9 +225,12 @@ export const MixMatchStudio: React.FC<MixMatchStudioProps> = ({ isActive }) => {
 
   // Wardrobe browser filters
   const [roleFilter, setRoleFilter] = useState<SceneRole | 'all'>('all');
+  const [categoryFilter, setCategoryFilter] = useState<ModuleCategory | 'all'>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const [expandedDocsId, setExpandedDocsId] = useState<string | null>(null);
   const [statusNotice, setStatusNotice] = useState<string | null>(null);
   const [exportOpen, setExportOpen] = useState<boolean>(false);
+  const coveredTemplates = useMemo(() => getUniqueCoveredTemplateCount(), []);
 
   const stageCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const customAudioRef = useRef<HTMLAudioElement | null>(null);
@@ -590,11 +641,26 @@ export const MixMatchStudio: React.FC<MixMatchStudioProps> = ({ isActive }) => {
     const q = searchQuery.trim().toLowerCase();
     return WARDROBE_MODULES.filter((mod) => {
       if (roleFilter !== 'all' && mod.role !== roleFilter) return false;
+      if (categoryFilter !== 'all' && mod.category !== categoryFilter) return false;
       if (!q) return true;
-      const haystack = `${mod.name} ${mod.shortName} ${mod.sourceLabel} ${mod.description} ${mod.vibes.join(' ')} ${mod.bestFor.join(' ')}`.toLowerCase();
+      const haystack = [
+        mod.name,
+        mod.shortName,
+        mod.sourceLabel,
+        mod.sourceProjectId,
+        mod.renderTech,
+        mod.category,
+        mod.description,
+        mod.howItWorks,
+        mod.vibes.join(' '),
+        mod.bestFor.join(' '),
+        mod.customizableControls.join(' '),
+      ]
+        .join(' ')
+        .toLowerCase();
       return haystack.includes(q);
     });
-  }, [roleFilter, searchQuery]);
+  }, [roleFilter, categoryFilter, searchQuery]);
 
   // ExportModal synthetic project & callbacks
   const syntheticProject: ProjectMeta = useMemo(
@@ -649,6 +715,8 @@ export const MixMatchStudio: React.FC<MixMatchStudioProps> = ({ isActive }) => {
         <div>
           <div className="flex flex-wrap items-center gap-2 text-xs font-mono tabular-nums text-zinc-500 mb-1.5">
             <span>Mix & Match Creative Director Brain</span>
+            <span aria-hidden="true">·</span>
+            <span className="text-emerald-400">{coveredTemplates}/49 Templates Modular</span>
             <span aria-hidden="true">·</span>
             <span>{WARDROBE_MODULES.length} Wardrobe Modules</span>
             <span aria-hidden="true">·</span>
@@ -1200,18 +1268,43 @@ export const MixMatchStudio: React.FC<MixMatchStudioProps> = ({ isActive }) => {
             </div>
 
             {/* Selected Scene Inline Editor */}
-            {selectedScene && (
+            {selectedScene && (() => {
+              const selectedMod = getWardrobeModuleById(selectedScene.moduleId);
+              return (
               <div className="pt-4 mt-1 border-t border-zinc-800/80 flex flex-col gap-3.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <SlidersHorizontal className="w-3.5 h-3.5 text-blue-400" />
                     <span className="text-xs font-semibold text-white">
-                      Editing: {getWardrobeModuleById(selectedScene.moduleId).name}
+                      Editing: {selectedMod.name}
+                    </span>
+                    <span
+                      className={`px-1.5 py-0.5 text-[10px] font-mono rounded border ${TECH_BADGE_STYLE[selectedMod.renderTech]}`}
+                    >
+                      {selectedMod.renderTech}
                     </span>
                   </div>
-                  <span className="text-xs text-zinc-500">
-                    {getWardrobeModuleById(selectedScene.moduleId).sourceLabel}
+                  <span className="text-xs font-mono text-zinc-500">
+                    {selectedMod.sourceLabel}
                   </span>
+                </div>
+
+                {/* Component Architecture & Controls Explainer */}
+                <div className="rounded-lg bg-black/50 border border-zinc-800/80 p-3 flex flex-col gap-1.5">
+                  <div className="flex items-center gap-1.5 text-[11px] font-mono text-zinc-400">
+                    <Info className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+                    <span className="text-zinc-300 font-medium">How this module works:</span>
+                    <span className="text-zinc-500">
+                      {selectedMod.photoSlotsNeeded > 0
+                        ? `Uses ${selectedMod.photoSlotsNeeded} photo slot${selectedMod.photoSlotsNeeded > 1 ? 's' : ''}`
+                        : 'Procedural / typography driven'}
+                    </span>
+                  </div>
+                  <p className="text-xs text-zinc-400 leading-relaxed">{selectedMod.howItWorks}</p>
+                  <div className="text-[11px] font-mono text-zinc-500">
+                    <span className="text-zinc-400">Controls:</span>{' '}
+                    {selectedMod.customizableControls.join(' · ')}
+                  </div>
                 </div>
 
                 {selectedScene.rationale && (
@@ -1320,38 +1413,73 @@ export const MixMatchStudio: React.FC<MixMatchStudioProps> = ({ isActive }) => {
                   </label>
                 </div>
               </div>
-            )}
+              );
+            })()}
           </div>
         </section>
       </div>
 
-      {/* FULL MOTION WARDROBE BROWSER (All 24 Components + 6 Transitions) */}
+      {/* FULL MOTION WARDROBE BROWSER (All 49/49 Templates · 61 Modules · 10 Transitions) */}
       <section className="pt-8 border-t border-zinc-900 flex flex-col gap-5">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
             <div className="text-xs font-mono tabular-nums text-zinc-500 mb-1">
-              03. Full Motion Wardrobe · {filteredModules.length} of {WARDROBE_MODULES.length} Modules
-              Shown · Live Styled in {kit.brandName || 'Active Brand'} Colors
+              03. Full Motion Wardrobe · {coveredTemplates}/49 Templates Covered · {filteredModules.length} of{' '}
+              {WARDROBE_MODULES.length} Modules Shown · Styled in {kit.brandName || 'Active Brand'}
             </div>
             <h2 className="text-xl font-semibold tracking-tight text-white">
-              Browse & Mix Every Extracted Component
+              Browse, Inspect & Mix Every Template Component
             </h2>
           </div>
 
-          <div className="relative w-full md:w-72">
+          <div className="relative w-full md:w-80">
             <Search className="w-3.5 h-3.5 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search modules (e.g. split, roof, price)..."
+              placeholder="Search by template, 3D WebGL, tyre, stickman..."
               className="w-full pl-9 pr-3 py-2 text-xs text-white bg-[#0B0B0F] border border-zinc-800 rounded-lg focus:outline-none focus:border-blue-500"
             />
           </div>
         </div>
 
+        {/* Engine / Discipline Filter Row */}
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="text-[11px] font-mono text-zinc-500 mr-1">Engine / Discipline:</span>
+          <button
+            type="button"
+            onClick={() => setCategoryFilter('all')}
+            className={`px-2.5 py-1 text-xs font-medium rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
+              categoryFilter === 'all'
+                ? 'bg-blue-600 text-white'
+                : 'bg-[#0B0B0F] text-zinc-400 border border-zinc-800/80 hover:text-white'
+            }`}
+          >
+            All Disciplines ({WARDROBE_MODULES.length})
+          </button>
+          {(Object.keys(CATEGORY_META) as ModuleCategory[]).map((cat) => {
+            const count = WARDROBE_MODULES.filter((m) => m.category === cat).length;
+            return (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setCategoryFilter(cat)}
+                className={`px-2.5 py-1 text-xs font-medium rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
+                  categoryFilter === cat
+                    ? 'bg-blue-600 text-white'
+                    : 'bg-[#0B0B0F] text-zinc-400 border border-zinc-800/80 hover:text-white'
+                }`}
+              >
+                {CATEGORY_META[cat].shortLabel} ({count})
+              </button>
+            );
+          })}
+        </div>
+
         {/* Role Filter Tabs */}
         <div className="flex flex-wrap items-center gap-1.5">
+          <span className="text-[11px] font-mono text-zinc-500 mr-1">Timeline Role:</span>
           <button
             type="button"
             onClick={() => setRoleFilter('all')}
@@ -1361,7 +1489,7 @@ export const MixMatchStudio: React.FC<MixMatchStudioProps> = ({ isActive }) => {
                 : 'bg-[#0B0B0F] text-zinc-400 border border-zinc-800/80 hover:text-white'
             }`}
           >
-            All Modules ({WARDROBE_MODULES.length})
+            All Roles ({WARDROBE_MODULES.length})
           </button>
           {(Object.keys(ROLE_META) as SceneRole[]).map((role) => {
             const count = WARDROBE_MODULES.filter((m) => m.role === role).length;
@@ -1382,11 +1510,13 @@ export const MixMatchStudio: React.FC<MixMatchStudioProps> = ({ isActive }) => {
           })}
         </div>
 
-        {/* 24-Module Grid */}
+        {/* Full 61-Module Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {filteredModules.map((mod) => {
             const roleInfo = ROLE_META[mod.role];
+            const catInfo = CATEGORY_META[mod.category];
             const isInTimeline = scenes.some((s) => s.moduleId === mod.id);
+            const isExpanded = expandedDocsId === mod.id;
 
             return (
               <article
@@ -1408,9 +1538,44 @@ export const MixMatchStudio: React.FC<MixMatchStudioProps> = ({ isActive }) => {
                   <p className="text-xs text-zinc-400 leading-relaxed line-clamp-2">
                     {mod.description}
                   </p>
-                  <div className="text-[11px] text-zinc-500 pt-1">
-                    {mod.vibes.join(' · ')}
+                  <div className="flex items-center justify-between gap-2 pt-1">
+                    <span className={`text-[11px] font-mono ${catInfo.color}`}>
+                      {catInfo.shortLabel}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setExpandedDocsId(isExpanded ? null : mod.id)}
+                      className="inline-flex items-center gap-1 text-[11px] font-mono text-zinc-400 hover:text-white cursor-pointer"
+                    >
+                      <Info className="w-3 h-3" />
+                      How it works
+                      {isExpanded ? (
+                        <ChevronUp className="w-3 h-3" />
+                      ) : (
+                        <ChevronDown className="w-3 h-3" />
+                      )}
+                    </button>
                   </div>
+
+                  {isExpanded && (
+                    <div className="mt-2 p-2.5 rounded-lg bg-black/60 border border-zinc-800/80 flex flex-col gap-1.5 text-[11px]">
+                      <div className="text-zinc-300 leading-relaxed">{mod.howItWorks}</div>
+                      <div className="font-mono text-zinc-500">
+                        <span className="text-zinc-400">Source:</span> {mod.sourceLabel} (
+                        {mod.sourceProjectId})
+                      </div>
+                      <div className="font-mono text-zinc-500">
+                        <span className="text-zinc-400">Controls:</span>{' '}
+                        {mod.customizableControls.join(' · ')}
+                      </div>
+                      <div className="font-mono text-zinc-500">
+                        <span className="text-zinc-400">Vibes:</span> {mod.vibes.join(' · ')} ·{' '}
+                        {mod.photoSlotsNeeded > 0
+                          ? `${mod.photoSlotsNeeded} photo slots`
+                          : '0 photo slots needed'}
+                      </div>
+                    </div>
+                  )}
                 </div>
 
                 <div className="flex items-center gap-2 pt-2 mt-auto border-t border-zinc-800/70">

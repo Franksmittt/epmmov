@@ -127,6 +127,94 @@ export const CLIENT_BRIEF_PRESETS: ClientBriefPreset[] = [
       audioEnergy: 'sub-bass',
     },
   },
+  {
+    id: 'khalas-metal-3d',
+    label: 'Khalas Metal · 3D WebGL VIP Cards',
+    category: '3D WebGL / Fintech Luxury',
+    kit: {
+      brandName: 'Khalas Metal',
+      productOrService: 'Bespoke Titanium & Gold Metal Cards',
+      briefText:
+        'Real-time 3D WebGL showcase featuring orbiting brushed titanium, gold, and carbon metal cards, 3D flipping prisms, and dramatic volumetric light slits for VIP private-banking clients.',
+      industry: 'Luxury Fintech & Metal Cards',
+      goal: '3d-webgl-flex',
+      vibe: 'luxury',
+      offerText: 'LASER ENGRAVED · 3D PBR',
+      ctaText: 'DESIGN YOUR METAL CARD',
+      bgHex: '#07080B',
+      darkHex: '#060709',
+      accentHex: '#D4AF37',
+      lightHex: '#FAF8F4',
+      logoUrl: null,
+      audioEnergy: 'sub-bass',
+    },
+  },
+  {
+    id: 'royal-tyre-spec',
+    label: 'Royal Black · Tyre Spec & 3D Ribbon',
+    category: 'Automotive / Tyres & Wheels',
+    kit: {
+      brandName: 'Royal Black',
+      productOrService: 'Royal Mile Summer Touring Tyre',
+      briefText:
+        'Crisp studio tyre showcase highlighting 4x aquaplaning grooves, 5-frequency silent cabin pitch, even belt wear, and a 3D kinetic ribbon threaded right through the hollow tyre cutout.',
+      industry: 'Automotive Tyres & Wheels',
+      goal: 'product-showcase',
+      vibe: 'industrial',
+      offerText: '70dB QUIET · 4× WET GROOVES',
+      ctaText: 'FIND YOUR FITMENT',
+      bgHex: '#121519',
+      darkHex: '#0B0D10',
+      accentHex: '#38BDF8',
+      lightHex: '#F8FAFC',
+      logoUrl: null,
+      audioEnergy: 'kinetic-shutter',
+    },
+  },
+  {
+    id: 'sa-stickman-news',
+    label: 'Daily Briefing · Stickman Explainer',
+    category: 'Character / News & Data',
+    kit: {
+      brandName: 'SA Daily Brief',
+      productOrService: '60-Second Economy & Policy Explainer',
+      briefText:
+        'Punchy 10fps hand-drawn stickman cartoon explainer breaking down complex headlines, vs-comparisons, and data stats with crisp visual storytelling and news-card pacing.',
+      industry: 'Media, News & Education',
+      goal: 'explainer-news',
+      vibe: 'editorial',
+      offerText: '3 KEY FACTS IN 10 SECONDS',
+      ctaText: 'FOLLOW FOR DAILY BRIEFS',
+      bgHex: '#F6F4EE',
+      darkHex: '#151517',
+      accentHex: '#E11D48',
+      lightHex: '#FFFFFF',
+      logoUrl: null,
+      audioEnergy: 'architectural',
+    },
+  },
+  {
+    id: 'fit-one-five-opener',
+    label: 'Fit One Five · Kinetic Strobe Opener',
+    category: 'Kinetic Type / Fitness Hype',
+    kit: {
+      brandName: 'Fit One Five',
+      productOrService: 'Community Driven Fitness Studio',
+      briefText:
+        'High-voltage black-and-white kinetic typography hype opener with -11.5° chamfered block-italic fonts, 8-strip horizontal zip cuts, 12.5Hz strobes, elastic type stretches, and ink-blob reveals.',
+      industry: 'Fitness, Sports & Events',
+      goal: 'kinetic-hype',
+      vibe: 'high-energy',
+      offerText: 'OPENING 2026 · NASHVILLE',
+      ctaText: 'JOIN THE COMMUNITY',
+      bgHex: '#000000',
+      darkHex: '#000000',
+      accentHex: '#FFFFFF',
+      lightHex: '#FFFFFF',
+      logoUrl: null,
+      audioEnergy: 'stomp-hype',
+    },
+  },
 ];
 
 export const GOAL_OPTIONS: { id: string; label: string; hint: string }[] = [
@@ -134,7 +222,10 @@ export const GOAL_OPTIONS: { id: string; label: string; hint: string }[] = [
   { id: 'price-promo', label: 'Price Drop / Special Offer', hint: 'Scroll-stop hook + bold offer slam' },
   { id: 'brand-awareness', label: 'Brand Craft & Authority', hint: 'Gallery pacing, clean curtains & trust' },
   { id: 'launch-teaser', label: 'Hype Launch / Coming Soon', hint: 'Fast kinetic montages & dramatic teaser' },
-  { id: 'product-showcase', label: 'Product / Color Lineup', hint: 'Turntable showcase & macro hero proof' },
+  { id: 'product-showcase', label: 'Product / Color Lineup', hint: 'Turntable, specs & macro hero proof' },
+  { id: '3d-webgl-flex', label: '3D WebGL Hero Showcase', hint: 'Three.js metal cards, wheels, ribbons & 52k particles' },
+  { id: 'explainer-news', label: 'Stickman Explainer & News', hint: '10fps cel characters, data cards & checklists' },
+  { id: 'kinetic-hype', label: 'Kinetic Type & Strobe Hype', hint: 'Block-italic zips, elastic type & 3D prisms' },
 ];
 
 export const VIBE_OPTIONS: { id: VibeTag; label: string }[] = [
@@ -245,11 +336,101 @@ const KEYWORD_SIGNALS: KeywordSignal[] = [
     keywords: ['question', 'need', 'looking', 'search', 'problem', 'fix', 'leak', 'help', 'service'],
     boostModules: [
       'prompt-search-launch',
+      'kdp-clean-seal-parallax',
       'hv-split-editorial-card',
       'elastic-bento-proof',
       'charcoal-curtain-outro',
     ],
     reason: 'opens by mirroring the exact question the customer types into search',
+  },
+  {
+    keywords: ['3d', 'webgl', 'three', 'metal', 'card', 'titanium', 'gold', 'fintech', 'vip', 'prism', 'ribbon'],
+    boostModules: [
+      'metal-cards-3d-pbr',
+      'hello-flip-3d-prisms',
+      'coming-soon-3d-ribbons',
+      'variant-wheel-3d-canyon',
+      'hella-antares-52k-silk',
+      'maxxis-through-tyre-ribbon',
+      'power-of-light-orb-slit',
+    ],
+    reason: 'harnesses real-time Three.js 3D WebGL depth and specular PBR surfaces',
+  },
+  {
+    keywords: ['tyre', 'tire', 'wheel', 'rim', 'mag', 'alloy', 'tread', 'groove', 'touring', 'fitment', 'clinic', 'suspension', 'shock'],
+    boostModules: [
+      'royal-mile-spec-explainer',
+      'royal-black-shutter-reel',
+      'maxxis-through-tyre-ribbon',
+      'variant-wheel-3d-canyon',
+      'fuel-covert-dual-drop',
+      'aline-destiny-laser-morph',
+      'atc-six-sign-diagnostic',
+      'efs-chiaroscuro-rim-reveal',
+      'aor-monogram-stroke-outro',
+    ],
+    reason: 'purpose-built for automotive tyres, alloy wheels, and precision engineering callouts',
+  },
+  {
+    keywords: ['led', 'light', 'lumen', 'beam', 'lamp', 'optics', 'particle', 'silk', 'glow', 'night', 'space', 'gravity'],
+    boostModules: [
+      'hella-antares-52k-silk',
+      'power-of-light-orb-slit',
+      'orbital-collapse-supernova',
+      'efs-chiaroscuro-rim-reveal',
+      'coke-zero-gold-effervescence',
+      'any-case-orbital-ring',
+    ],
+    reason: 'showcases volumetric optics, luminous particles, and chiaroscuro lighting drama',
+  },
+  {
+    keywords: ['stickman', 'cartoon', 'explainer', 'news', 'briefing', 'policy', 'economy', 'data', 'stats', 'education', 'story', 'youtube', 'checklist', 'signs'],
+    boostModules: [
+      'stickman-10fps-walk',
+      'sa-stickman-news-briefing',
+      'atc-six-sign-diagnostic',
+      'elastic-bento-proof',
+      'minimal-particle-wave',
+    ],
+    reason: 'turns complex stories and data points into memorable illustrated explainers',
+  },
+  {
+    keywords: ['fitness', 'gym', 'sport', 'strobe', 'kinetic', 'zip', 'workout', 'community', 'stretch', 'typography', 'type', 'hype', 'festival'],
+    boostModules: [
+      'fit-one-five-strobe-zip',
+      'coming-soon-elastic-stretch',
+      'coming-soon-3d-ribbons',
+      'hello-flip-3d-prisms',
+      'resistance-triptych-flash',
+      'runva-weave-logo-strobe',
+      'stomp-word-hook',
+    ],
+    reason: 'maximizes rhythmic kinetic typography and high-contrast strobe impact',
+  },
+  {
+    keywords: ['saas', 'software', 'app', 'startup', 'automation', 'robotics', 'keynote', 'ai', 'tech', 'digital', 'web'],
+    boostModules: [
+      'google-ix-drumroll',
+      'autostore-crimson-morph',
+      'softwarewow-marquee-fan',
+      'minimal-particle-wave',
+      'any-case-orbital-ring',
+      'rico-swiss-glyph-zoom',
+    ],
+    reason: 'delivers crisp product-keynote pacing and dense digital showcase cards',
+  },
+  {
+    keywords: ['winch', 'waterproof', 'ip67', 'overland', 'africa', 'recovery', 'kit', 'muscle', 'charger', 'bakkie', 'expedition'],
+    boostModules: [
+      'runva-ip67-forcefield',
+      'overland-africa-poster',
+      'runva-13k-blade-kit',
+      'boesman-lc79-multiscreen',
+      'dodge-diagonal-sun-poster',
+      'runva-weave-logo-strobe',
+      'aor-monogram-stroke-outro',
+    ],
+    reason: 'captures rugged 4x4 field proof, IP67 durability physics, and bold hardware staging',
   },
 ];
 
@@ -328,17 +509,67 @@ const GOAL_BLUEPRINTS: Record<
     slots: ['opener', 'montage', 'split', 'hero', 'outro'],
     preferredModules: [
       'asterisk-split-opener',
-      'prompt-search-launch',
+      'variant-wheel-3d-canyon',
       'spatial-exhibition-reel',
       'modular-editorial-carousel',
+      'fuel-covert-dual-drop',
+      'royal-mile-spec-explainer',
+      'maxxis-through-tyre-ribbon',
       'four-spoke-turntable',
-      'horizontal-band-slice',
       'macro-slam-product',
       'arrow-bracket-outro',
+      'aor-monogram-stroke-outro',
+    ],
+    transitionStyle: ['cut', 'cut', 'shutter-blur-wipe', 'chromatic-slit', 'cut'],
+    summaryAngle: 'a tactile product showcase balancing gallery cards, spec HUD callouts, and 3D hero proof',
+  },
+  '3d-webgl-flex': {
+    slots: ['opener', 'hook', 'hero', 'hero', 'outro'],
+    preferredModules: [
+      'hello-flip-3d-prisms',
+      'variant-wheel-3d-canyon',
+      'coming-soon-3d-ribbons',
+      'orbital-collapse-supernova',
+      'any-case-orbital-ring',
+      'metal-cards-3d-pbr',
+      'hella-antares-52k-silk',
+      'maxxis-through-tyre-ribbon',
+      'aor-monogram-stroke-outro',
       'charcoal-curtain-outro',
     ],
-    transitionStyle: ['cut', 'cut', 'shutter-pinch', 'flash', 'cut'],
-    summaryAngle: 'a tactile product showcase balancing stepped gallery cards and macro texture proof',
+    transitionStyle: ['cut', 'chromatic-slit', 'cut', 'shutter-blur-wipe', 'center-slit'],
+    summaryAngle: 'a flagship Three.js 3D WebGL showcase weaving PBR metallic surfaces, 52k particle clouds, and spatial typography',
+  },
+  'explainer-news': {
+    slots: ['opener', 'hook', 'split', 'montage', 'outro'],
+    preferredModules: [
+      'minimal-particle-wave',
+      'prompt-search-launch',
+      'stickman-10fps-walk',
+      'sa-stickman-news-briefing',
+      'atc-six-sign-diagnostic',
+      'elastic-bento-proof',
+      'dual-column-endcard',
+      'charcoal-curtain-outro',
+    ],
+    transitionStyle: ['cut', 'cut', 'center-slit', 'cut', 'cut'],
+    summaryAngle: 'a crystal-clear illustrated explainer combining 10fps stickman storytelling with punchy data and checklist cards',
+  },
+  'kinetic-hype': {
+    slots: ['opener', 'hook', 'montage', 'hook', 'outro'],
+    preferredModules: [
+      'fit-one-five-strobe-zip',
+      'coming-soon-3d-ribbons',
+      'hello-flip-3d-prisms',
+      'coming-soon-elastic-stretch',
+      'royal-black-shutter-reel',
+      'resistance-triptych-flash',
+      'softwarewow-marquee-fan',
+      'runva-weave-logo-strobe',
+      'checkerboard-to-logo-outro',
+    ],
+    transitionStyle: ['cut', 'horizontal-zip', 'ink-blob-cut', 'flash', 'horizontal-zip'],
+    summaryAngle: 'a relentless kinetic typography assault stacking chamfered block-italics, elastic stretches, and high-frequency strobe cuts',
   },
 };
 
@@ -545,6 +776,77 @@ function buildTailoredCopy(
       return {
         headline: `${shortProduct} BUILT TO LAST`,
         subline: brand,
+        tag: cta || offer,
+      };
+    case 'metal-cards-3d-pbr':
+      return {
+        headline: brand,
+        subline: shortProduct,
+        tag: cta || offer,
+      };
+    case 'variant-wheel-3d-canyon':
+    case 'fuel-covert-dual-drop':
+    case 'aline-destiny-laser-morph':
+      return {
+        headline: brand,
+        subline: shortProduct,
+        tag: offer,
+      };
+    case 'hella-antares-52k-silk':
+      return {
+        headline: shortProduct,
+        subline: brand,
+        tag: offer,
+      };
+    case 'hello-flip-3d-prisms':
+      return {
+        headline: makeCleanWords(brand)[0] || 'HELLO',
+        subline: makeCleanWords(shortProduct)[0] || 'FUTURE',
+        tag: 'INTRODUCING',
+      };
+    case 'coming-soon-elastic-stretch':
+      return {
+        headline: makeCleanWords(offer)[0] || 'COMING',
+        subline: makeCleanWords(offer)[1] || 'SOON',
+        tag: brand,
+      };
+    case 'coming-soon-3d-ribbons':
+      return {
+        headline: `${brand} · ${shortProduct}`,
+        subline: `${offer} · ${cta}`,
+        tag: `@${brand.toLowerCase().replace(/[^a-z0-9]+/g, '')}`,
+      };
+    case 'maxxis-through-tyre-ribbon':
+      return {
+        headline: `${brand} · ${shortProduct}`,
+        subline: offer,
+        tag: cta,
+      };
+    case 'royal-black-shutter-reel':
+    case 'royal-mile-spec-explainer':
+      return {
+        headline: brand,
+        subline: shortProduct,
+        tag: cta || offer,
+      };
+    case 'fit-one-five-strobe-zip':
+      return {
+        headline: brand,
+        subline: shortProduct,
+        tag: offer || cta,
+      };
+    case 'stickman-10fps-walk':
+    case 'sa-stickman-news-briefing':
+      return {
+        headline: shortProduct,
+        subline: offer,
+        tag: brand,
+      };
+    case 'runva-weave-logo-strobe':
+    case 'aor-monogram-stroke-outro':
+      return {
+        headline: brand,
+        subline: shortProduct,
         tag: cta || offer,
       };
     default:

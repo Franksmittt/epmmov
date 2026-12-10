@@ -5,6 +5,7 @@ import {
   TRANSITION_LIBRARY,
   getTotalRecipeDuration,
 } from './wardrobeRegistry';
+import { renderCatalogBridgeModule } from './fullCatalogBridge';
 
 import roofHeroWideUrl from '../assets/images/kdp_roof_hero_wide_1796385439523.jpg';
 import roofSprayMacroUrl from '../assets/images/kdp_roof_spray_macro_1796385439183.jpg';
@@ -1696,6 +1697,9 @@ export function renderWardrobeModule(
     }
 
     default: {
+      if (renderCatalogBridgeModule(ctx, w, h, scene, kit, customPhotos, localTime, p)) {
+        return;
+      }
       drawDarkGrain(ctx, w, h, kit.darkHex, localTime);
       drawCover(ctx, photo(0), 0, 0, w, h, kit.darkHex, 1.04);
     }
@@ -1854,6 +1858,84 @@ export function renderMixSequenceFrame(
     ctx.arc(len * 0.5, 0, r, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
+  } else if (transId === 'horizontal-zip') {
+    ctx.drawImage(offscreenNext, 0, 0);
+    const strips = 8;
+    const stripH = h / strips;
+    const e = easeInOutCubic(tp);
+    for (let i = 0; i < strips; i++) {
+      const dir = i % 2 === 0 ? 1 : -1;
+      const offsetX = dir * w * e * (1 + (i % 3) * 0.08);
+      const sy = i * stripH;
+      ctx.drawImage(offscreenPrev, 0, sy, w, stripH + 1, offsetX, sy, w, stripH + 1);
+    }
+  } else if (transId === 'ink-blob-cut') {
+    const firstHalf = tp < 0.5;
+    ctx.drawImage(firstHalf ? offscreenPrev : offscreenNext, 0, 0);
+    const blobP = firstHalf ? easeInExpo(tp * 2) : 1 - easeOutExpo((tp - 0.5) * 2);
+    const maxR = Math.hypot(w, h) * 0.78;
+    ctx.save();
+    ctx.fillStyle = firstHalf ? '#000000' : '#FFFFFF';
+    const blobs = [
+      { ox: 0, oy: 0, s: 1.0 },
+      { ox: -0.18, oy: -0.06, s: 0.74 },
+      { ox: 0.2, oy: 0.07, s: 0.76 },
+      { ox: -0.08, oy: 0.14, s: 0.65 },
+      { ox: 0.11, oy: -0.13, s: 0.68 },
+    ];
+    for (const b of blobs) {
+      const r = maxR * blobP * b.s;
+      if (r > 1) {
+        ctx.beginPath();
+        ctx.arc(w * (0.5 + b.ox * (1 - blobP * 0.4)), h * (0.5 + b.oy * (1 - blobP * 0.4)), r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+  } else if (transId === 'shutter-blur-wipe') {
+    const e = easeInOutCubic(tp);
+    const shift = w * e;
+    const vel = Math.sin(tp * Math.PI);
+    ctx.drawImage(offscreenPrev, -shift, 0);
+    ctx.drawImage(offscreenNext, w - shift, 0);
+    if (vel > 0.04) {
+      ctx.save();
+      const passes = 5;
+      for (let i = 1; i <= passes; i++) {
+        ctx.globalAlpha = (0.16 * vel) / i;
+        const dx = i * vel * w * 0.025;
+        ctx.drawImage(offscreenNext, w - shift - dx, 0);
+        ctx.drawImage(offscreenPrev, -shift + dx, 0);
+      }
+      ctx.restore();
+    }
+  } else if (transId === 'chromatic-slit') {
+    ctx.drawImage(offscreenNext, 0, 0);
+    const open = easeInOutCubic(tp) * (w * 0.52);
+    // Outgoing frame parts horizontally left & right
+    ctx.drawImage(offscreenPrev, 0, 0, w * 0.5, h, -open, 0, w * 0.5, h);
+    ctx.drawImage(offscreenPrev, w * 0.5, 0, w * 0.5, h, w * 0.5 + open, 0, w * 0.5, h);
+    // Volumetric RGB chromatic slit flare along center seam
+    const flare = Math.sin(tp * Math.PI);
+    if (flare > 0.02) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      const slitW = Math.max(4, w * 0.08 * flare);
+      const colors = [
+        { dx: -slitW * 0.35, color: `rgba(255, 64, 96, ${(0.45 * flare).toFixed(3)})` },
+        { dx: 0, color: `rgba(255, 255, 255, ${(0.85 * flare).toFixed(3)})` },
+        { dx: slitW * 0.35, color: `rgba(56, 189, 248, ${(0.45 * flare).toFixed(3)})` },
+      ];
+      for (const c of colors) {
+        const g = ctx.createLinearGradient(w * 0.5 + c.dx - slitW, 0, w * 0.5 + c.dx + slitW, 0);
+        g.addColorStop(0, 'rgba(0,0,0,0)');
+        g.addColorStop(0.5, c.color);
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(w * 0.5 + c.dx - slitW, 0, slitW * 2, h);
+      }
+      ctx.restore();
+    }
   }
 
   return { activeSceneIndex: activeIdx, activeSceneId: curScene.instanceId };

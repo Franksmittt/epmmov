@@ -1,11 +1,11 @@
 ================================================================================================
 MOTION ARCHIVE STUDIO — COMPLETE TECHNICAL, CREATIVE & ASSET CATALOG (PROJECTS 01–49)
-Updated: 2026-12-10T15:53:28.358Z
+Updated: 2026-12-10T16:22:06.485Z
 Total Templates / Video Studies / Custom Commercials : 49
 Total Authored Motion Acts                           : 277
 Combined Animated Runtime (All 49 Templates @ 60fps) : 912.72s (15.21 minutes · 54,763 frames)
-Mix & Match Wardrobe Modules / Transitions / Presets : 27 Modules · 6 Transitions · 5 Client Presets
-Codebase Modules                                     : 6 UI Components · 108 Engine Files · 40 Dedicated Audio Files · 4 Wardrobe Modules · 1 Google Drive Service
+Mix & Match Wardrobe Modules / Transitions / Presets : 61 Modules (49/49 Templates = 100%) · 10 Transitions · 9 Client Presets · 8 Goals
+Codebase Modules                                     : 6 UI Components · 108 Engine Files · 40 Dedicated Audio Files · 5 Wardrobe Modules · 1 Google Drive Service
 ================================================================================================
 
 TABLE OF CONTENTS
@@ -14,7 +14,7 @@ PART 1 — EXECUTIVE OVERVIEW, TECH STACK & STUDIO ARCHITECTURE
          (Core Shell, CanvasStage, InspectorPanel, BreakdownMonograph, WebCodecs Exporter,
           MixMatchStudio, Google Drive OAuth Sync, Typography/Font Stack, Audio Architecture)
 PART 2 — MIX & MATCH CREATIVE DIRECTOR STUDIO (WARDROBE MODULES, TRANSITIONS & PRESETS)
-         (All Reusable Scene Modules, 6 Signature Transitions, Scene Roles, Vibes, Goals & Client Kits)
+         (All 61 Modular Scenes Covering 49/49 Templates, 10 Signature Transitions, Engine Categories, Roles, Vibes, 8 Goals & 9 Client Kits)
 PART 3 — MASTER INDEX & CATEGORIZED DIRECTORY OF ALL 49 VIDEO TEMPLATES & COMMERCIALS
          (Chronological Index 01–49 + Categorized Directory by Discipline / Client)
 PART 4 — COMPLETE DEEP-DIVE BREAKDOWN OF EVERY SINGLE PROJECT (01 THROUGH 49)
@@ -155,227 +155,587 @@ PART 1 — EXECUTIVE OVERVIEW, TECH STACK & STUDIO ARCHITECTURE
 PART 2 — MIX & MATCH CREATIVE DIRECTOR STUDIO (WARDROBE MODULES, TRANSITIONS & PRESETS)
 ================================================================================================
 
-A. SCENE ROLES (ROLE_META):
-   - OPENER    : Opener / Intro (Marker #F59E0B) — Scroll-stopping entry hook, curtain wipe, or brand intro
-   - HOOK      : Statement Hook (Marker #F43F5E) — Bold kinetic typography statement, question, or kinetic clash
-   - SPLIT     : Split / Before-After (Marker #38BDF8) — Opposing panels, before/after roof/product proofs, and split reveals
-   - MONTAGE   : Grid / Montage (Marker #A78BFA) — Multi-photo mosaic grids, triptychs, and high-tempo proof stacks
-   - HERO      : Product / Offer (Marker #34D399) — Hero product cutout, pricing drop, or feature callout showcase
-   - OUTRO     : Logo Outro (Marker #FB923C) — Brand mark lockup, checkerboard/shutter resolve, and direct CTA
+100% CATALOG MODULARITY: All 49/49 video templates in Motion Archive Studio are now
+represented inside WARDROBE_MODULES (61 total reusable modules: 27 core modular scenes
++ 34 full-catalog production bridge modules via src/wardrobe/fullCatalogBridge.ts, including
+all Three.js 3D WebGL showcases, 10fps stickman explainers, tyre/wheel HUDs, physics simulations,
+and custom vector-font kinetic openers).
 
-B. CREATIVE GOALS & VIBE TAGS:
-   Goals : before-after ("Before & After Proof") · price-promo ("Price Drop / Special Offer") · brand-awareness ("Brand Craft & Authority") · launch-teaser ("Hype Launch / Coming Soon") · product-showcase ("Product / Color Lineup")
-   Vibes : architectural ("Architectural") · editorial ("Editorial") · minimal ("Minimal") · rugged ("Rugged") · high-energy ("High-Energy") · direct-response ("Direct Response") · luxury ("Luxury") · industrial ("Industrial")
+A. ENGINE / DISCIPLINE CATEGORIES (Filterable in Wardrobe Drawer):
+   - 3D WebGL (Three.js)        ( 6 modules) : Hardware-accelerated Three.js PBR cards, 3D wheels, 52k particle clouds, 3D prisms & kinetic ribbons.
+   - Kinetic Type & Optical     (15 modules) : High-impact typography slams, strobe grids, vector fonts, light optics, physics waves & logo monograms.
+   - Product & Automotive       (14 modules) : Tyres, alloy wheels, 4x4 builds, off-road lighting, shock absorbers, winches & diagnostic spec callouts.
+   - Stickman & Explainer       ( 2 modules) : Strict 10fps hand-drawn cel stickman animations and editorial news-briefing data cards.
+   - Editorial & Photo Grids    (24 modules) : Swiss galleries, before/after splits, stepped carousels, Z-depth collages & architectural curtains.
 
-C. SIGNATURE TRANSITION LIBRARY (6 Transitions):
-   - [cut] Razor Hard Cut (0.00s) | Origin: Universal Editorial
+B. TIMELINE SCENE ROLES:
+   - Opener / Intro         (12 modules) [role: "opener"]
+   - Statement Hook         (10 modules) [role: "hook"]
+   - Split / Before-After   ( 7 modules) [role: "split"]
+   - Grid / Montage         (13 modules) [role: "montage"]
+   - Product / Offer        (13 modules) [role: "hero"]
+   - Logo Outro             ( 6 modules) [role: "outro"]
+
+C. CAMPAIGN GOALS (8) & VIBE TAGS (8):
+   - Goal "before-after" (Before & After Proof) : Splits, grids & transformation reveals
+   - Goal "price-promo" (Price Drop / Special Offer) : Scroll-stop hook + bold offer slam
+   - Goal "brand-awareness" (Brand Craft & Authority) : Gallery pacing, clean curtains & trust
+   - Goal "launch-teaser" (Hype Launch / Coming Soon) : Fast kinetic montages & dramatic teaser
+   - Goal "product-showcase" (Product / Color Lineup) : Turntable, specs & macro hero proof
+   - Goal "3d-webgl-flex" (3D WebGL Hero Showcase) : Three.js metal cards, wheels, ribbons & 52k particles
+   - Goal "explainer-news" (Stickman Explainer & News) : 10fps cel characters, data cards & checklists
+   - Goal "kinetic-hype" (Kinetic Type & Strobe Hype) : Block-italic zips, elastic type & 3D prisms
+   - Vibe Tags: architectural (Architectural), editorial (Editorial), minimal (Minimal), rugged (Rugged), high-energy (High-Energy), direct-response (Direct Response), luxury (Luxury), industrial (Industrial)
+
+D. SIGNATURE TRANSITION LIBRARY (10 Plug-and-Play Transitions):
+   01. Razor Hard Cut [id: "cut"] — 0ms | Source: Universal Editorial
        Zero-frame instantaneous editorial cut synced to downbeats.
-   - [flash] Polarity Strobe Flash (0.18s) | Origin: Projects 15, 18, 19 (WEAVE / Resistance)
+   02. Polarity Strobe Flash [id: "flash"] — 180ms | Source: Projects 15, 18, 19 (WEAVE / Resistance)
        Crisp 2-frame luminous neutral/accent strobe bridge between high-energy scenes.
-   - [shutter-pinch] Vertical Shutter Pinch (0.34s) | Origin: Project 22 (Dual-Arrow Split)
+   03. Vertical Shutter Pinch [id: "shutter-pinch"] — 340ms | Source: Project 22 (Dual-Arrow Split)
        Collapses incoming/outgoing frame to a 0px horizontal slit before snapping open.
-   - [seven-blade] 7-Blade Architectural Wipe (0.38s) | Origin: Project 14 (Runva 13000LBS)
+   04. 7-Blade Architectural Wipe [id: "seven-blade"] — 380ms | Source: Project 14 (Runva 13000LBS)
        7 symmetrical center-out vertical chalk/accent blades sweeping open the next scene.
-   - [center-slit] Center-Slit Split Curtain (0.32s) | Origin: Projects 03, 16 (Stomp / Wagtail)
+   05. Center-Slit Split Curtain [id: "center-slit"] — 320ms | Source: Projects 03, 16 (Stomp / Wagtail)
        Divides the outgoing frame cleanly down the horizontal equator, parting top & bottom.
-   - [barbell-wipe] 180° Barbell Propeller Wipe (0.38s) | Origin: Projects 07, 10 (Minimal / Winch-In)
+   06. 180° Barbell Propeller Wipe [id: "barbell-wipe"] — 380ms | Source: Projects 07, 10 (Minimal / Winch-In)
        Spinning geometric barbell sweeps 180° across the stage to invert polarity.
+   07. 8-Strip Horizontal Zip [id: "horizontal-zip"] — 300ms | Source: Project 49 (Fit One Five Kinetic)
+       Slices the stage into 8 alternating horizontal scan-strips that zip ±X in opposing directions into the next scene.
+   08. Ink-Blob Polarity Bleed [id: "ink-blob-cut"] — 360ms | Source: Project 49 (Fit One Five Kinetic)
+       High-contrast organic ink-blot mask blooms out from center and flips polarity into the incoming frame.
+   09. 180° Shutter-Blur Sweep [id: "shutter-blur-wipe"] — 320ms | Source: Project 47 (Royal Black Mile)
+       Directional high-velocity horizontal whip-pan layered with multi-pass directional motion ghosting.
+   10. Volumetric Chromatic Slit [id: "chromatic-slit"] — 380ms | Source: Project 29 (Power of Light)
+       Center vertical luminous slit blooms with RGB spectral fringe before parting cleanly into the next scene.
 
-D. CLIENT BRIEF PRESETS (5 Ready-to-Use Commercial Brand Kits):
-   - [kdp-roof-painting] Krugersdorp Painting · Roof Painting (Home Services / Before & After)
-       Brand/Service : Krugersdorp Painting — Roof Painting & Waterproofing | Industry: Painting & Waterproofing
-       Goal / Vibe   : before-after / architectural | Audio Energy: architectural
-       Offer & CTA   : "FREE ON-SITE QUOTES" → "BOOK YOUR ROOF INSPECTION"
-       Palette       : BG #EBEADD · Dark #14171A · Accent #C85A32 · Light #FAF9F5
-       Brief         : Show weathered fading roof tiles transformed through hydro-washing, waterproofing, and UV-stable acrylic roof coating across Krugersdorp and the West Rand. Clean architectural feel with clear before-and-after proof and a strong logo finish.
-   - [boesman-lc79-drop] Absolute Offroad · Boesman LC79 Teaser (4x4 Automotive / Launch Teaser)
-       Brand/Service : Absolute Offroad — Boesman LC79 Custom 4x4 Build | Industry: Automotive & 4x4
-       Goal / Vibe   : launch-teaser / rugged | Audio Energy: stomp-hype
-       Offer & CTA   : "COMING SOON" → "FOLLOW THE BUILD"
-       Palette       : BG #0D0F12 · Dark #0A0B0E · Accent #E11D48 · Light #F8FAFC
-       Brief         : High-energy dark cinematic teaser revealing the upcoming Boesman Land Cruiser 79 custom offroad build. Needs fast cuts, rugged attitude, multi-angle showcase, and a dramatic COMING SOON reveal.
-   - [winchin-price-ambush] Winch-In · Bullbar Price Ambush (Direct Response / Price Drop)
-       Brand/Service : Winch-In — Heavy-Duty 4x4 Steel Bullbars | Industry: 4x4 Accessories & Retail
-       Goal / Vibe   : price-promo / direct-response | Audio Energy: stomp-hype
-       Offer & CTA   : "NOW ONLY R14,999" → "SHOP FACTORY DIRECT"
-       Palette       : BG #F4F3EE · Dark #121417 · Accent #EAB308 · Light #FFFFFF
-       Brief         : Aggressive scroll-stopping promo comparing overpriced R24,000 bullbars to our direct factory price of R14,999. High energy stomp hook, bold price drop reveal, and nationwide shipping CTA.
-   - [ceramic-detail-showcase] Veloce Studio · Ceramic Coating Showcase (Luxury Service / Multi-Finish)
-       Brand/Service : Veloce Studio — 9H Ceramic Paint Protection | Industry: Luxury Automotive Detailing
-       Goal / Vibe   : product-showcase / luxury | Audio Energy: kinetic-shutter
-       Offer & CTA   : "5-YEAR GLOSS WARRANTY" → "RESERVE YOUR BAY"
-       Palette       : BG #0B0C10 · Dark #08090C · Accent #3B82F6 · Light #F8FAFC
-       Brief         : Minimal luxury editorial reel showcasing mirror-gloss ceramic coating, hydro-beading proof, 4 protection packages, and a clean studio sign-off for high-end car owners.
-   - [coca-cola-zero-caffeine] Coca-Cola · Zero Sugar Zero Caffeine (Beverage / Evening Luxury Spot)
-       Brand/Service : Coca-Cola — Zero Sugar Zero Caffeine | Industry: Beverage & Lifestyle
-       Goal / Vibe   : product-showcase / luxury | Audio Energy: sub-bass
-       Offer & CTA   : "0g SUGAR · 0mg CAFFEINE" → "ZERO WORRIES. ENJOY THE NIGHT."
-       Palette       : BG #09090B · Dark #09090B · Accent #D8B25C · Light #FAF8F4
-       Brief         : Sleek late-night obsidian black and metallic champagne gold commercial for Coca-Cola Zero Sugar Zero Caffeine. Highlight 0 calories, 0g sugar, and 0mg caffeine — all the iconic crisp Coca-Cola taste for evening relaxation, movies, and unwinding without the buzz.
+E. ONE-CLICK CLIENT BRIEF PRESETS (9 Pre-Styled Brand Kits):
+   01. Krugersdorp Painting · Roof Painting [id: "kdp-roof-painting"] — Home Services / Before & After
+       Goal: before-after | Vibe: architectural | Audio: architectural | Palette: bg #EBEADD, dark #14171A, accent #C85A32, light #FAF9F5
+       Offer: "FREE ON-SITE QUOTES" | CTA: "BOOK YOUR ROOF INSPECTION"
+       Brief: Show weathered fading roof tiles transformed through hydro-washing, waterproofing, and UV-stable acrylic roof coating across Krugersdorp and the West Rand. Clean architectural feel with clear before-and-after proof and a strong logo finish.
+   02. Absolute Offroad · Boesman LC79 Teaser [id: "boesman-lc79-drop"] — 4x4 Automotive / Launch Teaser
+       Goal: launch-teaser | Vibe: rugged | Audio: stomp-hype | Palette: bg #0D0F12, dark #0A0B0E, accent #E11D48, light #F8FAFC
+       Offer: "COMING SOON" | CTA: "FOLLOW THE BUILD"
+       Brief: High-energy dark cinematic teaser revealing the upcoming Boesman Land Cruiser 79 custom offroad build. Needs fast cuts, rugged attitude, multi-angle showcase, and a dramatic COMING SOON reveal.
+   03. Winch-In · Bullbar Price Ambush [id: "winchin-price-ambush"] — Direct Response / Price Drop
+       Goal: price-promo | Vibe: direct-response | Audio: stomp-hype | Palette: bg #F4F3EE, dark #121417, accent #EAB308, light #FFFFFF
+       Offer: "NOW ONLY R14,999" | CTA: "SHOP FACTORY DIRECT"
+       Brief: Aggressive scroll-stopping promo comparing overpriced R24,000 bullbars to our direct factory price of R14,999. High energy stomp hook, bold price drop reveal, and nationwide shipping CTA.
+   04. Veloce Studio · Ceramic Coating Showcase [id: "ceramic-detail-showcase"] — Luxury Service / Multi-Finish
+       Goal: product-showcase | Vibe: luxury | Audio: kinetic-shutter | Palette: bg #0B0C10, dark #08090C, accent #3B82F6, light #F8FAFC
+       Offer: "5-YEAR GLOSS WARRANTY" | CTA: "RESERVE YOUR BAY"
+       Brief: Minimal luxury editorial reel showcasing mirror-gloss ceramic coating, hydro-beading proof, 4 protection packages, and a clean studio sign-off for high-end car owners.
+   05. Coca-Cola · Zero Sugar Zero Caffeine [id: "coca-cola-zero-caffeine"] — Beverage / Evening Luxury Spot
+       Goal: product-showcase | Vibe: luxury | Audio: sub-bass | Palette: bg #09090B, dark #09090B, accent #D8B25C, light #FAF8F4
+       Offer: "0g SUGAR · 0mg CAFFEINE" | CTA: "ZERO WORRIES. ENJOY THE NIGHT."
+       Brief: Sleek late-night obsidian black and metallic champagne gold commercial for Coca-Cola Zero Sugar Zero Caffeine. Highlight 0 calories, 0g sugar, and 0mg caffeine — all the iconic crisp Coca-Cola taste for evening relaxation, movies, and unwinding without the buzz.
+   06. Khalas Metal · 3D WebGL VIP Cards [id: "khalas-metal-3d"] — 3D WebGL / Fintech Luxury
+       Goal: 3d-webgl-flex | Vibe: luxury | Audio: sub-bass | Palette: bg #07080B, dark #060709, accent #D4AF37, light #FAF8F4
+       Offer: "LASER ENGRAVED · 3D PBR" | CTA: "DESIGN YOUR METAL CARD"
+       Brief: Real-time 3D WebGL showcase featuring orbiting brushed titanium, gold, and carbon metal cards, 3D flipping prisms, and dramatic volumetric light slits for VIP private-banking clients.
+   07. Royal Black · Tyre Spec & 3D Ribbon [id: "royal-tyre-spec"] — Automotive / Tyres & Wheels
+       Goal: product-showcase | Vibe: industrial | Audio: kinetic-shutter | Palette: bg #121519, dark #0B0D10, accent #38BDF8, light #F8FAFC
+       Offer: "70dB QUIET · 4× WET GROOVES" | CTA: "FIND YOUR FITMENT"
+       Brief: Crisp studio tyre showcase highlighting 4x aquaplaning grooves, 5-frequency silent cabin pitch, even belt wear, and a 3D kinetic ribbon threaded right through the hollow tyre cutout.
+   08. Daily Briefing · Stickman Explainer [id: "sa-stickman-news"] — Character / News & Data
+       Goal: explainer-news | Vibe: editorial | Audio: architectural | Palette: bg #F6F4EE, dark #151517, accent #E11D48, light #FFFFFF
+       Offer: "3 KEY FACTS IN 10 SECONDS" | CTA: "FOLLOW FOR DAILY BRIEFS"
+       Brief: Punchy 10fps hand-drawn stickman cartoon explainer breaking down complex headlines, vs-comparisons, and data stats with crisp visual storytelling and news-card pacing.
+   09. Fit One Five · Kinetic Strobe Opener [id: "fit-one-five-opener"] — Kinetic Type / Fitness Hype
+       Goal: kinetic-hype | Vibe: high-energy | Audio: stomp-hype | Palette: bg #000000, dark #000000, accent #FFFFFF, light #FFFFFF
+       Offer: "OPENING 2026 · NASHVILLE" | CTA: "JOIN THE COMMUNITY"
+       Brief: High-voltage black-and-white kinetic typography hype opener with -11.5° chamfered block-italic fonts, 8-strip horizontal zip cuts, 12.5Hz strobes, elastic type stretches, and ink-blob reveals.
 
-E. REUSABLE WARDROBE SCENE MODULES (27 Live Canvas Modules):
-   [01] Paint-Roller Curtain Wipe (ID: roller-curtain-intro)
-        Role: OPENER | Source: Project 20 · KDP Modular (krugersdorp-painters)
-        Duration: 2.60s (range 1.80s–4.50s) | Photo Slots: 0 | Default Transition: cut
-        Vibes: architectural, minimal, editorial | Best For: painting, roof, home-services, renovation, clean-reveal
-        Default Copy: Headline="ROOF PAINTING" | Subline="KRUGERSDORP · WEST RAND" | Tag="SIGNATURE CRAFT"
-        What It Does: Sweeps a fresh coat of warm gallery surface across dark charcoal with the client mark leading the wipe, unveiling baseline-masked uppercase typography.
-   [02] 2.5D Prompt Search & Send (↑) Launch (ID: prompt-search-launch)
-        Role: OPENER | Source: Projects 01, 04, 12, 14 (aesthetic-therapy)
-        Duration: 3.00s (range 2.00s–4.50s) | Photo Slots: 0 | Default Transition: cut
-        Vibes: high-energy, direct-response, luxury, rugged | Best For: problem-hook, search-intent, 4x4, tech, service-hook
-        Default Copy: Headline="NEED A ROOF RESTORE?" | Subline="TYPE YOUR QUESTION" | Tag="SEARCH LAUNCH"
-        What It Does: Glowing 2.5D search prompt types a high-intent customer question with a plasma cursor while a hollow delta pointer clicks Send (↑) to launch the commercial.
-   [03] 125 BPM Kinetic Stomp Hook (ID: stomp-word-hook)
-        Role: OPENER | Source: Projects 03, 08, 10 (dynamic-stomp-opener)
-        Duration: 2.60s (range 1.60s–4.00s) | Photo Slots: 0 | Default Transition: cut
-        Vibes: high-energy, direct-response, rugged, industrial | Best For: price-ambush, promo, events, scroll-stopper
-        Default Copy: Headline="STOP PAYING DOUBLE" | Subline="BUILT FOR AFRICA" | Tag="125 BPM HOOK"
-        What It Does: Rapid beat-synced word-by-word stomp typography slamming full-screen across alternating dark/accent polarity flashes to freeze scrollers in 0.4 seconds.
-   [04] 4-Column Modular Grid Opener (ID: four-col-grid-opener)
-        Role: OPENER | Source: Project 21 · Roof Grid (kdp-roof-nuptse)
-        Duration: 2.20s (range 1.50s–3.80s) | Photo Slots: 4 | Default Transition: cut
-        Vibes: architectural, editorial, rugged, industrial | Best For: before-after, outdoor, automotive, architecture, roof
-        Default Copy: Headline="TRANSFORMED" | Subline="4-STAGE REVEAL" | Tag="GRID OPENER"
-        What It Does: Strict 4-column vertical grid over mottled charcoal grain: snaps open 1 slot, adds an adjacent contrast slot, expands 3 full-height strips, and locks all 4 edge-to-edge.
-   [05] 8-Ray Asterisk → Corner Arrows (ID: asterisk-split-opener)
-        Role: OPENER | Source: Project 22 · Dual-Arrow (kdp-roof-arrows)
-        Duration: 2.50s (range 1.80s–3.80s) | Photo Slots: 1 | Default Transition: cut
-        Vibes: minimal, editorial, luxury, architectural | Best For: design, clean-brand, home-services, fashion, portfolio
-        Default Copy: Headline="PRECISION FINISH" | Subline="CLEAN MINIMAL OPEN" | Tag="ASTERISK MORPH"
-        What It Does: Pitch-black stage with an 8-ray white asterisk splitting smoothly into opposing diagonal arrows (→ ←) that bloom open a crisp square hero window.
-   [06] Swiss Charcoal Grain Statement Card (ID: swiss-statement-card)
-        Role: HOOK | Source: Project 21 · Roof Grid (kdp-roof-nuptse)
-        Duration: 1.20s (range 0.70s–2.50s) | Photo Slots: 0 | Default Transition: cut
-        Vibes: editorial, minimal, rugged, architectural | Best For: pacing-beat, chapter-divider, punchline, authority
-        Default Copy: Headline="SEALED." | Subline="" | Tag="STATEMENT"
-        What It Does: Stark mottled matte charcoal card stamped dead-center with giant pure-white grotesque uppercase typography (e.g., SEALED. / PROTECTED. / FOREVER.).
-   [07] Editorial Serif Kinetic Slam (ID: coming-soon-kinetic)
-        Role: HOOK | Source: Project 19 · Boesman LC79 (boesman-lc79-resistance)
-        Duration: 2.00s (range 1.20s–3.50s) | Photo Slots: 1 | Default Transition: flash
-        Vibes: luxury, rugged, high-energy, editorial | Best For: launch-teaser, coming-soon, reveal, automotive
-        Default Copy: Headline="COMING SOON" | Subline="CUSTOM BUILD DROP" | Tag="TEASER"
-        What It Does: High-contrast editorial italic display typography slamming in with subtle lateral speed streaks and a luminous center flare over darkened hero photography.
-   [08] Accent Wipe & Counter-Marquee (ID: polarity-wipe-marquee)
-        Role: HOOK | Source: Projects 16, 17 · Wagtail (wagtail-opener)
-        Duration: 2.20s (range 1.40s–3.60s) | Photo Slots: 0 | Default Transition: center-slit
-        Vibes: high-energy, editorial, direct-response | Best For: energy-boost, event, brand-values, hype
-        Default Copy: Headline="BUILT TO LAST" | Subline="WEATHERPROOF · GUARANTEED" | Tag="KINETIC MARQUEE"
-        What It Does: Full-bleed brand-accent curtain wipe revealing three opposing oversized typographic marquee bands gliding seamlessly across the viewport.
-   [09] Live Photo-Inside-Text Knockout (ID: photo-knockout-headline)
-        Role: HOOK | Source: Projects 03, 16, 17 (wagtail-opener)
-        Duration: 2.20s (range 1.40s–3.50s) | Photo Slots: 1 | Default Transition: cut
-        Vibes: high-energy, luxury, rugged, editorial | Best For: hero-word, brand-impact, automotive, craftsmanship
-        Default Copy: Headline="TOUGH" | Subline="WEATHERPROOF PROTECTION" | Tag="MASK KNOCKOUT"
-        What It Does: Massive ultra-bold display letters punched as a live offscreen mask showing slowly zooming full-color client photography inside every glyph.
-   [10] Dual-Arrow 50/50 Before/After Split (ID: dual-arrow-before-after)
-        Role: SPLIT | Source: Project 22 · Dual-Arrow (kdp-roof-arrows)
-        Duration: 2.40s (range 1.50s–4.00s) | Photo Slots: 2 | Default Transition: shutter-pinch
-        Vibes: minimal, architectural, editorial, direct-response | Best For: before-after, roof, detailing, renovation, comparison
-        Default Copy: Headline="BEFORE → AFTER" | Subline="WEATHERED TO RESTORED" | Tag="50/50 SPLIT"
-        What It Does: Opposing diagonal corner arrows bracket a sharp 50/50 horizontal split comparing Photo A (top: Before/Prep) directly against Photo B (bottom: After/Finished).
-   [11] Horizontal 50% Center-Band Punch-In (ID: horizontal-band-slice)
-        Role: SPLIT | Source: Project 21 · Roof Grid (kdp-roof-nuptse)
-        Duration: 2.20s (range 1.40s–3.60s) | Photo Slots: 2 | Default Transition: cut
-        Vibes: editorial, rugged, architectural, high-energy | Best For: detail-proof, craftsmanship, action-cut, automotive
-        Default Copy: Headline="PRECISION COAT" | Subline="DETAIL PROOF" | Tag="BAND SLICE"
-        What It Does: Full-bleed wide hero shot dynamically sliced across the middle 25%–75% band by a tight contrasting macro/action shot before isolating the center strip.
-   [12] Color-Block Flanked Vertical Pillar (ID: color-pillar-hero)
-        Role: SPLIT | Source: Project 21 · Roof Grid (kdp-roof-nuptse)
-        Duration: 2.40s (range 1.60s–4.00s) | Photo Slots: 2 | Default Transition: cut
-        Vibes: architectural, editorial, minimal, rugged | Best For: portrait-hero, craftsman, vertical-reel, brand-color
-        Default Copy: Headline="MASTER FINISH" | Subline="BRAND COLOR FRAME" | Tag="COLOR PILLAR"
-        What It Does: Centered 50% vertical hero pillar framed by alternating brand-accent and deep charcoal 25% side columns that flip left/right polarity cleanly mid-scene.
-   [13] Center-Out H/V Split Editorial Card (ID: hv-split-editorial-card)
-        Role: SPLIT | Source: Projects 04, 12, 14 (absolute-offroad)
-        Duration: 2.60s (range 1.60s–4.20s) | Photo Slots: 1 | Default Transition: center-slit
-        Vibes: rugged, direct-response, industrial, luxury | Best For: feature-callout, product-card, 4x4, service-step
-        Default Copy: Headline="AIRLESS FINISH" | Subline="UV-STABLE ACRYLIC COATING" | Tag="STEP 02"
-        What It Does: Splits open cleanly from center with subtle Ken Burns dolly pan over full-color photography and crisp architectural lower-third headline & spec line.
-   [14] PAC ■ NYC 4-Tile Asymmetric Accordion (ID: pac-four-tile-accordion)
-        Role: MONTAGE | Source: Project 20 · KDP Modular (krugersdorp-painters)
-        Duration: 3.80s (range 2.40s–5.50s) | Photo Slots: 4 | Default Transition: cut
-        Vibes: architectural, minimal, editorial, luxury | Best For: process-steps, portfolio, multi-shot, gallery
-        Default Copy: Headline="KDP" | Subline="ROOF" | Tag="4-TILE PROCESS"
-        What It Does: Flanking wide architectural words push cleanly apart as 4 exact PAC-proportioned windows (90:174:55:138) stagger open left-to-right and cascade shut.
-   [15] 3-Panel Cinema Filmstrip Triptych (ID: three-panel-triptych)
-        Role: MONTAGE | Source: Projects 18, 19 · Resistance (boesman-lc79-resistance)
-        Duration: 2.40s (range 1.50s–4.00s) | Photo Slots: 3 | Default Transition: flash
-        Vibes: high-energy, rugged, editorial, industrial | Best For: multi-angle, events, automotive, fast-montage
-        Default Copy: Headline="ALL ANGLES" | Subline="TRIPLE FRAME" | Tag="TRIPTYCH"
-        What It Does: 3 stacked horizontal cinema frames separated by razor matte bars, running staggered counter-pans across three distinct shots simultaneously.
-   [16] Elastic 3-Tile Proof Bento Wall (ID: elastic-bento-proof)
-        Role: MONTAGE | Source: Projects 05, 11 · Skyscanner (skyscanner-motion)
-        Duration: 3.20s (range 2.00s–4.80s) | Photo Slots: 3 | Default Transition: cut
-        Vibes: architectural, direct-response, minimal, editorial | Best For: 3-benefits, warranty, trust-pillars, service-list
-        Default Copy: Headline="PREP · SEAL · COAT" | Subline="HYDRO-WASH | WATERPROOF | 10-YR FINISH" | Tag="3-PILLAR PROOF"
-        What It Does: Emphasised cubic-bezier(0.38, 0, 0.04, 1) bento wall that dynamically shifts layout weight across 3 proof tiles so each guarantee gets spotlight focus.
-   [17] 6-Layer Concentric Optical Tunnel (ID: concentric-mood-tunnel)
-        Role: MONTAGE | Source: Projects 16, 17 · Wagtail (wagtail-opener)
-        Duration: 2.60s (range 1.60s–4.00s) | Photo Slots: 4 | Default Transition: cut
-        Vibes: high-energy, luxury, editorial, rugged | Best For: climax-build, showreel, automotive, lifestyle
-        Default Copy: Headline="BUILT." | Subline="OPTICAL DEPTH" | Tag="6× TUNNEL"
-        What It Does: Six concentric nested picture-in-picture photo frames zooming smoothly outward around a bold centered single-word anchor.
-   [18] Stepped Editorial Product Carousel (ID: modular-editorial-carousel)
-        Role: MONTAGE | Source: Project 25 · Cambridge Audio (cambridge-audio-carousel)
-        Duration: 4.50s (range 3.00s–9.00s) | Photo Slots: 3 | Default Transition: cut
-        Vibes: luxury, editorial, minimal, architectural | Best For: product-drop, audio, luxury, lookbook, catalog, ecommerce, lineup
-        Default Copy: Headline="CRAFTED FOR DETAIL" | Subline="SIGNATURE COLLECTION" | Tag="SHOP NOW"
-        What It Does: Gallery-grade 4:5 modular cards gliding across pitch black in crisp 1.50s stepped detents (0.48s dead-still dwell + 0.97s exponential whip-settle) mixing serif manifestos, client photography, and "Shop now" catalog cards.
-   [19] Vertical Depth-Accordion Index (ID: vertical-accordion-index)
-        Role: MONTAGE | Source: Project 26 · Editorial Index (vertical-accordion-index)
-        Duration: 5.40s (range 3.60s–9.00s) | Photo Slots: 4 | Default Transition: cut
-        Vibes: editorial, minimal, luxury, architectural | Best For: portfolio, case-studies, agency, showreel, reels, vertical-brand, catalog
-        Default Copy: Headline="SELECTED WORKS" | Subline="DESIGN · MOTION · CRAFT" | Tag="INDEX 01–05"
-        What It Does: Power-of-2 vertical accordion stack (400→200→100px) with constant hairline micro-caption gaps and giant behind-card center titles revealed cleanly across the parting gap on every 1.80s whip-settle surge.
-   [20] Z-Depth Spatial Collage & Exhibition Whip (ID: spatial-exhibition-reel)
-        Role: MONTAGE | Source: Project 27 · General Condition (generalcondition-exhibition)
-        Duration: 5.00s (range 3.20s–10.00s) | Photo Slots: 4 | Default Transition: cut
-        Vibes: editorial, luxury, architectural, minimal | Best For: branding, portfolio, agency, packaging, lookbook, identity, merch
-        Default Copy: Headline="BRAND IDENTITY" | Subline="PACKAGING · DIGITAL · PRINT" | Tag="EXHIBITION 01–07"
-        What It Does: Opens on a 3-plane Z-depth scattered portfolio cloud descending in parallax, converges smoothly into a 73%-tall horizontal exhibition carousel whipping across client plates, and blooms outward into a reverse Z-depth hero lockup.
-   [21] 3.6× Macro Blur-Slam Product Hero (ID: macro-slam-product)
-        Role: HERO | Source: Projects 08, 11 · Havoline/Runva (havoline-promo)
-        Duration: 2.40s (range 1.60s–3.80s) | Photo Slots: 1 | Default Transition: flash
-        Vibes: direct-response, high-energy, rugged, industrial | Best For: product-launch, macro-texture, retail, impact-reveal
-        Default Copy: Headline="WEATHERPROOF COAT" | Subline="UV & HAIL RESISTANT FINISH" | Tag="HERO PROOF"
-        What It Does: Oversized 3.6× macro frame slams down rapidly to crisp 1.0× focal lock with a subtle radial glow burst and clean high-contrast title callout.
-   [22] 180° Barbell Wipe & Rolling Offer (ID: barbell-price-drop)
-        Role: HERO | Source: Projects 07, 10 · Winch-In (winchin-bullbar)
-        Duration: 2.80s (range 1.80s–4.50s) | Photo Slots: 0 | Default Transition: barbell-wipe
-        Vibes: direct-response, industrial, high-energy, minimal | Best For: special-offer, price-drop, discount, retail, quote
-        Default Copy: Headline="FREE ON-SITE QUOTE" | Subline="WINTER ROOF SPECIAL · SAVE 20%" | Tag="LIMITED OFFER"
-        What It Does: High-impact direct-response offer module: strikes through anchor copy or opens with a spinning barbell wipe into a bold oversized offer/price headline.
-   [23] Clockwise 4-Spoke Showcase Wheel (ID: four-spoke-turntable)
-        Role: HERO | Source: Project 13 · Oxygo Turntable (winchin-turntable)
-        Duration: 3.20s (range 2.20s–5.00s) | Photo Slots: 4 | Default Transition: cut
-        Vibes: minimal, luxury, architectural, editorial | Best For: color-swatches, product-lineup, variants, roof-colors
-        Default Copy: Headline="CHOOSE YOUR FINISH" | Subline="CHARCOAL · TERRACOTTA · SLATE · GRAPHITE" | Tag="4-VARIANT WHEEL"
-        What It Does: Concentric studio disc with a left-pivoted Easy-Ease clockwise arc rotating through 4 distinct product/color showcase cards with crisp swatch indicators.
-   [24] Charcoal Curtain & Official Logo Outro (ID: charcoal-curtain-outro)
-        Role: OUTRO | Source: Project 20 · KDP Modular (krugersdorp-painters)
-        Duration: 3.00s (range 2.00s–4.50s) | Photo Slots: 0 | Default Transition: cut
-        Vibes: architectural, luxury, minimal, editorial | Best For: premium-finish, services, corporate, trust
-        Default Copy: Headline="KRUGERSDORP PAINTING" | Subline="ROOF PAINTING · WATERPROOFING" | Tag="FREE ON-SITE QUOTES"
-        What It Does: Center-out deep matte charcoal panel expands smoothly to unveil the client logo PNG, center-out accent rule, uppercase brand wordmark, and clean unboxed CTA.
-   [25] Dual-Column Manifesto + Logo End Card (ID: dual-column-endcard)
-        Role: OUTRO | Source: Project 21 · Roof Grid (kdp-roof-nuptse)
-        Duration: 3.00s (range 2.00s–4.50s) | Photo Slots: 0 | Default Transition: cut
-        Vibes: editorial, rugged, architectural, minimal | Best For: reels, vertical-brand, outdoor, statement-close
-        Default Copy: Headline="ROOF PAINTING BUILT TO LAST" | Subline="KRUGERSDORP PAINTING" | Tag="WEST RAND"
-        What It Does: Balanced 2-column dark mottled charcoal end card pairing a stacked 3-line manifesto on the left against an accent divider and official client logo on the right.
-   [26] Opposing Arrow-Bracket Logo Lockup (ID: arrow-bracket-outro)
-        Role: OUTRO | Source: Project 22 · Dual-Arrow (kdp-roof-arrows)
-        Duration: 3.00s (range 2.00s–4.50s) | Photo Slots: 0 | Default Transition: shutter-pinch
-        Vibes: minimal, editorial, luxury, architectural | Best For: clean-loop, design, architecture, modern-brand
-        Default Copy: Headline="KRUGERSDORP PAINTING" | Subline="ROOF PAINTING · WATERPROOFING" | Tag="BOOK YOUR FREE QUOTE"
-        What It Does: 8-ray white asterisk parts horizontally into opposing white arrows (→ ←) bracketing the official client logo, accent hairline, and crisp CTA before looping shut.
-   [27] 4×4 Checkerboard Cascade → Logo (ID: checkerboard-to-logo-outro)
-        Role: OUTRO | Source: Projects 15, 21 · Nuptse/WEAVE (kdp-roof-nuptse)
-        Duration: 3.20s (range 2.20s–4.50s) | Photo Slots: 4 | Default Transition: seven-blade
-        Vibes: high-energy, rugged, industrial, direct-response | Best For: punchy-close, automotive, promo, hype-outro
-        Default Copy: Headline="KRUGERSDORP PAINTING" | Subline="GET YOUR FREE QUOTE TODAY" | Tag="CALL / WHATSAPP"
-        What It Does: 16-cell photo & brand-color mosaic extinguishes in 5 rhythmic stepped waves into a sharp polarity flash unveiling the official client logo and CTA.
+F. COMPLETE WARDROBE MODULE DIRECTORY (61 MODULES · 49/49 TEMPLATES = 100% COVERAGE):
+   01. Paint-Roller Curtain Wipe [id: "roller-curtain-intro"]
+       Role: opener | Category: editorial-photo | Engine: Canvas 2D | Source: Project 20 · KDP Modular (ProjectId: "krugersdorp-painters")
+       Duration: 2.6s (range 1.8s–4.5s) | Photos Needed: 0 | Default Transition In: cut
+       Vibes: architectural, minimal, editorial | Best For: painting, roof, home-services, renovation, clean-reveal
+       Defaults: Headline="ROOF PAINTING" | Subline="KRUGERSDORP · WEST RAND" | Tag="SIGNATURE CRAFT"
+       What It Looks Like: Sweeps a fresh coat of warm gallery surface across dark charcoal with the client mark leading the wipe, unveiling baseline-masked uppercase typography.
+       How It Works: Canvas 2D Bezier curtain sweep pushes a full-height Brand Surface panel across dark charcoal while unveiling clipped baseline-masked headline & subline typography.
+       Customizable Controls: Headline · Subline · Tag · Brand Surface/Dark/Accent colors · Logo PNG
+   02. 2.5D Prompt Search & Send (↑) Launch [id: "prompt-search-launch"]
+       Role: opener | Category: kinetic-type | Engine: Canvas 2D | Source: Projects 01, 04, 12, 14 (ProjectId: "aesthetic-therapy")
+       Duration: 3s (range 2s–4.5s) | Photos Needed: 0 | Default Transition In: cut
+       Vibes: high-energy, direct-response, luxury, rugged | Best For: problem-hook, search-intent, 4x4, tech, service-hook
+       Defaults: Headline="NEED A ROOF RESTORE?" | Subline="TYPE YOUR QUESTION" | Tag="SEARCH LAUNCH"
+       What It Looks Like: Glowing 2.5D search prompt types a high-intent customer question with a plasma cursor while a hollow delta pointer clicks Send (↑) to launch the commercial.
+       How It Works: Procedural keystroke accumulator types the Headline inside a glassmorphic prompt pill framed by an accent plasma aura, followed by a Bezier-curved pointer clicking Send (↑).
+       Customizable Controls: Headline (Search Prompt) · Subline · Accent Glow color
+   03. 125 BPM Kinetic Stomp Hook [id: "stomp-word-hook"]
+       Role: opener | Category: kinetic-type | Engine: Canvas 2D | Source: Projects 03, 08, 10 (ProjectId: "dynamic-stomp-opener")
+       Duration: 2.6s (range 1.6s–4s) | Photos Needed: 0 | Default Transition In: cut
+       Vibes: high-energy, direct-response, rugged, industrial | Best For: price-ambush, promo, events, scroll-stopper
+       Defaults: Headline="STOP PAYING DOUBLE" | Subline="BUILT FOR AFRICA" | Tag="125 BPM HOOK"
+       What It Looks Like: Rapid beat-synced word-by-word stomp typography slamming full-screen across alternating dark/accent polarity flashes to freeze scrollers in 0.4 seconds.
+       How It Works: Splits Headline + Subline into percussive word beats that alternate across Dark, Accent, and Light polarity cards with expo scale-slam impact.
+       Customizable Controls: Headline (Stomp Words) · Subline · Dark/Accent/Light polarity colors
+   04. 4-Column Modular Grid Opener [id: "four-col-grid-opener"]
+       Role: opener | Category: editorial-photo | Engine: Canvas 2D | Source: Project 21 · Roof Grid (ProjectId: "kdp-roof-nuptse")
+       Duration: 2.2s (range 1.5s–3.8s) | Photos Needed: 4 | Default Transition In: cut
+       Vibes: architectural, editorial, rugged, industrial | Best For: before-after, outdoor, automotive, architecture, roof
+       Defaults: Headline="TRANSFORMED" | Subline="4-STAGE REVEAL" | Tag="GRID OPENER"
+       What It Looks Like: Strict 4-column vertical grid over mottled charcoal grain: snaps open 1 slot, adds an adjacent contrast slot, expands 3 full-height strips, and locks all 4 edge-to-edge.
+       How It Works: Divides the frame into 4 razor-gapped vertical columns over mottled film grain, stepping 1 → 2 → 3 → 4 live photo strips with per-column subtle zoom.
+       Customizable Controls: Headline · 4 Client Photos (Photo Offset) · Dark/Accent theme
+   05. 8-Ray Asterisk → Corner Arrows [id: "asterisk-split-opener"]
+       Role: opener | Category: editorial-photo | Engine: Canvas 2D | Source: Project 22 · Dual-Arrow (ProjectId: "kdp-roof-arrows")
+       Duration: 2.5s (range 1.8s–3.8s) | Photos Needed: 1 | Default Transition In: cut
+       Vibes: minimal, editorial, luxury, architectural | Best For: design, clean-brand, home-services, fashion, portfolio
+       Defaults: Headline="PRECISION FINISH" | Subline="CLEAN MINIMAL OPEN" | Tag="ASTERISK MORPH"
+       What It Looks Like: Pitch-black stage with an 8-ray white asterisk splitting smoothly into opposing diagonal arrows (→ ←) that bloom open a crisp square hero window.
+       How It Works: Vector 8-ray geometric asterisk rotates and parts into opposing corner bracket arrows while scaling open a sharp centered photo window.
+       Customizable Controls: Headline · Subline · 1 Hero Photo · Light/Accent colors
+   06. Swiss Charcoal Grain Statement Card [id: "swiss-statement-card"]
+       Role: hook | Category: kinetic-type | Engine: Canvas 2D | Source: Project 21 · Roof Grid (ProjectId: "kdp-roof-nuptse")
+       Duration: 1.2s (range 0.7s–2.5s) | Photos Needed: 0 | Default Transition In: cut
+       Vibes: editorial, minimal, rugged, architectural | Best For: pacing-beat, chapter-divider, punchline, authority
+       Defaults: Headline="SEALED." | Subline="" | Tag="STATEMENT"
+       What It Looks Like: Stark mottled matte charcoal card stamped dead-center with giant pure-white grotesque uppercase typography (e.g., SEALED. / PROTECTED. / FOREVER.).
+       How It Works: Renders procedural mottled charcoal grain with dead-center Swiss grotesque typography and subtle micro-punch scale for fast pacing dividers.
+       Customizable Controls: Headline (Single Impact Word) · Subline · Dark/Light colors
+   07. Editorial Serif Kinetic Slam [id: "coming-soon-kinetic"]
+       Role: hook | Category: kinetic-type | Engine: Canvas 2D | Source: Project 19 · Boesman LC79 (ProjectId: "boesman-lc79-resistance")
+       Duration: 2s (range 1.2s–3.5s) | Photos Needed: 1 | Default Transition In: flash
+       Vibes: luxury, rugged, high-energy, editorial | Best For: launch-teaser, coming-soon, reveal, automotive
+       Defaults: Headline="COMING SOON" | Subline="CUSTOM BUILD DROP" | Tag="TEASER"
+       What It Looks Like: High-contrast editorial italic display typography slamming in with subtle lateral speed streaks and a luminous center flare over darkened hero photography.
+       How It Works: Darkens client hero photo beneath directional kinetic streak lines and an exponential-in italic serif slam paired with an accent flare.
+       Customizable Controls: Headline · Subline · 1 Hero Photo · Accent Flare color
+   08. Accent Wipe & Counter-Marquee [id: "polarity-wipe-marquee"]
+       Role: hook | Category: kinetic-type | Engine: Canvas 2D | Source: Projects 16, 17 · Wagtail (ProjectId: "wagtail-opener")
+       Duration: 2.2s (range 1.4s–3.6s) | Photos Needed: 0 | Default Transition In: center-slit
+       Vibes: high-energy, editorial, direct-response | Best For: energy-boost, event, brand-values, hype
+       Defaults: Headline="BUILT TO LAST" | Subline="WEATHERPROOF · GUARANTEED" | Tag="KINETIC MARQUEE"
+       What It Looks Like: Full-bleed brand-accent curtain wipe revealing three opposing oversized typographic marquee bands gliding seamlessly across the viewport.
+       How It Works: Sweeps an accent curtain diagonally/vertically to unveil 3 full-width opposing horizontal marquee rows with solid vs. outlined type contrast.
+       Customizable Controls: Headline (Marquee Word) · Subline · Accent/Light colors
+   09. Live Photo-Inside-Text Knockout [id: "photo-knockout-headline"]
+       Role: hook | Category: kinetic-type | Engine: Canvas 2D | Source: Projects 03, 16, 17 (ProjectId: "wagtail-opener")
+       Duration: 2.2s (range 1.4s–3.5s) | Photos Needed: 1 | Default Transition In: cut
+       Vibes: high-energy, luxury, rugged, editorial | Best For: hero-word, brand-impact, automotive, craftsmanship
+       Defaults: Headline="TOUGH" | Subline="WEATHERPROOF PROTECTION" | Tag="MASK KNOCKOUT"
+       What It Looks Like: Massive ultra-bold display letters punched as a live offscreen mask showing slowly zooming full-color client photography inside every glyph.
+       How It Works: Uses an offscreen Canvas `source-in` composite mask so zooming client photography plays live inside giant bold headline letterforms.
+       Customizable Controls: Headline (Knockout Word) · Subline · 1 Hero Photo
+   10. Dual-Arrow 50/50 Before/After Split [id: "dual-arrow-before-after"]
+       Role: split | Category: editorial-photo | Engine: Canvas 2D | Source: Project 22 · Dual-Arrow (ProjectId: "kdp-roof-arrows")
+       Duration: 2.4s (range 1.5s–4s) | Photos Needed: 2 | Default Transition In: shutter-pinch
+       Vibes: minimal, architectural, editorial, direct-response | Best For: before-after, roof, detailing, renovation, comparison
+       Defaults: Headline="BEFORE → AFTER" | Subline="WEATHERED TO RESTORED" | Tag="50/50 SPLIT"
+       What It Looks Like: Opposing diagonal corner arrows bracket a sharp 50/50 horizontal split comparing Photo A (top: Before/Prep) directly against Photo B (bottom: After/Finished).
+       How It Works: Splits the canvas horizontally 50/50 with opposing vector corner arrows and crisp label callouts contrasting Before vs. After photos.
+       Customizable Controls: Headline · Subline · 2 Client Photos (Before & After)
+   11. Horizontal 50% Center-Band Punch-In [id: "horizontal-band-slice"]
+       Role: split | Category: editorial-photo | Engine: Canvas 2D | Source: Project 21 · Roof Grid (ProjectId: "kdp-roof-nuptse")
+       Duration: 2.2s (range 1.4s–3.6s) | Photos Needed: 2 | Default Transition In: cut
+       Vibes: editorial, rugged, architectural, high-energy | Best For: detail-proof, craftsmanship, action-cut, automotive
+       Defaults: Headline="PRECISION COAT" | Subline="DETAIL PROOF" | Tag="BAND SLICE"
+       What It Looks Like: Full-bleed wide hero shot dynamically sliced across the middle 25%–75% band by a tight contrasting macro/action shot before isolating the center strip.
+       How It Works: Clips a 50%-tall center ribbon over a full-bleed wide photo to punch in a macro detail shot mid-scene, then drops surrounding framing to charcoal.
+       Customizable Controls: Headline · Subline · 2 Client Photos (Wide + Macro)
+   12. Color-Block Flanked Vertical Pillar [id: "color-pillar-hero"]
+       Role: split | Category: editorial-photo | Engine: Canvas 2D | Source: Project 21 · Roof Grid (ProjectId: "kdp-roof-nuptse")
+       Duration: 2.4s (range 1.6s–4s) | Photos Needed: 2 | Default Transition In: cut
+       Vibes: architectural, editorial, minimal, rugged | Best For: portrait-hero, craftsman, vertical-reel, brand-color
+       Defaults: Headline="MASTER FINISH" | Subline="BRAND COLOR FRAME" | Tag="COLOR PILLAR"
+       What It Looks Like: Centered 50% vertical hero pillar framed by alternating brand-accent and deep charcoal 25% side columns that flip left/right polarity cleanly mid-scene.
+       How It Works: Renders a 25% / 50% / 25% architectural tri-column layout where the side color pillars swap brand accent and charcoal polarity at midpoint.
+       Customizable Controls: Headline · Subline · 2 Client Photos · Accent/Dark colors
+   13. Center-Out H/V Split Editorial Card [id: "hv-split-editorial-card"]
+       Role: split | Category: editorial-photo | Engine: Canvas 2D | Source: Projects 04, 12, 14 (ProjectId: "absolute-offroad")
+       Duration: 2.6s (range 1.6s–4.2s) | Photos Needed: 1 | Default Transition In: center-slit
+       Vibes: rugged, direct-response, industrial, luxury | Best For: feature-callout, product-card, 4x4, service-step
+       Defaults: Headline="AIRLESS FINISH" | Subline="UV-STABLE ACRYLIC COATING" | Tag="STEP 02"
+       What It Looks Like: Splits open cleanly from center with subtle Ken Burns dolly pan over full-color photography and crisp architectural lower-third headline & spec line.
+       How It Works: Expands a center-out rectangular clip with smooth Ken Burns camera push and an architectural accent rule framing the lower-third copy.
+       Customizable Controls: Headline · Subline · Tag (Step) · 1 Client Photo
+   14. PAC ■ NYC 4-Tile Asymmetric Accordion [id: "pac-four-tile-accordion"]
+       Role: montage | Category: editorial-photo | Engine: Canvas 2D | Source: Project 20 · KDP Modular (ProjectId: "krugersdorp-painters")
+       Duration: 3.8s (range 2.4s–5.5s) | Photos Needed: 4 | Default Transition In: cut
+       Vibes: architectural, minimal, editorial, luxury | Best For: process-steps, portfolio, multi-shot, gallery
+       Defaults: Headline="KDP" | Subline="ROOF" | Tag="4-TILE PROCESS"
+       What It Looks Like: Flanking wide architectural words push cleanly apart as 4 exact PAC-proportioned windows (90:174:55:138) stagger open left-to-right and cascade shut.
+       How It Works: Dynamically expands 4 asymmetric photo windows between flanking brand words using exact 90:174:55:138 golden ratios over warm gallery paper.
+       Customizable Controls: Headline (Left Word) · Subline (Right Word) · 4 Client Photos · Surface Color
+   15. 3-Panel Cinema Filmstrip Triptych [id: "three-panel-triptych"]
+       Role: montage | Category: editorial-photo | Engine: Canvas 2D | Source: Projects 18, 19 · Resistance (ProjectId: "boesman-lc79-resistance")
+       Duration: 2.4s (range 1.5s–4s) | Photos Needed: 3 | Default Transition In: flash
+       Vibes: high-energy, rugged, editorial, industrial | Best For: multi-angle, events, automotive, fast-montage
+       Defaults: Headline="ALL ANGLES" | Subline="TRIPLE FRAME" | Tag="TRIPTYCH"
+       What It Looks Like: 3 stacked horizontal cinema frames separated by razor matte bars, running staggered counter-pans across three distinct shots simultaneously.
+       How It Works: Stacks 3 horizontal widescreen bands separated by thin black film bars, sliding each band in opposing X-directions for multi-angle velocity.
+       Customizable Controls: Headline · Subline · 3 Client Photos
+   16. Elastic 3-Tile Proof Bento Wall [id: "elastic-bento-proof"]
+       Role: montage | Category: editorial-photo | Engine: Canvas 2D | Source: Projects 05, 11 · Skyscanner (ProjectId: "skyscanner-motion")
+       Duration: 3.2s (range 2s–4.8s) | Photos Needed: 3 | Default Transition In: cut
+       Vibes: architectural, direct-response, minimal, editorial | Best For: 3-benefits, warranty, trust-pillars, service-list
+       Defaults: Headline="PREP · SEAL · COAT" | Subline="HYDRO-WASH | WATERPROOF | 10-YR FINISH" | Tag="3-PILLAR PROOF"
+       What It Looks Like: Emphasised cubic-bezier(0.38, 0, 0.04, 1) bento wall that dynamically shifts layout weight across 3 proof tiles so each guarantee gets spotlight focus.
+       How It Works: Animates grid-track weights with emphasised easing so 3 proof cards take turns expanding into the hero spotlight slot.
+       Customizable Controls: Headline · Subline (Pipe-separated 3 Pillars) · 3 Client Photos
+   17. 6-Layer Concentric Optical Tunnel [id: "concentric-mood-tunnel"]
+       Role: montage | Category: editorial-photo | Engine: Canvas 2D | Source: Projects 16, 17 · Wagtail (ProjectId: "wagtail-opener")
+       Duration: 2.6s (range 1.6s–4s) | Photos Needed: 4 | Default Transition In: cut
+       Vibes: high-energy, luxury, editorial, rugged | Best For: climax-build, showreel, automotive, lifestyle
+       Defaults: Headline="BUILT." | Subline="OPTICAL DEPTH" | Tag="6× TUNNEL"
+       What It Looks Like: Six concentric nested picture-in-picture photo frames zooming smoothly outward around a bold centered single-word anchor.
+       How It Works: Draws 6 nested exponentially scaled photo frames zooming outward in continuous depth cadence beneath a centered bold anchor word.
+       Customizable Controls: Headline (Center Word) · 4 Client Photos
+   18. Stepped Editorial Product Carousel [id: "modular-editorial-carousel"]
+       Role: montage | Category: editorial-photo | Engine: Canvas 2D | Source: Project 25 · Cambridge Audio (ProjectId: "cambridge-audio-carousel")
+       Duration: 4.5s (range 3s–9s) | Photos Needed: 3 | Default Transition In: cut
+       Vibes: luxury, editorial, minimal, architectural | Best For: product-drop, audio, luxury, lookbook, catalog, ecommerce, lineup
+       Defaults: Headline="CRAFTED FOR DETAIL" | Subline="SIGNATURE COLLECTION" | Tag="SHOP NOW"
+       What It Looks Like: Gallery-grade 4:5 modular cards gliding across pitch black in crisp 1.50s stepped detents (0.48s dead-still dwell + 0.97s exponential whip-settle) mixing serif manifestos, client photography, and "Shop now" catalog cards.
+       How It Works: Advances a 4:5 gallery track across pitch black using stepped dwell-and-whip detents alternating manifesto typography cards with product photography.
+       Customizable Controls: Headline (Manifesto) · Subline · Tag (CTA) · 3 Client Photos
+   19. Vertical Depth-Accordion Index [id: "vertical-accordion-index"]
+       Role: montage | Category: editorial-photo | Engine: Canvas 2D | Source: Project 26 · Editorial Index (ProjectId: "vertical-accordion-index")
+       Duration: 5.4s (range 3.6s–9s) | Photos Needed: 4 | Default Transition In: cut
+       Vibes: editorial, minimal, luxury, architectural | Best For: portfolio, case-studies, agency, showreel, reels, vertical-brand, catalog
+       Defaults: Headline="SELECTED WORKS" | Subline="DESIGN · MOTION · CRAFT" | Tag="INDEX 01–05"
+       What It Looks Like: Power-of-2 vertical accordion stack (400→200→100px) with constant hairline micro-caption gaps and giant behind-card center titles revealed cleanly across the parting gap on every 1.80s whip-settle surge.
+       How It Works: Maintains a geometric power-of-2 vertical card stack that parts open every 1.8s to expose giant typography layered behind the sliding plates.
+       Customizable Controls: Headline · Subline · Tag · 4 Client Photos
+   20. Z-Depth Spatial Collage & Exhibition Whip [id: "spatial-exhibition-reel"]
+       Role: montage | Category: editorial-photo | Engine: Canvas 2D | Source: Project 27 · General Condition (ProjectId: "generalcondition-exhibition")
+       Duration: 5s (range 3.2s–10s) | Photos Needed: 4 | Default Transition In: cut
+       Vibes: editorial, luxury, architectural, minimal | Best For: branding, portfolio, agency, packaging, lookbook, identity, merch
+       Defaults: Headline="BRAND IDENTITY" | Subline="PACKAGING · DIGITAL · PRINT" | Tag="EXHIBITION 01–07"
+       What It Looks Like: Opens on a 3-plane Z-depth scattered portfolio cloud descending in parallax, converges smoothly into a 73%-tall horizontal exhibition carousel whipping across client plates, and blooms outward into a reverse Z-depth hero lockup.
+       How It Works: Transitions across 3 spatial stages: multi-depth parallax scatter → high-speed horizontal exhibition strip → reverse fan-out hero lockup.
+       Customizable Controls: Headline · Subline · Tag · 4 Client Photos
+   21. 3.6× Macro Blur-Slam Product Hero [id: "macro-slam-product"]
+       Role: hero | Category: product-auto | Engine: Canvas 2D | Source: Projects 08, 11 · Havoline/Runva (ProjectId: "havoline-promo")
+       Duration: 2.4s (range 1.6s–3.8s) | Photos Needed: 1 | Default Transition In: flash
+       Vibes: direct-response, high-energy, rugged, industrial | Best For: product-launch, macro-texture, retail, impact-reveal
+       Defaults: Headline="WEATHERPROOF COAT" | Subline="UV & HAIL RESISTANT FINISH" | Tag="HERO PROOF"
+       What It Looks Like: Oversized 3.6× macro frame slams down rapidly to crisp 1.0× focal lock with a subtle radial glow burst and clean high-contrast title callout.
+       How It Works: Slams hero photography down from 3.6× scale to 1.0× focal lock on an exponential curve with an accent radial shock glow and clean lower title.
+       Customizable Controls: Headline · Subline · Tag · 1 Hero Photo · Accent Glow
+   22. 180° Barbell Wipe & Rolling Offer [id: "barbell-price-drop"]
+       Role: hero | Category: product-auto | Engine: Canvas 2D | Source: Projects 07, 10 · Winch-In (ProjectId: "winchin-bullbar")
+       Duration: 2.8s (range 1.8s–4.5s) | Photos Needed: 0 | Default Transition In: barbell-wipe
+       Vibes: direct-response, industrial, high-energy, minimal | Best For: special-offer, price-drop, discount, retail, quote
+       Defaults: Headline="FREE ON-SITE QUOTE" | Subline="WINTER ROOF SPECIAL · SAVE 20%" | Tag="LIMITED OFFER"
+       What It Looks Like: High-impact direct-response offer module: strikes through anchor copy or opens with a spinning barbell wipe into a bold oversized offer/price headline.
+       How It Works: Sweeps a 180° geometric barbell across contrasting polarity cards to unveil a giant centered offer/price lockup with accent underline.
+       Customizable Controls: Headline (Offer/Price) · Subline · Tag · Accent/Dark colors
+   23. Clockwise 4-Spoke Showcase Wheel [id: "four-spoke-turntable"]
+       Role: hero | Category: product-auto | Engine: Canvas 2D | Source: Project 13 · Oxygo Turntable (ProjectId: "winchin-turntable")
+       Duration: 3.2s (range 2.2s–5s) | Photos Needed: 4 | Default Transition In: cut
+       Vibes: minimal, luxury, architectural, editorial | Best For: color-swatches, product-lineup, variants, roof-colors
+       Defaults: Headline="CHOOSE YOUR FINISH" | Subline="CHARCOAL · TERRACOTTA · SLATE · GRAPHITE" | Tag="4-VARIANT WHEEL"
+       What It Looks Like: Concentric studio disc with a left-pivoted Easy-Ease clockwise arc rotating through 4 distinct product/color showcase cards with crisp swatch indicators.
+       How It Works: Rotates 4 product cards on a left-pivoted concentric orbital disc using smooth Easy-Ease 90° detents and live variant indicator dots.
+       Customizable Controls: Headline · Subline (4 Variants) · 4 Client Photos · Surface/Accent colors
+   24. Charcoal Curtain & Official Logo Outro [id: "charcoal-curtain-outro"]
+       Role: outro | Category: editorial-photo | Engine: Canvas 2D | Source: Project 20 · KDP Modular (ProjectId: "krugersdorp-painters")
+       Duration: 3s (range 2s–4.5s) | Photos Needed: 0 | Default Transition In: cut
+       Vibes: architectural, luxury, minimal, editorial | Best For: premium-finish, services, corporate, trust
+       Defaults: Headline="KRUGERSDORP PAINTING" | Subline="ROOF PAINTING · WATERPROOFING" | Tag="FREE ON-SITE QUOTES"
+       What It Looks Like: Center-out deep matte charcoal panel expands smoothly to unveil the client logo PNG, center-out accent rule, uppercase brand wordmark, and clean unboxed CTA.
+       How It Works: Expands a deep charcoal center curtain unveiling your uploaded Logo PNG, animated center-out accent hairline, brand wordmark, and crisp CTA.
+       Customizable Controls: Headline (Brand) · Subline · Tag (CTA) · Logo PNG · Dark/Accent colors
+   25. Dual-Column Manifesto + Logo End Card [id: "dual-column-endcard"]
+       Role: outro | Category: editorial-photo | Engine: Canvas 2D | Source: Project 21 · Roof Grid (ProjectId: "kdp-roof-nuptse")
+       Duration: 3s (range 2s–4.5s) | Photos Needed: 0 | Default Transition In: cut
+       Vibes: editorial, rugged, architectural, minimal | Best For: reels, vertical-brand, outdoor, statement-close
+       Defaults: Headline="ROOF PAINTING BUILT TO LAST" | Subline="KRUGERSDORP PAINTING" | Tag="WEST RAND"
+       What It Looks Like: Balanced 2-column dark mottled charcoal end card pairing a stacked 3-line manifesto on the left against an accent divider and official client logo on the right.
+       How It Works: Splits the matte charcoal end card cleanly into a left stacked manifesto column and a right logo/brand sign-off separated by an accent hairline.
+       Customizable Controls: Headline (Manifesto) · Subline (Brand) · Tag · Logo PNG
+   26. Opposing Arrow-Bracket Logo Lockup [id: "arrow-bracket-outro"]
+       Role: outro | Category: editorial-photo | Engine: Canvas 2D | Source: Project 22 · Dual-Arrow (ProjectId: "kdp-roof-arrows")
+       Duration: 3s (range 2s–4.5s) | Photos Needed: 0 | Default Transition In: shutter-pinch
+       Vibes: minimal, editorial, luxury, architectural | Best For: clean-loop, design, architecture, modern-brand
+       Defaults: Headline="KRUGERSDORP PAINTING" | Subline="ROOF PAINTING · WATERPROOFING" | Tag="BOOK YOUR FREE QUOTE"
+       What It Looks Like: 8-ray white asterisk parts horizontally into opposing white arrows (→ ←) bracketing the official client logo, accent hairline, and crisp CTA before looping shut.
+       How It Works: Splits an 8-ray center asterisk into horizontal left/right bracket arrows framing the Logo PNG and CTA before collapsing smoothly for seamless loops.
+       Customizable Controls: Headline (Brand) · Subline · Tag (CTA) · Logo PNG
+   27. 4×4 Checkerboard Cascade → Logo [id: "checkerboard-to-logo-outro"]
+       Role: outro | Category: editorial-photo | Engine: Canvas 2D | Source: Projects 15, 21 · Nuptse/WEAVE (ProjectId: "kdp-roof-nuptse")
+       Duration: 3.2s (range 2.2s–4.5s) | Photos Needed: 4 | Default Transition In: seven-blade
+       Vibes: high-energy, rugged, industrial, direct-response | Best For: punchy-close, automotive, promo, hype-outro
+       Defaults: Headline="KRUGERSDORP PAINTING" | Subline="GET YOUR FREE QUOTE TODAY" | Tag="CALL / WHATSAPP"
+       What It Looks Like: 16-cell photo & brand-color mosaic extinguishes in 5 rhythmic stepped waves into a sharp polarity flash unveiling the official client logo and CTA.
+       How It Works: Renders a 4×4 checkered photo/accent grid that steps out in 5 wave beats before flashing clean into the Logo PNG and brand sign-off.
+       Customizable Controls: Headline (Brand) · Subline · Tag (CTA) · 4 Client Photos · Logo PNG
+   28. 3D Drum-Roll & Roman IX Countdown [id: "google-ix-drumroll"]
+       Role: opener | Category: kinetic-type | Engine: Canvas 2D | Source: Project 02 · Made by Google IX (ProjectId: "made-by-google-ix")
+       Duration: 4.2s (range 2.5s–8s) | Photos Needed: 0 | Default Transition In: cut
+       Vibes: minimal, architectural, luxury, high-energy | Best For: tech, keynote, launch, countdown, device, ai, product-event
+       Defaults: Headline="NEXT GENERATION" | Subline="MADE BY STUDIO" | Tag="KEYNOTE IX"
+       What It Looks Like: Crisp keynote typography drum-roll morphing cleanly through brand lockups, rounded Gemini-style sparkle reveals, and geometric countdown staging.
+       How It Works: Delegates directly to the Project 02 keynote renderer (`renderGoogleFrame`) injecting your Brand Name, Headline, and Subline into its drum-roll and reveal sequence.
+       Customizable Controls: Headline (Product) · Subline (Brand) · Tag (Prefix) · Aspect 9:16 / 16:9
+   29. Inline Card Split & 10-Bar Crimson Morph [id: "autostore-crimson-morph"]
+       Role: montage | Category: editorial-photo | Engine: Canvas 2D | Source: Project 06 · AutoStore Flow (ProjectId: "autostore-flow")
+       Duration: 4.4s (range 2.6s–8.5s) | Photos Needed: 0 | Default Transition In: center-slit
+       Vibes: industrial, architectural, high-energy, editorial | Best For: logistics, tech, saas, automation, robotics, warehouse, enterprise
+       Defaults: Headline="PRECISION FLOW" | Subline="AUTOMATED AT SCALE" | Tag="SYSTEMS"
+       What It Looks Like: Inline headline text parts open for a live card morph, cascading into a 10-bar horizontal kinetic sweep and modular 5×5 warehouse grid reveal.
+       How It Works: Delegates to Project 06 (`renderAutoFrame`) mapping your Headline & Brand into its inline typographic split, 10-bar kinetic sweep, and modular bento lockup.
+       Customizable Controls: Headline (Hero Word) · Subline (Phrase) · Tag (Brand)
+   30. 2D Physics Particle Wave & Fluid Tank [id: "minimal-particle-wave"]
+       Role: opener | Category: kinetic-type | Engine: 2D Physics | Source: Project 07 · Minimal Kinetic (ProjectId: "minimal-kinetic")
+       Duration: 4.5s (range 2.5s–8s) | Photos Needed: 0 | Default Transition In: barbell-wipe
+       Vibes: minimal, editorial, luxury, architectural | Best For: creative-studio, agency, design, minimal, brand-film, physics
+       Defaults: Headline="PURE MOTION" | Subline="CRAFTED IN EVERY FRAME" | Tag="HELLO"
+       What It Looks Like: Deterministic 2D particle physics wave, sloshing fluid tank, and falling sand hourglass choreography paired with ultra-clean minimal grotesque typography.
+       How It Works: Runs the deterministic 2D particle & fluid simulation from Project 07 (`renderMinimalFrame`) while injecting your Brand Word, Headline, and Subline.
+       Customizable Controls: Headline (Brand Word) · Subline (Quality Line) · Tag (Greeting)
+   31. 61° Diagonal Sun Automotive Poster [id: "dodge-diagonal-sun-poster"]
+       Role: hero | Category: product-auto | Engine: Canvas 2D | Source: Project 09 · Dodge Charger Poster (ProjectId: "dodge-charger")
+       Duration: 4.2s (range 2.6s–6s) | Photos Needed: 2 | Default Transition In: cut
+       Vibes: rugged, editorial, high-energy, industrial | Best For: automotive, muscle-car, poster, retro, motorsport, vehicle
+       Defaults: Headline="CHARGER" | Subline="SCAT PACK EDITION" | Tag="V8 PERFORMANCE"
+       What It Looks Like: Mustard-yellow and archival-paper poster sliced at an exact 61° diagonal with a radiating solar disc, oversized display lockup, and hero vehicle cutout.
+       How It Works: Delegates to Project 09 (`renderDodgeFrame`) compositing your uploaded vehicle/product photo inside its 61° diagonal editorial poster and solar sweep.
+       Customizable Controls: Headline (Brand Title) · Subline (Model) · Tag (Specs) · 2 Vehicle Photos
+   32. IP67 Waterproof Forcefield Dome [id: "runva-ip67-forcefield"]
+       Role: hook | Category: product-auto | Engine: 2D Physics | Source: Project 11 · Runva IP67 Ad (ProjectId: "winchin-runva")
+       Duration: 3.8s (range 2.4s–7s) | Photos Needed: 1 | Default Transition In: flash
+       Vibes: rugged, industrial, direct-response, high-energy | Best For: waterproof, ip67, winch, 4x4, durability, heavy-duty, protection
+       Defaults: Headline="BUILT FOR EXTREMES." | Subline="IP67 SEALED PROTECTION" | Tag="FACTORY DIRECT"
+       What It Looks Like: 180 physics-driven water droplets surge across dark steel and deflect violently off an expanding glowing IP67 shockwave dome into a 3.6× product slam.
+       How It Works: Runs Project 11 (`renderWinchInAd2Frame`) with 180 deterministic water-repulsion particles, radial forcefield shockwave, and your product photo & offer copy.
+       Customizable Controls: Headline (Hook) · Subline (Product/Model) · Tag (Offer) · 1 Product Photo
+   33. Built For Africa Archival Overland Poster [id: "overland-africa-poster"]
+       Role: hero | Category: product-auto | Engine: Canvas 2D | Source: Project 12 · Winch-In Overland (ProjectId: "winchin-overland")
+       Duration: 4.2s (range 2.6s–7.5s) | Photos Needed: 2 | Default Transition In: center-slit
+       Vibes: rugged, editorial, direct-response, industrial | Best For: overland, camping, 4x4, africa, expedition, outdoor, adventure
+       Defaults: Headline="BUILT FOR AFRICA" | Subline="60-SECOND EXPEDITION SETUP" | Tag="ADR69 | IP67 | FIELD TESTED"
+       What It Looks Like: Warm archival overland poster dissolving through a golden sun motif into wide gliding expedition typography, vintage film dust, and masked spec strip.
+       How It Works: Delegates to Project 12 (`renderWinchInAd3Frame`) across its sun-dissolve poster, gliding display type, and vintage dust layer with your photos and copy.
+       Customizable Controls: Headline (Poster Title) · Subline (Subtitle) · Tag (Spec Strip) · 2 Photos
+   34. 7-Blade Architectural Wipe & Multi-Angle Kit [id: "runva-13k-blade-kit"]
+       Role: hero | Category: product-auto | Engine: Canvas 2D | Source: Project 14 · Runva 13000LBS Kit (ProjectId: "winchin-runva-13000")
+       Duration: 4.6s (range 2.8s–8.5s) | Photos Needed: 4 | Default Transition In: seven-blade
+       Vibes: industrial, rugged, direct-response, architectural | Best For: kit, hardware, winch, product-specs, bundle, 4x4, tools
+       Defaults: Headline="13000LBS HEAVY DUTY" | Subline="COMPLETE RECOVERY KIT" | Tag="FACTORY DIRECT"
+       What It Looks Like: 7 symmetrical vertical architectural blades wipe open a multi-angle kit inspection showcasing hardware specs, price callout, and contact footer.
+       How It Works: Delegates to Project 14 (`renderRunva13kFrame`) mapping up to 5 uploaded client photos into its 7-blade architectural reveal and multi-angle product staging.
+       Customizable Controls: Headline (Hero Title) · Subline (Specs) · Tag (Offer/Price) · Up to 5 Photos
+   35. WEAVE Polarity Strobe & Slice-Glitch Monogram [id: "runva-weave-logo-strobe"]
+       Role: outro | Category: kinetic-type | Engine: Canvas 2D | Source: Project 15 · Runva WEAVE Logo (ProjectId: "winchin-runva-logo")
+       Duration: 3.6s (range 2.2s–7.2s) | Photos Needed: 0 | Default Transition In: flash
+       Vibes: high-energy, industrial, rugged, minimal | Best For: logo-sting, outro, glitch, polarity, monogram, ident
+       Defaults: Headline="HEAVY DUTY" | Subline="BUILT TO RECOVER" | Tag="LOGO STING"
+       What It Looks Like: Rapid black/white/accent polarity strobe frames intersecting horizontal slice-glitch bars that snap into a bold centered brand monogram lockup.
+       How It Works: Runs Project 15 (`renderRunvaLogoFrame`) using your Brand Accent color for the custom foreground theme and injecting your brand/subline sting.
+       Customizable Controls: Headline (Brand Sting) · Subline · Accent Color
+   36. Boesman LC79 Full-House Multiscreen Build [id: "boesman-lc79-multiscreen"]
+       Role: montage | Category: product-auto | Engine: Canvas 2D | Source: Project 17 · Boesman LC79 Full (ProjectId: "boesman-lc79-wagtail")
+       Duration: 4.5s (range 2.6s–9s) | Photos Needed: 4 | Default Transition In: flash
+       Vibes: rugged, high-energy, editorial, industrial | Best For: 4x4, custom-build, showreel, multiscreen, automotive, montage
+       Defaults: Headline="BOESMAN LC79" | Subline="CUSTOM 4X4 BUILD" | Tag="FULL HOUSE"
+       What It Looks Like: High-octane multiscreen build reel cycling photo grids, bold accent bars, concentric cutouts, and kinetic build specs tuned for custom automotive showcases.
+       How It Works: Delegates to Project 17 (`renderWagtailFrame` in Boesman mode) styled live in your Brand Accent color and loaded with your custom photography.
+       Customizable Controls: Headline (Main Title) · Subline (Marquee) · Tag (Badge) · 4+ Client Photos · Accent Color
+   37. 128 BPM Steel-Blue ↔ B&W LUT Triptych Flash [id: "resistance-triptych-flash"]
+       Role: montage | Category: editorial-photo | Engine: Canvas 2D | Source: Project 18 · ILLUZION Resistance (ProjectId: "illuzion-resistance")
+       Duration: 4s (range 2.2s–7.5s) | Photos Needed: 3 | Default Transition In: flash
+       Vibes: high-energy, luxury, editorial, rugged | Best For: nightlife, festival, dj, event, concert, music, hype
+       Defaults: Headline="MAIN STAGE LIVE" | Subline="SAT 28 NOV · DOORS 20:00" | Tag="PRESENTS"
+       What It Looks Like: 128 BPM club/event flyer choreography flashing between crisp high-contrast B&W and tinted color-graded LUT photography across stacked cinema frames.
+       How It Works: Delegates to Project 18 (`renderResistanceFrame`) applying your Brand Accent as the LUT grade tint over your uploaded photos and event headline copy.
+       Customizable Controls: Headline (Artist/Event) · Subline (Date/Info) · Tag (Kicker) · 3+ Photos · Accent LUT
+   38. Obsidian & Champagne Gold Effervescent Hero [id: "coke-zero-gold-effervescence"]
+       Role: hero | Category: editorial-photo | Engine: Canvas 2D | Source: Project 23 · Coca-Cola Zero (ProjectId: "coca-cola-zero-caffeine")
+       Duration: 4.5s (range 2.6s–9s) | Photos Needed: 0 | Default Transition In: cut
+       Vibes: luxury, minimal, editorial, high-energy | Best For: beverage, drinks, nightlife, luxury-fmcg, gold, evening, premium
+       Defaults: Headline="ZERO COMPROMISE" | Subline="CRAFTED FOR THE NIGHT" | Tag="PURE TASTE · ZERO BUZZ"
+       What It Looks Like: Deep obsidian velvet stage laced with rising metallic champagne-gold micro-bubbles, sleek specular highlights, and refined luxury product typography.
+       How It Works: Delegates to Project 23 (`renderCokeZeroFrame`) mapping your Headline, Subline, and Tag into its golden effervescent obsidian staging.
+       Customizable Controls: Headline (Hero Title) · Subline (Subtitle) · Tag (Tagline) · Aspect 9:16 / 16:9
+   39. Mesh Gradient, 20-Card Marquee & Fan Deck [id: "softwarewow-marquee-fan"]
+       Role: montage | Category: editorial-photo | Engine: Canvas 2D | Source: Project 24 · SoftwareWOW Reel (ProjectId: "softwarewow-reel")
+       Duration: 4.8s (range 2.8s–9s) | Photos Needed: 4 | Default Transition In: cut
+       Vibes: high-energy, editorial, luxury, architectural | Best For: saas, software, app, digital-agency, ui-showcase, startup, web
+       Defaults: Headline="OUTSTANDING DIGITAL" | Subline="BUILT TO STAND OUT" | Tag="SOFTWARE STUDIO"
+       What It Looks Like: Luminous fluid mesh gradient sweeping into a dense 20-card scrolling showcase marquee and fanning UI/portfolio cards with bold italic editorial accents.
+       How It Works: Delegates to Project 24 (`renderSoftwareWowFrame`) tinting its fluid mesh gradient with your Brand Accent/Dark colors and loading your uploaded shots into the card deck.
+       Customizable Controls: Headline · Subline · Tag (Brand) · Client UI/Photo Cards · Gradient Accent
+   40. Dimensional Slits & 3×3 Parallax Wall [id: "kdp-clean-seal-parallax"]
+       Role: split | Category: editorial-photo | Engine: Canvas 2D | Source: Project 28 · KDP Clean·Seal·Paint (ProjectId: "kdp-clean-seal-paint")
+       Duration: 4.5s (range 2.8s–9s) | Photos Needed: 4 | Default Transition In: center-slit
+       Vibes: architectural, direct-response, editorial, minimal | Best For: cleaning, roof, painting, 3-step-service, home-services, contractors
+       Defaults: Headline="CLEAN · SEAL · PAINT" | Subline="ROOF RESTORATION EXPERTS" | Tag="FREE QUOTE"
+       What It Looks Like: Curved search launch cuts into dimensional vertical image slits and a 3×3 parallax proof wall driving a crisp 3-beat service cadence (CLEAN · SEAL · PAINT).
+       How It Works: Delegates to Project 28 (`renderKdpCleanSealFrame`) injecting your Brand Color, 3-beat headline words, and uploaded client project photos into the 3×3 parallax grid.
+       Customizable Controls: Headline (3-Beat Words) · Subline (Search/Tagline) · Tag · 4+ Client Photos · Brand Accent
+   41. Master Orb & RGB Chromatic Volumetric Slit [id: "power-of-light-orb-slit"]
+       Role: opener | Category: kinetic-type | Engine: Canvas 2D | Source: Project 29 · Power of Light (ProjectId: "power-of-light")
+       Duration: 4.5s (range 2.6s–8.5s) | Photos Needed: 0 | Default Transition In: chromatic-slit
+       Vibes: luxury, minimal, editorial, architectural | Best For: lighting, optics, vision, design-film, atmosphere, cinematic, luxury
+       Defaults: Headline="THE POWER OF LIGHT" | Subline="DESIGNED TO INSPIRE" | Tag="STUDIO.COM"
+       What It Looks Like: R=187px luminous master orb breathing across obsidian void before slicing open a volumetric RGB chromatic light slit and poetic minimal phrases.
+       How It Works: Delegates to Project 29 (`renderPowerOfLightFrame`) driving its radial optical orb, RGB spectral dispersion slit, and choreographed typographic phrases.
+       Customizable Controls: Headline (Phrase 1) · Subline (Phrase 2) · Tag (URL/Brand)
+   42. 3D Occluded Dual-Lobe Obsidian Tile Ring [id: "any-case-orbital-ring"]
+       Role: hook | Category: kinetic-type | Engine: Canvas 2D | Source: Project 30 · Any Case Orbit (ProjectId: "any-case-orbit")
+       Duration: 4.2s (range 2.4s–8s) | Photos Needed: 0 | Default Transition In: cut
+       Vibes: minimal, luxury, architectural, editorial | Best For: accessories, cases, tech-minimal, orbit, brand-mantra, product-hook
+       Defaults: Headline="BUILT FOR EVERY MOMENT" | Subline="ANY CASE. ANYWHERE." | Tag="SIGNATURE SERIES"
+       What It Looks Like: 3D-projected obsidian bevel tiles orbit in a dual-lobe figure-eight ring with live front/back Z-occlusion weaving around a brushed silver arrow and clean copy.
+       How It Works: Delegates to Project 30 (`renderAnyCaseFrame`) running Z-sorted 3D orbital projection in pure Canvas 2D with your custom Headline, Subline, and Watermark.
+       Customizable Controls: Headline (Phrase 1) · Subline (Phrase 2) · Tag (Watermark)
+   43. Swiss Matte Wall & 2.45× Glyph Zoom Pan [id: "rico-swiss-glyph-zoom"]
+       Role: montage | Category: editorial-photo | Engine: Canvas 2D | Source: Project 31 · Rico Showcase 08 (ProjectId: "rico-showcase-08")
+       Duration: 4.6s (range 2.6s–9s) | Photos Needed: 3 | Default Transition In: cut
+       Vibes: editorial, minimal, architectural, luxury | Best For: design-studio, agency, swiss-grid, posters, branding, creative-reel
+       Defaults: Headline="DESIGN THAT GROWS" | Subline="BRAND · MOTION · PRINT" | Tag="STUDIO 08"
+       What It Looks Like: Swiss matte gallery wall combining crisp poster vignettes, floating message bubble, and a sweeping 2.45× giant glyph zoom pan across bold editorial typography.
+       How It Works: Delegates to Project 31 (`renderRicoShowcaseFrame`) populating its poster wall and typographic zoom with your Brand Wordmark, Headline, and uploaded portfolio shots.
+       Customizable Controls: Headline (Showcase Title) · Subline (Poster Copy) · Tag (Wordmark) · 3+ Portfolio Photos
+   44. 6-Sign Rounded Diagnostic Feature Grid [id: "atc-six-sign-diagnostic"]
+       Role: montage | Category: product-auto | Engine: Canvas 2D | Source: Project 32 · Alberton Tyre Clinic (ProjectId: "atc-signs-showcase")
+       Duration: 4.8s (range 2.8s–9s) | Photos Needed: 4 | Default Transition In: cut
+       Vibes: direct-response, editorial, architectural, industrial | Best For: tyres, clinic, checklist, 6-signs, automotive-service, maintenance, inspection
+       Defaults: Headline="6 SIGNS YOU NEED A CHECK" | Subline="EXPERT SAFETY INSPECTION" | Tag="BOOK TODAY"
+       What It Looks Like: Educational 6-point rounded diagnostic card grid stepping crisply through inspection warning signs before landing on a clean service-clinic contact card.
+       How It Works: Delegates to Project 32 (`renderAtcSignsFrame`) mapping your uploaded service photos and diagnostic title into its 6-sign educational grid.
+       Customizable Controls: Headline (Subtitle) · Subline (Brand) · Tag (CTA) · Up to 6 Photos
+   45. Pitch-Black Chiaroscuro Rim-Light Reveal [id: "efs-chiaroscuro-rim-reveal"]
+       Role: hero | Category: product-auto | Engine: Canvas 2D | Source: Project 33 · EFS Xtreme Studio (ProjectId: "efs-xtreme-studio")
+       Duration: 4.2s (range 2.5s–7.5s) | Photos Needed: 1 | Default Transition In: chromatic-slit
+       Vibes: rugged, luxury, industrial, high-energy | Best For: suspension, shocks, hardware, 4x4, studio-lighting, dramatic-reveal
+       Defaults: Headline="XTREME SERIES" | Subline="HEAVY DUTY SUSPENSION" | Tag="ENGINEERED FOR TOUGH"
+       What It Looks Like: Dramatic pitch-black chiaroscuro studio sweep dragging a razor specular rim-light across heavy-duty hardware before locking crisp metallic branding.
+       How It Works: Delegates to Project 33 (`renderEfsXtremeFrame`) passing your uploaded product cutout through its chiaroscuro light sweep and bold metallic wordmark.
+       Customizable Controls: Headline (Brand Main) · Subline (Model) · Tag (Tagline) · 1 Product Cutout
+   46. Symmetric Stroke Dance & Monogram Unfold [id: "aor-monogram-stroke-outro"]
+       Role: outro | Category: kinetic-type | Engine: Canvas 2D | Source: Project 34 · AOR Logo Reveal (ProjectId: "aor-logo-reveal")
+       Duration: 3.6s (range 2.2s–6.5s) | Photos Needed: 0 | Default Transition In: center-slit
+       Vibes: architectural, rugged, minimal, luxury | Best For: logo-reveal, outro, monogram, brand-sting, automotive, studio-close
+       Defaults: Headline="ABSOLUTE OFFROAD" | Subline="PRECISION ENGINEERING" | Tag="EST. SOUTH AFRICA"
+       What It Looks Like: Precision geometric strokes dance symmetrically across dark obsidian and unfold center-outward into an architectural brand monogram and crisp subtitle.
+       How It Works: Delegates to Project 34 (`renderAorLogoFrame`) using your uploaded Logo PNG (if provided) plus custom Subtitle and Micro-Tag inside its symmetric stroke choreography.
+       Customizable Controls: Headline (Subtitle) · Tag (Micro Tag) · Logo PNG
+   47. Three.js 3D WebGL PBR Metal Cards [id: "metal-cards-3d-pbr"]
+       Role: hero | Category: 3d-webgl | Engine: Three.js 3D WebGL | Source: Project 35 · Metal Cards 3D (ProjectId: "metal-cards-3d")
+       Duration: 4.8s (range 2.8s–9.8s) | Photos Needed: 0 | Default Transition In: cut
+       Vibes: luxury, architectural, minimal, industrial | Best For: fintech, metal-card, vip, membership, luxury, 3d, banking, gold
+       Defaults: Headline="KHALAS METAL" | Subline="BESPOKE TITANIUM CARDS" | Tag="CRAFT YOURS"
+       What It Looks Like: Real-time Three.js WebGL PBR brushed titanium, gold, and carbon-fiber 3D metal cards orbiting with dynamic studio environment reflections and engraved custom text.
+       How It Works: Renders live offscreen Three.js WebGL (`renderMetalCardsFrame`) with procedural PBR metallic normal/roughness maps and engraved custom Brand Name, Service Line & CTA.
+       Customizable Controls: Headline (Brand on Card) · Subline (Service Line) · Tag (CTA / URL)
+   48. Three.js 3D Mirrored Canyon Alloy Wheel [id: "variant-wheel-3d-canyon"]
+       Role: opener | Category: 3d-webgl | Engine: Three.js 3D WebGL | Source: Project 36 · Variant Wheel 3D (ProjectId: "variant-wheel-3d")
+       Duration: 4.5s (range 2.6s–6.7s) | Photos Needed: 1 | Default Transition In: cut
+       Vibes: luxury, rugged, high-energy, industrial | Best For: wheels, mags, rims, alloys, 3d, automotive, forged
+       Defaults: Headline="VARIANT FORGED" | Subline="COLD-FORGED SERIES" | Tag="EVO-10 · 20""
+       What It Looks Like: Real-time Three.js WebGL sculptural 3D alloy wheel gliding out of a mirrored architectural light canyon with dynamic rim reflections and forged collection typography.
+       How It Works: Runs the singleton Three.js WebGL wheel engine (`renderVariantWheelFrame`) with custom Brand Name, Model Code, Collection Title, and optional custom wheel face texture.
+       Customizable Controls: Headline (Brand) · Subline (Collection) · Tag (Model Code) · Optional Wheel Photo
+   49. Dual Alloy Mag Drop & Macro Half-Moon Spin [id: "fuel-covert-dual-drop"]
+       Role: split | Category: product-auto | Engine: Canvas 2D | Source: Project 37 · Fuel Covert Editorial (ProjectId: "fuel-covert-editorial")
+       Duration: 4.4s (range 2.6s–8.5s) | Photos Needed: 2 | Default Transition In: shutter-blur-wipe
+       Vibes: rugged, editorial, industrial, luxury | Best For: wheels, mags, rims, 4x4, editorial, automotive, macro
+       Defaults: Headline="FUEL COVERT" | Subline="MATTE ANTHRACITE" | Tag="D694 · 17×9"
+       What It Looks Like: High-impact editorial wheel drop slamming dual alloy cutouts into frame before rolling into an oversized macro half-moon spoke spin over technical watermark grids.
+       How It Works: Delegates to Project 37 (`renderFuelCovertFrame`) driving dual-photo gravity drops and continuous macro wheel rotation with your Brand, Collection, and Watermark.
+       Customizable Controls: Headline (Brand) · Subline (Collection) · Tag (Watermark Code) · 2 Wheel/Product Photos
+   50. Blueprint → Ink-to-Alloy Laser Morph & X-Ray [id: "aline-destiny-laser-morph"]
+       Role: hero | Category: product-auto | Engine: Canvas 2D | Source: Project 38 · A-Line Destiny (ProjectId: "aline-destiny-showcase")
+       Duration: 4.6s (range 2.8s–9s) | Photos Needed: 2 | Default Transition In: chromatic-slit
+       Vibes: industrial, architectural, high-energy, luxury | Best For: blueprint, engineering, wheels, mags, cad, laser-scan, automotive
+       Defaults: Headline="DESTINY FORGED" | Subline="A-LINE WHEELS" | Tag="18" · 19" · 20" FITMENT"
+       What It Looks Like: Obsidian CAD blueprint sweeps a glowing scanning laser bar that morphs technical linework live into photographic alloy metal with pulsing X-ray rim inspection.
+       How It Works: Delegates to Project 38 (`renderAlineDestinyFrame`) animating its scanning laser reveal and X-ray blueprint sweep with your Brand, Model, and Spec Bar copy.
+       Customizable Controls: Headline (Model) · Subline (Brand) · Tag (Fitment/Spec) · 2 Product Photos
+   51. Gravity Supernova 158-Particle N-Body Loop [id: "orbital-collapse-supernova"]
+       Role: hook | Category: kinetic-type | Engine: 2D Physics | Source: Project 39 · Orbital Collapse (ProjectId: "orbital-collapse-loop")
+       Duration: 4.3s (range 2.4s–8.67s) | Photos Needed: 0 | Default Transition In: flash
+       Vibes: luxury, minimal, high-energy, architectural | Best For: sci-fi, space, physics, abstract, ambient, energy, reveal-beat
+       Defaults: Headline="GRAVITY" | Subline="SINGULARITY COLLAPSE" | Tag="N-BODY LOOP"
+       What It Looks Like: 158-particle N-body gravitational accretion cloud spiraling violently inward into a singularity core before detonating in a glowing radial supernova wave.
+       How It Works: Simulates Project 39 (`renderOrbitalCollapseFrame`) gravitational accretion & shockwave physics with an optional clean centered title stamp from your Brand Kit.
+       Customizable Controls: Headline (Overlay Stamp) · Subline · Accent Halo
+   52. Three.js 52,000 Silk Particles → 52-LED Ignition [id: "hella-antares-52k-silk"]
+       Role: hero | Category: 3d-webgl | Engine: Three.js 3D WebGL | Source: Project 40 · HELLA Antares 52k (ProjectId: "hella-antares-showcase")
+       Duration: 5s (range 3s–10s) | Photos Needed: 1 | Default Transition In: chromatic-slit
+       Vibes: luxury, rugged, industrial, high-energy | Best For: led, lightbar, 4x4, particles, 3d, webgl, lighting, night
+       Defaults: Headline="ANTARES 20"" | Subline="HELLA LIGHTING" | Tag="12,000 LUMENS · 52 LEDS"
+       What It Looks Like: 52,000 real-time Three.js WebGL curl-noise silk particles coalesce out of pitch black to form a high-power LED lightbar before igniting a volumetric beam burst.
+       How It Works: Drives the GPU Three.js shader particle system (`renderHellaAntaresFrame`) through silk convergence into photographic LED ignition and lumen spec telemetry.
+       Customizable Controls: Headline (Model) · Subline (Brand) · Tag (Spec/Lumens) · 1 Product Photo
+   53. 10fps 5-Cel Hand-Drawn Stickman Walk Cycle [id: "stickman-10fps-walk"]
+       Role: hook | Category: character-news | Engine: 10fps Cel | Source: Project 41 · Stickman Walk Loop (ProjectId: "stickman-walk-loop")
+       Duration: 3.6s (range 2s–8s) | Photos Needed: 0 | Default Transition In: cut
+       Vibes: minimal, editorial, direct-response | Best For: explainer, cartoon, stickman, storytelling, character, youtube, humor
+       Defaults: Headline="HERE IS THE PROBLEM..." | Subline="LET US BREAK IT DOWN" | Tag="EXPLAINER"
+       What It Looks Like: Authentic strict-10fps 5-cel hand-drawn cartoon stickman strolling across warm paper with hand-wobbled ink boil, expressive arm swing, and story caption.
+       How It Works: Quantizes playback to authentic 10fps cartoon animation (`renderStickmanWalkFrame`) with subtle line-boil jitter and clean editorial headline overlay.
+       Customizable Controls: Headline (Story Hook) · Subline · Tag · Dark/Light Paper Theme
+   54. 10s Stickman Editorial News Briefing & Data Cards [id: "sa-stickman-news-briefing"]
+       Role: split | Category: character-news | Engine: 10fps Cel | Source: Project 42 · SA Stickman Briefing (ProjectId: "sa-stickman-briefing")
+       Duration: 5s (range 3s–10s) | Photos Needed: 0 | Default Transition In: cut
+       Vibes: editorial, direct-response, minimal | Best For: news, briefing, explainer, data, stats, education, commentary, stickman
+       Defaults: Headline="THE NUMBERS DO NOT LIE" | Subline="WHAT YOU NEED TO KNOW TODAY" | Tag="DAILY BRIEFING"
+       What It Looks Like: 3-beat illustrated stickman explainer & news briefing with podium announcements, vs-comparison lockups, boulder-weight stat metaphors, and live news ticker.
+       How It Works: Delegates to Project 42 (`renderSaBriefingFrame`) injecting your Channel Header, Headline, and Subline directly into its 3-beat illustrated explainer storyboard.
+       Customizable Controls: Headline (Caption Top) · Subline (Caption Bottom) · Tag (Channel Header)
+   55. Three.js 3D 5-Tier Flipping Text Prisms [id: "hello-flip-3d-prisms"]
+       Role: opener | Category: 3d-webgl | Engine: Three.js 3D WebGL | Source: Project 43 · HELLO 3D Flip Stack (ProjectId: "hello-flip-stack")
+       Duration: 4s (range 2.4s–6s) | Photos Needed: 0 | Default Transition In: cut
+       Vibes: minimal, high-energy, architectural, editorial | Best For: 3d-type, kinetic-opener, greeting, launch, brand-statement, webgl
+       Defaults: Headline="HELLO" | Subline="FUTURE" | Tag="INTRODUCING"
+       What It Looks Like: Real-time Three.js WebGL 5-tier stacked 3D geometric prisms rotating in staggered perspective waves to flip bold uppercase words across high-contrast faces.
+       How It Works: Renders live Three.js 3D cuboid prisms (`renderHelloFlipFrame`) with dynamic crisp canvas textures driven directly by your Headline, Subline, and Tag words.
+       Customizable Controls: Headline (Middle Hero Word) · Subline (Bottom Word) · Tag (Top Word)
+   56. Variable-Width Elastic Kinetic Type Stretch [id: "coming-soon-elastic-stretch"]
+       Role: hook | Category: kinetic-type | Engine: Canvas 2D | Source: Project 44 · Coming Soon Stretch (ProjectId: "coming-soon-stretch")
+       Duration: 3.6s (range 2s–5s) | Photos Needed: 0 | Default Transition In: horizontal-zip
+       Vibes: high-energy, minimal, editorial, luxury | Best For: coming-soon, teaser, drop, typography, fashion, launch, reel-hook
+       Defaults: Headline="COMING" | Subline="SOON" | Tag="NEW DROP · 2026"
+       What It Looks Like: Rubber-band variable-width display typography snapping horizontally between ultra-condensed and extreme-extended scales with crisp Swiss micro-footer.
+       How It Works: Delegates to Project 44 (`renderComingStretchFrame`) driving spring-overshoot horizontal glyph scale distortion on your Top Line, Bottom Line, and Footer Tag.
+       Customizable Controls: Headline (Top Line) · Subline (Bottom Line) · Tag (Footer)
+   57. Three.js 3D Intersecting Kinetic Text Ribbons [id: "coming-soon-3d-ribbons"]
+       Role: opener | Category: 3d-webgl | Engine: Three.js 3D WebGL | Source: Project 45 · Coming Soon Ribbons (ProjectId: "coming-soon-ribbons")
+       Duration: 4.2s (range 2.4s–6s) | Photos Needed: 0 | Default Transition In: cut
+       Vibes: high-energy, luxury, editorial, minimal | Best For: 3d-ribbons, teaser, fashion, drop, event, webgl, kinetic-opener
+       Defaults: Headline="COMING SOON · NEW DROP ·" | Subline="LIMITED EDITION · STAY TUNED ·" | Tag="@YOURBRAND"
+       What It Looks Like: Two opposing Three.js WebGL 3D angled typography ribbons weaving across each other in deep perspective space with smooth continuous ticker scroll.
+       How It Works: Renders live Three.js 3D ribbon meshes (`renderComingRibbonsFrame`) with animated CanvasTexture marquees populated from your Headline, Subline, and Footer Handle.
+       Customizable Controls: Headline (Ribbon A Text) · Subline (Ribbon B Text) · Tag (Footer Handle)
+   58. Three.js 3D Ribbon Threaded Through Hollow Tyre [id: "maxxis-through-tyre-ribbon"]
+       Role: hero | Category: 3d-webgl | Engine: Three.js 3D WebGL | Source: Project 46 · Maxxis RAZR Ribbon (ProjectId: "maxxis-razr-ribbon")
+       Duration: 4.5s (range 2.6s–6.5s) | Photos Needed: 0 | Default Transition In: cut
+       Vibes: rugged, high-energy, industrial, luxury | Best For: tyres, tires, 4x4, offroad, 3d-ribbon, hollow-cutout, automotive
+       Defaults: Headline="BUILT FOR EVERY TERRAIN ·" | Subline="HEAVY DUTY GRIP" | Tag="3D THROUGH-CUTOUT"
+       What It Looks Like: Foreground/background depth-masked Three.js 3D kinetic text ribbon threading physically right through the hollow center of a photorealistic 4×4 tyre.
+       How It Works: Composites live Three.js WebGL ribbon back-pass → hollow tyre cutout → ribbon front-pass (`renderMaxxisRibbonFrame`) scrolling your custom Headline text.
+       Customizable Controls: Headline (3D Ribbon Scroll Text) · Subline · Tag
+   59. 180° Shutter-Blur Typewriter & 4-Row Slot-Roll [id: "royal-black-shutter-reel"]
+       Role: hook | Category: product-auto | Engine: Canvas 2D | Source: Project 47 · Royal Black Mile 15s (ProjectId: "royal-black-mile")
+       Duration: 4.8s (range 2.8s–10s) | Photos Needed: 2 | Default Transition In: shutter-blur-wipe
+       Vibes: editorial, minimal, direct-response, architectural | Best For: tyres, tires, touring, product-reel, swiss-type, shutter-blur
+       Defaults: Headline="ROYAL BLACK" | Subline="ROYAL MILE TOURING" | Tag="QUIET · WET GRIP · HIGH MILEAGE"
+       What It Looks Like: High-craft editorial product commercial pairing 180° directional shutter-blur kinetic typography, 4-row Swiss slot-roll stacks, and angled photorealistic tyre plates.
+       How It Works: Delegates to Project 47 (`renderRoyalMileFrame`) driving multi-pass directional shutter blur, 4-row typographic slot-rolls, and product plates with your copy & photos.
+       Customizable Controls: Headline (Brand/Hook) · Subline (Model/Payoff) · Tag (Specs) · Product Photos
+   60. Die-Cut Sticker Pop, 4× Groove Streams & Acoustic Wave [id: "royal-mile-spec-explainer"]
+       Role: hero | Category: product-auto | Engine: Canvas 2D | Source: Project 48 · Royal Mile Spec Reel (ProjectId: "royal-mile-spec-reel")
+       Duration: 5s (range 3s–10s) | Photos Needed: 2 | Default Transition In: shutter-blur-wipe
+       Vibes: industrial, editorial, direct-response, architectural | Best For: tyres, tires, specs, engineering, callout-hud, wet-grip, product-demo
+       Defaults: Headline="ROYAL BLACK" | Subline="ROYAL MILE" | Tag="THE ULTIMATE SUMMER TOURING TYRE"
+       What It Looks Like: Studio product spec breakdown featuring a crisp white die-cut sticker outline, 4× glowing cyan aquaplaning water streams, 5-frequency acoustic waveform, and 5-callout engineering HUD.
+       How It Works: Delegates to Project 48 (`renderRoyalSpecFrame`) animating animated cyan water-evacuation grooves, live acoustic sine-wave cancellation, and precision leader-line spec callouts.
+       Customizable Controls: Headline (Brand) · Subline (Model) · Tag (Outro Tagline) · Optional Cutout Photos
+   61. -11.5° Block-Italic 8-Strip Zip & 12.5Hz Strobe [id: "fit-one-five-strobe-zip"]
+       Role: opener | Category: kinetic-type | Engine: Vector Font | Source: Project 49 · Fit One Five Kinetic (ProjectId: "fit-one-five-kinetic")
+       Duration: 4.8s (range 2.6s–10s) | Photos Needed: 0 | Default Transition In: horizontal-zip
+       Vibes: high-energy, industrial, rugged, direct-response | Best For: fitness, gym, sports, opener, strobe, kinetic-type, event, hype
+       Defaults: Headline="FIT ONE FIVE" | Subline="COMMUNITY DRIVEN FITNESS" | Tag="NASHVILLE · 2026"
+       What It Looks Like: Custom procedural -11.5° chamfered block-italic vector font with 8-strip horizontal zip transitions, 12.5Hz 3×3 strobe matrix, 5-row vertical stack echoes, and ink-blob polarity cut.
+       How It Works: Renders Project 49 (`renderFitOneFiveFrame`) custom path-drawn geometric block-italic typography with 8-strip scanline zips, dot-matrix accents, and organic ink-blob transitions.
+       Customizable Controls: Headline (Hero/Brand Words) · Subline (Sub-Words) · Tag (URL / City)
 
 ================================================================================================
 PART 3 — MASTER INDEX & CATEGORIZED DIRECTORY OF ALL 49 VIDEO TEMPLATES & COMMERCIALS
@@ -5001,11 +5361,12 @@ PART 5 — COMPLETE CODEBASE FILE & MODULE INVENTORY
    - src/audio/wagtailSoundEngine.ts                  (15.3 KB)
    - src/audio/winchinSoundEngine.ts                  (9.4 KB)
 
-5. MIX & MATCH WARDROBE SYSTEM (src/wardrobe/ — 4 TypeScript Files):
-   - src/wardrobe/creativeDirectorBrain.ts            (22.0 KB)
-   - src/wardrobe/mixSoundEngine.ts                   (9.3 KB)
-   - src/wardrobe/sceneRenderers.ts                   (65.2 KB)
-   - src/wardrobe/wardrobeRegistry.ts                 (25.7 KB)
+5. MIX & MATCH WARDROBE SYSTEM (src/wardrobe/ — 5 TypeScript Files):
+   - src/wardrobe/creativeDirectorBrain.ts              (32.6 KB)
+   - src/wardrobe/fullCatalogBridge.ts                  (31.9 KB)
+   - src/wardrobe/mixSoundEngine.ts                     (9.3 KB)
+   - src/wardrobe/sceneRenderers.ts                     (68.4 KB)
+   - src/wardrobe/wardrobeRegistry.ts                   (76.9 KB)
 
 6. CLOUD SERVICES (src/services/ — 1 TypeScript File):
    - src/services/googleDriveBoesman.ts               (11.3 KB)
