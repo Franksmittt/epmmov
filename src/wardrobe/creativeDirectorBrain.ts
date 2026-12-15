@@ -247,8 +247,10 @@ interface KeywordSignal {
 
 const KEYWORD_SIGNALS: KeywordSignal[] = [
   {
-    keywords: ['roof', 'paint', 'painter', 'coat', 'coating', 'waterproof', 'tile', 'wall', 'house', 'home'],
+    keywords: ['roof', 'paint', 'painter', 'painting', 'coat', 'coating', 'waterproof', 'tile', 'wall', 'house', 'home', 'estate', 'complex', 'vacant', 'krugersdorp'],
     boostModules: [
+      'kdp-split-roof-exterior',
+      'kdp-split-estates-vacant',
       'roller-curtain-intro',
       'dual-arrow-before-after',
       'four-col-grid-opener',
@@ -318,8 +320,18 @@ const KEYWORD_SIGNALS: KeywordSignal[] = [
     reason: 'showcases multiple product variants and palette choices cleanly',
   },
   {
-    keywords: ['luxury', 'premium', 'minimal', 'studio', 'architect', 'gallery', 'modern', 'sleek', 'design', 'clean', 'portfolio', 'agency', 'case study', 'index', 'reel', 'branding', 'identity', 'packaging', 'merch', 'lookbook'],
+    keywords: ['luxury', 'premium', 'minimal', 'studio', 'architect', 'gallery', 'modern', 'sleek', 'design', 'clean', 'portfolio', 'agency', 'case study', 'index', 'reel', 'branding', 'identity', 'packaging', 'merch', 'lookbook', 'theatre', 'opera', 'art', 'paris', 'droste', 'poster', 'brutalist', 'concrete', 'urban', 'night', 'music', 'signal', 'moody', 'anime', 'fire', 'flame', 'zippo', 'lighter', 'cel', 'hand', 'battery', 'xerox', 'strobe', 'chalk', 'hilux', 'ranger', 'ignition', 'manga', 'drift', 'comic', 'phonk', 'tv', 'crt', 'forest', 'noise', 'options', 'surreal', 'documentary', 'news', 'border', 'passport', 'cash', 'crime', 'story', 'collage', 'court', 'siu', 'freeze', 'maumela', 'gavel', 'curator', 'justice', 'politics', 'history', 'mossel', 'mosselbay', 'pinnacle', 'dias', 'lighthouse', 'heritage', 'milkwood', 'pretoria', 'tshwane', 'jacaranda', 'union', 'mandela', 'rivonia', 'melrose'],
     boostModules: [
+      'pretoria-history',
+      'mossel-bay-history',
+      'maumela-freeze-doc',
+      'border-bust-doc',
+      'power-plus-652-tv-forest',
+      'power-plus-652-manga',
+      'power-plus-652-xerox',
+      'zippo-blue-flame',
+      'brutalist-orb-signal',
+      'theatre-droste-zoom',
       'spatial-exhibition-reel',
       'vertical-accordion-index',
       'modular-editorial-carousel',
@@ -418,6 +430,17 @@ const KEYWORD_SIGNALS: KeywordSignal[] = [
       'rico-swiss-glyph-zoom',
     ],
     reason: 'delivers crisp product-keynote pacing and dense digital showcase cards',
+  },
+  {
+    keywords: ['cola', 'coke', 'soda', 'bottle', 'drink', 'beverage', 'fizz', 'splash', 'liquid', 'pour', 'ribbon', 'refresh', 'zero sugar', 'noir', 'spy', 'heist', 'cartoon', 'cel'],
+    boostModules: [
+      'coke-noir-spy-heist',
+      'coke-bottle-liquid-splash',
+      'coke-zero-gold-effervescence',
+      'color-pillar-hero',
+      'polarity-wipe-marquee',
+    ],
+    reason: 'channels iconic carbonated bottle splashes, noir 3-color cel heist storytelling, and beverage brand lockups',
   },
   {
     keywords: ['winch', 'waterproof', 'ip67', 'overland', 'africa', 'recovery', 'kit', 'muscle', 'charger', 'bakkie', 'expedition'],

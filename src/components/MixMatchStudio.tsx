@@ -26,7 +26,7 @@ import {
   X,
 } from 'lucide-react';
 import { AspectMode, TARGET_FPS } from '../engine/timeline';
-import { ProjectMeta } from '../engine/projects';
+import { ProjectMeta, STUDIO_LIBRARY } from '../engine/projects';
 import { renderAudioTrackOfflineBuffer } from '../audio/customTrackEngine';
 import { ExportModal } from './ExportModal';
 import {
@@ -716,7 +716,9 @@ export const MixMatchStudio: React.FC<MixMatchStudioProps> = ({ isActive }) => {
           <div className="flex flex-wrap items-center gap-2 text-xs font-mono tabular-nums text-zinc-500 mb-1.5">
             <span>Mix & Match Creative Director Brain</span>
             <span aria-hidden="true">·</span>
-            <span className="text-emerald-400">{coveredTemplates}/49 Templates Modular</span>
+            <span className="text-emerald-400">
+              {coveredTemplates}/{STUDIO_LIBRARY.length} Templates Modular
+            </span>
             <span aria-hidden="true">·</span>
             <span>{WARDROBE_MODULES.length} Wardrobe Modules</span>
             <span aria-hidden="true">·</span>
@@ -1424,7 +1426,7 @@ export const MixMatchStudio: React.FC<MixMatchStudioProps> = ({ isActive }) => {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
             <div className="text-xs font-mono tabular-nums text-zinc-500 mb-1">
-              03. Full Motion Wardrobe · {coveredTemplates}/49 Templates Covered · {filteredModules.length} of{' '}
+              03. Full Motion Wardrobe · {coveredTemplates}/{STUDIO_LIBRARY.length} Templates Covered · {filteredModules.length} of{' '}
               {WARDROBE_MODULES.length} Modules Shown · Styled in {kit.brandName || 'Active Brand'}
             </div>
             <h2 className="text-xl font-semibold tracking-tight text-white">

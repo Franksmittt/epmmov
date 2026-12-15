@@ -306,6 +306,148 @@ import {
   FitOneFiveLayerFlags,
 } from '../engine/fitOneFiveTimeline';
 import {
+  CokeBottleCustomCopy,
+  CokeBottleLayerFlags,
+  DEFAULT_COKE_BOTTLE_COPY,
+  DEFAULT_COKE_BOTTLE_LAYERS,
+} from '../engine/cokeBottleTimeline';
+import {
+  CokeNoirCustomCopy,
+  CokeNoirLayerFlags,
+  DEFAULT_COKE_NOIR_COPY,
+  DEFAULT_COKE_NOIR_LAYERS,
+} from '../engine/cokeNoirTimeline';
+import {
+  DEFAULT_THEATRE_DROSTE_COPY,
+  DEFAULT_THEATRE_DROSTE_LAYERS,
+  TheatreDrosteCustomCopy,
+  TheatreDrosteLayerFlags,
+} from '../engine/theatreDrosteTimeline';
+import {
+  BrutalistOrbCustomCopy,
+  BrutalistOrbLayerFlags,
+  DEFAULT_BRUTALIST_ORB_COPY,
+  DEFAULT_BRUTALIST_ORB_LAYERS,
+} from '../engine/brutalistOrbTimeline';
+import {
+  DEFAULT_ZIPPO_FIRE_COPY,
+  DEFAULT_ZIPPO_FIRE_LAYERS,
+  ZippoFireCustomCopy,
+  ZippoFireLayerFlags,
+} from '../engine/zippoFireTimeline';
+import {
+  DEFAULT_POWER_PLUS_COPY,
+  DEFAULT_POWER_PLUS_LAYERS,
+  PowerPlusCustomCopy,
+  PowerPlusLayerFlags,
+} from '../engine/powerPlusTimeline';
+import {
+  DEFAULT_MANGA_BATTERY_COPY,
+  DEFAULT_MANGA_BATTERY_LAYERS,
+  MangaBatteryCustomCopy,
+  MangaBatteryLayerFlags,
+} from '../engine/mangaBatteryTimeline';
+import {
+  DEFAULT_TV_FOREST_COPY,
+  DEFAULT_TV_FOREST_LAYERS,
+  TvForestCustomCopy,
+  TvForestLayerFlags,
+} from '../engine/tvForestTimeline';
+import {
+  BorderBustCustomCopy,
+  BorderBustLayerFlags,
+  DEFAULT_BORDER_BUST_COPY,
+  DEFAULT_BORDER_BUST_LAYERS,
+} from '../engine/borderBustTimeline';
+import {
+  DEFAULT_MAUMELA_FREEZE_COPY,
+  DEFAULT_MAUMELA_FREEZE_LAYERS,
+  MaumelaFreezeCustomCopy,
+  MaumelaFreezeLayerFlags,
+} from '../engine/maumelaFreezeTimeline';
+import {
+  DEFAULT_MOSSEL_BAY_COPY,
+  DEFAULT_MOSSEL_BAY_LAYERS,
+  MosselBayCustomCopy,
+  MosselBayLayerFlags,
+} from '../engine/mosselBayTimeline';
+import {
+  DEFAULT_PRETORIA_COPY,
+  DEFAULT_PRETORIA_LAYERS,
+  PretoriaCustomCopy,
+  PretoriaLayerFlags,
+} from '../engine/pretoriaTimeline';
+import {
+  DEFAULT_KDP_SPLIT_LAYERS,
+  DEFAULT_KDP_SPLIT_PART1_COPY,
+  DEFAULT_KDP_SPLIT_PART2_COPY,
+  KdpSplitCustomCopy,
+  KdpSplitLayerFlags,
+} from '../engine/kdpSplitTimeline';
+import {
+  DEFAULT_KDP_TRENDY_LAYERS,
+  DEFAULT_KDP_TRENDY_PART1_COPY,
+  DEFAULT_KDP_TRENDY_PART2_COPY,
+  KdpTrendyCustomCopy,
+  KdpTrendyLayerFlags,
+} from '../engine/kdpTrendyTimeline';
+import {
+  DEFAULT_KDP_MMG_CIRCLES_COPY,
+  DEFAULT_KDP_MMG_DARK_COPY,
+  DEFAULT_KDP_MMG_LAYERS,
+  DEFAULT_KDP_MMG_LIGHT_COPY,
+  KdpMmgCustomCopy,
+  KdpMmgLayerFlags,
+} from '../engine/kdpMmgTimeline';
+import {
+  DEFAULT_KDP_TNF_LAYERS,
+  DEFAULT_KDP_TNF_NUPTSE_COPY,
+  DEFAULT_KDP_TNF_THERMO_COPY,
+  KdpTnfCustomCopy,
+  KdpTnfLayerFlags,
+} from '../engine/kdpTnfTimeline';
+import {
+  DEFAULT_KDP_CARDFLIP_COPY,
+  DEFAULT_KDP_CARDFLIP_LAYERS,
+  KdpCardFlipCustomCopy,
+  KdpCardFlipLayerFlags,
+} from '../engine/kdpCardFlipTimeline';
+import {
+  DEFAULT_KDP_STACK_COPY,
+  DEFAULT_KDP_STACK_LAYERS,
+  KdpStackCustomCopy,
+  KdpStackLayerFlags,
+} from '../engine/kdpStackTimeline';
+import {
+  DEFAULT_KDP_DYNAMIC_COPY,
+  DEFAULT_KDP_DYNAMIC_LAYERS,
+  KdpDynamicCustomCopy,
+  KdpDynamicLayerFlags,
+} from '../engine/kdpDynamicTimeline';
+import {
+  AOR_COLOUR_PRESETS,
+  AorCameraMode,
+  AorFinishStyle,
+  AorRadiusArmsCustomCopy,
+  AorRadiusArmsLayerFlags,
+  DEFAULT_AOR_RADIUS_ARMS_COPY,
+  DEFAULT_AOR_RADIUS_ARMS_LAYERS,
+} from '../engine/aorRadiusArmsTimeline';
+import {
+  DEFAULT_KDP_LOGO_SABLE_COPY,
+  DEFAULT_KDP_LOGO_SABLE_LAYERS,
+  KDP_LOGO_ENDCARD_STYLES,
+  KDP_LOGO_THEMES,
+  KdpLogoSableCustomCopy,
+  KdpLogoSableLayerFlags,
+} from '../engine/kdpLogoSableTimeline';
+import {
+  AsBrokersCustomCopy,
+  AsBrokersLayerFlags,
+  DEFAULT_AS_BROKERS_COPY,
+  DEFAULT_AS_BROKERS_LAYERS,
+} from '../engine/asBrokersTimeline';
+import {
   DEFAULT_SA_BRIEFING_COPY,
   DEFAULT_SA_BRIEFING_LAYERS,
   SaBriefingCustomCopy,
@@ -632,6 +774,114 @@ interface InspectorPanelProps {
   onToggleFit15Layer: (key: keyof FitOneFiveLayerFlags) => void;
   fit15Copy: FitOneFiveCustomCopy;
   onChangeFit15Copy: (patch: Partial<FitOneFiveCustomCopy>) => void;
+  cokeBottleLayers: CokeBottleLayerFlags;
+  onToggleCokeBottleLayer: (key: keyof CokeBottleLayerFlags) => void;
+  cokeBottleCopy: CokeBottleCustomCopy;
+  onChangeCokeBottleCopy: (patch: Partial<CokeBottleCustomCopy>) => void;
+  cokeNoirLayers: CokeNoirLayerFlags;
+  onToggleCokeNoirLayer: (key: keyof CokeNoirLayerFlags) => void;
+  cokeNoirCopy: CokeNoirCustomCopy;
+  onChangeCokeNoirCopy: (patch: Partial<CokeNoirCustomCopy>) => void;
+  theatreDrosteLayers: TheatreDrosteLayerFlags;
+  onToggleTheatreDrosteLayer: (key: keyof TheatreDrosteLayerFlags) => void;
+  theatreDrosteCopy: TheatreDrosteCustomCopy;
+  onChangeTheatreDrosteCopy: (patch: Partial<TheatreDrosteCustomCopy>) => void;
+  brutalistOrbLayers: BrutalistOrbLayerFlags;
+  onToggleBrutalistOrbLayer: (key: keyof BrutalistOrbLayerFlags) => void;
+  brutalistOrbCopy: BrutalistOrbCustomCopy;
+  onChangeBrutalistOrbCopy: (patch: Partial<BrutalistOrbCustomCopy>) => void;
+  zippoFireLayers: ZippoFireLayerFlags;
+  onToggleZippoFireLayer: (key: keyof ZippoFireLayerFlags) => void;
+  zippoFireCopy: ZippoFireCustomCopy;
+  onChangeZippoFireCopy: (patch: Partial<ZippoFireCustomCopy>) => void;
+  powerPlusLayers: PowerPlusLayerFlags;
+  onTogglePowerPlusLayer: (key: keyof PowerPlusLayerFlags) => void;
+  powerPlusCopy: PowerPlusCustomCopy;
+  onChangePowerPlusCopy: (patch: Partial<PowerPlusCustomCopy>) => void;
+  mangaBatteryLayers: MangaBatteryLayerFlags;
+  onToggleMangaBatteryLayer: (key: keyof MangaBatteryLayerFlags) => void;
+  mangaBatteryCopy: MangaBatteryCustomCopy;
+  onChangeMangaBatteryCopy: (patch: Partial<MangaBatteryCustomCopy>) => void;
+  tvForestLayers: TvForestLayerFlags;
+  onToggleTvForestLayer: (key: keyof TvForestLayerFlags) => void;
+  tvForestCopy: TvForestCustomCopy;
+  onChangeTvForestCopy: (patch: Partial<TvForestCustomCopy>) => void;
+  borderBustLayers: BorderBustLayerFlags;
+  onToggleBorderBustLayer: (key: keyof BorderBustLayerFlags) => void;
+  borderBustCopy: BorderBustCustomCopy;
+  onChangeBorderBustCopy: (patch: Partial<BorderBustCustomCopy>) => void;
+  maumelaFreezeLayers: MaumelaFreezeLayerFlags;
+  onToggleMaumelaFreezeLayer: (key: keyof MaumelaFreezeLayerFlags) => void;
+  maumelaFreezeCopy: MaumelaFreezeCustomCopy;
+  onChangeMaumelaFreezeCopy: (patch: Partial<MaumelaFreezeCustomCopy>) => void;
+  mosselBayLayers: MosselBayLayerFlags;
+  onToggleMosselBayLayer: (key: keyof MosselBayLayerFlags) => void;
+  mosselBayCopy: MosselBayCustomCopy;
+  onChangeMosselBayCopy: (patch: Partial<MosselBayCustomCopy>) => void;
+  pretoriaLayers: PretoriaLayerFlags;
+  onTogglePretoriaLayer: (key: keyof PretoriaLayerFlags) => void;
+  pretoriaCopy: PretoriaCustomCopy;
+  onChangePretoriaCopy: (patch: Partial<PretoriaCustomCopy>) => void;
+  kdpSplitPart1Layers: KdpSplitLayerFlags;
+  onToggleKdpSplitPart1Layer: (key: keyof KdpSplitLayerFlags) => void;
+  kdpSplitPart1Copy: KdpSplitCustomCopy;
+  onChangeKdpSplitPart1Copy: (patch: Partial<KdpSplitCustomCopy>) => void;
+  kdpSplitPart2Layers: KdpSplitLayerFlags;
+  onToggleKdpSplitPart2Layer: (key: keyof KdpSplitLayerFlags) => void;
+  kdpSplitPart2Copy: KdpSplitCustomCopy;
+  onChangeKdpSplitPart2Copy: (patch: Partial<KdpSplitCustomCopy>) => void;
+  kdpTrendyPart1Layers: KdpTrendyLayerFlags;
+  onToggleKdpTrendyPart1Layer: (key: keyof KdpTrendyLayerFlags) => void;
+  kdpTrendyPart1Copy: KdpTrendyCustomCopy;
+  onChangeKdpTrendyPart1Copy: (patch: Partial<KdpTrendyCustomCopy>) => void;
+  kdpTrendyPart2Layers: KdpTrendyLayerFlags;
+  onToggleKdpTrendyPart2Layer: (key: keyof KdpTrendyLayerFlags) => void;
+  kdpTrendyPart2Copy: KdpTrendyCustomCopy;
+  onChangeKdpTrendyPart2Copy: (patch: Partial<KdpTrendyCustomCopy>) => void;
+  kdpMmgDarkLayers: KdpMmgLayerFlags;
+  onToggleKdpMmgDarkLayer: (key: keyof KdpMmgLayerFlags) => void;
+  kdpMmgDarkCopy: KdpMmgCustomCopy;
+  onChangeKdpMmgDarkCopy: (patch: Partial<KdpMmgCustomCopy>) => void;
+  kdpMmgCirclesLayers: KdpMmgLayerFlags;
+  onToggleKdpMmgCirclesLayer: (key: keyof KdpMmgLayerFlags) => void;
+  kdpMmgCirclesCopy: KdpMmgCustomCopy;
+  onChangeKdpMmgCirclesCopy: (patch: Partial<KdpMmgCustomCopy>) => void;
+  kdpMmgLightLayers: KdpMmgLayerFlags;
+  onToggleKdpMmgLightLayer: (key: keyof KdpMmgLayerFlags) => void;
+  kdpMmgLightCopy: KdpMmgCustomCopy;
+  onChangeKdpMmgLightCopy: (patch: Partial<KdpMmgCustomCopy>) => void;
+  kdpTnfThermoLayers: KdpTnfLayerFlags;
+  onToggleKdpTnfThermoLayer: (key: keyof KdpTnfLayerFlags) => void;
+  kdpTnfThermoCopy: KdpTnfCustomCopy;
+  onChangeKdpTnfThermoCopy: (patch: Partial<KdpTnfCustomCopy>) => void;
+  kdpTnfNuptseLayers: KdpTnfLayerFlags;
+  onToggleKdpTnfNuptseLayer: (key: keyof KdpTnfLayerFlags) => void;
+  kdpTnfNuptseCopy: KdpTnfCustomCopy;
+  onChangeKdpTnfNuptseCopy: (patch: Partial<KdpTnfCustomCopy>) => void;
+  kdpCardFlipLayers: KdpCardFlipLayerFlags;
+  onToggleKdpCardFlipLayer: (key: keyof KdpCardFlipLayerFlags) => void;
+  kdpCardFlipCopy: KdpCardFlipCustomCopy;
+  onChangeKdpCardFlipCopy: (patch: Partial<KdpCardFlipCustomCopy>) => void;
+  kdpStackLayers: KdpStackLayerFlags;
+  onToggleKdpStackLayer: (key: keyof KdpStackLayerFlags) => void;
+  kdpStackCopy: KdpStackCustomCopy;
+  onChangeKdpStackCopy: (patch: Partial<KdpStackCustomCopy>) => void;
+  kdpDynamicLayers: KdpDynamicLayerFlags;
+  onToggleKdpDynamicLayer: (key: keyof KdpDynamicLayerFlags) => void;
+  kdpDynamicCopy: KdpDynamicCustomCopy;
+  onChangeKdpDynamicCopy: (patch: Partial<KdpDynamicCustomCopy>) => void;
+  aorRadiusArmsLayers: AorRadiusArmsLayerFlags;
+  onToggleAorRadiusArmsLayer: (key: keyof AorRadiusArmsLayerFlags) => void;
+  aorRadiusArmsCopy: AorRadiusArmsCustomCopy;
+  onChangeAorRadiusArmsCopy: (patch: Partial<AorRadiusArmsCustomCopy>) => void;
+  kdpLogoSableLayers: KdpLogoSableLayerFlags;
+  onToggleKdpLogoSableLayer: (key: keyof KdpLogoSableLayerFlags) => void;
+  kdpLogoSableCopy: KdpLogoSableCustomCopy;
+  onChangeKdpLogoSableCopy: (patch: Partial<KdpLogoSableCustomCopy>) => void;
+  asBrokersLayers: AsBrokersLayerFlags;
+  onToggleAsBrokersLayer: (key: keyof AsBrokersLayerFlags) => void;
+  asBrokersCopy: AsBrokersCustomCopy;
+  onChangeAsBrokersCopy: (patch: Partial<AsBrokersCustomCopy>) => void;
   onResetCurrent: () => void;
 }
 
@@ -1149,6 +1399,270 @@ const FIT15_LAYER_ITEMS: {
   { key: 'filmDustOverlay', label: 'Act 4 · 16mm Dark Film Dust & Speckles', detail: 'Warm #0C0E0D dark stock with subtle drifting white specks & hairlines behind COMMUNITY/DRIVEN' },
 ];
 
+const COKE_BOTTLE_LAYER_ITEMS: {
+  key: keyof CokeBottleLayerFlags;
+  label: string;
+  detail: string;
+}[] = [
+  { key: 'contourBottle', label: 'Contour Bottle & Inertia Lean', detail: '29-point exact silhouette gliding in with +3.1° deceleration lean & pop recoil' },
+  { key: 'capPopAndGeyser', label: 'Crown Cap Pop & Cola Geyser', detail: 'Detached flying crown cap + flared #650012 geyser plume & pinch-off droplets' },
+  { key: 'liquidSplashWaves', label: '3-Wave Top-Down Liquid Cascade', detail: 'Dark Cola (#650012) → Crimson Burgundy (#A20624) → Vibrant Red (#E70001) flood' },
+  { key: 'twoToneCalligraphy', label: 'Two-Tone Spencerian Write-On', detail: '13-loop vectorized Coca-Cola script with dark-wine calligraphic lead-in trail' },
+  { key: 'dynamicRibbon', label: 'Dual-Tone Dynamic Ribbon Sweep', detail: '33-point S-curve burgundy lead ribbon chased edge-to-edge by pure white' },
+];
+
+const COKE_NOIR_LAYER_ITEMS: {
+  key: keyof CokeNoirLayerFlags;
+  label: string;
+  detail: string;
+}[] = [
+  { key: 'bgVaultAndRays', label: 'Vault Wireframes, Rays & Grain', detail: 'Red-line bottling tanks, twin blast doors, 9-ray sunburst, spotlights & risograph grain' },
+  { key: 'spyCharacter', label: 'Noir Spy Character & Hands', detail: 'White fedora & trenchcoat spy, red boots, giant 5-finger lens slap & cuffed hands' },
+  { key: 'heroCansAndProps', label: 'Hero Cans, Bag, Chains & Padlock', detail: 'Zero Sugar hero cans, red bottles, suitcase, zipper gremlin, iron chains & bottle-cap padlock' },
+  { key: 'comicFxAndSparkles', label: 'Fizz Sparkles & Comic Impact FX', detail: '4-point stars, condensation droplets, motion-smear arcs & padlock spark bursts' },
+  { key: 'brandWatermarkAndType', label: 'REAL MAGIC™, Bug & Endcard', detail: 'Opening oval cartouche, persistent Coca-Cola ZERO SUGAR bug & Best Coke Ever? lockup' },
+];
+
+const THEATRE_DROSTE_LAYER_ITEMS: {
+  key: keyof TheatreDrosteLayerFlags;
+  label: string;
+  detail: string;
+}[] = [
+  { key: 'backdropAndLighting', label: 'Crimson Backdrop & Chiaroscuro Light', detail: 'Vermilion wall, ivory cheek spotlight slash & diagonal window shadow wipe' },
+  { key: 'womanPortraitAndEyes', label: 'Art-Deco Portrait, Eyes & Blink', detail: 'Sculpted chignon bun, oxblood face, split black/red lips, almond eyes & slow blink' },
+  { key: 'operaGlassesAndHandle', label: 'Lorgnette Opera Glasses & Handle', detail: 'Twin circular black rims, 3D crimson bridge & slender gold-beveled vertical handle' },
+  { key: 'artDecoCollar', label: 'Rose-Scallop & Sunburst Collar', detail: 'Concentric peach-gold camellia filigree choker & pleated sunburst shoulders' },
+  { key: 'theatreArchitecture', label: 'Théâtre des Champs-Élysées Façade', detail: '3/4 Art-Deco limestone pilasters, 6 crimson windows, frieze title, marquee & curved wing' },
+];
+
+const BRUTALIST_ORB_LAYER_ITEMS: {
+  key: keyof BrutalistOrbLayerFlags;
+  label: string;
+  detail: string;
+}[] = [
+  { key: 'twilightSkyAndGrain', label: 'Twilight Teal Sky & Film Grain', detail: '#003B44 twilight backdrop, 24fps film grain & noir vignette' },
+  { key: 'brutalistConcrete', label: 'Weathered Brutalist Architecture', detail: 'Slab canyons, panelka blocks, curved rotunda towers & pebbled wall' },
+  { key: 'redOrbAndSignals', label: 'Vermilion Orb, Bulbs & Window Pulses', detail: 'Rising red sun, 5.70s 4-lamp ignition, beat-synced rooms & traffic lenses' },
+  { key: 'cablesAndHardware', label: 'Overhead Cables, Pole & Traffic Head', detail: '4-arm streetlamp pole, catenary wire webs & hooded dual traffic light' },
+  { key: 'creditWatermark', label: 'Editorial Credit Watermark', detail: 'Subtle bottom-left condensed teal credit overlay (Waywell / Nina Nayko)' },
+];
+
+const ZIPPO_FIRE_LAYER_ITEMS: {
+  key: keyof ZippoFireLayerFlags;
+  label: string;
+  detail: string;
+}[] = [
+  { key: 'darkSleeveAndCuff', label: 'Dark Sleeve & Wrist Cuff', detail: 'Violet-noir anime sleeve silhouette framing the forearm' },
+  { key: 'handCelShading', label: 'Hand-Drawn Cel Skin & Rim Light', detail: '202 exact vector hand cels with plum shadows, mauve skin & fire-lit rim highlights' },
+  { key: 'handInkOutlines', label: 'Crisp Anime Ink Linework', detail: 'Bold #050308 hand-inked contours defining fingers, knuckles, nails & Zippo hinge' },
+  { key: 'zippoLighter', label: 'Turquoise Zippo & Steel Chimney', detail: 'Flipping turquoise lighter case, steel flint chimney & silver wrist studs' },
+  { key: 'flameBodyAndCore', label: 'Cel Flame Body & Whiteout Core', detail: 'Liquid cyan-turquoise flame tongues & blazing white-hot core explosion' },
+  { key: 'electricBloomAndSparks', label: 'Multi-Pass Cobalt Bloom & Sparks', detail: 'Additive neon flame halation, live hand firelight bounce & rising ember sparks' },
+];
+
+const POWER_PLUS_LAYER_ITEMS: {
+  key: keyof PowerPlusLayerFlags;
+  label: string;
+  detail: string;
+}[] = [
+  { key: 'xeroxPlates', label: 'Monochrome Xerox Battery Plates', detail: '5 bespoke darkroom B&W plates: monolith, Hilux bakkie, sparking clamps, mechanic & lightning surge' },
+  { key: 'chalkTypography', label: 'Hand-Scratched Chalk Lettering', detail: '24fps boiling chalk-dust typography with vertical stretch, stagger, drips & diagonal streaks' },
+  { key: 'invertStrobes', label: '1-Frame Negative Invert Strobes', detail: 'Exact reference polarity-flip flashes (f=20, 50, 52, 55, 90, 100, 160, 180, 211, 266, 292)' },
+  { key: 'scribbleDoodles', label: 'Scratched Graffiti & Spark Doodles', detail: 'Live hand-drawn ink cracks, X-X headlight markers, 600 CCA flash tag & chalk crown' },
+  { key: 'filmGrainOverlay', label: '24fps Analog Xerox Grain & Scratches', detail: 'Tri-X silver-halide noise, vertical darkroom scratches & optical gate vignette' },
+  { key: 'productReveal', label: 'Act 6 · Real Power Plus 652 Reveal', detail: '13.25s electric yellow ignition flash into the actual product PNG, R 1 950.00 & CTA' },
+];
+
+const MANGA_BATTERY_LAYER_ITEMS: {
+  key: keyof MangaBatteryLayerFlags;
+  label: string;
+  detail: string;
+}[] = [
+  { key: 'mangaPlates', label: 'Seinen Manga Ink Plates', detail: '6 bespoke B&W sumi-ink Hilux/Ranger street-drift & under-bonnet 652 plates with whip-blur cuts' },
+  { key: 'speedLines', label: '24fps Manga Speed Lines', detail: 'Tapered radial action bursts, perspective asphalt streaks & vertical canyon rain lines' },
+  { key: 'electricArcsAndGlow', label: 'Selective Neon, Crimson & Arcs', detail: 'Electric yellow 600 CCA lightning bolts, crimson taillight bloom & wet-street neon glare' },
+  { key: 'driftSmokeAndStreaks', label: 'Billowing Cel Smoke & Light Streaks', detail: 'Drifting manga smoke puffs, additive headlight flares & high-velocity asphalt streaks' },
+  { key: 'mangaCallouts', label: 'Slanted Manga Action Ribbons', detail: 'Bold sumi-ink & Power Yellow callout banners syncing specs to each speed-ramped act' },
+  { key: 'productReveal', label: 'Act 6 · Real Power Plus 652 Reveal', detail: '14.50s manga white-flash into the actual full-color Power Plus 652 photo, R 1 950.00 & CTA' },
+];
+
+const TV_FOREST_LAYER_ITEMS: {
+  key: keyof TvForestLayerFlags;
+  label: string;
+  detail: string;
+}[] = [
+  { key: 'forestCorridor', label: 'Misty Ancient Forest Corridor', detail: 'Seamless 3D Steadicam forward dolly through photorealistic dark gnarled trees & blue-grey fog' },
+  { key: 'crtForestSets', label: '58 3D-Projected Vintage CRT TVs', detail: 'Chroma-keyed 1980s CRT sets hanging from mossy branches & tumbled across forest floor roots' },
+  { key: 'noisyBroadcasts', label: 'Live Noisy Shop Advert Screens', detail: '6 monochrome broadcast channels shouting competing hype claims with rolling 60Hz scanlines' },
+  { key: 'phosphorGlowAndFog', label: 'CRT Phosphor Bloom & Depth Fog', detail: 'Cool-white tube halation illuminating damp bark & volumetric fog depth attenuation' },
+  { key: 'narrativeTitles', label: '3-Act Editorial Narrative Titles', detail: '"SO MANY OPTIONS." → "EVERYBODY CLAIMS THEY\'RE THE BEST." → "LET\'S MAKE IT EASY FOR YOU."' },
+  { key: 'productReveal', label: 'Act 5 · Real Power Plus 652 Reveal', detail: '10.30s CRT collapse & 600 CCA ignition flash straight into the actual Power Plus 652 photo & CTA' },
+];
+
+const BORDER_BUST_LAYER_ITEMS: {
+  key: keyof BorderBustLayerFlags;
+  label: string;
+  detail: string;
+}[] = [
+  { key: 'archivalCollage', label: 'Archival B&W Collage & Hands', detail: '35mm border post corridor, hand-cut traveler collage, silhouette wall & archival hands' },
+  { key: 'passportAndCash', label: '12fps Passports & Rand Stacks', detail: 'Spilling emerald/navy passport booklets & radially fanning hand-drawn Rand banknotes' },
+  { key: 'kineticBarsAndStamps', label: 'Sliding Bars, Callouts & Stamps', detail: 'Retro notebook callout, sliding 582/R147,300 bars & crimson INTERCEPTED stamp slams' },
+  { key: 'voiceoverCaptions', label: 'Voiceover-Synced Serif Captions', detail: 'Centered documentary serif subtitles timed directly to the 18.00s VO script' },
+  { key: 'crtScanAndPaperGrain', label: 'CRT Scanlines & Paper Grain', detail: 'Fine horizontal CRT scanlines, 12fps archival paper flecks & vintage portrait vignette' },
+];
+
+const MAUMELA_FREEZE_LAYER_ITEMS: {
+  key: keyof MaumelaFreezeLayerFlags;
+  label: string;
+  detail: string;
+}[] = [
+  { key: 'archivalCollage', label: 'Archival High Court & Scales', detail: '35mm B&W High Court marble corridor & multiply-composited tipping brass Scales of Justice' },
+  { key: 'iceAndLuxuryAssets', label: 'Ice Crack, Gavel & Luxury Cutouts', detail: 'Cracking frosted R900M slab, slamming hand-drawn gavel, mansion & supercar cutouts' },
+  { key: 'kineticBarsAndStamps', label: 'Geometric Bars, Headlines & Stamps', detail: 'Slamming steel preservation bars, kinetic court challenge strips & crimson rubber stamps' },
+  { key: 'voiceoverCaptions', label: 'Voiceover-Synced Serif Captions', detail: 'Centered documentary serif subtitles timed directly to the 18.00s VO script' },
+  { key: 'crtScanAndPaperGrain', label: 'CRT Scanlines & Paper Grain', detail: 'Fine horizontal CRT scanlines, 12fps archival paper flecks & vintage portrait vignette' },
+];
+
+const MOSSEL_BAY_LAYER_ITEMS: {
+  key: keyof MosselBayLayerFlags;
+  label: string;
+  detail: string;
+}[] = [
+  { key: 'archivalPhotography', label: 'Archival Cliffs, Tree & Lighthouse', detail: '35mm B&W Pinnacle Point cliffs, multiply Milkwood Tree & Cape St Blaize headland lighthouse' },
+  { key: 'handDrawnCutouts', label: 'Caravel, Postal Boot & Mussel Cutouts', detail: 'Exterior-keyed São Cristóvão caravel, swinging leather postal boot & 12fps fanning mussel clusters' },
+  { key: 'mapsBarsAndStamps', label: 'Nautical Chart, Bars & Stamps', detail: 'Vintage Cape coastline chart, kinetic editorial bars, crimson rubber stamps & lighthouse beam' },
+  { key: 'voiceoverCaptions', label: 'Voiceover-Synced Serif Captions', detail: 'Centered documentary serif subtitles timed directly to the 60.00s VO narration' },
+  { key: 'crtScanAndPaperGrain', label: 'CRT Scanlines & Paper Grain', detail: 'Fine horizontal CRT scanlines, 12fps archival paper flecks & vintage portrait vignette' },
+];
+
+const PRETORIA_LAYER_ITEMS: {
+  key: keyof PretoriaLayerFlags;
+  label: string;
+  detail: string;
+}[] = [
+  { key: 'archivalPhotography', label: 'Archival Valley, Union Buildings & Court', detail: '35mm B&W Apies River valley, Sir Herbert Baker Union Buildings & Church Square Palace of Justice' },
+  { key: 'handDrawnCutouts', label: 'Treaty Scroll, Jacarandas & Gavel Cutouts', detail: 'Exterior-keyed 1902 peace scroll, botanical Jacaranda branch with drifting petals & Rivonia courtroom gavel' },
+  { key: 'mapsBarsAndStamps', label: 'Highveld Map, Bars & Stamps', detail: 'Vintage Transvaal ZAR capital map, architectural blueprint rules, kinetic bars & crimson stamps' },
+  { key: 'voiceoverCaptions', label: 'Voiceover-Synced Serif Captions', detail: 'Centered documentary serif subtitles timed verbatim to the 60.00s VO narration' },
+  { key: 'crtScanAndPaperGrain', label: 'CRT Scanlines & Paper Grain', detail: 'Fine horizontal CRT scanlines, 12fps archival paper flecks & vintage portrait vignette' },
+];
+
+const KDP_SPLIT_LAYER_ITEMS: {
+  key: keyof KdpSplitLayerFlags;
+  label: string;
+  detail: string;
+}[] = [
+  { key: 'photography', label: 'Bespoke Krugersdorp Photography', detail: 'Sunlit exteriors, charcoal tiled & IBR roofs, estates & vacant new-build interiors' },
+  { key: 'colorBlocksAndTypography', label: 'Pink / Mint / Indigo Bento Blocks', detail: 'Vibrant color cards & bold kinetic display typography on charcoal matte stage' },
+  { key: 'uiAccents', label: 'Toggle Switches, Chips & Arrows', detail: 'Animated pill toggles, outline suburb chips, diagonal ↗/↘ arrows & corner squircles' },
+  { key: 'subtleMotionGrade', label: 'Soft Daylight Photo Grade', detail: 'Clean subtle vignette and editorial readability wash behind photography overlays' },
+];
+
+const KDP_TRENDY_LAYER_ITEMS: {
+  key: keyof KdpTrendyLayerFlags;
+  label: string;
+  detail: string;
+}[] = [
+  { key: 'mosaicPhotography', label: 'Edge-to-Edge Photo Mosaics', detail: 'Zero-gap 3×3 / 2×3 grids, opposing ribbons, 3-band wipes & 12 bespoke photographs' },
+  { key: 'kineticTypography', label: 'Mixed Bold + Thin Typography', detail: 'Brush script opener, hollow-stroke echoes & wide-tracked ultra-thin white capitals' },
+  { key: 'kaleidoscopeAndRgbFx', label: 'Kaleidoscope, Rosettes & RGB FX', detail: 'Mirror-blur transitions, 8-petal star dots, whip-pan smears & RGB chromatic flashes' },
+  { key: 'brandLogoOutro', label: 'Deep-Plum Logo & Contact Outro', detail: 'Signature #170F30 endcard with roof-and-brush emblem, 076 471 9933 & URL' },
+];
+
+const KDP_MMG_LAYER_ITEMS: {
+  key: keyof KdpMmgLayerFlags;
+  label: string;
+  detail: string;
+}[] = [
+  { key: 'photography', label: '18 Bespoke Editorial Photos', detail: 'Roofs, exteriors, Featherbrooke estates, contractor portrait & empty new builds' },
+  { key: 'acidLimeAndCards', label: 'Acid-Lime Blocks & Cards', detail: 'Signature #D2FF00 accent cards, jet-black editorial blocks & curved arc text' },
+  { key: 'editorialUiBadges', label: 'Pills, Dots, (R) Seals & Arrows', detail: 'URL/phone pills, giant circled (R) badge, neon dots & sleek long arrows' },
+  { key: 'bwToColorReveal', label: 'B&W-to-Color Wipes & Gels', detail: 'Monochrome contrast reveals plus crimson & fluted-emerald spotlight portals' },
+];
+
+const KDP_TNF_LAYER_ITEMS: {
+  key: keyof KdpTnfLayerFlags;
+  label: string;
+  detail: string;
+}[] = [
+  { key: 'photography', label: 'Bespoke Vertical Photography', detail: 'Custom Krugersdorp homes, Rico portrait, cobalt brick, corrugated IBR & roof tile macro' },
+  { key: 'swissInterstitials', label: 'Swiss Blackout Word Cards', detail: 'Bold uppercase period-terminated editorial cards (EXTERIOR. / ROOFING. / FOREVER.)' },
+  { key: 'colorBlocksAndStrips', label: 'Cobalt Pillars & Framing Strips', detail: 'Top/bottom contextual strips (Clip 1) and solid Cobalt Blue geometric flanks (Clip 2)' },
+  { key: 'matteCharcoalGrain', label: 'Mottled Matte Charcoal Grain', detail: 'Signature organic dark cloth/stone editorial backdrop texture & subtle vignette' },
+];
+
+const KDP_CARDFLIP_LAYER_ITEMS: {
+  key: keyof KdpCardFlipLayerFlags;
+  label: string;
+  detail: string;
+}[] = [
+  { key: 'backgroundSlide', label: 'Full-Bleed Sliding Backdrop', detail: 'Continuous right-to-left architectural photography behind the card' },
+  { key: 'floating3dCard', label: 'Projective 3D Flipping Postcard', detail: 'Warm cream rounded card with 3D perspective foreshortening & paper edge' },
+  { key: 'opticalLensPop', label: 'Optical Magnifying-Lens Alignment', detail: 'Synced inner card photo window magnification over the sliding backdrop' },
+  { key: 'outroContactLine', label: 'Outro Contact Line (Card 5)', detail: 'Clean single-line phone & website bar beneath Krugersdorp Painting' },
+];
+
+const KDP_STACK_LAYER_ITEMS: {
+  key: keyof KdpStackLayerFlags;
+  label: string;
+  detail: string;
+}[] = [
+  { key: 'recessedStackTiers', label: '3D Recessed Stack Tiers', detail: '3 receding perspective cards cascading above & below the active front card' },
+  { key: 'typographyCards', label: 'Alabaster Editorial Type Cards', detail: 'Signature #EDEDED cards (#Krugersdorp / Painting ↓ & HOMES · 076 471 9933)' },
+  { key: 'depthShadows', label: 'Cast Shadows & Depth Dimming', detail: 'Inter-card ambient occlusion shadows and progressive tier darkening' },
+  { key: 'cornerWatermark', label: 'Bottom-Left Studio Mark', detail: 'Subtle krugersdorppainting.co.za footer signature on pitch-black stage' },
+];
+
+const KDP_DYNAMIC_LAYER_ITEMS: {
+  key: keyof KdpDynamicLayerFlags;
+  label: string;
+  detail: string;
+}[] = [
+  { key: 'midnightBackdrop', label: 'Midnight Indigo Backdrop', detail: 'Diagonal obsidian-to-royal-indigo gradient stage (#0B0414 → #00174A)' },
+  { key: 'echoCardTrails', label: '3-Layer Offset Echo Trails', detail: 'Stepped depth-echo card bloom behind the centered Sealing frame' },
+  { key: 'horizontalFilmstrip', label: 'Panoramic 3-Column Filmstrip', detail: 'Edge-to-edge sliding jobsite filmstrip under giant hollow outlined type' },
+  { key: 'whiteKnockoutSheet', label: 'Rotating White Knockout Sheet', detail: '-20° tilted pure-white sheet with photo-masked display letters' },
+];
+
+const AOR_RADIUS_ARMS_LAYER_ITEMS: {
+  key: keyof AorRadiusArmsLayerFlags;
+  label: string;
+  detail: string;
+}[] = [
+  { key: 'studioSweep', label: 'Studio Cyclorama Backdrop', detail: 'Seamless light-grey commercial softbox sweep behind 3D arms' },
+  { key: 'floorShadows', label: '3D Floor Contact Shadows', detail: 'Real PCF soft shadows cast by all 5 3D arms onto the studio floor' },
+  { key: 'motionBlurWhips', label: 'Kinetic Whip Motion Streaks', detail: 'Directional trail blur on high-speed smash-zoom & carousel whips' },
+  { key: 'pigmentSplashBurst', label: '3D Glossy Liquid Splash Burst', detail: 'Sculpted 3D liquid paint ribbons & 64 glossy droplets at 9.27s' },
+  { key: 'filmGrain', label: 'Subtle Commercial Film Grain', detail: 'Fine studio texture overlay unifying the 3D WebGL render' },
+];
+
+const KDP_LOGO_SABLE_LAYER_ITEMS: {
+  key: keyof KdpLogoSableLayerFlags;
+  label: string;
+  detail: string;
+}[] = [
+  { key: 'polarityIris', label: 'Circular Polarity Iris Portal', detail: 'Shrinking collapse iris & paint-roller expanding inversion wave' },
+  { key: 'sequentialStrokeReveal', label: 'Sequential K → D → Roller Draw', detail: 'Staggered paint-stroke unmasking of K, D, roller head & wire handle' },
+  { key: 'rollerAccentTint', label: 'Two-Tone Paint Roller Accent', detail: 'Tints the roller head in your chosen brand accent colour' },
+  { key: 'paintDropPulse', label: 'Roller Drop & Wavefront Ring', detail: 'Anticipation pulse and subtle accent wavefront along the portal edge' },
+  { key: 'brandWordmark', label: 'KRUGERSDORP PAINTING Wordmark', detail: 'Baseline-masked wide-tracked brand title beneath the monogram' },
+  { key: 'contactSubline', label: 'West Rand & Phone Subline', detail: 'Architectural accent rule + contact line under the wordmark' },
+  { key: 'subtlePaperGrain', label: 'Architectural Plaster Grain', detail: 'Delicate matte wall texture unifying light and dark stages' },
+];
+
+const AS_BROKERS_LAYER_ITEMS: {
+  key: keyof AsBrokersLayerFlags;
+  label: string;
+  detail: string;
+}[] = [
+  { key: 'phone3D', label: '3D Rising Smartphone Rig', detail: 'Tilted titanium phone pitching upright above studio shadow' },
+  { key: 'notificationStorm', label: '3D Coverage-Gap Alert Storm', detail: '9 frosted-glass claim & exclusion alerts bursting in Z-depth' },
+  { key: 'radarGrid', label: 'Architectural Radar Mist', detail: 'Concentric orbital rings and precision dot matrix in Act 03' },
+  { key: 'plasmaOrb', label: 'Volumetric Teal-Sapphire Orb', detail: 'Pulsing obsidian void plasma core driving Act 04' },
+  { key: 'glassWindow', label: 'Business Risk Review Window', detail: '4-pillar frosted glass checklist card with sequential highlight' },
+  { key: 'ctaFooter', label: 'AS Brokers Contact & FSP Lockup', detail: 'Monogram, FSP 17273, 011 954 6641 & WhatsApp CTA finale' },
+];
+
 export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   projectId,
   aestheticLayers,
@@ -1432,6 +1946,114 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   onToggleFit15Layer,
   fit15Copy,
   onChangeFit15Copy,
+  cokeBottleLayers,
+  onToggleCokeBottleLayer,
+  cokeBottleCopy,
+  onChangeCokeBottleCopy,
+  cokeNoirLayers,
+  onToggleCokeNoirLayer,
+  cokeNoirCopy,
+  onChangeCokeNoirCopy,
+  theatreDrosteLayers,
+  onToggleTheatreDrosteLayer,
+  theatreDrosteCopy,
+  onChangeTheatreDrosteCopy,
+  brutalistOrbLayers,
+  onToggleBrutalistOrbLayer,
+  brutalistOrbCopy,
+  onChangeBrutalistOrbCopy,
+  zippoFireLayers,
+  onToggleZippoFireLayer,
+  zippoFireCopy,
+  onChangeZippoFireCopy,
+  powerPlusLayers,
+  onTogglePowerPlusLayer,
+  powerPlusCopy,
+  onChangePowerPlusCopy,
+  mangaBatteryLayers,
+  onToggleMangaBatteryLayer,
+  mangaBatteryCopy,
+  onChangeMangaBatteryCopy,
+  tvForestLayers,
+  onToggleTvForestLayer,
+  tvForestCopy,
+  onChangeTvForestCopy,
+  borderBustLayers,
+  onToggleBorderBustLayer,
+  borderBustCopy,
+  onChangeBorderBustCopy,
+  maumelaFreezeLayers,
+  onToggleMaumelaFreezeLayer,
+  maumelaFreezeCopy,
+  onChangeMaumelaFreezeCopy,
+  mosselBayLayers,
+  onToggleMosselBayLayer,
+  mosselBayCopy,
+  onChangeMosselBayCopy,
+  pretoriaLayers,
+  onTogglePretoriaLayer,
+  pretoriaCopy,
+  onChangePretoriaCopy,
+  kdpSplitPart1Layers,
+  onToggleKdpSplitPart1Layer,
+  kdpSplitPart1Copy,
+  onChangeKdpSplitPart1Copy,
+  kdpSplitPart2Layers,
+  onToggleKdpSplitPart2Layer,
+  kdpSplitPart2Copy,
+  onChangeKdpSplitPart2Copy,
+  kdpTrendyPart1Layers,
+  onToggleKdpTrendyPart1Layer,
+  kdpTrendyPart1Copy,
+  onChangeKdpTrendyPart1Copy,
+  kdpTrendyPart2Layers,
+  onToggleKdpTrendyPart2Layer,
+  kdpTrendyPart2Copy,
+  onChangeKdpTrendyPart2Copy,
+  kdpMmgDarkLayers,
+  onToggleKdpMmgDarkLayer,
+  kdpMmgDarkCopy,
+  onChangeKdpMmgDarkCopy,
+  kdpMmgCirclesLayers,
+  onToggleKdpMmgCirclesLayer,
+  kdpMmgCirclesCopy,
+  onChangeKdpMmgCirclesCopy,
+  kdpMmgLightLayers,
+  onToggleKdpMmgLightLayer,
+  kdpMmgLightCopy,
+  onChangeKdpMmgLightCopy,
+  kdpTnfThermoLayers,
+  onToggleKdpTnfThermoLayer,
+  kdpTnfThermoCopy,
+  onChangeKdpTnfThermoCopy,
+  kdpTnfNuptseLayers,
+  onToggleKdpTnfNuptseLayer,
+  kdpTnfNuptseCopy,
+  onChangeKdpTnfNuptseCopy,
+  kdpCardFlipLayers,
+  onToggleKdpCardFlipLayer,
+  kdpCardFlipCopy,
+  onChangeKdpCardFlipCopy,
+  kdpStackLayers,
+  onToggleKdpStackLayer,
+  kdpStackCopy,
+  onChangeKdpStackCopy,
+  kdpDynamicLayers,
+  onToggleKdpDynamicLayer,
+  kdpDynamicCopy,
+  onChangeKdpDynamicCopy,
+  aorRadiusArmsLayers,
+  onToggleAorRadiusArmsLayer,
+  aorRadiusArmsCopy,
+  onChangeAorRadiusArmsCopy,
+  kdpLogoSableLayers,
+  onToggleKdpLogoSableLayer,
+  kdpLogoSableCopy,
+  onChangeKdpLogoSableCopy,
+  asBrokersLayers,
+  onToggleAsBrokersLayer,
+  asBrokersCopy,
+  onChangeAsBrokersCopy,
   onResetCurrent,
 }) => {
   const isModified =
@@ -1609,6 +2231,87 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
       : projectId === 'fit-one-five-kinetic'
       ? JSON.stringify(fit15Layers) !== JSON.stringify(DEFAULT_FIT15_LAYERS) ||
         JSON.stringify(fit15Copy) !== JSON.stringify(DEFAULT_FIT15_COPY)
+      : projectId === 'coke-bottle-splash'
+      ? JSON.stringify(cokeBottleLayers) !== JSON.stringify(DEFAULT_COKE_BOTTLE_LAYERS) ||
+        JSON.stringify(cokeBottleCopy) !== JSON.stringify(DEFAULT_COKE_BOTTLE_COPY)
+      : projectId === 'coke-noir-heist'
+      ? JSON.stringify(cokeNoirLayers) !== JSON.stringify(DEFAULT_COKE_NOIR_LAYERS) ||
+        JSON.stringify(cokeNoirCopy) !== JSON.stringify(DEFAULT_COKE_NOIR_COPY)
+      : projectId === 'theatre-droste-loop'
+      ? JSON.stringify(theatreDrosteLayers) !== JSON.stringify(DEFAULT_THEATRE_DROSTE_LAYERS) ||
+        JSON.stringify(theatreDrosteCopy) !== JSON.stringify(DEFAULT_THEATRE_DROSTE_COPY)
+      : projectId === 'brutalist-orb-signal'
+      ? JSON.stringify(brutalistOrbLayers) !== JSON.stringify(DEFAULT_BRUTALIST_ORB_LAYERS) ||
+        JSON.stringify(brutalistOrbCopy) !== JSON.stringify(DEFAULT_BRUTALIST_ORB_COPY)
+      : projectId === 'zippo-blue-flame'
+      ? JSON.stringify(zippoFireLayers) !== JSON.stringify(DEFAULT_ZIPPO_FIRE_LAYERS) ||
+        JSON.stringify(zippoFireCopy) !== JSON.stringify(DEFAULT_ZIPPO_FIRE_COPY)
+      : projectId === 'power-plus-652-xerox'
+      ? JSON.stringify(powerPlusLayers) !== JSON.stringify(DEFAULT_POWER_PLUS_LAYERS) ||
+        JSON.stringify(powerPlusCopy) !== JSON.stringify(DEFAULT_POWER_PLUS_COPY)
+      : projectId === 'power-plus-652-manga'
+      ? JSON.stringify(mangaBatteryLayers) !== JSON.stringify(DEFAULT_MANGA_BATTERY_LAYERS) ||
+        JSON.stringify(mangaBatteryCopy) !== JSON.stringify(DEFAULT_MANGA_BATTERY_COPY)
+      : projectId === 'power-plus-652-tv-forest'
+      ? JSON.stringify(tvForestLayers) !== JSON.stringify(DEFAULT_TV_FOREST_LAYERS) ||
+        JSON.stringify(tvForestCopy) !== JSON.stringify(DEFAULT_TV_FOREST_COPY)
+      : projectId === 'border-bust-doc'
+      ? JSON.stringify(borderBustLayers) !== JSON.stringify(DEFAULT_BORDER_BUST_LAYERS) ||
+        JSON.stringify(borderBustCopy) !== JSON.stringify(DEFAULT_BORDER_BUST_COPY)
+      : projectId === 'maumela-freeze-doc'
+      ? JSON.stringify(maumelaFreezeLayers) !== JSON.stringify(DEFAULT_MAUMELA_FREEZE_LAYERS) ||
+        JSON.stringify(maumelaFreezeCopy) !== JSON.stringify(DEFAULT_MAUMELA_FREEZE_COPY)
+      : projectId === 'mossel-bay-history'
+      ? JSON.stringify(mosselBayLayers) !== JSON.stringify(DEFAULT_MOSSEL_BAY_LAYERS) ||
+        JSON.stringify(mosselBayCopy) !== JSON.stringify(DEFAULT_MOSSEL_BAY_COPY)
+      : projectId === 'pretoria-history'
+      ? JSON.stringify(pretoriaLayers) !== JSON.stringify(DEFAULT_PRETORIA_LAYERS) ||
+        JSON.stringify(pretoriaCopy) !== JSON.stringify(DEFAULT_PRETORIA_COPY)
+      : projectId === 'kdp-split-roof-exterior' || projectId === 'kdp-split-roof-exterior-4x5'
+      ? JSON.stringify(kdpSplitPart1Layers) !== JSON.stringify(DEFAULT_KDP_SPLIT_LAYERS) ||
+        JSON.stringify(kdpSplitPart1Copy) !== JSON.stringify(DEFAULT_KDP_SPLIT_PART1_COPY)
+      : projectId === 'kdp-split-estates-vacant' || projectId === 'kdp-split-estates-vacant-4x5'
+      ? JSON.stringify(kdpSplitPart2Layers) !== JSON.stringify(DEFAULT_KDP_SPLIT_LAYERS) ||
+        JSON.stringify(kdpSplitPart2Copy) !== JSON.stringify(DEFAULT_KDP_SPLIT_PART2_COPY)
+      : projectId === 'kdp-trendy-roof-exterior' || projectId === 'kdp-trendy-roof-exterior-4x5'
+      ? JSON.stringify(kdpTrendyPart1Layers) !== JSON.stringify(DEFAULT_KDP_TRENDY_LAYERS) ||
+        JSON.stringify(kdpTrendyPart1Copy) !== JSON.stringify(DEFAULT_KDP_TRENDY_PART1_COPY)
+      : projectId === 'kdp-trendy-estates-vacant' || projectId === 'kdp-trendy-estates-vacant-4x5'
+      ? JSON.stringify(kdpTrendyPart2Layers) !== JSON.stringify(DEFAULT_KDP_TRENDY_LAYERS) ||
+        JSON.stringify(kdpTrendyPart2Copy) !== JSON.stringify(DEFAULT_KDP_TRENDY_PART2_COPY)
+      : projectId === 'kdp-mmg-dark-16x9' || projectId === 'kdp-mmg-dark-4x5'
+      ? JSON.stringify(kdpMmgDarkLayers) !== JSON.stringify(DEFAULT_KDP_MMG_LAYERS) ||
+        JSON.stringify(kdpMmgDarkCopy) !== JSON.stringify(DEFAULT_KDP_MMG_DARK_COPY)
+      : projectId === 'kdp-mmg-circles-16x9' || projectId === 'kdp-mmg-circles-4x5'
+      ? JSON.stringify(kdpMmgCirclesLayers) !== JSON.stringify(DEFAULT_KDP_MMG_LAYERS) ||
+        JSON.stringify(kdpMmgCirclesCopy) !== JSON.stringify(DEFAULT_KDP_MMG_CIRCLES_COPY)
+      : projectId === 'kdp-mmg-light-16x9' || projectId === 'kdp-mmg-light-4x5'
+      ? JSON.stringify(kdpMmgLightLayers) !== JSON.stringify(DEFAULT_KDP_MMG_LAYERS) ||
+        JSON.stringify(kdpMmgLightCopy) !== JSON.stringify(DEFAULT_KDP_MMG_LIGHT_COPY)
+      : projectId === 'kdp-tnf-thermo-9x16' || projectId === 'kdp-tnf-thermo-4x5'
+      ? JSON.stringify(kdpTnfThermoLayers) !== JSON.stringify(DEFAULT_KDP_TNF_LAYERS) ||
+        JSON.stringify(kdpTnfThermoCopy) !== JSON.stringify(DEFAULT_KDP_TNF_THERMO_COPY)
+      : projectId === 'kdp-tnf-nuptse-9x16' || projectId === 'kdp-tnf-nuptse-4x5'
+      ? JSON.stringify(kdpTnfNuptseLayers) !== JSON.stringify(DEFAULT_KDP_TNF_LAYERS) ||
+        JSON.stringify(kdpTnfNuptseCopy) !== JSON.stringify(DEFAULT_KDP_TNF_NUPTSE_COPY)
+      : projectId === 'kdp-cardflip-9x16' || projectId === 'kdp-cardflip-4x5'
+      ? JSON.stringify(kdpCardFlipLayers) !== JSON.stringify(DEFAULT_KDP_CARDFLIP_LAYERS) ||
+        JSON.stringify(kdpCardFlipCopy) !== JSON.stringify(DEFAULT_KDP_CARDFLIP_COPY)
+      : projectId === 'kdp-stack-9x16' || projectId === 'kdp-stack-4x5'
+      ? JSON.stringify(kdpStackLayers) !== JSON.stringify(DEFAULT_KDP_STACK_LAYERS) ||
+        JSON.stringify(kdpStackCopy) !== JSON.stringify(DEFAULT_KDP_STACK_COPY)
+      : projectId === 'kdp-dynamic-9x16' || projectId === 'kdp-dynamic-4x5'
+      ? JSON.stringify(kdpDynamicLayers) !== JSON.stringify(DEFAULT_KDP_DYNAMIC_LAYERS) ||
+        JSON.stringify(kdpDynamicCopy) !== JSON.stringify(DEFAULT_KDP_DYNAMIC_COPY)
+      : projectId === 'aor-radius-arms-9x16' || projectId === 'aor-radius-arms-4x5'
+      ? JSON.stringify(aorRadiusArmsLayers) !== JSON.stringify(DEFAULT_AOR_RADIUS_ARMS_LAYERS) ||
+        JSON.stringify(aorRadiusArmsCopy) !== JSON.stringify(DEFAULT_AOR_RADIUS_ARMS_COPY)
+      : projectId === 'kdp-logo-sable'
+      ? JSON.stringify(kdpLogoSableLayers) !== JSON.stringify(DEFAULT_KDP_LOGO_SABLE_LAYERS) ||
+        JSON.stringify(kdpLogoSableCopy) !== JSON.stringify(DEFAULT_KDP_LOGO_SABLE_COPY)
+      : projectId === 'as-brokers-risk-ad'
+      ? JSON.stringify(asBrokersLayers) !== JSON.stringify(DEFAULT_AS_BROKERS_LAYERS) ||
+        JSON.stringify(asBrokersCopy) !== JSON.stringify(DEFAULT_AS_BROKERS_COPY)
       : JSON.stringify(resistanceLayers) !== JSON.stringify(DEFAULT_RESISTANCE_LAYERS) ||
         JSON.stringify(resistanceCopy) !== JSON.stringify(DEFAULT_RESISTANCE_COPY) ||
         resistanceCustomPhotos.length > 0;
@@ -2147,6 +2850,276 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 item.detail,
                 fit15Layers[item.key],
                 () => onToggleFit15Layer(item.key)
+              )
+            )
+          : projectId === 'coke-bottle-splash'
+          ? COKE_BOTTLE_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                cokeBottleLayers[item.key],
+                () => onToggleCokeBottleLayer(item.key)
+              )
+            )
+          : projectId === 'coke-noir-heist'
+          ? COKE_NOIR_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                cokeNoirLayers[item.key],
+                () => onToggleCokeNoirLayer(item.key)
+              )
+            )
+          : projectId === 'theatre-droste-loop'
+          ? THEATRE_DROSTE_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                theatreDrosteLayers[item.key],
+                () => onToggleTheatreDrosteLayer(item.key)
+              )
+            )
+          : projectId === 'brutalist-orb-signal'
+          ? BRUTALIST_ORB_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                brutalistOrbLayers[item.key],
+                () => onToggleBrutalistOrbLayer(item.key)
+              )
+            )
+          : projectId === 'zippo-blue-flame'
+          ? ZIPPO_FIRE_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                zippoFireLayers[item.key],
+                () => onToggleZippoFireLayer(item.key)
+              )
+            )
+          : projectId === 'power-plus-652-xerox'
+          ? POWER_PLUS_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                powerPlusLayers[item.key],
+                () => onTogglePowerPlusLayer(item.key)
+              )
+            )
+          : projectId === 'power-plus-652-manga'
+          ? MANGA_BATTERY_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                mangaBatteryLayers[item.key],
+                () => onToggleMangaBatteryLayer(item.key)
+              )
+            )
+          : projectId === 'power-plus-652-tv-forest'
+          ? TV_FOREST_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                tvForestLayers[item.key],
+                () => onToggleTvForestLayer(item.key)
+              )
+            )
+          : projectId === 'border-bust-doc'
+          ? BORDER_BUST_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                borderBustLayers[item.key],
+                () => onToggleBorderBustLayer(item.key)
+              )
+            )
+          : projectId === 'maumela-freeze-doc'
+          ? MAUMELA_FREEZE_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                maumelaFreezeLayers[item.key],
+                () => onToggleMaumelaFreezeLayer(item.key)
+              )
+            )
+          : projectId === 'mossel-bay-history'
+          ? MOSSEL_BAY_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                mosselBayLayers[item.key],
+                () => onToggleMosselBayLayer(item.key)
+              )
+            )
+          : projectId === 'pretoria-history'
+          ? PRETORIA_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                pretoriaLayers[item.key],
+                () => onTogglePretoriaLayer(item.key)
+              )
+            )
+          : projectId === 'kdp-split-roof-exterior' || projectId === 'kdp-split-roof-exterior-4x5'
+          ? KDP_SPLIT_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                kdpSplitPart1Layers[item.key],
+                () => onToggleKdpSplitPart1Layer(item.key)
+              )
+            )
+          : projectId === 'kdp-split-estates-vacant' || projectId === 'kdp-split-estates-vacant-4x5'
+          ? KDP_SPLIT_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                kdpSplitPart2Layers[item.key],
+                () => onToggleKdpSplitPart2Layer(item.key)
+              )
+            )
+          : projectId === 'kdp-trendy-roof-exterior' || projectId === 'kdp-trendy-roof-exterior-4x5'
+          ? KDP_TRENDY_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                kdpTrendyPart1Layers[item.key],
+                () => onToggleKdpTrendyPart1Layer(item.key)
+              )
+            )
+          : projectId === 'kdp-trendy-estates-vacant' || projectId === 'kdp-trendy-estates-vacant-4x5'
+          ? KDP_TRENDY_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                kdpTrendyPart2Layers[item.key],
+                () => onToggleKdpTrendyPart2Layer(item.key)
+              )
+            )
+          : projectId === 'kdp-mmg-dark-16x9' || projectId === 'kdp-mmg-dark-4x5'
+          ? KDP_MMG_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                kdpMmgDarkLayers[item.key],
+                () => onToggleKdpMmgDarkLayer(item.key)
+              )
+            )
+          : projectId === 'kdp-mmg-circles-16x9' || projectId === 'kdp-mmg-circles-4x5'
+          ? KDP_MMG_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                kdpMmgCirclesLayers[item.key],
+                () => onToggleKdpMmgCirclesLayer(item.key)
+              )
+            )
+          : projectId === 'kdp-mmg-light-16x9' || projectId === 'kdp-mmg-light-4x5'
+          ? KDP_MMG_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                kdpMmgLightLayers[item.key],
+                () => onToggleKdpMmgLightLayer(item.key)
+              )
+            )
+          : projectId === 'kdp-tnf-thermo-9x16' || projectId === 'kdp-tnf-thermo-4x5'
+          ? KDP_TNF_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                kdpTnfThermoLayers[item.key],
+                () => onToggleKdpTnfThermoLayer(item.key)
+              )
+            )
+          : projectId === 'kdp-tnf-nuptse-9x16' || projectId === 'kdp-tnf-nuptse-4x5'
+          ? KDP_TNF_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                kdpTnfNuptseLayers[item.key],
+                () => onToggleKdpTnfNuptseLayer(item.key)
+              )
+            )
+          : projectId === 'kdp-cardflip-9x16' || projectId === 'kdp-cardflip-4x5'
+          ? KDP_CARDFLIP_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                kdpCardFlipLayers[item.key],
+                () => onToggleKdpCardFlipLayer(item.key)
+              )
+            )
+          : projectId === 'kdp-stack-9x16' || projectId === 'kdp-stack-4x5'
+          ? KDP_STACK_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                kdpStackLayers[item.key],
+                () => onToggleKdpStackLayer(item.key)
+              )
+            )
+          : projectId === 'kdp-dynamic-9x16' || projectId === 'kdp-dynamic-4x5'
+          ? KDP_DYNAMIC_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                kdpDynamicLayers[item.key],
+                () => onToggleKdpDynamicLayer(item.key)
+              )
+            )
+          : projectId === 'aor-radius-arms-9x16' || projectId === 'aor-radius-arms-4x5'
+          ? AOR_RADIUS_ARMS_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                aorRadiusArmsLayers[item.key],
+                () => onToggleAorRadiusArmsLayer(item.key)
+              )
+            )
+          : projectId === 'kdp-logo-sable'
+          ? KDP_LOGO_SABLE_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                kdpLogoSableLayers[item.key],
+                () => onToggleKdpLogoSableLayer(item.key)
+              )
+            )
+          : projectId === 'as-brokers-risk-ad'
+          ? AS_BROKERS_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                asBrokersLayers[item.key],
+                () => onToggleAsBrokersLayer(item.key)
               )
             )
           : WAGTAIL_LAYER_ITEMS.map((item) =>
@@ -7328,6 +8301,2527 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
               </div>
             </div>
           </>
+        ) : projectId === 'coke-bottle-splash' ? (
+          <>
+            <div className="flex flex-col gap-2.5">
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">
+                  Script Wordmark (keep &quot;Coca-Cola&quot; for exact Spencerian vector)
+                </span>
+                <input
+                  type="text"
+                  value={cokeBottleCopy.brandText}
+                  onChange={(e) => onChangeCokeBottleCopy({ brandText: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                />
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Primary Red</span>
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      type="color"
+                      value={cokeBottleCopy.cokeRedHex}
+                      onChange={(e) => onChangeCokeBottleCopy({ cokeRedHex: e.target.value })}
+                      className="w-7 h-7 rounded bg-transparent border border-zinc-800 cursor-pointer"
+                    />
+                    <span className="text-[11px] font-mono text-zinc-400">
+                      {cokeBottleCopy.cokeRedHex}
+                    </span>
+                  </div>
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Dark Cola Syrup</span>
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      type="color"
+                      value={cokeBottleCopy.darkColaHex}
+                      onChange={(e) => onChangeCokeBottleCopy({ darkColaHex: e.target.value })}
+                      className="w-7 h-7 rounded bg-transparent border border-zinc-800 cursor-pointer"
+                    />
+                    <span className="text-[11px] font-mono text-zinc-400">
+                      {cokeBottleCopy.darkColaHex}
+                    </span>
+                  </div>
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Mid Burgundy Wave</span>
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      type="color"
+                      value={cokeBottleCopy.burgundyHex}
+                      onChange={(e) => onChangeCokeBottleCopy({ burgundyHex: e.target.value })}
+                      className="w-7 h-7 rounded bg-transparent border border-zinc-800 cursor-pointer"
+                    />
+                    <span className="text-[11px] font-mono text-zinc-400">
+                      {cokeBottleCopy.burgundyHex}
+                    </span>
+                  </div>
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Studio White / Ink</span>
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      type="color"
+                      value={cokeBottleCopy.studioWhiteHex}
+                      onChange={(e) => onChangeCokeBottleCopy({ studioWhiteHex: e.target.value })}
+                      className="w-7 h-7 rounded bg-transparent border border-zinc-800 cursor-pointer"
+                    />
+                    <span className="text-[11px] font-mono text-zinc-400">
+                      {cokeBottleCopy.studioWhiteHex}
+                    </span>
+                  </div>
+                </label>
+              </div>
+            </div>
+          </>
+        ) : projectId === 'coke-noir-heist' ? (
+          <>
+            <div className="flex flex-col gap-2.5">
+              <div className="grid grid-cols-2 gap-2">
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Opener Line 1</span>
+                  <input
+                    type="text"
+                    value={cokeNoirCopy.openerLine1}
+                    onChange={(e) => onChangeCokeNoirCopy({ openerLine1: e.target.value })}
+                    className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Opener Line 2</span>
+                  <input
+                    type="text"
+                    value={cokeNoirCopy.openerLine2}
+                    onChange={(e) => onChangeCokeNoirCopy({ openerLine2: e.target.value })}
+                    className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                  />
+                </label>
+              </div>
+              <div className="grid grid-cols-3 gap-2">
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">End Prefix</span>
+                  <input
+                    type="text"
+                    value={cokeNoirCopy.endPrefix}
+                    onChange={(e) => onChangeCokeNoirCopy({ endPrefix: e.target.value })}
+                    className="w-full px-2 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Red Word</span>
+                  <input
+                    type="text"
+                    value={cokeNoirCopy.endHighlight}
+                    onChange={(e) => onChangeCokeNoirCopy({ endHighlight: e.target.value })}
+                    className="w-full px-2 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">End Suffix</span>
+                  <input
+                    type="text"
+                    value={cokeNoirCopy.endSuffix}
+                    onChange={(e) => onChangeCokeNoirCopy({ endSuffix: e.target.value })}
+                    className="w-full px-2 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100"
+                  />
+                </label>
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Hashtag</span>
+                  <input
+                    type="text"
+                    value={cokeNoirCopy.hashtag}
+                    onChange={(e) => onChangeCokeNoirCopy({ hashtag: e.target.value })}
+                    className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Sub-Brand</span>
+                  <input
+                    type="text"
+                    value={cokeNoirCopy.subBrand}
+                    onChange={(e) => onChangeCokeNoirCopy({ subBrand: e.target.value })}
+                    className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100"
+                  />
+                </label>
+              </div>
+              <div className="grid grid-cols-3 gap-2">
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Crimson Ink</span>
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      type="color"
+                      value={cokeNoirCopy.redHex}
+                      onChange={(e) => onChangeCokeNoirCopy({ redHex: e.target.value })}
+                      className="w-7 h-7 rounded bg-transparent border border-zinc-800 cursor-pointer"
+                    />
+                    <span className="text-[10px] font-mono text-zinc-400">{cokeNoirCopy.redHex}</span>
+                  </div>
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Noir Black</span>
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      type="color"
+                      value={cokeNoirCopy.blackHex}
+                      onChange={(e) => onChangeCokeNoirCopy({ blackHex: e.target.value })}
+                      className="w-7 h-7 rounded bg-transparent border border-zinc-800 cursor-pointer"
+                    />
+                    <span className="text-[10px] font-mono text-zinc-400">{cokeNoirCopy.blackHex}</span>
+                  </div>
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Paper White</span>
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      type="color"
+                      value={cokeNoirCopy.whiteHex}
+                      onChange={(e) => onChangeCokeNoirCopy({ whiteHex: e.target.value })}
+                      className="w-7 h-7 rounded bg-transparent border border-zinc-800 cursor-pointer"
+                    />
+                    <span className="text-[10px] font-mono text-zinc-400">{cokeNoirCopy.whiteHex}</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+          </>
+        ) : projectId === 'theatre-droste-loop' ? (
+          <>
+            <div className="flex flex-col gap-2.5">
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Architectural Frieze Title</span>
+                <input
+                  type="text"
+                  value={theatreDrosteCopy.theatreTitle}
+                  onChange={(e) => onChangeTheatreDrosteCopy({ theatreTitle: e.target.value })}
+                  className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                />
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Vermilion Crimson</span>
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      type="color"
+                      value={theatreDrosteCopy.crimsonHex}
+                      onChange={(e) => onChangeTheatreDrosteCopy({ crimsonHex: e.target.value })}
+                      className="w-7 h-7 rounded bg-transparent border border-zinc-800 cursor-pointer"
+                    />
+                    <span className="text-[10px] font-mono text-zinc-400">{theatreDrosteCopy.crimsonHex}</span>
+                  </div>
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Deep Oxblood</span>
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      type="color"
+                      value={theatreDrosteCopy.oxbloodHex}
+                      onChange={(e) => onChangeTheatreDrosteCopy({ oxbloodHex: e.target.value })}
+                      className="w-7 h-7 rounded bg-transparent border border-zinc-800 cursor-pointer"
+                    />
+                    <span className="text-[10px] font-mono text-zinc-400">{theatreDrosteCopy.oxbloodHex}</span>
+                  </div>
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Art-Deco Peach</span>
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      type="color"
+                      value={theatreDrosteCopy.peachHex}
+                      onChange={(e) => onChangeTheatreDrosteCopy({ peachHex: e.target.value })}
+                      className="w-7 h-7 rounded bg-transparent border border-zinc-800 cursor-pointer"
+                    />
+                    <span className="text-[10px] font-mono text-zinc-400">{theatreDrosteCopy.peachHex}</span>
+                  </div>
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Ivory Spotlight</span>
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      type="color"
+                      value={theatreDrosteCopy.ivoryHex}
+                      onChange={(e) => onChangeTheatreDrosteCopy({ ivoryHex: e.target.value })}
+                      className="w-7 h-7 rounded bg-transparent border border-zinc-800 cursor-pointer"
+                    />
+                    <span className="text-[10px] font-mono text-zinc-400">{theatreDrosteCopy.ivoryHex}</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+          </>
+        ) : projectId === 'brutalist-orb-signal' ? (
+          <>
+            <div className="flex flex-col gap-2.5">
+              <div className="grid grid-cols-2 gap-2">
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Credit Line 1</span>
+                  <input
+                    type="text"
+                    value={brutalistOrbCopy.creditLine1}
+                    onChange={(e) => onChangeBrutalistOrbCopy({ creditLine1: e.target.value })}
+                    className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Credit Line 2</span>
+                  <input
+                    type="text"
+                    value={brutalistOrbCopy.creditLine2}
+                    onChange={(e) => onChangeBrutalistOrbCopy({ creditLine2: e.target.value })}
+                    className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                  />
+                </label>
+              </div>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Traffic Lens Monogram (Default: W)</span>
+                <input
+                  type="text"
+                  maxLength={2}
+                  value={brutalistOrbCopy.monogramLetter}
+                  onChange={(e) => onChangeBrutalistOrbCopy({ monogramLetter: e.target.value.toUpperCase() })}
+                  className="w-full px-2.5 py-1.5 text-xs bg-black/50 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-500"
+                />
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Twilight Teal Sky</span>
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      type="color"
+                      value={brutalistOrbCopy.skyTealHex}
+                      onChange={(e) => onChangeBrutalistOrbCopy({ skyTealHex: e.target.value })}
+                      className="w-7 h-7 rounded bg-transparent border border-zinc-800 cursor-pointer"
+                    />
+                    <span className="text-[10px] font-mono text-zinc-400">{brutalistOrbCopy.skyTealHex}</span>
+                  </div>
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Vermilion Signal Red</span>
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      type="color"
+                      value={brutalistOrbCopy.crimsonOrbHex}
+                      onChange={(e) => onChangeBrutalistOrbCopy({ crimsonOrbHex: e.target.value })}
+                      className="w-7 h-7 rounded bg-transparent border border-zinc-800 cursor-pointer"
+                    />
+                    <span className="text-[10px] font-mono text-zinc-400">{brutalistOrbCopy.crimsonOrbHex}</span>
+                  </div>
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Brutalist Concrete</span>
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      type="color"
+                      value={brutalistOrbCopy.concreteHex}
+                      onChange={(e) => onChangeBrutalistOrbCopy({ concreteHex: e.target.value })}
+                      className="w-7 h-7 rounded bg-transparent border border-zinc-800 cursor-pointer"
+                    />
+                    <span className="text-[10px] font-mono text-zinc-400">{brutalistOrbCopy.concreteHex}</span>
+                  </div>
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Reflective Cyan Glass</span>
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      type="color"
+                      value={brutalistOrbCopy.glassCyanHex}
+                      onChange={(e) => onChangeBrutalistOrbCopy({ glassCyanHex: e.target.value })}
+                      className="w-7 h-7 rounded bg-transparent border border-zinc-800 cursor-pointer"
+                    />
+                    <span className="text-[10px] font-mono text-zinc-400">{brutalistOrbCopy.glassCyanHex}</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+          </>
+        ) : projectId === 'zippo-blue-flame' ? (
+          <>
+            <div className="flex flex-col gap-2.5">
+              <div className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Flame Presets</span>
+                <div className="grid grid-cols-2 gap-1.5">
+                  {[
+                    { name: 'Cobalt Original', glow: '#0438FF', mid: '#1ED8FF', zippo: '#25A8C8' },
+                    { name: 'Hellfire Orange', glow: '#E62200', mid: '#FF8C1A', zippo: '#C49A3A' },
+                    { name: 'Emerald Plasma', glow: '#00A844', mid: '#38FF8C', zippo: '#2B8C74' },
+                    { name: 'Royal Violet', glow: '#6B00FF', mid: '#D44EFF', zippo: '#7E5BC2' },
+                  ].map((preset) => (
+                    <button
+                      key={preset.name}
+                      type="button"
+                      onClick={() =>
+                        onChangeZippoFireCopy({
+                          flameGlowHex: preset.glow,
+                          flameMidHex: preset.mid,
+                          zippoCaseHex: preset.zippo,
+                        })
+                      }
+                      className="px-2 py-1.5 text-[11px] font-medium rounded-lg border border-zinc-800 bg-zinc-900/80 hover:border-zinc-600 text-zinc-200 text-left flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <span
+                        className="w-2.5 h-2.5 rounded-full shrink-0"
+                        style={{ backgroundColor: preset.mid, boxShadow: `0 0 6px ${preset.glow}` }}
+                      />
+                      <span className="truncate">{preset.name}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Outer Flame Glow</span>
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      type="color"
+                      value={zippoFireCopy.flameGlowHex}
+                      onChange={(e) => onChangeZippoFireCopy({ flameGlowHex: e.target.value })}
+                      className="w-7 h-7 rounded bg-transparent border border-zinc-800 cursor-pointer"
+                    />
+                    <span className="text-[10px] font-mono text-zinc-400">{zippoFireCopy.flameGlowHex}</span>
+                  </div>
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Inner Flame Body</span>
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      type="color"
+                      value={zippoFireCopy.flameMidHex}
+                      onChange={(e) => onChangeZippoFireCopy({ flameMidHex: e.target.value })}
+                      className="w-7 h-7 rounded bg-transparent border border-zinc-800 cursor-pointer"
+                    />
+                    <span className="text-[10px] font-mono text-zinc-400">{zippoFireCopy.flameMidHex}</span>
+                  </div>
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Zippo Case Color</span>
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      type="color"
+                      value={zippoFireCopy.zippoCaseHex}
+                      onChange={(e) => onChangeZippoFireCopy({ zippoCaseHex: e.target.value })}
+                      className="w-7 h-7 rounded bg-transparent border border-zinc-800 cursor-pointer"
+                    />
+                    <span className="text-[10px] font-mono text-zinc-400">{zippoFireCopy.zippoCaseHex}</span>
+                  </div>
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Cel Skin Tone</span>
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      type="color"
+                      value={zippoFireCopy.skinLitHex}
+                      onChange={(e) => onChangeZippoFireCopy({ skinLitHex: e.target.value })}
+                      className="w-7 h-7 rounded bg-transparent border border-zinc-800 cursor-pointer"
+                    />
+                    <span className="text-[10px] font-mono text-zinc-400">{zippoFireCopy.skinLitHex}</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+          </>
+        ) : projectId === 'power-plus-652-xerox' ? (
+          <>
+            <div className="flex flex-col gap-2.5">
+              <div className="grid grid-cols-2 gap-2">
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Brand</span>
+                  <input
+                    type="text"
+                    value={powerPlusCopy.brandName}
+                    onChange={(e) => onChangePowerPlusCopy({ brandName: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">SKU / Code</span>
+                  <input
+                    type="text"
+                    value={powerPlusCopy.skuCode}
+                    onChange={(e) => onChangePowerPlusCopy({ skuCode: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Capacity</span>
+                  <input
+                    type="text"
+                    value={powerPlusCopy.capacity}
+                    onChange={(e) => onChangePowerPlusCopy({ capacity: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">CCA</span>
+                  <input
+                    type="text"
+                    value={powerPlusCopy.cca}
+                    onChange={(e) => onChangePowerPlusCopy({ cca: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Price</span>
+                  <input
+                    type="text"
+                    value={powerPlusCopy.priceText}
+                    onChange={(e) => onChangePowerPlusCopy({ priceText: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Warranty</span>
+                  <input
+                    type="text"
+                    value={powerPlusCopy.warranty}
+                    onChange={(e) => onChangePowerPlusCopy({ warranty: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+              </div>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Vehicle Fitment</span>
+                <input
+                  type="text"
+                  value={powerPlusCopy.fitsLine}
+                  onChange={(e) => onChangePowerPlusCopy({ fitsLine: e.target.value })}
+                  className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                />
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Call CTA</span>
+                  <input
+                    type="text"
+                    value={powerPlusCopy.phoneText}
+                    onChange={(e) => onChangePowerPlusCopy({ phoneText: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Accent Color</span>
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      type="color"
+                      value={powerPlusCopy.accentHex}
+                      onChange={(e) => onChangePowerPlusCopy({ accentHex: e.target.value })}
+                      className="w-7 h-7 rounded bg-transparent border border-zinc-800 cursor-pointer"
+                    />
+                    <span className="text-[10px] font-mono text-zinc-400">{powerPlusCopy.accentHex}</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+          </>
+        ) : projectId === 'power-plus-652-manga' ? (
+          <>
+            <div className="flex flex-col gap-2.5">
+              <div className="grid grid-cols-2 gap-2">
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Brand</span>
+                  <input
+                    type="text"
+                    value={mangaBatteryCopy.brandName}
+                    onChange={(e) => onChangeMangaBatteryCopy({ brandName: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">SKU / Code</span>
+                  <input
+                    type="text"
+                    value={mangaBatteryCopy.skuCode}
+                    onChange={(e) => onChangeMangaBatteryCopy({ skuCode: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Capacity</span>
+                  <input
+                    type="text"
+                    value={mangaBatteryCopy.capacity}
+                    onChange={(e) => onChangeMangaBatteryCopy({ capacity: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">CCA</span>
+                  <input
+                    type="text"
+                    value={mangaBatteryCopy.cca}
+                    onChange={(e) => onChangeMangaBatteryCopy({ cca: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Price</span>
+                  <input
+                    type="text"
+                    value={mangaBatteryCopy.priceText}
+                    onChange={(e) => onChangeMangaBatteryCopy({ priceText: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Warranty</span>
+                  <input
+                    type="text"
+                    value={mangaBatteryCopy.warranty}
+                    onChange={(e) => onChangeMangaBatteryCopy({ warranty: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+              </div>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Vehicle Fitment</span>
+                <input
+                  type="text"
+                  value={mangaBatteryCopy.fitsLine}
+                  onChange={(e) => onChangeMangaBatteryCopy({ fitsLine: e.target.value })}
+                  className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                />
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Call CTA</span>
+                  <input
+                    type="text"
+                    value={mangaBatteryCopy.phoneText}
+                    onChange={(e) => onChangeMangaBatteryCopy({ phoneText: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">WhatsApp CTA</span>
+                  <input
+                    type="text"
+                    value={mangaBatteryCopy.whatsappText}
+                    onChange={(e) => onChangeMangaBatteryCopy({ whatsappText: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Power Yellow</span>
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      type="color"
+                      value={mangaBatteryCopy.accentHex}
+                      onChange={(e) => onChangeMangaBatteryCopy({ accentHex: e.target.value })}
+                      className="w-7 h-7 rounded bg-transparent border border-zinc-800 cursor-pointer"
+                    />
+                    <span className="text-[10px] font-mono text-zinc-400">{mangaBatteryCopy.accentHex}</span>
+                  </div>
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Crimson Tail</span>
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      type="color"
+                      value={mangaBatteryCopy.crimsonHex}
+                      onChange={(e) => onChangeMangaBatteryCopy({ crimsonHex: e.target.value })}
+                      className="w-7 h-7 rounded bg-transparent border border-zinc-800 cursor-pointer"
+                    />
+                    <span className="text-[10px] font-mono text-zinc-400">{mangaBatteryCopy.crimsonHex}</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+          </>
+        ) : projectId === 'power-plus-652-tv-forest' ? (
+          <>
+            <div className="flex flex-col gap-2.5">
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Act 1 Hook</span>
+                <input
+                  type="text"
+                  value={tvForestCopy.act1Headline}
+                  onChange={(e) => onChangeTvForestCopy({ act1Headline: e.target.value })}
+                  className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Act 2 Noise Claim</span>
+                <input
+                  type="text"
+                  value={tvForestCopy.act2Headline}
+                  onChange={(e) => onChangeTvForestCopy({ act2Headline: e.target.value })}
+                  className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Act 3 Clarity Line</span>
+                <input
+                  type="text"
+                  value={tvForestCopy.act3Headline}
+                  onChange={(e) => onChangeTvForestCopy({ act3Headline: e.target.value })}
+                  className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                />
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Brand</span>
+                  <input
+                    type="text"
+                    value={tvForestCopy.brandName}
+                    onChange={(e) => onChangeTvForestCopy({ brandName: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">SKU / Code</span>
+                  <input
+                    type="text"
+                    value={tvForestCopy.skuCode}
+                    onChange={(e) => onChangeTvForestCopy({ skuCode: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Capacity</span>
+                  <input
+                    type="text"
+                    value={tvForestCopy.capacity}
+                    onChange={(e) => onChangeTvForestCopy({ capacity: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">CCA</span>
+                  <input
+                    type="text"
+                    value={tvForestCopy.cca}
+                    onChange={(e) => onChangeTvForestCopy({ cca: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Price</span>
+                  <input
+                    type="text"
+                    value={tvForestCopy.priceText}
+                    onChange={(e) => onChangeTvForestCopy({ priceText: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Warranty</span>
+                  <input
+                    type="text"
+                    value={tvForestCopy.warranty}
+                    onChange={(e) => onChangeTvForestCopy({ warranty: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+              </div>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Vehicle Fitment</span>
+                <input
+                  type="text"
+                  value={tvForestCopy.fitsLine}
+                  onChange={(e) => onChangeTvForestCopy({ fitsLine: e.target.value })}
+                  className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                />
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Call CTA</span>
+                  <input
+                    type="text"
+                    value={tvForestCopy.phoneText}
+                    onChange={(e) => onChangeTvForestCopy({ phoneText: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Power Yellow</span>
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      type="color"
+                      value={tvForestCopy.accentHex}
+                      onChange={(e) => onChangeTvForestCopy({ accentHex: e.target.value })}
+                      className="w-7 h-7 rounded bg-transparent border border-zinc-800 cursor-pointer"
+                    />
+                    <span className="text-[10px] font-mono text-zinc-400">{tvForestCopy.accentHex}</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+          </>
+        ) : projectId === 'border-bust-doc' ? (
+          <>
+            <div className="flex flex-col gap-2.5">
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Location & Date Dateline</span>
+                <input
+                  type="text"
+                  value={borderBustCopy.dateline}
+                  onChange={(e) => onChangeBorderBustCopy({ dateline: e.target.value })}
+                  className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                />
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Passport Count</span>
+                  <input
+                    type="text"
+                    value={borderBustCopy.passportCount}
+                    onChange={(e) => onChangeBorderBustCopy({ passportCount: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Cash Amount</span>
+                  <input
+                    type="text"
+                    value={borderBustCopy.cashAmount}
+                    onChange={(e) => onChangeBorderBustCopy({ cashAmount: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+              </div>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Breather 1 (2.25s)</span>
+                <input
+                  type="text"
+                  value={borderBustCopy.breatherOne}
+                  onChange={(e) => onChangeBorderBustCopy({ breatherOne: e.target.value })}
+                  className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                />
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Sliding Bar 1</span>
+                  <input
+                    type="text"
+                    value={borderBustCopy.barOneText}
+                    onChange={(e) => onChangeBorderBustCopy({ barOneText: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Sliding Bar 2</span>
+                  <input
+                    type="text"
+                    value={borderBustCopy.barTwoText}
+                    onChange={(e) => onChangeBorderBustCopy({ barTwoText: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Rubber Stamp</span>
+                  <input
+                    type="text"
+                    value={borderBustCopy.stampText}
+                    onChange={(e) => onChangeBorderBustCopy({ stampText: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Stamp Ink</span>
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      type="color"
+                      value={borderBustCopy.stampHex}
+                      onChange={(e) => onChangeBorderBustCopy({ stampHex: e.target.value })}
+                      className="w-7 h-7 rounded bg-transparent border border-zinc-800 cursor-pointer"
+                    />
+                    <span className="text-[10px] font-mono text-zinc-400">{borderBustCopy.stampHex}</span>
+                  </div>
+                </label>
+              </div>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Final Case-File Question</span>
+                <input
+                  type="text"
+                  value={borderBustCopy.finalQuestion}
+                  onChange={(e) => onChangeBorderBustCopy({ finalQuestion: e.target.value })}
+                  className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Dossier Footer Line</span>
+                <input
+                  type="text"
+                  value={borderBustCopy.finalSubline}
+                  onChange={(e) => onChangeBorderBustCopy({ finalSubline: e.target.value })}
+                  className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                />
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Outro Page Name</span>
+                  <input
+                    type="text"
+                    value={borderBustCopy.brandName}
+                    onChange={(e) => onChangeBorderBustCopy({ brandName: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Outro Follow CTA</span>
+                  <input
+                    type="text"
+                    value={borderBustCopy.followCta}
+                    onChange={(e) => onChangeBorderBustCopy({ followCta: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+              </div>
+            </div>
+          </>
+        ) : projectId === 'maumela-freeze-doc' ? (
+          <>
+            <div className="flex flex-col gap-2.5">
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Location & Date Dateline</span>
+                <input
+                  type="text"
+                  value={maumelaFreezeCopy.dateline}
+                  onChange={(e) => onChangeMaumelaFreezeCopy({ dateline: e.target.value })}
+                  className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                />
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Ice Block Amount</span>
+                  <input
+                    type="text"
+                    value={maumelaFreezeCopy.freezeAmount}
+                    onChange={(e) => onChangeMaumelaFreezeCopy({ freezeAmount: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Sub-Strip Label</span>
+                  <input
+                    type="text"
+                    value={maumelaFreezeCopy.subStripLabel}
+                    onChange={(e) => onChangeMaumelaFreezeCopy({ subStripLabel: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Kinetic Bar 1</span>
+                  <input
+                    type="text"
+                    value={maumelaFreezeCopy.barOneText}
+                    onChange={(e) => onChangeMaumelaFreezeCopy({ barOneText: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Kinetic Bar 2</span>
+                  <input
+                    type="text"
+                    value={maumelaFreezeCopy.barTwoText}
+                    onChange={(e) => onChangeMaumelaFreezeCopy({ barTwoText: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Rubber Stamp</span>
+                  <input
+                    type="text"
+                    value={maumelaFreezeCopy.stampText}
+                    onChange={(e) => onChangeMaumelaFreezeCopy({ stampText: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Stamp Ink</span>
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      type="color"
+                      value={maumelaFreezeCopy.stampHex}
+                      onChange={(e) => onChangeMaumelaFreezeCopy({ stampHex: e.target.value })}
+                      className="w-7 h-7 rounded bg-transparent border border-zinc-800 cursor-pointer"
+                    />
+                    <span className="text-[10px] font-mono text-zinc-400">{maumelaFreezeCopy.stampHex}</span>
+                  </div>
+                </label>
+              </div>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Final Docket Question</span>
+                <input
+                  type="text"
+                  value={maumelaFreezeCopy.finalQuestion}
+                  onChange={(e) => onChangeMaumelaFreezeCopy({ finalQuestion: e.target.value })}
+                  className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Docket Footer Line</span>
+                <input
+                  type="text"
+                  value={maumelaFreezeCopy.finalSubline}
+                  onChange={(e) => onChangeMaumelaFreezeCopy({ finalSubline: e.target.value })}
+                  className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                />
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Outro Page Name</span>
+                  <input
+                    type="text"
+                    value={maumelaFreezeCopy.brandName}
+                    onChange={(e) => onChangeMaumelaFreezeCopy({ brandName: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Outro Follow CTA</span>
+                  <input
+                    type="text"
+                    value={maumelaFreezeCopy.followCta}
+                    onChange={(e) => onChangeMaumelaFreezeCopy({ followCta: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+              </div>
+            </div>
+          </>
+        ) : projectId === 'mossel-bay-history' ? (
+          <>
+            <div className="flex flex-col gap-2.5">
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Location & Date Dateline</span>
+                <input
+                  type="text"
+                  value={mosselBayCopy.dateline}
+                  onChange={(e) => onChangeMosselBayCopy({ dateline: e.target.value })}
+                  className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                />
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Opening Year</span>
+                  <input
+                    type="text"
+                    value={mosselBayCopy.heroYear}
+                    onChange={(e) => onChangeMosselBayCopy({ heroYear: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Place Title</span>
+                  <input
+                    type="text"
+                    value={mosselBayCopy.placeName}
+                    onChange={(e) => onChangeMosselBayCopy({ placeName: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">1488 Bay Label</span>
+                  <input
+                    type="text"
+                    value={mosselBayCopy.diasLabel}
+                    onChange={(e) => onChangeMosselBayCopy({ diasLabel: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">1501 Post Office Label</span>
+                  <input
+                    type="text"
+                    value={mosselBayCopy.postOfficeLabel}
+                    onChange={(e) => onChangeMosselBayCopy({ postOfficeLabel: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">1601 Naming Bar</span>
+                  <input
+                    type="text"
+                    value={mosselBayCopy.musselBarLabel}
+                    onChange={(e) => onChangeMosselBayCopy({ musselBarLabel: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Stamp Ink</span>
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      type="color"
+                      value={mosselBayCopy.stampHex}
+                      onChange={(e) => onChangeMosselBayCopy({ stampHex: e.target.value })}
+                      className="w-7 h-7 rounded bg-transparent border border-zinc-800 cursor-pointer"
+                    />
+                    <span className="text-[10px] font-mono text-zinc-400">{mosselBayCopy.stampHex}</span>
+                  </div>
+                </label>
+              </div>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Final Heritage Question</span>
+                <input
+                  type="text"
+                  value={mosselBayCopy.finalQuestion}
+                  onChange={(e) => onChangeMosselBayCopy({ finalQuestion: e.target.value })}
+                  className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Dossier Era Footer</span>
+                <input
+                  type="text"
+                  value={mosselBayCopy.finalSubline}
+                  onChange={(e) => onChangeMosselBayCopy({ finalSubline: e.target.value })}
+                  className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                />
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Outro Page Name</span>
+                  <input
+                    type="text"
+                    value={mosselBayCopy.brandName}
+                    onChange={(e) => onChangeMosselBayCopy({ brandName: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Outro Follow CTA</span>
+                  <input
+                    type="text"
+                    value={mosselBayCopy.followCta}
+                    onChange={(e) => onChangeMosselBayCopy({ followCta: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+              </div>
+            </div>
+          </>
+        ) : projectId === 'pretoria-history' ? (
+          <>
+            <div className="flex flex-col gap-2.5">
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Location & Date Dateline</span>
+                <input
+                  type="text"
+                  value={pretoriaCopy.dateline}
+                  onChange={(e) => onChangePretoriaCopy({ dateline: e.target.value })}
+                  className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                />
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Founding Year</span>
+                  <input
+                    type="text"
+                    value={pretoriaCopy.heroYear}
+                    onChange={(e) => onChangePretoriaCopy({ heroYear: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">City Title</span>
+                  <input
+                    type="text"
+                    value={pretoriaCopy.placeName}
+                    onChange={(e) => onChangePretoriaCopy({ placeName: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">1902 Treaty Callout</span>
+                  <input
+                    type="text"
+                    value={pretoriaCopy.treatyLabel}
+                    onChange={(e) => onChangePretoriaCopy({ treatyLabel: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">1888 Jacaranda Bar</span>
+                  <input
+                    type="text"
+                    value={pretoriaCopy.jacarandaLabel}
+                    onChange={(e) => onChangePretoriaCopy({ jacarandaLabel: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">1913 Union Buildings</span>
+                  <input
+                    type="text"
+                    value={pretoriaCopy.unionBarLabel}
+                    onChange={(e) => onChangePretoriaCopy({ unionBarLabel: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Stamp Ink</span>
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      type="color"
+                      value={pretoriaCopy.stampHex}
+                      onChange={(e) => onChangePretoriaCopy({ stampHex: e.target.value })}
+                      className="w-7 h-7 rounded bg-transparent border border-zinc-800 cursor-pointer"
+                    />
+                    <span className="text-[10px] font-mono text-zinc-400">{pretoriaCopy.stampHex}</span>
+                  </div>
+                </label>
+              </div>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Final Heritage Question</span>
+                <input
+                  type="text"
+                  value={pretoriaCopy.finalQuestion}
+                  onChange={(e) => onChangePretoriaCopy({ finalQuestion: e.target.value })}
+                  className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Dossier Era Footer</span>
+                <input
+                  type="text"
+                  value={pretoriaCopy.finalSubline}
+                  onChange={(e) => onChangePretoriaCopy({ finalSubline: e.target.value })}
+                  className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                />
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Outro Page Name</span>
+                  <input
+                    type="text"
+                    value={pretoriaCopy.brandName}
+                    onChange={(e) => onChangePretoriaCopy({ brandName: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Outro Follow CTA</span>
+                  <input
+                    type="text"
+                    value={pretoriaCopy.followCta}
+                    onChange={(e) => onChangePretoriaCopy({ followCta: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+              </div>
+            </div>
+          </>
+        ) : projectId === 'kdp-split-roof-exterior' ||
+          projectId === 'kdp-split-estates-vacant' ||
+          projectId === 'kdp-split-roof-exterior-4x5' ||
+          projectId === 'kdp-split-estates-vacant-4x5' ? (
+          (() => {
+            const isPart1 =
+              projectId === 'kdp-split-roof-exterior' ||
+              projectId === 'kdp-split-roof-exterior-4x5';
+            const activeCopy = isPart1 ? kdpSplitPart1Copy : kdpSplitPart2Copy;
+            const onPatch = isPart1 ? onChangeKdpSplitPart1Copy : onChangeKdpSplitPart2Copy;
+            return (
+              <div className="flex flex-col gap-2.5">
+                <div className="grid grid-cols-2 gap-2">
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Opener Line 1</span>
+                    <input
+                      type="text"
+                      value={activeCopy.brandLine1}
+                      onChange={(e) => onPatch({ brandLine1: e.target.value })}
+                      className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                    />
+                  </label>
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Opener Line 2</span>
+                    <input
+                      type="text"
+                      value={activeCopy.brandLine2}
+                      onChange={(e) => onPatch({ brandLine2: e.target.value })}
+                      className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                    />
+                  </label>
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Pill Chip 1</span>
+                    <input
+                      type="text"
+                      value={activeCopy.pillTag1}
+                      onChange={(e) => onPatch({ pillTag1: e.target.value })}
+                      className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                    />
+                  </label>
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Pill Chip 2</span>
+                    <input
+                      type="text"
+                      value={activeCopy.pillTag2}
+                      onChange={(e) => onPatch({ pillTag2: e.target.value })}
+                      className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                    />
+                  </label>
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Hero Card Line 1</span>
+                    <input
+                      type="text"
+                      value={activeCopy.heroTitle1}
+                      onChange={(e) => onPatch({ heroTitle1: e.target.value })}
+                      className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                    />
+                  </label>
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Hero Card Line 2</span>
+                    <input
+                      type="text"
+                      value={activeCopy.heroTitle2}
+                      onChange={(e) => onPatch({ heroTitle2: e.target.value })}
+                      className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                    />
+                  </label>
+                </div>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Hero Service Strip</span>
+                  <input
+                    type="text"
+                    value={activeCopy.heroSubtitle}
+                    onChange={(e) => onPatch({ heroSubtitle: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+                <div className="grid grid-cols-2 gap-2">
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Outro CTA Line 1</span>
+                    <input
+                      type="text"
+                      value={activeCopy.ctaTitle1}
+                      onChange={(e) => onPatch({ ctaTitle1: e.target.value })}
+                      className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                    />
+                  </label>
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Outro CTA Line 2</span>
+                    <input
+                      type="text"
+                      value={activeCopy.ctaTitle2}
+                      onChange={(e) => onPatch({ ctaTitle2: e.target.value })}
+                      className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                    />
+                  </label>
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Phone / WhatsApp</span>
+                    <input
+                      type="text"
+                      value={activeCopy.phoneNumber}
+                      onChange={(e) => onPatch({ phoneNumber: e.target.value })}
+                      className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                    />
+                  </label>
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Website</span>
+                    <input
+                      type="text"
+                      value={activeCopy.website}
+                      onChange={(e) => onPatch({ website: e.target.value })}
+                      className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                    />
+                  </label>
+                </div>
+                <div className="grid grid-cols-2 gap-2 pt-1">
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Stage BG</span>
+                    <div className="flex items-center gap-1.5">
+                      <input
+                        type="color"
+                        value={activeCopy.bgHex}
+                        onChange={(e) => onPatch({ bgHex: e.target.value })}
+                        className="w-7 h-7 rounded bg-transparent border border-zinc-800 cursor-pointer"
+                      />
+                      <span className="text-[10px] font-mono text-zinc-400">{activeCopy.bgHex}</span>
+                    </div>
+                  </label>
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Pink Accent</span>
+                    <div className="flex items-center gap-1.5">
+                      <input
+                        type="color"
+                        value={activeCopy.accentPinkHex}
+                        onChange={(e) => onPatch({ accentPinkHex: e.target.value })}
+                        className="w-7 h-7 rounded bg-transparent border border-zinc-800 cursor-pointer"
+                      />
+                      <span className="text-[10px] font-mono text-zinc-400">{activeCopy.accentPinkHex}</span>
+                    </div>
+                  </label>
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Mint Accent</span>
+                    <div className="flex items-center gap-1.5">
+                      <input
+                        type="color"
+                        value={activeCopy.accentMintHex}
+                        onChange={(e) => onPatch({ accentMintHex: e.target.value })}
+                        className="w-7 h-7 rounded bg-transparent border border-zinc-800 cursor-pointer"
+                      />
+                      <span className="text-[10px] font-mono text-zinc-400">{activeCopy.accentMintHex}</span>
+                    </div>
+                  </label>
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Indigo Accent</span>
+                    <div className="flex items-center gap-1.5">
+                      <input
+                        type="color"
+                        value={activeCopy.accentIndigoHex}
+                        onChange={(e) => onPatch({ accentIndigoHex: e.target.value })}
+                        className="w-7 h-7 rounded bg-transparent border border-zinc-800 cursor-pointer"
+                      />
+                      <span className="text-[10px] font-mono text-zinc-400">{activeCopy.accentIndigoHex}</span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+            );
+          })()
+        ) : projectId === 'kdp-trendy-roof-exterior' ||
+          projectId === 'kdp-trendy-estates-vacant' ||
+          projectId === 'kdp-trendy-roof-exterior-4x5' ||
+          projectId === 'kdp-trendy-estates-vacant-4x5' ? (
+          (() => {
+            const isPart1 =
+              projectId === 'kdp-trendy-roof-exterior' ||
+              projectId === 'kdp-trendy-roof-exterior-4x5';
+            const activeCopy = isPart1 ? kdpTrendyPart1Copy : kdpTrendyPart2Copy;
+            const onPatch = isPart1 ? onChangeKdpTrendyPart1Copy : onChangeKdpTrendyPart2Copy;
+            return (
+              <div className="flex flex-col gap-2.5">
+                <div className="grid grid-cols-2 gap-2">
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Brush Script Intro</span>
+                    <input
+                      type="text"
+                      value={activeCopy.introScript}
+                      onChange={(e) => onPatch({ introScript: e.target.value })}
+                      className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                    />
+                  </label>
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Intro Tracked Sub</span>
+                    <input
+                      type="text"
+                      value={activeCopy.introSub}
+                      onChange={(e) => onPatch({ introSub: e.target.value })}
+                      className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                    />
+                  </label>
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Mixed Bold Word</span>
+                    <input
+                      type="text"
+                      value={activeCopy.mixedBold}
+                      onChange={(e) => onPatch({ mixedBold: e.target.value })}
+                      className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                    />
+                  </label>
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Mixed Thin Word</span>
+                    <input
+                      type="text"
+                      value={activeCopy.mixedThin}
+                      onChange={(e) => onPatch({ mixedThin: e.target.value })}
+                      className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                    />
+                  </label>
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Tracked Headline 1</span>
+                    <input
+                      type="text"
+                      value={activeCopy.trackedLine1}
+                      onChange={(e) => onPatch({ trackedLine1: e.target.value })}
+                      className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                    />
+                  </label>
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Tracked Headline 2</span>
+                    <input
+                      type="text"
+                      value={activeCopy.trackedLine2}
+                      onChange={(e) => onPatch({ trackedLine2: e.target.value })}
+                      className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                    />
+                  </label>
+                </div>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Kaleidoscope / Mosaic Line</span>
+                  <input
+                    type="text"
+                    value={activeCopy.kaleidoscopeLine}
+                    onChange={(e) => onPatch({ kaleidoscopeLine: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+                <div className="grid grid-cols-2 gap-2">
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Rosette / Hollow Word</span>
+                    <input
+                      type="text"
+                      value={activeCopy.rosetteWord}
+                      onChange={(e) => onPatch({ rosetteWord: e.target.value })}
+                      className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                    />
+                  </label>
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Punch-In Word</span>
+                    <input
+                      type="text"
+                      value={activeCopy.punchWord}
+                      onChange={(e) => onPatch({ punchWord: e.target.value })}
+                      className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                    />
+                  </label>
+                </div>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">Finale RGB CTA</span>
+                  <input
+                    type="text"
+                    value={activeCopy.finaleTracked}
+                    onChange={(e) => onPatch({ finaleTracked: e.target.value })}
+                    className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+                <div className="grid grid-cols-2 gap-2">
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Phone / WhatsApp</span>
+                    <input
+                      type="text"
+                      value={activeCopy.phoneNumber}
+                      onChange={(e) => onPatch({ phoneNumber: e.target.value })}
+                      className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                    />
+                  </label>
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Website</span>
+                    <input
+                      type="text"
+                      value={activeCopy.website}
+                      onChange={(e) => onPatch({ website: e.target.value })}
+                      className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                    />
+                  </label>
+                </div>
+                <div className="grid grid-cols-3 gap-2 pt-1">
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Plum Void</span>
+                    <div className="flex items-center gap-1">
+                      <input
+                        type="color"
+                        value={activeCopy.voidHex}
+                        onChange={(e) => onPatch({ voidHex: e.target.value })}
+                        className="w-6 h-6 rounded bg-transparent border border-zinc-800 cursor-pointer"
+                      />
+                      <span className="text-[10px] font-mono text-zinc-400">{activeCopy.voidHex}</span>
+                    </div>
+                  </label>
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Pink FX</span>
+                    <div className="flex items-center gap-1">
+                      <input
+                        type="color"
+                        value={activeCopy.accentPinkHex}
+                        onChange={(e) => onPatch({ accentPinkHex: e.target.value })}
+                        className="w-6 h-6 rounded bg-transparent border border-zinc-800 cursor-pointer"
+                      />
+                      <span className="text-[10px] font-mono text-zinc-400">{activeCopy.accentPinkHex}</span>
+                    </div>
+                  </label>
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Cyan FX</span>
+                    <div className="flex items-center gap-1">
+                      <input
+                        type="color"
+                        value={activeCopy.accentCyanHex}
+                        onChange={(e) => onPatch({ accentCyanHex: e.target.value })}
+                        className="w-6 h-6 rounded bg-transparent border border-zinc-800 cursor-pointer"
+                      />
+                      <span className="text-[10px] font-mono text-zinc-400">{activeCopy.accentCyanHex}</span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+            );
+          })()
+        ) : projectId === 'kdp-mmg-dark-16x9' ||
+          projectId === 'kdp-mmg-circles-16x9' ||
+          projectId === 'kdp-mmg-light-16x9' ||
+          projectId === 'kdp-mmg-dark-4x5' ||
+          projectId === 'kdp-mmg-circles-4x5' ||
+          projectId === 'kdp-mmg-light-4x5' ? (
+          (() => {
+            const isDark = projectId === 'kdp-mmg-dark-16x9' || projectId === 'kdp-mmg-dark-4x5';
+            const isCircles =
+              projectId === 'kdp-mmg-circles-16x9' || projectId === 'kdp-mmg-circles-4x5';
+            const activeCopy = isDark
+              ? kdpMmgDarkCopy
+              : isCircles
+              ? kdpMmgCirclesCopy
+              : kdpMmgLightCopy;
+            const onPatch = isDark
+              ? onChangeKdpMmgDarkCopy
+              : isCircles
+              ? onChangeKdpMmgCirclesCopy
+              : onChangeKdpMmgLightCopy;
+            return (
+              <div className="flex flex-col gap-2.5">
+                <div className="grid grid-cols-2 gap-2">
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Scene 1 Line 1</span>
+                    <input
+                      type="text"
+                      value={activeCopy.scene1Line1}
+                      onChange={(e) => onPatch({ scene1Line1: e.target.value })}
+                      className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                    />
+                  </label>
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Scene 1 Line 2</span>
+                    <input
+                      type="text"
+                      value={activeCopy.scene1Line2}
+                      onChange={(e) => onPatch({ scene1Line2: e.target.value })}
+                      className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                    />
+                  </label>
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Scene 2 Line 1</span>
+                    <input
+                      type="text"
+                      value={activeCopy.scene2Line1}
+                      onChange={(e) => onPatch({ scene2Line1: e.target.value })}
+                      className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                    />
+                  </label>
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Scene 2 Line 2</span>
+                    <input
+                      type="text"
+                      value={activeCopy.scene2Line2}
+                      onChange={(e) => onPatch({ scene2Line2: e.target.value })}
+                      className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                    />
+                  </label>
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Scene 3 Line 1</span>
+                    <input
+                      type="text"
+                      value={activeCopy.scene3Line1}
+                      onChange={(e) => onPatch({ scene3Line1: e.target.value })}
+                      className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                    />
+                  </label>
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Scene 3 Line 2</span>
+                    <input
+                      type="text"
+                      value={activeCopy.scene3Line2}
+                      onChange={(e) => onPatch({ scene3Line2: e.target.value })}
+                      className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                    />
+                  </label>
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Scene 4 Line 1</span>
+                    <input
+                      type="text"
+                      value={activeCopy.scene4Line1}
+                      onChange={(e) => onPatch({ scene4Line1: e.target.value })}
+                      className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                    />
+                  </label>
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Scene 4 Line 2</span>
+                    <input
+                      type="text"
+                      value={activeCopy.scene4Line2}
+                      onChange={(e) => onPatch({ scene4Line2: e.target.value })}
+                      className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                    />
+                  </label>
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Outro CTA 1</span>
+                    <input
+                      type="text"
+                      value={activeCopy.scene5Line1}
+                      onChange={(e) => onPatch({ scene5Line1: e.target.value })}
+                      className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                    />
+                  </label>
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Outro CTA 2</span>
+                    <input
+                      type="text"
+                      value={activeCopy.scene5Line2}
+                      onChange={(e) => onPatch({ scene5Line2: e.target.value })}
+                      className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                    />
+                  </label>
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Phone / WhatsApp</span>
+                    <input
+                      type="text"
+                      value={activeCopy.phoneNumber}
+                      onChange={(e) => onPatch({ phoneNumber: e.target.value })}
+                      className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                    />
+                  </label>
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Website</span>
+                    <input
+                      type="text"
+                      value={activeCopy.website}
+                      onChange={(e) => onPatch({ website: e.target.value })}
+                      className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                    />
+                  </label>
+                </div>
+                <div className="grid grid-cols-2 gap-2 pt-1">
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Acid Lime Accent</span>
+                    <div className="flex items-center gap-1.5">
+                      <input
+                        type="color"
+                        value={activeCopy.accentLimeHex}
+                        onChange={(e) => onPatch({ accentLimeHex: e.target.value })}
+                        className="w-7 h-7 rounded bg-transparent border border-zinc-800 cursor-pointer"
+                      />
+                      <span className="text-[10px] font-mono text-zinc-400">
+                        {activeCopy.accentLimeHex}
+                      </span>
+                    </div>
+                  </label>
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Stage Background</span>
+                    <div className="flex items-center gap-1.5">
+                      <input
+                        type="color"
+                        value={activeCopy.stageBgHex}
+                        onChange={(e) => onPatch({ stageBgHex: e.target.value })}
+                        className="w-7 h-7 rounded bg-transparent border border-zinc-800 cursor-pointer"
+                      />
+                      <span className="text-[10px] font-mono text-zinc-400">
+                        {activeCopy.stageBgHex}
+                      </span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+            );
+          })()
+        ) : projectId === 'kdp-tnf-thermo-9x16' ||
+          projectId === 'kdp-tnf-nuptse-9x16' ||
+          projectId === 'kdp-tnf-thermo-4x5' ||
+          projectId === 'kdp-tnf-nuptse-4x5' ? (
+          (() => {
+            const isThermo =
+              projectId === 'kdp-tnf-thermo-9x16' || projectId === 'kdp-tnf-thermo-4x5';
+            const activeCopy = isThermo ? kdpTnfThermoCopy : kdpTnfNuptseCopy;
+            const onPatch = isThermo ? onChangeKdpTnfThermoCopy : onChangeKdpTnfNuptseCopy;
+            return (
+              <div className="flex flex-col gap-2.5">
+                <div className="grid grid-cols-3 gap-2">
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Card 1</span>
+                    <input
+                      type="text"
+                      value={activeCopy.word1}
+                      onChange={(e) => onPatch({ word1: e.target.value })}
+                      className="px-2 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                    />
+                  </label>
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Card 2</span>
+                    <input
+                      type="text"
+                      value={activeCopy.word2}
+                      onChange={(e) => onPatch({ word2: e.target.value })}
+                      className="px-2 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                    />
+                  </label>
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Card 3</span>
+                    <input
+                      type="text"
+                      value={activeCopy.word3}
+                      onChange={(e) => onPatch({ word3: e.target.value })}
+                      className="px-2 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                    />
+                  </label>
+                </div>
+                <div className="grid grid-cols-3 gap-2">
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Outro L1</span>
+                    <input
+                      type="text"
+                      value={activeCopy.outroLeftLine1}
+                      onChange={(e) => onPatch({ outroLeftLine1: e.target.value })}
+                      className="px-2 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                    />
+                  </label>
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Outro L2</span>
+                    <input
+                      type="text"
+                      value={activeCopy.outroLeftLine2}
+                      onChange={(e) => onPatch({ outroLeftLine2: e.target.value })}
+                      className="px-2 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                    />
+                  </label>
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Outro L3</span>
+                    <input
+                      type="text"
+                      value={activeCopy.outroLeftLine3}
+                      onChange={(e) => onPatch({ outroLeftLine3: e.target.value })}
+                      className="px-2 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                    />
+                  </label>
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Phone CTA</span>
+                    <input
+                      type="text"
+                      value={activeCopy.phoneNumber}
+                      onChange={(e) => onPatch({ phoneNumber: e.target.value })}
+                      className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                    />
+                  </label>
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Website</span>
+                    <input
+                      type="text"
+                      value={activeCopy.website}
+                      onChange={(e) => onPatch({ website: e.target.value })}
+                      className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                    />
+                  </label>
+                </div>
+                <div className="grid grid-cols-2 gap-2 pt-1">
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Cobalt Pillar Accent</span>
+                    <div className="flex items-center gap-1.5">
+                      <input
+                        type="color"
+                        value={activeCopy.accentCobaltHex}
+                        onChange={(e) => onPatch({ accentCobaltHex: e.target.value })}
+                        className="w-7 h-7 rounded bg-transparent border border-zinc-800 cursor-pointer"
+                      />
+                      <span className="text-[10px] font-mono text-zinc-400">
+                        {activeCopy.accentCobaltHex}
+                      </span>
+                    </div>
+                  </label>
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] text-zinc-500">Charcoal Canvas</span>
+                    <div className="flex items-center gap-1.5">
+                      <input
+                        type="color"
+                        value={activeCopy.charcoalBgHex}
+                        onChange={(e) => onPatch({ charcoalBgHex: e.target.value })}
+                        className="w-7 h-7 rounded bg-transparent border border-zinc-800 cursor-pointer"
+                      />
+                      <span className="text-[10px] font-mono text-zinc-400">
+                        {activeCopy.charcoalBgHex}
+                      </span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+            );
+          })()
+        ) : projectId === 'kdp-cardflip-9x16' || projectId === 'kdp-cardflip-4x5' ? (
+          <div className="flex flex-col gap-2.5">
+            {(
+              [
+                ['Card 1 · Exterior', 'card1Line1', 'card1Line2'],
+                ['Card 2 · Roof', 'card2Line1', 'card2Line2'],
+                ['Card 3 · Estates', 'card3Line1', 'card3Line2'],
+                ['Card 4 · Vacant', 'card4Line1', 'card4Line2'],
+                ['Card 5 · Brand', 'card5Line1', 'card5Line2'],
+              ] as const
+            ).map(([label, k1, k2]) => (
+              <div key={label} className="grid grid-cols-2 gap-2">
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">{label} L1</span>
+                  <input
+                    type="text"
+                    value={kdpCardFlipCopy[k1]}
+                    onChange={(e) => onChangeKdpCardFlipCopy({ [k1]: e.target.value })}
+                    className="px-2 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+                <label className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">{label} L2</span>
+                  <input
+                    type="text"
+                    value={kdpCardFlipCopy[k2]}
+                    onChange={(e) => onChangeKdpCardFlipCopy({ [k2]: e.target.value })}
+                    className="px-2 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+              </div>
+            ))}
+            <label className="flex flex-col gap-1">
+              <span className="text-[11px] text-zinc-500">Card 5 Single-Line Contact</span>
+              <input
+                type="text"
+                value={kdpCardFlipCopy.contactLine}
+                onChange={(e) => onChangeKdpCardFlipCopy({ contactLine: e.target.value })}
+                className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+              />
+            </label>
+            <div className="grid grid-cols-2 gap-2 pt-1">
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Card Paper</span>
+                <div className="flex items-center gap-1.5">
+                  <input
+                    type="color"
+                    value={kdpCardFlipCopy.cardBgHex}
+                    onChange={(e) => onChangeKdpCardFlipCopy({ cardBgHex: e.target.value })}
+                    className="w-7 h-7 rounded bg-transparent border border-zinc-800 cursor-pointer"
+                  />
+                  <span className="text-[10px] font-mono text-zinc-400">
+                    {kdpCardFlipCopy.cardBgHex}
+                  </span>
+                </div>
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Headline Ink</span>
+                <div className="flex items-center gap-1.5">
+                  <input
+                    type="color"
+                    value={kdpCardFlipCopy.inkHex}
+                    onChange={(e) => onChangeKdpCardFlipCopy({ inkHex: e.target.value })}
+                    className="w-7 h-7 rounded bg-transparent border border-zinc-800 cursor-pointer"
+                  />
+                  <span className="text-[10px] font-mono text-zinc-400">
+                    {kdpCardFlipCopy.inkHex}
+                  </span>
+                </div>
+              </label>
+            </div>
+          </div>
+        ) : projectId === 'kdp-stack-9x16' || projectId === 'kdp-stack-4x5' ? (
+          <div className="flex flex-col gap-2.5">
+            <label className="flex flex-col gap-1">
+              <span className="text-[11px] text-zinc-500">Card 03 · Header Kicker</span>
+              <input
+                type="text"
+                value={kdpStackCopy.cardATag}
+                onChange={(e) => onChangeKdpStackCopy({ cardATag: e.target.value })}
+                className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+              />
+            </label>
+            <div className="grid grid-cols-3 gap-2">
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Line 1</span>
+                <input
+                  type="text"
+                  value={kdpStackCopy.cardALine1}
+                  onChange={(e) => onChangeKdpStackCopy({ cardALine1: e.target.value })}
+                  className="px-2 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Line 2</span>
+                <input
+                  type="text"
+                  value={kdpStackCopy.cardALine2}
+                  onChange={(e) => onChangeKdpStackCopy({ cardALine2: e.target.value })}
+                  className="px-2 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Line 3</span>
+                <input
+                  type="text"
+                  value={kdpStackCopy.cardALine3}
+                  onChange={(e) => onChangeKdpStackCopy({ cardALine3: e.target.value })}
+                  className="px-2 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                />
+              </label>
+            </div>
+            <label className="flex flex-col gap-1">
+              <span className="text-[11px] text-zinc-500">Card 03 · Footer Line</span>
+              <input
+                type="text"
+                value={kdpStackCopy.cardAFooter}
+                onChange={(e) => onChangeKdpStackCopy({ cardAFooter: e.target.value })}
+                className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+              />
+            </label>
+            <label className="flex flex-col gap-1">
+              <span className="text-[11px] text-zinc-500">Card 08 · Header Kicker</span>
+              <input
+                type="text"
+                value={kdpStackCopy.cardBTag}
+                onChange={(e) => onChangeKdpStackCopy({ cardBTag: e.target.value })}
+                className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+              />
+            </label>
+            <div className="grid grid-cols-3 gap-2">
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Line 1</span>
+                <input
+                  type="text"
+                  value={kdpStackCopy.cardBLine1}
+                  onChange={(e) => onChangeKdpStackCopy({ cardBLine1: e.target.value })}
+                  className="px-2 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Line 2</span>
+                <input
+                  type="text"
+                  value={kdpStackCopy.cardBLine2}
+                  onChange={(e) => onChangeKdpStackCopy({ cardBLine2: e.target.value })}
+                  className="px-2 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                />
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Line 3</span>
+                <input
+                  type="text"
+                  value={kdpStackCopy.cardBLine3}
+                  onChange={(e) => onChangeKdpStackCopy({ cardBLine3: e.target.value })}
+                  className="px-2 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                />
+              </label>
+            </div>
+            <label className="flex flex-col gap-1">
+              <span className="text-[11px] text-zinc-500">Card 08 · Contact Number</span>
+              <input
+                type="text"
+                value={kdpStackCopy.cardBCornerLabel}
+                onChange={(e) => onChangeKdpStackCopy({ cardBCornerLabel: e.target.value })}
+                className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+              />
+            </label>
+            <label className="flex flex-col gap-1">
+              <span className="text-[11px] text-zinc-500">Bottom-Left Watermark</span>
+              <input
+                type="text"
+                value={kdpStackCopy.cornerWatermark}
+                onChange={(e) => onChangeKdpStackCopy({ cornerWatermark: e.target.value })}
+                className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+              />
+            </label>
+            <div className="grid grid-cols-2 gap-2 pt-1">
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Type Card Fill</span>
+                <div className="flex items-center gap-1.5">
+                  <input
+                    type="color"
+                    value={kdpStackCopy.cardBgHex}
+                    onChange={(e) => onChangeKdpStackCopy({ cardBgHex: e.target.value })}
+                    className="w-7 h-7 rounded bg-transparent border border-zinc-800 cursor-pointer"
+                  />
+                  <span className="text-[10px] font-mono text-zinc-400">
+                    {kdpStackCopy.cardBgHex}
+                  </span>
+                </div>
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Typography Ink</span>
+                <div className="flex items-center gap-1.5">
+                  <input
+                    type="color"
+                    value={kdpStackCopy.inkHex}
+                    onChange={(e) => onChangeKdpStackCopy({ inkHex: e.target.value })}
+                    className="w-7 h-7 rounded bg-transparent border border-zinc-800 cursor-pointer"
+                  />
+                  <span className="text-[10px] font-mono text-zinc-400">
+                    {kdpStackCopy.inkHex}
+                  </span>
+                </div>
+              </label>
+            </div>
+          </div>
+        ) : projectId === 'kdp-dynamic-9x16' || projectId === 'kdp-dynamic-4x5' ? (
+          <div className="flex flex-col gap-2.5">
+            <div className="grid grid-cols-2 gap-2">
+              {(
+                [
+                  ['word1', 'Scene 01'],
+                  ['word2', 'Scene 02'],
+                  ['word3', 'Scene 03'],
+                  ['word4', 'Scene 04'],
+                  ['word5', 'Scene 05'],
+                  ['word6', 'Scene 06'],
+                  ['word7', 'Scene 07'],
+                  ['word8', 'Scene 08 (Knockout)'],
+                ] as const
+              ).map(([field, label]) => (
+                <label key={field} className="flex flex-col gap-1">
+                  <span className="text-[11px] text-zinc-500">{label}</span>
+                  <input
+                    type="text"
+                    value={kdpDynamicCopy[field]}
+                    onChange={(e) => onChangeKdpDynamicCopy({ [field]: e.target.value })}
+                    className="px-2 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+                  />
+                </label>
+              ))}
+            </div>
+            <label className="flex flex-col gap-1">
+              <span className="text-[11px] text-zinc-500">Scene 09 · Punch Word</span>
+              <input
+                type="text"
+                value={kdpDynamicCopy.word9}
+                onChange={(e) => onChangeKdpDynamicCopy({ word9: e.target.value })}
+                className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+              />
+            </label>
+            <label className="flex flex-col gap-1">
+              <span className="text-[11px] text-zinc-500">Outro · Brand Lockup</span>
+              <input
+                type="text"
+                value={kdpDynamicCopy.brandLine}
+                onChange={(e) => onChangeKdpDynamicCopy({ brandLine: e.target.value })}
+                className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+              />
+            </label>
+            <label className="flex flex-col gap-1">
+              <span className="text-[11px] text-zinc-500">Outro · Contact Line</span>
+              <input
+                type="text"
+                value={kdpDynamicCopy.contactLine}
+                onChange={(e) => onChangeKdpDynamicCopy({ contactLine: e.target.value })}
+                className="px-2.5 py-1.5 text-xs bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-100 focus:outline-none focus:border-zinc-600"
+              />
+            </label>
+            <div className="grid grid-cols-2 gap-2 pt-1">
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Backdrop Top</span>
+                <div className="flex items-center gap-1.5">
+                  <input
+                    type="color"
+                    value={kdpDynamicCopy.bgTopHex}
+                    onChange={(e) => onChangeKdpDynamicCopy({ bgTopHex: e.target.value })}
+                    className="w-7 h-7 rounded bg-transparent border border-zinc-800 cursor-pointer"
+                  />
+                  <span className="text-[10px] font-mono text-zinc-400">
+                    {kdpDynamicCopy.bgTopHex}
+                  </span>
+                </div>
+              </label>
+              <label className="flex flex-col gap-1">
+                <span className="text-[11px] text-zinc-500">Backdrop Bottom</span>
+                <div className="flex items-center gap-1.5">
+                  <input
+                    type="color"
+                    value={kdpDynamicCopy.bgBottomHex}
+                    onChange={(e) => onChangeKdpDynamicCopy({ bgBottomHex: e.target.value })}
+                    className="w-7 h-7 rounded bg-transparent border border-zinc-800 cursor-pointer"
+                  />
+                  <span className="text-[10px] font-mono text-zinc-400">
+                    {kdpDynamicCopy.bgBottomHex}
+                  </span>
+                </div>
+              </label>
+            </div>
+          </div>
+        ) : projectId === 'aor-radius-arms-9x16' || projectId === 'aor-radius-arms-4x5' ? (
+          <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-1.5">
+              <span className="text-[11px] font-medium text-zinc-400">
+                3D Powder-Coat Colour (&ldquo;Any Colour You Want&rdquo;)
+              </span>
+              <div className="grid grid-cols-4 gap-1.5">
+                {AOR_COLOUR_PRESETS.map((preset) => {
+                  const active = aorRadiusArmsCopy.heroColourId === preset.id;
+                  return (
+                    <button
+                      key={preset.id}
+                      type="button"
+                      onClick={() => onChangeAorRadiusArmsCopy({ heroColourId: preset.id })}
+                      className={`flex items-center gap-1.5 px-2 py-1.5 rounded-lg border text-[10px] font-medium transition-all ${
+                        active
+                          ? 'bg-zinc-800 border-white text-white shadow-sm'
+                          : 'bg-zinc-900/80 border-zinc-800 text-zinc-400 hover:border-zinc-600 hover:text-zinc-200'
+                      }`}
+                    >
+                      <span
+                        className="w-3 h-3 rounded-full shrink-0 border border-white/25"
+                        style={{ backgroundColor: preset.hex }}
+                      />
+                      <span className="truncate">{preset.label.split(' ')[0]}</span>
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="flex items-center gap-2 pt-1">
+                <input
+                  type="color"
+                  value={aorRadiusArmsCopy.customHex}
+                  onChange={(e) =>
+                    onChangeAorRadiusArmsCopy({
+                      heroColourId: 'custom',
+                      customHex: e.target.value,
+                    })
+                  }
+                  className="w-8 h-8 rounded bg-transparent border border-zinc-700 cursor-pointer"
+                />
+                <button
+                  type="button"
+                  onClick={() => onChangeAorRadiusArmsCopy({ heroColourId: 'custom' })}
+                  className={`flex-1 px-2.5 py-1.5 text-[11px] rounded-lg border text-left transition-colors ${
+                    aorRadiusArmsCopy.heroColourId === 'custom'
+                      ? 'bg-zinc-800 border-white text-white font-semibold'
+                      : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-zinc-200'
+                  }`}
+                >
+                  Custom Hex Powder Coat ({aorRadiusArmsCopy.customHex.toUpperCase()})
+                </button>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-1.5 pt-2 border-t border-zinc-800/70">
+              <span className="text-[11px] font-medium text-zinc-400">3D Camera Mode</span>
+              <div className="grid grid-cols-2 gap-1.5">
+                {(
+                  [
+                    ['commercial', 'Commercial Cut'],
+                    ['turntable', '360° 3D Turntable'],
+                    ['axle-macro', 'Axle Eyes Macro'],
+                    ['badge-macro', 'Badge Macro'],
+                  ] as [AorCameraMode, string][]
+                ).map(([mode, label]) => (
+                  <button
+                    key={mode}
+                    type="button"
+                    onClick={() => onChangeAorRadiusArmsCopy({ cameraMode: mode })}
+                    className={`px-2.5 py-1.5 rounded-lg border text-[11px] font-medium transition-colors ${
+                      aorRadiusArmsCopy.cameraMode === mode
+                        ? 'bg-white text-black border-white font-semibold'
+                        : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-600'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-1.5 pt-2 border-t border-zinc-800/70">
+              <span className="text-[11px] font-medium text-zinc-400">Powder-Coat Finish</span>
+              <div className="grid grid-cols-3 gap-1.5">
+                {(
+                  [
+                    ['auto', 'Auto'],
+                    ['gloss', 'High Gloss'],
+                    ['hammer', 'Hammer Satin'],
+                  ] as [AorFinishStyle, string][]
+                ).map(([style, label]) => (
+                  <button
+                    key={style}
+                    type="button"
+                    onClick={() => onChangeAorRadiusArmsCopy({ finishStyle: style })}
+                    className={`px-2 py-1.5 rounded-lg border text-[11px] font-medium transition-colors ${
+                      aorRadiusArmsCopy.finishStyle === style
+                        ? 'bg-zinc-800 border-white text-white font-semibold'
+                        : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-600'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        ) : projectId === 'kdp-logo-sable' ? (
+          <div className="space-y-4">
+            {/* Endcard Architecture Style */}
+            <div className="space-y-2 pb-3 border-b border-zinc-800/70">
+              <div className="text-[11px] font-medium text-zinc-300">
+                Contact Endcard Layout
+              </div>
+              <div className="grid grid-cols-3 gap-1">
+                {KDP_LOGO_ENDCARD_STYLES.map((st) => {
+                  const active = kdpLogoSableCopy.endcardStyle === st.id;
+                  return (
+                    <button
+                      key={st.id}
+                      type="button"
+                      onClick={() => onChangeKdpLogoSableCopy({ endcardStyle: st.id })}
+                      className={`px-2 py-1.5 rounded-md border text-[10px] font-medium transition-colors cursor-pointer text-center ${
+                        active
+                          ? 'bg-zinc-100 border-zinc-100 text-zinc-950'
+                          : 'bg-zinc-900/70 border-zinc-800 text-zinc-400 hover:border-zinc-600 hover:text-zinc-200'
+                      }`}
+                    >
+                      {st.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Brand Colour Palettes */}
+            <div className="space-y-2 pb-3 border-b border-zinc-800/70">
+              <div className="text-[11px] font-medium text-zinc-300">
+                Brand Polarity &amp; Logo Recolouring
+              </div>
+              <div className="grid grid-cols-1 gap-1.5">
+                {KDP_LOGO_THEMES.map((theme) => {
+                  const active = kdpLogoSableCopy.themeId === theme.id;
+                  return (
+                    <button
+                      key={theme.id}
+                      type="button"
+                      onClick={() =>
+                        onChangeKdpLogoSableCopy({
+                          themeId: theme.id,
+                          customLightBg: theme.lightBg,
+                          customDarkBg: theme.darkBg,
+                          customLightLogo: theme.lightStageLogo,
+                          customDarkLogo: theme.darkStageLogo,
+                          customRollerAccent: theme.rollerAccent,
+                        })
+                      }
+                      className={`flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg border text-left transition-colors cursor-pointer ${
+                        active
+                          ? 'bg-zinc-800 border-white text-white'
+                          : 'bg-zinc-900/70 border-zinc-800 text-zinc-400 hover:border-zinc-600 hover:text-zinc-200'
+                      }`}
+                    >
+                      <span className="text-[11px] font-medium truncate">{theme.label}</span>
+                      <span className="flex items-center gap-1 shrink-0">
+                        <span
+                          className="w-3.5 h-3.5 rounded-full border border-white/25"
+                          style={{ backgroundColor: theme.lightBg }}
+                        />
+                        <span
+                          className="w-3.5 h-3.5 rounded-full border border-white/25"
+                          style={{ backgroundColor: theme.darkBg }}
+                        />
+                        <span
+                          className="w-3.5 h-3.5 rounded-full border border-white/25"
+                          style={{ backgroundColor: theme.rollerAccent }}
+                        />
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Custom Hex Pickers */}
+              <div className="pt-2 grid grid-cols-2 gap-2">
+                <label className="flex items-center gap-2 px-2 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-[10px] text-zinc-300 cursor-pointer">
+                  <input
+                    type="color"
+                    value={kdpLogoSableCopy.customLightBg}
+                    onChange={(e) =>
+                      onChangeKdpLogoSableCopy({
+                        themeId: 'custom',
+                        customLightBg: e.target.value,
+                      })
+                    }
+                    className="w-5 h-5 rounded border-0 bg-transparent cursor-pointer shrink-0"
+                  />
+                  <span className="truncate">Light Stage</span>
+                </label>
+                <label className="flex items-center gap-2 px-2 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-[10px] text-zinc-300 cursor-pointer">
+                  <input
+                    type="color"
+                    value={kdpLogoSableCopy.customDarkBg}
+                    onChange={(e) =>
+                      onChangeKdpLogoSableCopy({
+                        themeId: 'custom',
+                        customDarkBg: e.target.value,
+                      })
+                    }
+                    className="w-5 h-5 rounded border-0 bg-transparent cursor-pointer shrink-0"
+                  />
+                  <span className="truncate">Dark Void</span>
+                </label>
+                <label className="flex items-center gap-2 px-2 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-[10px] text-zinc-300 cursor-pointer">
+                  <input
+                    type="color"
+                    value={kdpLogoSableCopy.customLightLogo}
+                    onChange={(e) =>
+                      onChangeKdpLogoSableCopy({
+                        themeId: 'custom',
+                        customLightLogo: e.target.value,
+                      })
+                    }
+                    className="w-5 h-5 rounded border-0 bg-transparent cursor-pointer shrink-0"
+                  />
+                  <span className="truncate">Dark Logo</span>
+                </label>
+                <label className="flex items-center gap-2 px-2 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-[10px] text-zinc-300 cursor-pointer">
+                  <input
+                    type="color"
+                    value={kdpLogoSableCopy.customDarkLogo}
+                    onChange={(e) =>
+                      onChangeKdpLogoSableCopy({
+                        themeId: 'custom',
+                        customDarkLogo: e.target.value,
+                      })
+                    }
+                    className="w-5 h-5 rounded border-0 bg-transparent cursor-pointer shrink-0"
+                  />
+                  <span className="truncate">Light Logo</span>
+                </label>
+                <label className="col-span-2 flex items-center gap-2 px-2 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-[10px] text-zinc-300 cursor-pointer">
+                  <input
+                    type="color"
+                    value={kdpLogoSableCopy.customRollerAccent}
+                    onChange={(e) =>
+                      onChangeKdpLogoSableCopy({
+                        themeId: 'custom',
+                        customRollerAccent: e.target.value,
+                      })
+                    }
+                    className="w-5 h-5 rounded border-0 bg-transparent cursor-pointer shrink-0"
+                  />
+                  <span className="truncate">
+                    Paint Roller Accent ({kdpLogoSableCopy.customRollerAccent.toUpperCase()})
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            {/* Wordmark, Subline & Logo Scale */}
+            <div className="space-y-2.5">
+              <div>
+                <label className="block text-[10px] font-mono uppercase tracking-wider text-zinc-500 mb-1">
+                  Brand Wordmark
+                </label>
+                <input
+                  type="text"
+                  value={kdpLogoSableCopy.wordmarkText}
+                  onChange={(e) => onChangeKdpLogoSableCopy({ wordmarkText: e.target.value })}
+                  className="w-full px-2.5 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 text-xs text-zinc-100 focus:outline-none focus:border-blue-500"
+                />
+              </div>
+              <div>
+                <label className="block text-[10px] font-mono uppercase tracking-wider text-zinc-500 mb-1">
+                  Phone Number (Mobile Hero)
+                </label>
+                <input
+                  type="text"
+                  value={kdpLogoSableCopy.phoneText}
+                  onChange={(e) => onChangeKdpLogoSableCopy({ phoneText: e.target.value })}
+                  className="w-full px-2.5 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 text-xs font-semibold text-zinc-100 focus:outline-none focus:border-blue-500"
+                />
+              </div>
+              <div>
+                <label className="block text-[10px] font-mono uppercase tracking-wider text-zinc-500 mb-1">
+                  Location / Tagline
+                </label>
+                <input
+                  type="text"
+                  value={kdpLogoSableCopy.sublineText}
+                  onChange={(e) => onChangeKdpLogoSableCopy({ sublineText: e.target.value })}
+                  className="w-full px-2.5 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 text-xs text-zinc-100 focus:outline-none focus:border-blue-500"
+                />
+              </div>
+              <div>
+                <div className="flex items-center justify-between text-[10px] font-mono text-zinc-500 mb-1">
+                  <span>LOGO SCALE</span>
+                  <span>{Math.round(kdpLogoSableCopy.logoScale * 100)}%</span>
+                </div>
+                <input
+                  type="range"
+                  min={0.75}
+                  max={1.25}
+                  step={0.05}
+                  value={kdpLogoSableCopy.logoScale}
+                  onChange={(e) =>
+                    onChangeKdpLogoSableCopy({ logoScale: parseFloat(e.target.value) })
+                  }
+                  className="w-full accent-blue-500 h-1.5 bg-zinc-800 rounded-lg cursor-pointer"
+                />
+              </div>
+            </div>
+          </div>
+        ) : projectId === 'as-brokers-risk-ad' ? (
+          <div className="space-y-3">
+            <div className="grid grid-cols-2 gap-2 pb-2 border-b border-zinc-800/70">
+              <label className="flex items-center gap-2 px-2 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-[10px] text-zinc-300 cursor-pointer">
+                <input
+                  type="color"
+                  value={asBrokersCopy.accentHex}
+                  onChange={(e) => onChangeAsBrokersCopy({ accentHex: e.target.value })}
+                  className="w-5 h-5 rounded border-0 bg-transparent cursor-pointer shrink-0"
+                />
+                <span className="truncate">Brand Teal</span>
+              </label>
+              <label className="flex items-center gap-2 px-2 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-[10px] text-zinc-300 cursor-pointer">
+                <input
+                  type="color"
+                  value={asBrokersCopy.mintHex}
+                  onChange={(e) => onChangeAsBrokersCopy({ mintHex: e.target.value })}
+                  className="w-5 h-5 rounded border-0 bg-transparent cursor-pointer shrink-0"
+                />
+                <span className="truncate">Orb Highlight</span>
+              </label>
+            </div>
+            {(
+              [
+                ['hookHeadline', 'Act 01 · Hook Headline'],
+                ['callerName', 'Act 01 · Phone Caller Name'],
+                ['stormQuestion', 'Act 02 · Notification Storm Question'],
+                ['problemLine', 'Act 03 · Radar Problem Headline'],
+                ['pivotLine', 'Act 03 · Pivot Line'],
+                ['insurerStrip', 'Act 04 · Insurer Market Panel'],
+                ['windowTitle', 'Act 04 · Risk Review Window Title'],
+                ['pillar1', 'Pillar 1'],
+                ['pillar2', 'Pillar 2'],
+                ['pillar3', 'Pillar 3'],
+                ['pillar4', 'Pillar 4'],
+                ['ctaOffer', 'Act 05 · Primary CTA Offer'],
+                ['phoneNumber', 'Act 05 · Office Phone'],
+                ['whatsappNumber', 'Act 05 · WhatsApp Line'],
+                ['website', 'Act 05 · Website'],
+              ] as [keyof AsBrokersCustomCopy, string][]
+            ).map(([field, label]) => (
+              <div key={field}>
+                <label className="block text-[10px] font-mono uppercase tracking-wider text-zinc-500 mb-1">
+                  {label}
+                </label>
+                <input
+                  type="text"
+                  value={asBrokersCopy[field]}
+                  onChange={(e) => onChangeAsBrokersCopy({ [field]: e.target.value })}
+                  className="w-full px-2.5 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 text-xs text-zinc-100 focus:outline-none focus:border-teal-500"
+                />
+              </div>
+            ))}
+          </div>
         ) : projectId === 'illuzion-resistance' || projectId === 'boesman-lc79-resistance' ? (
           <>
             {/* Custom Photo Override for Brand Adaptation */}

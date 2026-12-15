@@ -1,0 +1,470 @@
+﻿Ultra-Realistic Trade Photography and AI Image Generation Blueprint for Krugersdorp Painting
+This blueprint provides a technical, environmental, and prompt-engineering production system for Krugersdorp Painting (krugersdorppainting.co.za), tailored strictly to an owner-managed, four-person West Rand contracting team consisting of one hands-on owner and three painters. Part 1 outlines the verified South African surface preparation, priming, waterproofing, and coating workflows across all six residential and sectional-title services under Gauteng Highveld conditions. Part 2 establishes the Krugersdorp and Gauteng architectural, botanical, and equipment authenticity rules that prevent generative models from defaulting to foreign building styles. Part 3 codifies the anti-AI photorealism formula, camera profiles, faceless worker framing, and negative constraints, while Part 4 provides 42 ready-to-use, stage-sequenced image prompts across macro, tight-detail, medium faceless worker, and wide establishing shots.
+All coating sequences, substrate moisture limits, primer chemistries, and West Rand housing details in Parts 1 and 2 are grounded in South African coatings technical data sheets, waterproofing manufacturer guides, municipal service records, and Noordheuwel property listings1. Three evidence caveats apply: first, cost and duration figures derive from commercial contractor estimators and waterproofing vendor guides rather than audited industry studies6; second, no independent testing in the reviewed sources compared water-based red-oxide against zinc-phosphate primers or quantified abrasive grit steps for exterior timber prep; and third, no empirical benchmarks comparing AI image generators (Nano Banana, Imagen 3, Flux, or Midjourney) were available, so Parts 3 and 4 operate as documentary photographic specifications engineered to satisfy the project's strict realism guardrails.
+Part 1 — Verified South African Trade Process Breakdown
+A four-person Gauteng crew executes residential and complex contracts using aluminium A-frame and extension ladders, a compact two-storey mobile aluminium scaffold tower, a petrol high-pressure washer, an airless spray rig, and heavy-duty hand rollers rather than commercial rope access or large industrial plant8. Because the Highveld climate combines intense ultraviolet radiation, wide daily temperature swings, dry winters, and heavy summer thunderstorms, surface cleaning and primer selection—not topcoat thickness alone—determine whether a system fails prematurely or achieves a full 8–15 year service life6.
+1. Roof Cleaning, Waterproofing and Roof Coating
+Gauteng waterproofing contractors identify dry winter and early spring as the optimal window for roof coating before summer storms arrive, although active leaks require targeted repairs between rain events7. Across Krugersdorp and the West Rand, small crews work on two primary pitched substrates: concrete interlocking roof tiles (such as Double Roman profiles) and corrugated or IBR galvanized steel sheeting8.
+Concrete Interlocking Tile Roofs
+1. Before (Diagnostic Condition): Weathered tiles exhibit sun-chalked faded coatings or bare porous cement, yellow-green Highveld moss and lichen growth, cracked or eroded ridge-cap mortar, broken tiles, and perished valley or parapet flashings1.
+2. Prep — High-Pressure Wash: Workers strip dirt, moss, lichen, loose chalk, and flaking old paint using a high-pressure washer so primers and waterproofing membranes bond to clean, sound concrete7.
+3. Prep — Ridge Repairs and Membrane Waterproofing: Loose and cracked ridge mortar is raked out completely, broken tiles are replaced, and ridge overlaps and joints are filled continuously with cementitious or rubberised repair mortar paste (such as Posi Screed, FibreCrete, or Roof Tile & Ridge Repair)1. Porous concrete and repaired mortar are primed with a penetrating concrete binder (such as Penetrar or Roof Bond Primer) to bind dust1. Workers brush on an elastomeric UV-resistant acrylic waterproofing bed (such as HydroSeal HF), press pre-cut non-woven geo-fabric membrane strips from the centre outward to eliminate air pockets, and apply two to three encapsulating coats—following manufacturer guidance of 4–6 hours between coats in dry weather between 10°C and 35°C with no rain expected for 12 hours1.
+4. Mid-Job — Priming and Coating: Porous tile fields are bound with a penetrating primer where needed7, followed by two coats of UV-resistant mid-sheen acrylic roof paint (such as Plascon Nuroof Cool, Dulux Roofguard, or Duram Roofkote) applied by airless spray or roller2. Working systematically across the pitch creates the characteristic mid-job split line between clean, washed raw concrete tiles and uniform satin charcoal, slate, or terracotta coating.
+5. After (Completed State): A uniformly coated, weather-sealed mid-sheen tile roof with reinforced ridges and clean valleys; Gauteng waterproofing specialists cite typical lifespans of 8–12 years for acrylic membrane systems and 10–15 years for re-bedded mortar ridges6.
+Corrugated and IBR Galvanized Steel Roofs
+1. Before (Diagnostic Condition): Aged galvanized iron shows dull white oxidation, orange rust around lap joints and roof screws, chalked paint, and peeling sheets where prior coatings lacked a metal etch primer7.
+2. Prep — Rust Removal, Degreasing and Seam Sealing: Loose flaking paint and surface rust are wire-brushed or mechanically stripped, rusted-through sheets are replaced, and loose fasteners are secured7. Bare galvanized steel is washed with a dedicated galvanized iron cleaner (such as Plascon Metalcare Galvanised Iron Cleaner or SteelTect 1350 SB) to remove factory protective oils and surface oxidation2. Lap seams, screw heads, and flashings are sealed first with elastomeric waterproofing and fibre fleece7.
+3. Mid-Job — Metal Priming and Topcoating: Bare galvanized sheeting receives a dedicated anti-corrosive galvanized iron primer (such as Dulux Galvanised Iron Primer—touch dry in 1 hour and recoatable after 4 hours at 23°C—or Plascon SteelTect 1200WB)18. Two coats of UV-resistant acrylic roof coating are then applied by airless sprayer or a 180mm corrugated profile roller9.
+4. After (Completed State): Uniform satin-sheen, corrosion-protected IBR sheeting with encapsulated fasteners, typically completed on average residential roofs within 1–3 days according to local waterproofing contractors7.
+2. Exterior House and Boundary Wall Painting
+Highveld UV breakdown makes powdery chalking the most widespread exterior paint failure in Gauteng, accompanied by hairline plaster settlement cracks, rising damp blistering near ground level, and dark algae growth on shaded south-facing walls11.
+1. Before (Diagnostic Condition): Sun-baked masonry releases powdery pigment when wiped, boundary walls exhibit fine crazing or diagonal settlement cracks, and lower plinths or shaded elevations show peeling sheets or biological staining11.
+2. Prep — Washing, Scraping, Crack Repair and Binding: Algae and mould are treated with bleach solution and rinsed11. Walls are scrubbed with sugar soap and rinsed clean5. Flaking paint is scraped back to a firm edge5. Non-structural hairline cracks are raked open, brushed free of dust, primed, filled with flexible exterior crack filler (such as Polycell Polyfilla), sanded smooth, and spot-primed5. Contractors note that chalky old exterior paint requires Clear Bonding Liquid rather than ordinary plaster primer to lock down powder, whereas bare new cement plaster—cured for roughly 4 weeks per trade guidance and below 8% moisture on a Doser Hygrometer B2 scale—receives an alkali-resistant Plaster Primer5.
+3. Mid-Job — Cutting In and High-Build Rolling: Painters cut in around fascias, gutters, and dark aluminium window frames by brush, then roll rough exterior plaster using a 225mm long-pile natural sheepskin roller loaded with two coats of weather-resistant exterior acrylic or textured masonry coating (such as Plascon Micatex or Weatherguard)2.
+4. After (Completed State): Evenly stippled, UV-protected suburban walls and boundary walls with crisp trim lines; a 2026 South African painting cost estimator puts an average three-bedroom exterior repaint at 3–5 days and roughly R16,000–R30,000 depending on prep condition and paint tier8.
+3. Townhouse Estates, Complexes and Body Corporates
+Sectional-title simplexes, duplexes, and security cluster estates represent a core segment of Krugersdorp's housing stock25. A four-person crew serves these properties through tight site housekeeping and phased block-by-block scheduling rather than sprawling across multiple buildings simultaneously28.
+1. Before (Diagnostic Condition): Matching rows of plastered single- or double-storey units show uniform UV fading, hairline plaster cracking at floor-slab junctions, weathered boundary walls, and stained steel carport posts.
+2. Prep — Phased Access and Paving Protection: After body corporate colour approvals and resident notices29, the team isolates one block at a time with traffic cones and folded canvas drop sheets protecting interlocking driveway pavers28. Double-storey gables are accessed via extension ladders or a compact two-storey mobile aluminium scaffold tower (double-storey access typically adds a 15–25% premium in local cost estimators)8. Light fixtures and bronze/charcoal aluminium frames are masked neatly before washing, crack filling, and bonding chalked plaster5.
+3. Mid-Job — Controlled Two-Worker Application: One to two workers maximum operate on the mobile aluminium tower or ladders, rolling estate-approved low-VOC exterior acrylic paint uniformly from gable apex to ground plinth8.
+4. After (Completed State): Uniformly refreshed rows of matching townhouse units with sharp fascia lines, coated carport steelwork, and clean shared driveways.
+4. Interior Painting for Vacant Units and New Builds
+Interior work focuses strictly on empty, unfurnished spaces—either newly built units skimmed in gypsum plaster (such as Gyproc RhinoLite applied at 3–6 mm) with RhinoBoard ceilings, or vacant move-out properties8.
+1. Before (Diagnostic Condition): New builds present raw dusty pale-grey skimmed gypsum walls and jointed ceiling boards; vacant rental units show scuffed off-white PVA walls and minor nail holes5.
+2. Prep — Dusting, Masking and Gypsum Priming: Skimmed gypsum plaster is checked to confirm it is hard, free of powder, and below 8% moisture on a Doser Hygrometer B2 scale (gypsum plaster must never be applied over painted walls)5. Nail holes are spot-filled and sanded, while sound painted walls are washed with sugar soap and rinsed5. Porcelain floor tiles are covered with taped drop sheets, and skirtings and window frames are masked. Bare gypsum and cement plaster receive water-based gypsum and plaster primer (such as Plascon Prime-All Gypsum & Plaster Primer UC 10, touch dry in 30–60 minutes and overcoated within 4–6 hours, up to a 2-day maximum recoat window; porous gypsum may require two primer coats, whereas jointed RhinoBoard ceilings specify an oil-based plaster primer)5.
+3. Mid-Job — Cutting In and Rolling: Workers cut in crisp ceiling cornice edges with an angled sash brush before applying two coats of low-VOC interior PVA or washable velvet sheen (such as Plascon Double Velvet, Cashmere, or Super Acrylic Polvin) using a medium-pile polypile roller2.
+4. After (Completed State): Bright, move-in-ready empty rooms with uniform wall sheen, razor-sharp skirting lines, and spotless tiled floors—typically requiring 3–5 days for a three-bedroom interior according to local cost estimators8.
+5. Damp Proofing, Crack Repairs and Parapet Waterproofing
+Rising damp in Gauteng commonly occurs where pre-1970s bitumen damp-proof courses (DPCs) have perished or where exterior plaster bridges across the DPC36. Technical guidelines citing SANS 10400 Part K state that horizontal DPCs must sit at least 150 mm above adjacent finished ground level, with a 10–15 mm V-joint wherever exterior plaster crosses the DPC line36.
+1. Before (Diagnostic Condition): Moisture tide marks rise up to roughly 1.6 m from ground level, causing bubbling paint, crumbling rotten plaster, and white powdery efflorescence salts11; flat parapet wall copings show crazed coatings and open mortar joints15.
+2. Prep — Strip to Bare Masonry and Chemical DPC: All blistered paint and salt-contaminated plaster are chipped back to bare brickwork or concrete, and brickwork is allowed to dry36. Where the original DPC has failed, holes are drilled along the mortar course to inject a silicone-based chemical DPC cream or fluid39. Parapet copings are wire-brushed free of loose paint, cracks filled, and bare concrete primed15.
+3. Mid-Job — Slurry Tanking, DampSEAL and Fleece Membrane: Bare damp-prone brickwork is dampened slightly (without standing water) and coated with two layers of cementitious waterproofing slurry (such as Sika Cemflex mixed 1:1 with water and Portland cement), followed by re-plastering with a salt-retardant/waterproofing additive while the second slurry coat remains tacky37. Alternatively, sound bare cement plaster or masonry receives a two-coat water-based moisture barrier (such as Plascon Water-based DampSEAL—blue in-can for coverage tracking, first coat thinned 10% and second undiluted to reach a 100-micron minimum dry film thickness, drying 4–6 hours between coats) or heavy textured Dampseal paste, while subterranean or foundation brickwork may receive bitumen wall sealer42. Parapet wall tops and flashing joints receive fibre-reinforced UV-stable acrylic waterproofing (such as Sealoflex Professional or Leakseal Fibre Shield) or two-component liquid urethane embedded with geotextile fleece16.
+4. After (Completed State): Dry, salt-free, cleanly re-plastered lower wall plinths featuring a crisp DPC V-joint shadow line and seamless waterproofed parapet tops; several South African damp-proofing manufacturers back complete rising-damp systems with 10-year guarantees36.
+6. Trim, Gates, Steel Palisades, Garage Doors and Timber Eaves
+Exterior steel security fixtures and exposed timber experience rapid UV and moisture wear across the West Rand6.
+1. Before (Diagnostic Condition): Steel driveway gates, palisade fencing, and burglar bars exhibit faded enamel and orange rust at welds and bottom rails11; horizontal wooden garage doors and timber eaves show UV-bleached grey grain and peeling varnish48.
+2. Prep — Rust Stripping and Timber Sanding: Loose flaking enamel and rust on mild steel are stripped back with wire brushes and abrasives and cleaned of dust and grease11. Weathered exterior timber garage doors and fascia boards are sanded back to clean bare wood and dusted down (exact sandpaper grit progressions are standard trade practice and were not detailed in the retrieved coating data sheets).
+3. Mid-Job — Metal Priming, Enamel and Timber Sealing: Bare steel gates and palisades receive an anti-corrosive metal primer—such as water-based red-oxide primer (e.g., Medal Red Oxide) or mild-steel/zinc-phosphate primer—before two coats of satin or gloss universal enamel (such as Plascon Velvaglo or Super Universal Enamel)2. (No independent comparison between water-based red-oxide and zinc-phosphate primers appeared in the retrieved sources.) Sanded timber garage doors and eaves receive UV-protective water-repellent exterior varnish or sealer (such as Woodoc 50 or Plascon Woodcare Water-Based Varnish)48, while fibre-cement fascias and PVC gutters are cleaned and coated with multi-surface acrylic trim or roof paint12.
+4. After (Completed State): Rich, grain-defined UV-sealed timber garage doors, clean fascias, and corrosion-protected satin-black or charcoal palisades and driveway gates2.
+
+
+Service Category
+	Key Highveld Failure Mode
+	Critical Primer / Barrier Layer
+	Primary Finish & Typical Tooling
+	Reported Gauteng Lifespan / Duration Context
+	Concrete Tile Roof
+	UV chalking, Highveld lichen, cracked ridge mortar6
+	Penetrar / Roof Bond + acrylic membrane & geo-fabric1
+	2 coats UV acrylic roof paint (airless spray / roller)9
+	8–12 yrs membrane; 10–15 yrs re-bedded ridges (contractor guide)6
+	IBR / Galvanized Roof
+	Oxidation, screw-line rust, peeling paint7
+	Galvanized iron cleaner + metal etch primer18
+	2 coats UV acrylic roof coating (spray / 180mm corrugated roller)9
+	1–3 days typical residential roof (vendor guide)7
+	Exterior Walls & Boundary
+	Severe UV chalking, hairline cracks, shaded algae11
+	Clear Bonding Liquid (chalky) or Plaster Primer (new)22
+	2 coats exterior acrylic/textured (225mm sheepskin roller)2
+	3–5 days, ~R16,000–R30,000 for 3-bed house (cost estimator)8
+	Townhouse / Body Corporate
+	Uniform fading, gable cracking, driveway disruption28
+	Bonding Liquid on chalked gables; masked aluminium frames11
+	Low-VOC exterior acrylic via max 2-storey mobile tower8
+	Phased block-by-block scheduling28
+	Interior (Vacant / New Build)
+	Porous raw RhinoLite gypsum, scuffed PVA5
+	Gypsum & plaster primer (oil-based on jointed RhinoBoard)5
+	Angled sash brush cut-in + polypile roller velvet/PVA2
+	3–5 days, ~R14,000–R26,000 for 3-bed interior (cost estimator)8
+	Damp & Parapets
+	Bridged DPC rising damp, efflorescence, coping leaks36
+	Chemical DPC + cementitious slurry / 100 µm DampSEAL38
+	Salt-retardant plaster; fibre-reinforced acrylic/urethane + fleece16
+	10-year manufacturer guarantees cited36
+	Trim, Gates & Timber
+	Weld rust on palisades, UV-bleached garage doors11
+	Red-oxide / mild steel primer on bare steel2
+	Satin/gloss universal enamel; UV clear exterior timber sealer2
+	Periodic maintenance recoating on exposed timber49
+	Part 2 — Krugersdorp and Gauteng Visual Authenticity Checklist
+To ensure audiences across Krugersdorp suburbs such as Noordheuwel, Kenmare, Monument, and Rant-en-Dal immediately recognise these scenes as genuine local jobsites26, every prompt must anchor authentic West Rand property cues. Property listings from Noordheuwel reflect the exact building stock served: freestanding three- to five-bedroom suburban houses (many on 1,150–1,980 m² stands, alongside smaller 600–678 m² estate stands) as well as simplex and double-storey sectional-title townhouses25.
+Do's — Mandatory Gauteng and West Rand Visual Cues
+* Residential Architecture: Depict plastered brick suburban homes (single- and double-storey) with earth-toned facebrick pillars or plinth trims, concrete interlocking Double Roman roof tiles (charcoal, terracotta, or faded grey) or pitched IBR steel carports, dark bronze or charcoal aluminium window frames fitted with steel burglar bars, and plastered or precast concrete boundary walls topped with multi-strand electric fencing.
+* Driveways, Verges and Municipal Details: Ground exterior scenes on grey or tan interlocking paving-brick driveways, sliding steel driveway gates, grassed or paved street verges, and 240-litre black/charcoal Mogale City municipal wheelie bins4.
+* Highveld Vegetation and Seasonal Ground: Frame gardens with jacaranda or acacia/fever trees, spiky aloes in rockeries, and thick kikuyu lawn—lush green during summer thunderstorms or slightly dry and dusty during Highveld winters6.
+* Gauteng High-Altitude Light: Render crisp, bright high-altitude sunlight with natural midday contrast, warm late-afternoon golden Highveld light, or soft overcast pre-storm summer clouds—never oversaturated tropical turquoise skies.
+* Authentic Small-Crew Tools and Paint Supplies: Show 20-litre white plastic paint drums with dried drips down the rim (turned label-side away), 225mm sheepskin or polypile rollers10, worn steel scrapers, wire brushes, blue or cream crepe masking tape, paint-smudged aluminium A-frame and extension ladders, compact two-storey mobile aluminium scaffold towers, and heavily paint-speckled canvas drop sheets (never pristine sterile plastic)30.
+* Realistic Workwear and Crew Size: Keep most shots at 0 workers and action shots strictly at 1 or 2 workers maximum, wearing worn, paint-splattered South African two-piece navy, royal-blue, or charcoal Conti suits55, dusty leather or suede work boots, and weathered sun hats or caps.
+Don'ts — Strict Exclusions to Prevent Foreign or Synthetic Imagery
+* No Foreign Housing Tropes: Strictly exclude American horizontal wooden clapboard houses, unbarred sash windows, asphalt shingle roofs, British terraced cottages, and European red-clay barrel-tile villages.
+* No Commercial/Industrial Oversizing: Strictly exclude rope-access abseilers, swing-stage suspended cradles, multi-storey skyscraper tube-and-coupler scaffolding, hydraulic boom lifts, massive factory warehouses, and branded corporate fleets.
+* No Large Crews or Stock-Photo Uniforms: Never depict 4+ workers in one frame, spotless white painter overalls, hard-hat construction crews, or smiling tradespeople posing at the camera.
+* No Occupied Cluttered Interiors: Never generate furnished family lounges, sofas, curtains, framed wall art, or household clutter; interior prompts must depict strictly vacant, unfurnished move-out rooms or raw new builds.
+Part 3 — Anti-AI Photorealism Engineering Formula
+Modern diffusion and image-generation models default toward glossy symmetry, studio rim lighting, smooth plastic walls, and garbled text unless explicitly constrained. Applying consistent documentary camera profiles, faceless framing, real-world imperfections, and strict negative exclusions eliminates synthetic sheen across modern generators.
+Camera and Lens Profiles
+For vertical social feeds (9:16 Reels and 4:5 Instagram/Facebook posts), prompt a handheld smartphone documentary profile using a 24mm–28mm main wide lens at f/1.8–f/2.2. This preserves deep natural depth-of-field, crisp lens micro-contrast, slight unpolished handheld tilt (1–2 degrees off-level), and fast shutter freeze on pressure-washer mist or paint droplets without artificial portrait-mode blur. For website banners (16:9) and close-up craft shots, prompt an editorial handheld mirrorless profile using a 35mm, 50mm, or 85mm prime lens at f/2.8–f/5.6 in natural ambient daylight, producing subtle shadow sensor grain, natural highlight roll-off on sunlit white plaster, and shallow tactile focus strictly on brush bristles, roller stipple, or masking-tape edges.
+Faceless Worker Framing and Text Suppression
+Whenever a worker appears, keep the face completely unseen by framing strictly from behind, over the shoulder, in rear 3/4 silhouette, or cropped tightly below the neck on forearms, paint-speckled knuckles, and dusty work boots. To eliminate garbled AI lettering entirely, instruct the generator that all 20-litre white plastic drums are turned completely label-side away or feature plain unbranded surfaces, and specify plain unbranded navy or charcoal Conti suits with zero patches, badges, or text.
+Imperfection Injection Rules
+Every prompt embeds minor authentic jobsite wear: dried paint crusts on ladder hinges and bucket rims, wrinkled multi-job canvas drop sheets, stray dry leaves inside roof gutters, faint dust along paving joints, slightly uneven roller-edge overlap marks, and paint smudges on gloved wrists and boot toes.
+Aspect Ratio Framing Guide
+Aspect Ratio
+	Primary Platform
+	Framing and Subject Placement Rule
+	9:16 Vertical
+	TikTok, Instagram Reels, Facebook Stories
+	Anchor foreground tools (bucket, boots, hands, roller) in the lower third and vertical wall/roof travel lines in the upper two-thirds without horizontal clipping.
+	4:5 Vertical
+	Instagram Feed, Facebook Feed
+	Balance subject centrally with headroom above ladders/eaves and clean ground protection (drop sheet on pavers) at the lower edge.
+	16:9 Horizontal
+	Website hero banners, before/after sliders, YouTube
+	Use wide architectural perspective capturing full Krugersdorp rooflines, boundary walls, driveway pavers, and natural Highveld sky horizon.
+	Master Negative Prompt Checklist
+Apply these exclusions inside model negative fields or as explicit plain-language bans:
+* front-facing faces, eye contact, smiling workers, large crew, more than two workers, rope access, high-rise building, skyscraper, swing-stage scaffolding, American wooden clapboard house, European clay tile village, pristine spotless white overalls, studio lighting, HDR glow, teal and orange colour grading, oversaturated blue sky, 3D CGI render, airbrushed skin, smooth plastic wall texture, garbled text, readable brand logos on buckets or shirts, furnished living room, extra fingers, floating tools.
+Part 4 — Master Shot List and Ready-to-Use AI Image Prompts (42 Prompts)
+All 42 prompts below are complete, self-contained, free of synthetic buzzwords, limited to 0–2 faceless workers maximum, and grounded in Krugersdorp architecture and South African trade materials.
+Service 1 — Roof Cleaning, Waterproofing and Roof Coating (9 Shots)
+Shot S1-01 — Sun-Chalked Lichen-Crusted Concrete Tile Roof
+* Service & Stage: Roof Cleaning, Waterproofing & Coating — Before
+* Shot Scale: Wide Establishing
+* Recommended Aspect Ratio: 16:9
+* Copy-Paste Hyper-Realistic Image Prompt: Handheld documentary photograph from street-side ladder height showing the pitched concrete Double Roman tile roof of a single-storey plastered suburban house in Krugersdorp, South Africa, before restoration. Sun-faded dusty terracotta-grey tiles are heavily speckled with yellow-green and grey Highveld lichen patches, cracked grey cement mortar along the hip ridges, and a few stray dry leaves caught in a weathered metal gutter. Zero workers in frame. Background shows mature green acacia trees, a neighbours' facebrick boundary wall, and a bright pale high-altitude Gauteng sky with light afternoon haze. Shot on a 28mm smartphone wide lens, f/2.0, sharp natural daylight, deep focus, realistic unedited contrast.
+* Why It Looks Real: Authentic Highveld yellow-green lichen colonies, dry leaves in the gutter, and faded concrete tile chalking under harsh Gauteng daylight.
+Shot S1-02 — High-Pressure Washer Blasting Lichen Off Concrete Tiles
+* Service & Stage: Roof Cleaning, Waterproofing & Coating — Prep
+* Shot Scale: Macro
+* Recommended Aspect Ratio: 9:16
+* Copy-Paste Hyper-Realistic Image Prompt: Tight vertical documentary close-up on a pitched concrete tile roof showing the stainless steel nozzle of a high-pressure washer lance held at a shallow angle, blasting thick grey-green lichen and chalky old paint off Double Roman concrete tiles. Sharp contrast line between dark wet stripped concrete tiles below the fan spray and dry dusty lichen-covered tiles just ahead of it. Fine water spray mist backlit by crisp Gauteng morning sunlight, flying wet moss flecks frozen by fast shutter speed. No people or faces visible, only the metal lance tip and high-pressure hose. Shot on a 50mm handheld mirrorless lens, f/4, crisp natural highlights on wet concrete.
+* Why It Looks Real: Fast-shutter water mist droplets, flying lichen debris, and the realistic wet-versus-dry concrete colour shift.
+Shot S1-03 — Taping and Trowelling Cracked Tile Ridge Mortar
+* Service & Stage: Roof Cleaning, Waterproofing & Coating — Prep
+* Shot Scale: Tight Hands & Detail
+* Recommended Aspect Ratio: 4:5
+* Copy-Paste Hyper-Realistic Image Prompt: Tight downward-looking documentary shot of a South African painter's weathered, paint-speckled hands wearing worn grey nitrile-dipped work gloves on a concrete tile roof ridge. One hand holds a small pointed steel brick trowel spreading thick grey polymer-modified waterproofing mortar paste into raked-out gaps between concrete ridge caps and tile overlaps, while chunks of old loose cracked mortar sit beside a worn plastic bucket turned label-side away. Warm afternoon Highveld sun casting crisp shadows across rough grey concrete tiles. Shot on a 35mm lens at f/4, zero face visible, natural skin and glove texture.
+* Why It Looks Real: Visible dried paint specks on worn gloves and chipped pieces of old raked-out ridge mortar resting in the tile troughs.
+Shot S1-04 — Embedding Geo-Fabric Membrane into Liquid Waterproofing
+* Service & Stage: Roof Cleaning, Waterproofing & Coating — Prep
+* Shot Scale: Macro
+* Recommended Aspect Ratio: 4:5
+* Copy-Paste Hyper-Realistic Image Prompt: Extreme close-up of a stiff natural-bristle block brush pressing a strip of white non-woven geotextile waterproofing membrane flat into a wet coat of dark charcoal acrylic waterproofing compound along a concrete roof valley flashing and parapet junction. Brush bristles are loaded with thick charcoal liquid rubber, showing slight ripples and saturated fibres along the white membrane edge as air pockets are brushed outward. Cropped tightly on the gloved fingers holding the brush handle and wet flashing detail. Crisp midday South African daylight, 50mm lens, f/3.5, unedited documentary photograph.
+* Why It Looks Real: Realistic semi-translucent wet saturation of non-woven geo-fabric fibres and thick brush drag marks in the acrylic compound.
+Shot S1-05 — Wire-Brushing Rust and Degreasing IBR Galvanized Sheeting
+* Service & Stage: Roof Cleaning, Waterproofing & Coating — Prep
+* Shot Scale: Tight Hands & Detail
+* Recommended Aspect Ratio: 9:16
+* Copy-Paste Hyper-Realistic Image Prompt: Tight vertical close-up on a pitched galvanized IBR steel roof showing a gloved hand gripping a wooden-handled steel wire brush, scrubbing flaky orange surface rust and peeling old paint around hexagonal roof screws along a corrugated metal lap joint. A damp cloth and a plain unbranded 5-litre plastic bottle of metal degreaser sit securely on a flat rib nearby. Fine rust dust and scratched bare zinc steel gleam in bright Gauteng sunlight. Only forearms in rolled-up navy Conti suit sleeves are visible, zero face. Shot on a 26mm smartphone lens, f/2.0, sharp metal texture.
+* Why It Looks Real: Fine rust powder around weathered hexagonal roof screws and realistic scratched zinc sheen on aged South African IBR sheeting.
+Shot S1-06 — Faceless Workers Spraying Charcoal Acrylic Split-Line on Tile Roof
+* Service & Stage: Roof Cleaning, Waterproofing & Coating — Mid-Job
+* Shot Scale: Medium Faceless Worker
+* Recommended Aspect Ratio: 9:16
+* Copy-Paste Hyper-Realistic Image Prompt: Vertical medium documentary shot taken from behind two painters standing carefully on a single-storey concrete tile roof in Krugersdorp. Both workers are seen strictly from the back in worn, paint-speckled navy blue two-piece Conti suits, sun hats, and dusty suede work boots, with zero visible faces. One worker operates an airless spray gun on a braided hose, laying down a dramatic straight split-line of rich satin charcoal acrylic roof coating directly next to clean, bare pale-grey washed concrete tiles; the second worker holds the coiled hose steady near the roof ridge. Background shows suburban West Rand trees and a neighbouring tiled roof under clear Highveld daylight. Shot on a 24mm smartphone lens, f/2.2.
+* Why It Looks Real: Dramatic clean-versus-charcoal coating split line, coiled high-pressure hose, and strictly two-person small-crew realism from behind.
+Shot S1-07 — Dusty Work Boots and Airless Spray Gun on Roof Tile Ribs
+* Service & Stage: Roof Cleaning, Waterproofing & Coating — Mid-Job
+* Shot Scale: Tight Hands & Detail
+* Recommended Aspect Ratio: 4:5
+* Copy-Paste Hyper-Realistic Image Prompt: Low-angle tight shot on a pitched Double Roman roof focusing on a painter's dusty brown leather work boots speckled with dried charcoal paint specks, planted squarely across concrete tile troughs, next to a gloved hand holding a metal airless paint spray gun angled evenly at the tiles. Fine atomised mist of charcoal roof paint coats the tile nose edges while overspray speckles the braided yellow-and-black spray hose. No face or upper torso visible. Bright late-morning South African sunlight, 35mm handheld lens, f/4, realistic concrete grain and paint mist.
+* Why It Looks Real: Natural overspray specks on dusty work boots and the realistic sheen difference between wet freshly sprayed tiles and adjacent dry tiles.
+Shot S1-08 — Over-the-Shoulder Rolling of Primed IBR Metal Roof
+* Service & Stage: Roof Cleaning, Waterproofing & Coating — Mid-Job
+* Shot Scale: Medium Faceless Worker
+* Recommended Aspect Ratio: 4:5
+* Copy-Paste Hyper-Realistic Image Prompt: Over-the-shoulder faceless documentary view looking past a painter's left shoulder and sun-hat brim as he rolls dark slate-grey acrylic roof coating onto beige etch-primed IBR corrugated steel sheeting using a paint-soaked corrugated roller on a short wooden pole. Half of the metal roof ribs show matte beige metal primer and sealed roof-screw heads, while the finished half gleams with uniform fresh slate-grey acrylic paint. Worn navy Conti suit shoulder dusted with primer specks, background showing a suburban Krugersdorp carport edge and green kikuyu garden below. Handheld 28mm smartphone camera, crisp afternoon sunlight.
+* Why It Looks Real: Authentic beige etch-primer undercoat contrast on corrugated IBR ribs and slight roller stipple along the vertical sheet flutes.
+Shot S1-09 — Finished Satin Charcoal Roof on Krugersdorp Suburban Home
+* Service & Stage: Roof Cleaning, Waterproofing & Coating — After
+* Shot Scale: Wide Establishing
+* Recommended Aspect Ratio: 16:9
+* Copy-Paste Hyper-Realistic Image Prompt: Wide architectural documentary photograph of a newly restored single-storey suburban home in Noordheuwel, Krugersdorp, showcasing a freshly coated uniform satin charcoal concrete tile roof with crisp sealed ridge caps and clean white painted fascia boards and gutters. The house has warm off-white plastered brick walls, facebrick pillar accents, dark bronze aluminium window frames with burglar bars, and a grey interlocking paving-brick driveway bordered by aloes and kikuyu grass. Zero workers, zero equipment left on site. Captured in warm late-afternoon Highveld sunlight with soft natural clouds and distant suburban trees. 35mm mirrorless camera, f/5.6, natural colour balance.
+* Why It Looks Real: Unmistakable Noordheuwel housing cues—facebrick trim, bronze aluminium burglar-barred windows, interlocking pavers, and natural low-sheen roof reflection.
+Service 2 — Exterior House and Boundary Wall Painting (8 Shots)
+Shot S2-01 — Weathered Plastered Boundary Wall with UV Chalking and Cracks
+* Service & Stage: Exterior House & Boundary Wall Painting — Before
+* Shot Scale: Wide Establishing
+* Recommended Aspect Ratio: 4:5
+* Copy-Paste Hyper-Realistic Image Prompt: Vertical wide documentary shot of a weathered plastered masonry boundary wall and front garden corner of an older Krugersdorp home before repainting. The faded cream exterior paint shows heavy sun-chalked patches, diagonal hairline settlement cracks, peeling paint near the coping, and slight dark dirt splash-back near the base where dry winter kikuyu grass meets tan interlocking driveway pavers. Multi-strand electric fence brackets sit cleanly atop the wall coping. Zero workers. Bright unedited Gauteng midday light casting sharp shadows from an overhanging jacaranda branch. 26mm smartphone lens, f/2.0.
+* Why It Looks Real: Authentic electric-fence top brackets, tan pavers, splash-back staining near the plinth, and realistic diagonal hairline plaster cracking.
+Shot S2-02 — Scraping Loose Flaking Exterior Paint to Bare Cement Plaster
+* Service & Stage: Exterior House & Boundary Wall Painting — Prep
+* Shot Scale: Tight Hands & Detail
+* Recommended Aspect Ratio: 9:16
+* Copy-Paste Hyper-Realistic Image Prompt: Tight vertical close-up of a painter's bare, sun-weathered, paint-speckled hand gripping a worn wooden-handled steel scraper, peeling curled flakes of old blistered cream paint away from rough grey sand-cement exterior wall plaster. Curled paint flakes cling to the blade and dust the canvas drop sheet tucked along the ground below. Cropped strictly at the wrist and forearm in a rolled charcoal Conti sleeve, zero face visible. Bright Gauteng side-light accentuating the flaky paint edges and gritty plaster pores. 50mm lens, f/3.2.
+* Why It Looks Real: Natural dried paint specks on knuckles, worn timber scraper handle, and gritty sand-cement plaster texture beneath curled paint flakes.
+Shot S2-03 — Applying Flexible Exterior Crack Filler into V-Grooved Plaster
+* Service & Stage: Exterior House & Boundary Wall Painting — Prep
+* Shot Scale: Macro
+* Recommended Aspect Ratio: 4:5
+* Copy-Paste Hyper-Realistic Image Prompt: Macro close-up of a worn stainless-steel putty knife pressing thick off-white flexible exterior crack filler smoothly into a V-grooved hairline crack across rough painted grey cement plaster. Small crumbs of raked plaster dust cling near the edge of the fresh filler stripe, showing real trowel feathered ridges before sanding. Cropped tightly on the putty knife blade and gloved fingertips. Crisp Highveld daylight revealing textured masonry sand grains, 85mm handheld lens, f/4.
+* Why It Looks Real: Visible feathered edges on the off-white crack filler and dusty V-groove channels waiting for sanding and spot priming.
+Shot S2-04 — Applying Bonding Liquid and Primer Next to Unbranded 20L Drum
+* Service & Stage: Exterior House & Boundary Wall Painting — Prep
+* Shot Scale: Medium Faceless Worker
+* Recommended Aspect Ratio: 4:5
+* Copy-Paste Hyper-Realistic Image Prompt: Medium shot seen from behind and slightly to the side of a single painter crouching on a paint-stained canvas drop sheet laid over grey driveway pavers, dipping a 100mm block brush into a scuffed white 20-litre plastic paint drum turned completely label-side away with dried white drips down the rim. The painter, in a faded royal-blue Conti suit with zero face visible, brushes milky-white bonding liquid and primer onto chalky exterior boundary wall plaster marked with white crack-filler patches. Warm late-morning South African sunlight, 28mm smartphone camera, f/2.2.
+* Why It Looks Real: Unbranded 20L drum turned away from camera with realistic rim drips, plus visible contrast between raw filler patches and brushed primer.
+Shot S2-05 — Paint-Loaded 225mm Sheepskin Roller Leaving Stipple on Exterior Wall
+* Service & Stage: Exterior House & Boundary Wall Painting — Mid-Job
+* Shot Scale: Macro
+* Recommended Aspect Ratio: 9:16
+* Copy-Paste Hyper-Realistic Image Prompt: Vertical macro shot of a heavily loaded 225mm natural wool sheepskin paint roller rolling thick warm-grey exterior acrylic masonry paint upward across a previously cream-chalked, primed rough plaster wall. Freshly laid wet paint gleams slightly in bright sunlight, leaving rich authentic orange-peel stipple texture, while tiny roller fibres and a wet edge track cleanly alongside the unpainted primed plaster. Only the metal roller cage and paint-splattered extension pole socket are visible. 50mm lens, f/3.5, natural Gauteng outdoor light.
+* Why It Looks Real: Genuine sheepskin wool nap clumping with thick acrylic paint and micro-stipple texture across coarse South African sand plaster.
+Shot S2-06 — Single Painter on A-Frame Ladder Cutting In Fascia Line
+* Service & Stage: Exterior House & Boundary Wall Painting — Mid-Job
+* Shot Scale: Medium Faceless Worker
+* Recommended Aspect Ratio: 9:16
+* Copy-Paste Hyper-Realistic Image Prompt: Vertical medium shot framed strictly from behind a single South African painter standing mid-way up a weathered aluminium A-frame ladder on a canvas drop sheet along a suburban house veranda. Wearing a paint-spotted navy Conti suit and weathered khaki sun hat with zero face visible, the worker stretches one arm up with a 50mm angled sash brush, cutting in a clean warm-stone exterior paint line along a white fascia board and gutter bracket above a dark bronze aluminium window with burglar bars. Bright afternoon Gauteng daylight, 26mm smartphone lens, f/2.0.
+* Why It Looks Real: Paint-smudged aluminium ladder rungs, realistic burglar-barred bronze window frame, and natural unposed ladder stance seen from behind.
+Shot S2-07 — Rolling Lower Boundary Wall with Canvas Drop Cloth on Pavers
+* Service & Stage: Exterior House & Boundary Wall Painting — Mid-Job
+* Shot Scale: Medium Faceless Worker
+* Recommended Aspect Ratio: 4:5
+* Copy-Paste Hyper-Realistic Image Prompt: Medium shot from a 3/4 rear angle showing one worker from behind in a dusty grey-blue Conti suit rolling charcoal masonry paint onto a plastered Krugersdorp perimeter wall using an extension pole and 225mm roller. A heavily wrinkled, multi-paint-stained canvas drop cloth lies neatly along the base of the wall protecting tan interlocking paving bricks, weighed down by a plain white 20-litre plastic paint drum (no visible text) and a paint-crusted black roller tray. Dry winter lawn strip visible beyond the gate, crisp afternoon Highveld light, 28mm lens.
+* Why It Looks Real: Wrinkled, multi-job canvas drop sheet protecting interlocking pavers and realistic half-rolled charcoal coverage over primed grey plaster.
+Shot S2-08 — Finished Krugersdorp Home Exterior and Boundary Wall
+* Service & Stage: Exterior House & Boundary Wall Painting — After
+* Shot Scale: Wide Establishing
+* Recommended Aspect Ratio: 16:9
+* Copy-Paste Hyper-Realistic Image Prompt: Wide street-facing documentary photograph of a freshly painted single-storey Krugersdorp residential home and perimeter wall. The home features crisp warm-grey plastered exterior walls, natural earthy facebrick pillar accents, dark bronze aluminium windows with burglar bars, freshly painted white fascias, and a charcoal tiled roof. Foreground shows the newly coated charcoal-and-stone plastered boundary wall topped with neat electric fence strands, a steel sliding driveway gate, tan interlocking driveway pavers, a green grass verge with a single black 240-litre municipal wheelie bin, and mature Highveld street trees under soft late-afternoon Gauteng sun. Zero workers or ladders. 35mm lens, f/5.6.
+* Why It Looks Real: Authentic Mogale City streetscape details—240L black wheelie bin on the verge, electric fence strands, facebrick pillar trims, and interlocking pavers.
+Service 3 — Townhouse Estates, Complexes and Body Corporates (6 Shots)
+Shot S3-01 — Faded Row of West Rand Townhouse Units Before Repaint
+* Service & Stage: Townhouse Estates & Complexes — Before
+* Shot Scale: Wide Establishing
+* Recommended Aspect Ratio: 16:9
+* Copy-Paste Hyper-Realistic Image Prompt: Wide documentary photograph inside a West Rand sectional-title townhouse complex in Krugersdorp showing a row of attached double-storey plastered units with faded, sun-chalked beige facades, weathered hairline plaster cracks along the upper gable stringcourse, slightly stained carport steel posts, and concrete roof tiles. Neat grey interlocking complex driveway paving runs past small manicured garden beds with aloes and kikuyu grass. Zero workers, bright slightly hazy Highveld afternoon sun. 24mm wide smartphone lens, f/2.2, deep sharp focus.
+* Why It Looks Real: Classic Krugersdorp sectional-title duplex geometry, uniform faded beige complex walls, and shared paved driveway layout.
+Shot S3-02 — Tidy Small-Team Staging with Mobile Scaffold Tower in Complex
+* Service & Stage: Townhouse Estates & Complexes — Prep
+* Shot Scale: Wide Establishing
+* Recommended Aspect Ratio: 4:5
+* Copy-Paste Hyper-Realistic Image Prompt: Vertical wide establishing shot of a clean, disciplined small-team painting setup outside a double-storey Krugersdorp townhouse unit. A compact two-storey mobile aluminium scaffold tower with locked caster wheels stands neatly beside a gable wall over folded paint-speckled canvas drop sheets covering grey complex paving bricks. Two orange traffic cones mark the driveway edge beside a parked steel carport, with two plain unbranded white 20L paint buckets and an aluminium extension ladder laid neatly flat along the drop sheet. Zero workers in frame, clear morning Gauteng sunlight. 26mm smartphone lens, f/2.0.
+* Why It Looks Real: Small-footprint mobile aluminium tower and orange cones keeping a shared townhouse driveway completely unobstructed and clean.
+Shot S3-03 — Masking Around Exterior Complex Light Fitting and Window Frame
+* Service & Stage: Townhouse Estates & Complexes — Prep
+* Shot Scale: Tight Hands & Detail
+* Recommended Aspect Ratio: 9:16
+* Copy-Paste Hyper-Realistic Image Prompt: Tight vertical close-up of a painter's paint-speckled fingers carefully pressing strips of cream crepe masking tape around the edges of a black metal exterior bulkhead wall light and dark bronze aluminium window frame on a plastered townhouse wall. Subtle dried crack-filler patches are sanded flat beside the frame. Cropped strictly at wrists and bare hands, zero face visible. Bright side-lighting showing coarse textured sand plaster, 50mm lens, f/3.2.
+* Why It Looks Real: Real complex wall fixture masking, subtle overlapping tape corners, and sanded spot-filler marks on rough exterior plaster.
+Shot S3-04 — Two Faceless Workers on Mobile Scaffold Tower Rolling Gable Wall
+* Service & Stage: Townhouse Estates & Complexes — Mid-Job
+* Shot Scale: Medium Faceless Worker
+* Recommended Aspect Ratio: 9:16
+* Copy-Paste Hyper-Realistic Image Prompt: Vertical medium documentary shot looking up at a compact two-storey mobile aluminium scaffold tower positioned beside a Krugersdorp townhouse gable wall. Strictly two painters are visible—one standing on the upper platform seen from behind in a worn navy Conti suit and cap rolling fresh warm-taupe exterior masonry paint onto the high gable plaster with an extension pole, and one standing below on the ground seen from the back steadying the tower base next to a drop sheet. Zero faces visible. Sharp Highveld sky, neighbouring tiled complex roofs visible, 24mm smartphone lens, f/2.2.
+* Why It Looks Real: Compact two-storey aluminium mobile tower realistic for a 4-man crew, with both workers framed cleanly from behind.
+Shot S3-05 — Rolling Communal Complex Boundary Wall with Extension Pole
+* Service & Stage: Townhouse Estates & Complexes — Mid-Job
+* Shot Scale: Medium Faceless Worker
+* Recommended Aspect Ratio: 4:5
+* Copy-Paste Hyper-Realistic Image Prompt: Medium cropped action shot framed from behind a single painter's shoulder and arms (no head or face visible) holding an aluminium extension pole fitted with a 225mm sheepskin roller, applying smooth uniform warm-grey masonry paint to a long communal townhouse estate perimeter wall. Contrast shows freshly coated wet paint next to chalked off-white primer coat, with a canvas drop sheet tucked neatly along green kikuyu complex lawn below. Crisp late-afternoon Gauteng light casting long diagonal shadows across the plaster. 35mm handheld lens, f/4.
+* Why It Looks Real: Realistic slight wobble in wet-edge roller overlap and clean canvas drop cloth shielding complex lawn edging.
+Shot S3-06 — Completed Matching Row of Repainted West Rand Townhouses
+* Service & Stage: Townhouse Estates & Complexes — After
+* Shot Scale: Wide Establishing
+* Recommended Aspect Ratio: 16:9
+* Copy-Paste Hyper-Realistic Image Prompt: Wide architectural photograph of a freshly repainted row of matching double-storey sectional-title townhouses in a quiet Krugersdorp security complex. Uniform warm-taupe plastered facades, crisp white fascia boards and downpipes, clean charcoal window trims, freshly painted carport steel beams, and spotless grey interlocking driveway pavers with zero paint drips or clutter. Soft overcast summer afternoon light above mature estate trees and neatly trimmed complex hedges. Zero workers. 35mm mirrorless lens, f/5.6, natural unedited colour palette.
+* Why It Looks Real: Cohesive estate palette across multiple units, clean carport fascia junctions, and spotless shared interlocking complex paving.
+Service 4 — Interior Painting for Vacant Units and New Builds ONLY (7 Shots)
+Shot S4-01 — Empty Unfurnished New-Build Room in Raw RhinoLite Plaster
+* Service & Stage: Interior Painting (Vacant / New Build) — Before
+* Shot Scale: Wide Establishing
+* Recommended Aspect Ratio: 16:9
+* Copy-Paste Hyper-Realistic Image Prompt: Wide interior documentary photograph of a completely empty, unfurnished newly built suburban bedroom in Krugersdorp ready for priming. Walls are finished in raw, slightly uneven dusty pale-grey skimmed gypsum plaster with subtle trowel marks, empty electrical socket cutouts, raw plasterboard ceiling with white cornice, and clean bare light-grey porcelain floor tiles. One dark bronze aluminium sliding window looks out onto a sunlit Highveld garden wall and blue sky, casting bright natural morning light across the empty floor. Zero furniture, zero people. 24mm wide lens, f/4, true indoor-outdoor exposure balance.
+* Why It Looks Real: Authentic dusty grey skimmed gypsum plaster sheen variation, empty SA electrical wall boxes, and clean porcelain floor tiles.
+Shot S4-02 — Masking Skirting and Taping Drop Sheet Across Porcelain Tiles
+* Service & Stage: Interior Painting (Vacant / New Build) — Prep
+* Shot Scale: Tight Hands & Detail
+* Recommended Aspect Ratio: 9:16
+* Copy-Paste Hyper-Realistic Image Prompt: Low-angle vertical tight shot inside a vacant empty room showing a painter's paint-speckled fingers pressing blue crepe masking tape neatly along the top edge of a white wooden skirting board where a heavy wrinkled canvas drop sheet meets light-beige porcelain floor tiles. A dusty paint scraper and spare masking tape roll rest on the drop sheet beside the empty wall. Cropped strictly at wrists, zero face visible. Soft window daylight illuminating floor tile grout lines and slight dust. 35mm lens, f/3.2.
+* Why It Looks Real: Authentic porcelain tile grout lines, slightly wrinkled canvas drop sheet edge, and fine sanding dust along the skirting top.
+Shot S4-03 — Rolling White Gypsum Plaster Primer onto Raw Grey RhinoLite
+* Service & Stage: Interior Painting (Vacant / New Build) — Prep
+* Shot Scale: Tight Hands & Detail
+* Recommended Aspect Ratio: 4:5
+* Copy-Paste Hyper-Realistic Image Prompt: Close-up detail inside an unfurnished new-build room showing a white polypile roller sleeve loaded with bright matte white water-based gypsum plaster primer rolling vertically up a bare pale-grey skimmed plaster wall. Sharp visual split between raw absorbent grey gypsum plaster on the right and bright white sealed primer on the left, with slight roller-edge overlap marks. Canvas drop sheet edges visible on the floor below; only the painter's forearm and metal roller pole handle are visible at frame bottom, zero face. Soft diffused Highveld window daylight, 35mm lens, f/3.5.
+* Why It Looks Real: Realistic opacity contrast of first-coat water-based gypsum primer sinking unevenly into porous grey skimmed plaster.
+Shot S4-04 — Macro Angled Sash Brush Cutting Razor-Sharp Ceiling Line
+* Service & Stage: Interior Painting (Vacant / New Build) — Mid-Job
+* Shot Scale: Macro
+* Recommended Aspect Ratio: 9:16
+* Copy-Paste Hyper-Realistic Image Prompt: Vertical macro close-up of an angled synthetic-bristle sash paintbrush held steady against an empty interior room's upper wall junction, bristles splayed slightly as they lay down a crisp straight cut-in line of soft warm-white velvet-sheen paint right along the bottom edge of a clean white gypsum cornice. Individual paint-loaded brush bristles, faint wall roller stipple just below, and natural side-light from an unseen window. Cropped tightly on the brush ferrule and fingertips, zero face. 85mm handheld lens, f/4.
+* Why It Looks Real: Individual splayed brush bristles, subtle wet sheen along the fresh paint bead, and authentic gypsum cornice profile edge.
+Shot S4-05 — Over-the-Shoulder Rolling Velvet Sheen in Sunlit Vacant Room
+* Service & Stage: Interior Painting (Vacant / New Build) — Mid-Job
+* Shot Scale: Medium Faceless Worker
+* Recommended Aspect Ratio: 4:5
+* Copy-Paste Hyper-Realistic Image Prompt: Over-the-shoulder documentary shot from behind a single painter in a vacant, completely unfurnished room. Seen strictly from behind in a paint-spotted navy Conti suit shirt and cap with zero face visible, the worker rolls smooth soft-white low-sheen interior paint onto an empty bedroom wall with a 225mm polypile roller on an extension pole. Oblique morning Gauteng sunlight from a dark aluminium window illuminates the gleaming wet-edge roller pass contrasting against dry primer coat. Protected porcelain floor covered in a canvas drop sheet with a plain unbranded white 20L bucket turned away. 28mm smartphone lens, f/2.0.
+* Why It Looks Real: Realistic oblique window-light wet-edge sheen across the wall and zero furniture or artificial staging in the vacant room.
+Shot S4-06 — Peeling Masking Tape at 45 Degrees to Reveal Clean Skirting Line
+* Service & Stage: Interior Painting (Vacant / New Build) — Mid-Job
+* Shot Scale: Tight Hands & Detail
+* Recommended Aspect Ratio: 9:16
+* Copy-Paste Hyper-Realistic Image Prompt: Tight vertical close-up inside a vacant freshly painted room showing paint-speckled fingers peeling a long strip of cream crepe masking tape downward at a 45-degree angle away from a white skirting board, revealing a razor-sharp clean paint edge between warm-stone matte wall paint and clean satin white skirting. Porcelain floor tiles visible cleanly underneath. Cropped strictly on fingers and wrist, zero face. Natural bright indoor window light, 50mm lens, f/3.2.
+* Why It Looks Real: Natural curl of peeled crepe tape holding tiny paint edges and authentic subtle wall plaster texture beside the crisp skirting line.
+Shot S4-07 — Spotless Move-In-Ready Empty Lounge with Crisp Window Light
+* Service & Stage: Interior Painting (Vacant / New Build) — After
+* Shot Scale: Wide Establishing
+* Recommended Aspect Ratio: 16:9
+* Copy-Paste Hyper-Realistic Image Prompt: Wide architectural documentary photograph of a newly painted, completely empty and unfurnished suburban lounge in Krugersdorp, move-in ready. Smooth soft-white velvet-sheen walls meet crisp white ceiling cornices and spotless white skirtings without a single smudge. Clean light-grey porcelain floor tiles reflect bright natural Highveld morning sunlight streaming through a dark charcoal aluminium sliding glass door opening onto a neat exterior paved patio and garden lawn. Zero furniture, zero drop sheets, zero workers. 24mm lens, f/5.6, balanced natural daylight exposure.
+* Why It Looks Real: Authentic South African dark aluminium sliding patio door, porcelain floor tile grout reflections, and realistic velvet-sheen wall bounce light.
+Service 5 — Damp Proofing, Crack Repairs and Parapet Waterproofing (6 Shots)
+Shot S5-01 — Rising Damp Tide-Mark, Bubbling Paint and Efflorescence Salts
+* Service & Stage: Damp Proofing & Parapet Waterproofing — Before
+* Shot Scale: Tight Hands & Detail
+* Recommended Aspect Ratio: 4:5
+* Copy-Paste Hyper-Realistic Image Prompt: Close-up documentary view of the lower 1.2 metres of an exterior plastered brick boundary wall in Gauteng suffering from severe rising damp above damp grey paving bricks. Blistered, water-swollen beige paint peels away in ragged sheets over damp crumbly sand plaster coated with fuzzy white crystalline efflorescence salt deposits along an irregular damp tide-mark. Zero workers, natural overcast summer daylight highlighting the powdery salt crystals and damp dark plaster. 35mm lens, f/4.
+* Why It Looks Real: Accurate rising-damp tide-mark height, fuzzy white efflorescence salt blooms, and bridged plaster reaching right down to wet pavers.
+Shot S5-02 — Chipping Back Rotten Plaster and Wire-Brushing Bare Damp Brick
+* Service & Stage: Damp Proofing & Parapet Waterproofing — Prep
+* Shot Scale: Tight Hands & Detail
+* Recommended Aspect Ratio: 9:16
+* Copy-Paste Hyper-Realistic Image Prompt: Tight vertical close-up at the base of an exterior wall where rotten damp plaster has been chipped back 1 metre high to expose bare clay brickwork and mortar courses above driveway pavers. A painter's gloved hand uses a stiff wire brush to sweep loose mortar dust and white salt residue off the exposed bricks before slurry tanking; fallen plaster rubble rests neatly on a protective canvas drop sheet below. Cropped at forearms, zero face visible. Crisp daylight, 50mm lens, f/3.5.
+* Why It Looks Real: Jagged cut line between sound upper plaster and chipped-back bare clay brickwork, plus real mortar dust on the drop sheet.
+Shot S5-03 — Brushing Thick Cementitious Damp-Proofing Slurry onto Brickwork
+* Service & Stage: Damp Proofing & Parapet Waterproofing — Mid-Job
+* Shot Scale: Macro
+* Recommended Aspect Ratio: 4:5
+* Copy-Paste Hyper-Realistic Image Prompt: Macro close-up of a heavy-duty block brush spreading thick dark-grey cementitious waterproofing slurry evenly across dampened bare clay bricks and recessed mortar joints at the lower plinth of a Gauteng house wall. Brush strokes show gritty cementitious slurry texture sealing every brick pore right down to a clean DPC cut line above grey interlocking pavers. Gloved fingers visible on the wooden brush block, zero face. Bright outdoor daylight, 50mm lens, f/4.
+* Why It Looks Real: Gritty cement-slurry brush marks filling rough mortar joints and the slightly darkened dampened clay brick right ahead of the brush.
+Shot S5-04 — Applying Blue-Tinted Water-Based DampSEAL Barrier Coating
+* Service & Stage: Damp Proofing & Parapet Waterproofing — Mid-Job
+* Shot Scale: Macro
+* Recommended Aspect Ratio: 9:16
+* Copy-Paste Hyper-Realistic Image Prompt: Vertical macro close-up of a medium-nap roller applying vivid sky-blue-tinted water-based damp-barrier coating onto bare grey cement plaster along a lower interior garage or boundary wall repair patch. The blue colour-tracking film clearly contrasts against porous grey cement plaster, showing tiny air-free roller stipple and crisp coverage edge along a masked floor junction. Cropped strictly on the roller head and metal frame, zero workers visible. Clear natural side-light, 50mm lens, f/3.5.
+* Why It Looks Real: Authentic blue in-can colour-tracking barrier coating used by South African contractors to verify full 100-micron moisture-barrier coverage.
+Shot S5-05 — Brushing Charcoal Fibre Waterproofing over Fleece on Parapet Top
+* Service & Stage: Damp Proofing & Parapet Waterproofing — Mid-Job
+* Shot Scale: Medium Faceless Worker
+* Recommended Aspect Ratio: 4:5
+* Copy-Paste Hyper-Realistic Image Prompt: Medium cropped documentary shot from a 3/4 rear angle showing a single painter's torso, arms, and hands (head and face cropped out / turned away) standing on a low scaffold plank, brushing thick charcoal fibre-reinforced liquid waterproofing compound over a strip of white geotextile fleece laid along the flat concrete top of a parapet wall and roof-to-wall flashing junction. A plain unbranded 5L bucket sits steady on the parapet slab beside him. Sunlit suburban Krugersdorp trees in the background, bright Gauteng daylight, 35mm lens, f/4.
+* Why It Looks Real: Visible reinforcing fibres in thick charcoal liquid waterproofing saturating white fleece along a flat South African parapet coping.
+Shot S5-06 — Cleanly Re-Plastered, Sealed and Painted Wall Plinth and Parapet
+* Service & Stage: Damp Proofing & Parapet Waterproofing — After
+* Shot Scale: Wide Establishing
+* Recommended Aspect Ratio: 16:9
+* Copy-Paste Hyper-Realistic Image Prompt: Wide documentary photograph of a restored exterior courtyard wall and flat parapet coping on a Krugersdorp home after rising-damp treatment and waterproofing. The lower wall plinth is cleanly re-plastered with a crisp 12mm horizontal V-joint shadow line above grey interlocking driveway pavers, freshly painted in uniform warm stone-grey exterior masonry coating with zero damp marks or salt stains, topped by a neat charcoal-waterproofed parapet edge. Zero workers or tools, crisp late-afternoon Highveld sunlight. 35mm lens, f/5.6.
+* Why It Looks Real: Authentic SANS-compliant horizontal V-joint shadow groove above the DPC line preventing future plaster bridging over the damp course.
+Service 6 — Trim, Gates, Steel Palisades, Garage Doors and Timber Eaves (6 Shots)
+Shot S6-01 — Weathered Bleached Wooden Garage Door and Rusty Steel Palisades
+* Service & Stage: Trim, Gates & Timber — Before
+* Shot Scale: Wide Establishing
+* Recommended Aspect Ratio: 16:9
+* Copy-Paste Hyper-Realistic Image Prompt: Wide documentary photograph of a weathered suburban driveway entrance in Krugersdorp showing a double horizontal-slatted meranti wooden garage door severely bleached grey-tan by Highveld UV rays with flaking cracked varnish, next to a section of faded black steel palisade fencing showing orange surface rust around weld joints and spike tips. Dry kikuyu grass and tan interlocking pavers frame the driveway under bright morning South African sun. Zero workers. 28mm smartphone lens, f/2.2.
+* Why It Looks Real: Characteristic South African horizontal meranti timber garage door suffering UV silvering alongside mild rust on local steel palisade spikes.
+Shot S6-02 — Wire-Brushing Rust Off Steel Palisade Fence Spikes
+* Service & Stage: Trim, Gates & Timber — Prep
+* Shot Scale: Macro
+* Recommended Aspect Ratio: 9:16
+* Copy-Paste Hyper-Realistic Image Prompt: Vertical macro close-up of a gloved hand aggressively wire-brushing flaky old black enamel and orange surface rust off steel palisade fence pales and diamond-cut spear tips. Fine orange rust dust and grey paint flakes fall onto a paint-speckled canvas drop cloth wrapped neatly around the base of the concrete plinth below. Cropped tightly on the wire brush and gloved wrist, zero face visible. Bright Gauteng morning side-light, 50mm handheld lens, f/3.5.
+* Why It Looks Real: Distinctive South African spear-tip steel palisade profile with real rust dust and wire-brush scratch marks on bare mild steel.
+Shot S6-03 — Applying Red-Oxide Metal Primer to Steel Driveway Gate
+* Service & Stage: Trim, Gates & Timber — Mid-Job
+* Shot Scale: Tight Hands & Detail
+* Recommended Aspect Ratio: 4:5
+* Copy-Paste Hyper-Realistic Image Prompt: Tight close-up of a painter's paint-speckled bare hand holding a 38mm natural-bristle brush, brushing matte terracotta-red-oxide anti-corrosive metal primer smoothly onto wire-brushed bare steel square tubing of a sliding suburban driveway gate. Sharp contrast between silvery sanded mild steel and rich matte red-oxide primer, with canvas drop cloth tucked under the gate wheel track on paved driveway bricks. Zero face visible, bright Highveld sunlight, 50mm lens, f/3.2.
+* Why It Looks Real: Authentic matte terracotta red-oxide primer coverage over bare steel gate rails and realistic sliding-gate floor track protection.
+Shot S6-04 — Faceless Painter Applying Satin Charcoal Enamel to Palisade Fence
+* Service & Stage: Trim, Gates & Timber — Mid-Job
+* Shot Scale: Medium Faceless Worker
+* Recommended Aspect Ratio: 4:5
+* Copy-Paste Hyper-Realistic Image Prompt: Medium shot seen strictly from behind a single painter crouching on a paint-stained canvas drop cloth laid over paved verge bricks, brushing satin charcoal universal enamel over red-oxide-primed steel palisade fence bars. Wearing a worn navy Conti suit and dusty suede work boots with zero face visible, he holds a small plain unbranded 1L metal paint tin in one hand and a 50mm trim brush in the other, working systematically along the fence line beside a residential concrete pillar. Afternoon Gauteng daylight, 28mm smartphone lens, f/2.0.
+* Why It Looks Real: Practical one-hand tin-and-brush technique from behind, showing red-oxide primed steel transitioning into glossy wet charcoal enamel.
+Shot S6-05 — Macro Brushing UV Timber Sealer onto Sanded Meranti Garage Door
+* Service & Stage: Trim, Gates & Timber — Mid-Job
+* Shot Scale: Macro
+* Recommended Aspect Ratio: 9:16
+* Copy-Paste Hyper-Realistic Image Prompt: Vertical macro close-up of a fine natural-bristle varnish brush laying clear glossy UV-protective exterior timber sealer smoothly with the wood grain across freshly sanded honey-brown horizontal meranti garage door slats. Dramatic tactile contrast between raw dusty sanded timber ahead of the brush and deep, rich warm amber-grained sealed wood glistening behind the wet bristles. Cropped tightly on the fingers holding the wooden brush handle, zero face. Warm late-afternoon Highveld sunlight catching the wet varnish sheen, 85mm lens, f/4.
+* Why It Looks Real: Rich amber wood-grain pop immediately behind wet varnish bristles compared to pale dusty sanded meranti ahead of the brush.
+Shot S6-06 — Completed UV-Sealed Timber Garage Door and Satin Steel Palisades
+* Service & Stage: Trim, Gates & Timber — After
+* Shot Scale: Wide Establishing
+* Recommended Aspect Ratio: 16:9
+* Copy-Paste Hyper-Realistic Image Prompt: Wide architectural photograph of a completed Krugersdorp residential driveway entrance bathed in warm late-afternoon golden Highveld sunlight. A newly sanded and UV-sealed warm amber meranti double garage door gleams beside freshly painted off-white plastered boundary pillars and crisp satin-charcoal steel palisade fencing and sliding driveway gate. Clean tan interlocking paving bricks, green aloe rockery beside the pillar, and freshly painted white timber fascia eaves above. Zero workers, zero drop sheets. 35mm mirrorless lens, f/5.6, natural unedited contrast.
+* Why It Looks Real: Cohesive West Rand kerb appeal pairing warm UV-sealed meranti timber, satin-charcoal steel palisades, aloe landscaping, and tan driveway pavers.
+Prompt Distribution Summary
+Shot Scale
+	Shot IDs Included
+	Total Count
+	Primary Visual Role
+	Macro
+	S1-02, S1-04, S2-03, S2-05, S4-04, S5-03, S5-04, S6-02, S6-05
+	9
+	Proves tactile paint viscosity, fleece saturation, roller stipple, and rust/brush detail.
+	Tight Hands & Detail
+	S1-03, S1-05, S1-07, S2-02, S3-03, S4-02, S4-03, S4-06, S5-01, S5-02, S6-03
+	11
+	Highlights genuine craft preparation (scraping, masking, mortar, boots, tape pull) with zero faces.
+	Medium Faceless Worker
+	S1-06, S1-08, S2-04, S2-06, S2-07, S3-04, S3-05, S4-05, S5-05, S6-04
+	10
+	Establishes 1–2 person small-team scale, ladders, mobile tower, and Conti suits from behind.
+	Wide Establishing
+	S1-01, S1-09, S2-01, S2-08, S3-01, S3-02, S3-06, S4-01, S4-07, S5-06, S6-01, S6-06
+	12
+	Anchors Krugersdorp architecture, vacant new-build rooms, and clear Before/After transformations.
+	Total Shot Library
+	All 6 Services (S1–S6)
+	42
+	Complete West Rand visual asset library
+	Works cited
+1. Ultimate Ridge Capping Waterproofing System for Tile Roofs, https://sealprocoatings.co.za/waterproofing/systems/ridge-capping-waterproofing-system-for-tile-roofs/
+2. Plascon Paint - Decorative, Industrial & Automotive Paint, https://plascon.co.za/
+3. Property and houses for sale in Noordheuwel : Property24.com, https://www.property24.com/for-sale/noordheuwel/krugersdorp/gauteng/940
+4. Utilities < Mogale City, https://mogalecity.gov.za/mogale-city/live-in/utilities/
+5. PLASCON PRIME-ALL GYPSUM & PLASTER PRIMER (UC 10), https://plascon.co.za/wp-content/uploads/2024/03/UC-10-Plascon-Prime-All-Gypsum-Plaster-Primer-TDS30.pdf
+6. How to waterproof a tiled roof?, https://logilinewaterproofing.co.za/how-to-waterproof-a-tiled-roof/
+7. Roof Waterproofing in South Africa: The Complete Guide, https://ecoproofafrica.co.za/roof-waterproofing-guide/
+8. Painting Cost Estimator — Labour + Paint Prices (South Africa), https://fonster.co.za/calculators/painting-cost/
+9. Roof Painters Near Me | Pretoria, Centurion & JHB | EcoSeal, https://ecoseal.co.za/roof-painters-near-me/
+10. Sheepskin Roller - Paint Roller - Hamilton's Brushware, https://hamiltonsbrush.co.za/product/sheepskin-roller/
+11. Common Paint Problems in South Africa: Causes & Fixes - Rhinoluxe, https://rhinoluxe.co.za/blogs/paint-problems-advisory/common-paint-problems-south-africa
+12. PLASCON T/PRO ROOF & MORE WHITE 20L R1,165.86, https://prinro.co.za/product/plascon-t-or-pro-roof-and-more-white-20l
+13. Dulux Roofguard - Hyper Paint (Pty) Ltd, https://hyperpaint.co.za/shop/paint/paint-manufacturer/dulux/roofguard/
+14. Tile Roof Ridge & Valley Waterproofing System | EcoSeal, https://ecoseal.co.za/systems/concrete-tile-roof-waterproofing-system/
+15. Roof Tile & Ridge Repair - Flash Harry, https://flashharry.co.za/sheets/67/download
+16. Waterproofing - AMT Composites, https://www.amtcomposites.co.za/pro-struct-guides/waterproofing/
+17. Roof Paint - Durable & Weatherproof - Chamberlain, https://www.chamberlains.co.za/our-range/paint/roof-paint
+18. SteelTect 1350 SB - Plascon South Africa, https://plascon.co.za/product/steeltect-1350-sb
+19. Using the correct system – and equipment – when painting a roof, https://saaffordablehousing.co.za/using-the-correct-system-and-equipment-when-painting-a-roof/
+20. Dulux Galvanised Iron Primer – Anti-Corrosive Metal ... - Buildmate, https://buildmate.co.za/dulux-galvanised-iron-primer.html
+21. Hamilton's Paint Rollers - Jack Hammers Hardware Online Shop, https://jackhammers.co.za/product-category/paint/paint-accessories/hamiltons/hamiltons-paint-rollers/
+22. How to Prepare Walls for Painting | South African Guide, https://rapidpainters.co.za/blog/how-to-prepare-walls-for-painting.html
+23. Proper preparation holds the key to painting success, https://www.crown.co.za/construction-world/products-and-services/15353-proper-preparation-holds-the-key-to-painting-success
+24. Wall Prep for Painting | Pro Standard Guide 2026 - I.B.S Construction, https://www.ibsconstruction.co.za/blog/wall-prep-for-painting-pro-standard/
+25. 14 Properties and Homes For Sale in Noordheuwel, Krugersdorp, https://www.chaseveritt.co.za/results/residential/for-sale/krugersdorp/noordheuwel/
+26. Property For Sale in Noordheuwel - MyRoof.co.za, https://www.myroof.co.za/SUB2239-Houses-for-sale-in-Noordheuwel-JHB-Roodepoort-Krugersdorp-Gauteng
+27. Houses and properties for sale in Noordheuwel by REMAX, https://www.remax.co.za/property-for-sale-south-africa/gauteng/krugersdorp/noordheuwel
+28. Complex Painting Johannesburg | Body Corporate & Estates, https://thepaintingguys.co.za/complex-painting-johannesburg/
+29. Estate & Body Corporate Repaints - GM Painting Contractors, https://gmcontractors.co.za/exterior-painting/estate-and-body-corporate-repaints
+30. Brushware & Rollers - Paint Equipment - Paint & Related | Agrinet, https://www.agrinet.co.za/bellville/paint-related/paint-equipment/hamiltons-brushware
+31. Install a Rhinoboard ceiling - The Home Handyman magazine, https://www.homehandyman.co.za/install-a-rhinoboard-ceiling
+32. Don't Apply on Painted Walls - YouTube, https://www.youtube.com/shorts/ESG9Lm7biWw
+33. Plascon Prime-All Gypsum & Plaster Primer, https://plascon.co.za/product/prime-all-gypsum-plaster-primer
+34. DIY Series – Plascon Double Velvet: Prep & Paint Like a Pro!, https://www.youtube.com/watch?v=Nfq-F9QSSoY
+35. Paint Rollers - South Africa - Hamilton's Brushware, https://hamiltonsbrush.co.za/product-category/paint-rollers/
+36. WATERPROOFING RISING DAMP - AfriSam, https://www.afrisam.co.za/wp-content/uploads/2025/10/46-Waterproofing-and-Rising-Damp.pdf
+37. Common Types of Damp and Their Treatment - Royal Coat Africa, https://royalcoatafrica.co.za/common-types-damp-treatment/
+38. How to Damp Proof a Wall | Sika South Africa, https://zaf.sika.com/en/residential-and-homeimprovement/step-by-step-diy-projects/damp-proofing-system-solution.html
+39. 10 Year Rising Damp Solution - Dampsure, https://www.dampsure.co.za/risingdamp/
+40. Rising Damp treatment in Gauteng, Cape Town, Johannesburg, SA, https://safeguardchem.co.za/damp-proofing-and-waterproofing-products/rising-damp-treatment/
+41. Damp Proofing Solutions: Techniques and Tips for a Dry Home, https://paintcorsa.co.za/damp-proofing-solutions-techniques-and-tips-for-a-dry-and-healthy-home/
+42. WALL SHIELD - BITUMEN HEAVY DUTY BRICK SEALER - PowaFix, https://www.powafix.co.za/product/wall-shield-bitumen-heavy-duty-brick-sealer/
+43. Plascon Dampseal - Plascon South Africa, https://plascon.co.za/product/plascon-dampseal
+44. Plascon Launches Water-based DampSEAL Coating, https://www.sabuildingreview.co.za/news/plascon-launches-water-based-dampseal-coating/
+45. Parapet Wall | Waterproofing | DIY - Sika South Africa, https://zaf.sika.com/en/residential-and-homeimprovement/waterproofing-specialist/waterproofing-product-finder/new-building/parapet-wall.html
+46. Acrylic Membranes - Waterproofing - Specialized Coating Systems, https://www.speccoats.co.za/acrylic-waterproofing-coating.php
+47. Medal Water-Based Primer, Red Oxide - KonstruktIt Hardware, https://konstruktit.co.za/product/medal-water-based-primer-red-oxide/
+48. TYPES OF WOOD SEALERS - Builders, https://www.builders.co.za/media/h24%2Fh17%2F8817257447454.pdf
+49. Woodoc 50 Exterior Marine Sealer - Hardware Centre, https://hardwarecentre.co.za/product/woodoc-50-clear-gloss-500ml/
+50. Woodcare Water Based Varnish (WSP/ WST/ WSB) - Plascon Trade, https://www.plascontrade.co.za/wood/woodcare-water-based-varnish-(wsp%2F-wst%2F-wsb)
+51. Houses for sale in Noordheuwel, Krugersdorp – 50+ Listings, https://www.sahometraders.co.za/houses-for-sale-in-noordheuwel-s940
+52. Houses for sale in Noordheuwel | Page 3 - Private Property, https://www.privateproperty.co.za/houses-for-sale/noordheuwel/866?page=3
+53. Property and Houses for Sale in Noordheuwel, https://www.pamgolding.co.za/properties-for-sale/noordheuwel/760
+54. Supply and Delivery of 240-Litre Refuse Wheelie Bins for Mogale City, https://tenderalert.co.za/tenders/supply-and-delivery-of-240-litre-refuse-wheelie-bins-for-mogale-city-181252
+55. Workwear – SABS-Approved Conti Suits & Overalls SA - CraftPro, https://craftpro.co.za/collections/workwear
+56. Conti Suits & Boiler Suits South Africa - Azulwear, https://azulwear.com/categories/safety-workwear/conti-suits-boiler-suits.html

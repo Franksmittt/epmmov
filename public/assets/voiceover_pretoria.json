@@ -1,0 +1,39 @@
+{
+  "voiceName": "Charon",
+  "durationSec": 60,
+  "generatedAt": 1797081263774,
+  "actsAligned": 6,
+  "rawDurationSec": 56.98,
+  "placedActTimings": [
+    {
+      "act": 1,
+      "startSec": 0.1,
+      "endSec": 9.94
+    },
+    {
+      "act": 2,
+      "startSec": 10.4,
+      "endSec": 20.73
+    },
+    {
+      "act": 3,
+      "startSec": 21,
+      "endSec": 31.44
+    },
+    {
+      "act": 4,
+      "startSec": 32.7,
+      "endSec": 41.22
+    },
+    {
+      "act": 5,
+      "startSec": 42.4,
+      "endSec": 51.56
+    },
+    {
+      "act": 6,
+      "startSec": 52,
+      "endSec": 58.02
+    }
+  ]
+}

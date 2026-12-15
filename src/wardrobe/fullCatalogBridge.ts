@@ -179,6 +179,183 @@ import { DEFAULT_ROYAL_SPEC_COPY, DEFAULT_ROYAL_SPEC_LAYERS } from '../engine/ro
 import { renderFitOneFiveFrame } from '../engine/fitOneFiveRenderer';
 import { DEFAULT_FIT15_COPY, DEFAULT_FIT15_LAYERS } from '../engine/fitOneFiveTimeline';
 
+// Project 50 — Coca-Cola Contour Bottle Liquid Morph
+import { renderCokeBottleFrame } from '../engine/cokeBottleRenderer';
+import {
+  DEFAULT_COKE_BOTTLE_COPY,
+  DEFAULT_COKE_BOTTLE_LAYERS,
+} from '../engine/cokeBottleTimeline';
+
+// Project 51 — Coca-Cola Zero Sugar Real Magic Noir Heist
+import { renderCokeNoirFrame } from '../engine/cokeNoirRenderer';
+import {
+  DEFAULT_COKE_NOIR_COPY,
+  DEFAULT_COKE_NOIR_LAYERS,
+} from '../engine/cokeNoirTimeline';
+
+// Project 52 — Théâtre des Champs-Élysées Art-Deco Droste Loop
+import { renderTheatreDrosteFrame } from '../engine/theatreDrosteRenderer';
+import {
+  DEFAULT_THEATRE_DROSTE_COPY,
+  DEFAULT_THEATRE_DROSTE_LAYERS,
+} from '../engine/theatreDrosteTimeline';
+
+// Project 53 — Waywell Brutalist Red Orb & Urban Signal
+import { renderBrutalistOrbFrame } from '../engine/brutalistOrbRenderer';
+import {
+  DEFAULT_BRUTALIST_ORB_COPY,
+  DEFAULT_BRUTALIST_ORB_LAYERS,
+} from '../engine/brutalistOrbTimeline';
+
+// Project 54 — Hand-Drawn Blue-Flame Zippo Tricks
+import { renderZippoFireFrame } from '../engine/zippoFireRenderer';
+import {
+  DEFAULT_ZIPPO_FIRE_COPY,
+  DEFAULT_ZIPPO_FIRE_LAYERS,
+} from '../engine/zippoFireTimeline';
+
+// Project 55 — Power Plus 652 Analog Xerox Ignition
+import { renderPowerPlusFrame } from '../engine/powerPlusRenderer';
+import {
+  DEFAULT_POWER_PLUS_COPY,
+  DEFAULT_POWER_PLUS_LAYERS,
+} from '../engine/powerPlusTimeline';
+
+// Project 56 — Power Plus 652 Manga Drift Surge
+import { renderMangaBatteryFrame } from '../engine/mangaBatteryRenderer';
+import {
+  DEFAULT_MANGA_BATTERY_COPY,
+  DEFAULT_MANGA_BATTERY_LAYERS,
+} from '../engine/mangaBatteryTimeline';
+
+// Project 57 — Power Plus 652 Cut Through The Noise (CRT TV Forest)
+import { renderTvForestFrame } from '../engine/tvForestRenderer';
+import {
+  DEFAULT_TV_FOREST_COPY,
+  DEFAULT_TV_FOREST_LAYERS,
+} from '../engine/tvForestTimeline';
+
+// Project 58 — Border Bust Mixed-Media Documentary
+import { renderBorderBustFrame } from '../engine/borderBustRenderer';
+import {
+  DEFAULT_BORDER_BUST_COPY,
+  DEFAULT_BORDER_BUST_LAYERS,
+} from '../engine/borderBustTimeline';
+
+// Project 59 — Maumela R900M SIU Asset Freeze Documentary
+import { renderMaumelaFreezeFrame } from '../engine/maumelaFreezeRenderer';
+import {
+  DEFAULT_MAUMELA_FREEZE_COPY,
+  DEFAULT_MAUMELA_FREEZE_LAYERS,
+} from '../engine/maumelaFreezeTimeline';
+
+// Project 60 — History of Mossel Bay (60s Documentary)
+import { renderMosselBayFrame } from '../engine/mosselBayRenderer';
+import {
+  DEFAULT_MOSSEL_BAY_COPY,
+  DEFAULT_MOSSEL_BAY_LAYERS,
+} from '../engine/mosselBayTimeline';
+
+// Project 61 — History of Pretoria (60s Documentary)
+import { renderPretoriaFrame } from '../engine/pretoriaRenderer';
+import {
+  DEFAULT_PRETORIA_COPY,
+  DEFAULT_PRETORIA_LAYERS,
+} from '../engine/pretoriaTimeline';
+
+// Projects 62–65 — Krugersdorp Painting Split-Screen Minimal Bento (16:9 & 4:5 Parts 1 & 2)
+import {
+  renderKdpSplit4x5Part1Frame,
+  renderKdpSplit4x5Part2Frame,
+  renderKdpSplitPart1Frame,
+  renderKdpSplitPart2Frame,
+} from '../engine/kdpSplitRenderer';
+import {
+  DEFAULT_KDP_SPLIT_LAYERS,
+  DEFAULT_KDP_SPLIT_PART1_COPY,
+  DEFAULT_KDP_SPLIT_PART2_COPY,
+} from '../engine/kdpSplitTimeline';
+
+// Projects 66–69 — Krugersdorp Painting Trendy Mosaic Intro (16:9 & 4:5 Parts 1 & 2)
+import {
+  renderKdpTrendy4x5Part1Frame,
+  renderKdpTrendy4x5Part2Frame,
+  renderKdpTrendyPart1Frame,
+  renderKdpTrendyPart2Frame,
+} from '../engine/kdpTrendyRenderer';
+import {
+  DEFAULT_KDP_TRENDY_LAYERS,
+  DEFAULT_KDP_TRENDY_PART1_COPY,
+  DEFAULT_KDP_TRENDY_PART2_COPY,
+} from '../engine/kdpTrendyTimeline';
+
+// Projects 70–75 — Krugersdorp Painting 3-in-1 Multi-Screen Slideshow (16:9 & 4:5 Clips 1–3)
+import {
+  renderKdpMmgCircles16x9Frame,
+  renderKdpMmgCircles4x5Frame,
+  renderKdpMmgDark16x9Frame,
+  renderKdpMmgDark4x5Frame,
+  renderKdpMmgLight16x9Frame,
+  renderKdpMmgLight4x5Frame,
+} from '../engine/kdpMmgRenderer';
+import {
+  DEFAULT_KDP_MMG_CIRCLES_COPY,
+  DEFAULT_KDP_MMG_DARK_COPY,
+  DEFAULT_KDP_MMG_LAYERS,
+  DEFAULT_KDP_MMG_LIGHT_COPY,
+} from '../engine/kdpMmgTimeline';
+
+// Projects 76–79 — Krugersdorp Painting 9:16 & 4:5 Split-Pulse & Cobalt Pillar Verticals
+import {
+  renderKdpTnfNuptse4x5Frame,
+  renderKdpTnfNuptse9x16Frame,
+  renderKdpTnfThermo4x5Frame,
+  renderKdpTnfThermo9x16Frame,
+} from '../engine/kdpTnfRenderer';
+import {
+  DEFAULT_KDP_TNF_LAYERS,
+  DEFAULT_KDP_TNF_NUPTSE_COPY,
+  DEFAULT_KDP_TNF_THERMO_COPY,
+} from '../engine/kdpTnfTimeline';
+
+// Projects 80–81 — Krugersdorp Painting 3D Postcard Flip Carousel (9:16 & 4:5 Vertical)
+import {
+  renderKdpCardFlip4x5Frame,
+  renderKdpCardFlip9x16Frame,
+} from '../engine/kdpCardFlipRenderer';
+import {
+  DEFAULT_KDP_CARDFLIP_COPY,
+  DEFAULT_KDP_CARDFLIP_LAYERS,
+} from '../engine/kdpCardFlipTimeline';
+
+// Projects 82–83 — Krugersdorp Painting 3D Vertical Card Stack (9:16 & 4:5 Vertical)
+import {
+  renderKdpStack4x5Frame,
+  renderKdpStack9x16Frame,
+} from '../engine/kdpStackRenderer';
+import {
+  DEFAULT_KDP_STACK_COPY,
+  DEFAULT_KDP_STACK_LAYERS,
+} from '../engine/kdpStackTimeline';
+
+// Projects 84–85 — Krugersdorp Painting Dynamic Kinetic Opener (9:16 & 4:5 Vertical)
+import {
+  renderKdpDynamic4x5Frame,
+  renderKdpDynamic9x16Frame,
+} from '../engine/kdpDynamicRenderer';
+import {
+  DEFAULT_KDP_DYNAMIC_COPY,
+  DEFAULT_KDP_DYNAMIC_LAYERS,
+} from '../engine/kdpDynamicTimeline';
+
+// Projects 86–87 — Absolute Offroad Land Cruiser Radius Arms (9:16 & 4:5 Vertical)
+import { renderAorRadiusArmsFrame } from '../engine/aorRadiusArmsRenderer';
+import {
+  AOR_RADIUS_ARMS_DURATION,
+  DEFAULT_AOR_RADIUS_ARMS_COPY,
+  DEFAULT_AOR_RADIUS_ARMS_LAYERS,
+} from '../engine/aorRadiusArmsTimeline';
+
 const logoImgCache = new Map<string, HTMLImageElement>();
 
 function getLogoImage(url: string | null): HTMLImageElement | null {
@@ -944,6 +1121,417 @@ export function renderCatalogBridgeModule(
           brandFullWord: (headline || brandUpper).toUpperCase().slice(0, 18),
           websiteUrl: (tag || brandUpper).toUpperCase().slice(0, 24),
         });
+        return true;
+      }
+
+      case 'coke-bottle-liquid-splash': {
+        const t = mapWindow(p, 0.05, 4.95);
+        const brand = (instance.headline || kit.brandName || 'Coca-Cola').trim();
+        renderCokeBottleFrame(ctx, w, h, t, aspect, DEFAULT_COKE_BOTTLE_LAYERS, {
+          ...DEFAULT_COKE_BOTTLE_COPY,
+          brandText: brand,
+          cokeRedHex:
+            brand.toLowerCase() === 'coca-cola'
+              ? DEFAULT_COKE_BOTTLE_COPY.cokeRedHex
+              : kit.accentHex || DEFAULT_COKE_BOTTLE_COPY.cokeRedHex,
+        });
+        return true;
+      }
+
+      case 'coke-noir-spy-heist': {
+        const t = mapWindow(p, 0.1, 12.6);
+        const hWords = splitWords(headline.toUpperCase());
+        renderCokeNoirFrame(ctx, w, h, t, DEFAULT_COKE_NOIR_LAYERS, {
+          ...DEFAULT_COKE_NOIR_COPY,
+          openerLine1: hWords[0] || 'REAL',
+          openerLine2: hWords[1] || 'MAGIC',
+          endHighlight: (kit.brandName || 'Coke').split(' ')[0],
+          hashtag: subline || DEFAULT_COKE_NOIR_COPY.hashtag,
+          subBrand: (tag || DEFAULT_COKE_NOIR_COPY.subBrand).toUpperCase(),
+          redHex: kit.accentHex || DEFAULT_COKE_NOIR_COPY.redHex,
+        });
+        return true;
+      }
+
+      case 'theatre-droste-zoom': {
+        const t = mapWindow(p, 0.0, 11.66);
+        renderTheatreDrosteFrame(ctx, w, h, t, DEFAULT_THEATRE_DROSTE_LAYERS, {
+          ...DEFAULT_THEATRE_DROSTE_COPY,
+          theatreTitle: (headline || kit.brandName || DEFAULT_THEATRE_DROSTE_COPY.theatreTitle).toUpperCase(),
+          crimsonHex: kit.accentHex || DEFAULT_THEATRE_DROSTE_COPY.crimsonHex,
+        });
+        return true;
+      }
+
+      case 'brutalist-orb-signal': {
+        const t = mapWindow(p, 0.0, 16.9);
+        const monogram = (tag || headline || kit.brandName || 'W').trim().charAt(0).toUpperCase() || 'W';
+        renderBrutalistOrbFrame(ctx, w, h, t, DEFAULT_BRUTALIST_ORB_LAYERS, {
+          ...DEFAULT_BRUTALIST_ORB_COPY,
+          creditLine1: headline || kit.brandName || DEFAULT_BRUTALIST_ORB_COPY.creditLine1,
+          creditLine2: subline || DEFAULT_BRUTALIST_ORB_COPY.creditLine2,
+          monogramLetter: monogram,
+          crimsonOrbHex: kit.accentHex || DEFAULT_BRUTALIST_ORB_COPY.crimsonOrbHex,
+        });
+        return true;
+      }
+
+      case 'zippo-blue-flame': {
+        const t = mapWindow(p, 0.0, 10.56);
+        renderZippoFireFrame(ctx, w, h, t, DEFAULT_ZIPPO_FIRE_LAYERS, {
+          ...DEFAULT_ZIPPO_FIRE_COPY,
+          flameGlowHex: kit.accentHex || DEFAULT_ZIPPO_FIRE_COPY.flameGlowHex,
+        });
+        return true;
+      }
+
+      case 'power-plus-652-xerox': {
+        const t = mapWindow(p, 0.0, 16.2);
+        renderPowerPlusFrame(ctx, w, h, t, DEFAULT_POWER_PLUS_LAYERS, {
+          ...DEFAULT_POWER_PLUS_COPY,
+          brandName: (kit.brandName || DEFAULT_POWER_PLUS_COPY.brandName).toUpperCase(),
+          productTitle: headline || DEFAULT_POWER_PLUS_COPY.productTitle,
+          priceText: kit.offerText || DEFAULT_POWER_PLUS_COPY.priceText,
+          phoneText: kit.ctaText || DEFAULT_POWER_PLUS_COPY.phoneText,
+          accentHex: kit.accentHex || DEFAULT_POWER_PLUS_COPY.accentHex,
+        });
+        return true;
+      }
+
+      case 'power-plus-652-manga': {
+        const t = mapWindow(p, 0.0, 18.0);
+        renderMangaBatteryFrame(ctx, w, h, t, DEFAULT_MANGA_BATTERY_LAYERS, {
+          ...DEFAULT_MANGA_BATTERY_COPY,
+          brandName: (kit.brandName || DEFAULT_MANGA_BATTERY_COPY.brandName).toUpperCase(),
+          productTitle: headline || DEFAULT_MANGA_BATTERY_COPY.productTitle,
+          priceText: kit.offerText || DEFAULT_MANGA_BATTERY_COPY.priceText,
+          phoneText: kit.ctaText || DEFAULT_MANGA_BATTERY_COPY.phoneText,
+          accentHex: kit.accentHex || DEFAULT_MANGA_BATTERY_COPY.accentHex,
+        });
+        return true;
+      }
+
+      case 'power-plus-652-tv-forest': {
+        const t = mapWindow(p, 0.0, 14.0);
+        renderTvForestFrame(ctx, w, h, t, DEFAULT_TV_FOREST_LAYERS, {
+          ...DEFAULT_TV_FOREST_COPY,
+          act1Headline: headline || DEFAULT_TV_FOREST_COPY.act1Headline,
+          act3Headline: subline || DEFAULT_TV_FOREST_COPY.act3Headline,
+          brandName: (kit.brandName || DEFAULT_TV_FOREST_COPY.brandName).toUpperCase(),
+          priceText: kit.offerText || DEFAULT_TV_FOREST_COPY.priceText,
+          phoneText: kit.ctaText || DEFAULT_TV_FOREST_COPY.phoneText,
+          accentHex: kit.accentHex || DEFAULT_TV_FOREST_COPY.accentHex,
+        });
+        return true;
+      }
+
+      case 'border-bust-doc': {
+        const t = mapWindow(p, 0.0, 18.0);
+        renderBorderBustFrame(ctx, w, h, t, DEFAULT_BORDER_BUST_LAYERS, {
+          ...DEFAULT_BORDER_BUST_COPY,
+          barOneText: headline || DEFAULT_BORDER_BUST_COPY.barOneText,
+          finalQuestion: subline || DEFAULT_BORDER_BUST_COPY.finalQuestion,
+          stampHex: kit.accentHex || DEFAULT_BORDER_BUST_COPY.stampHex,
+        });
+        return true;
+      }
+
+      case 'maumela-freeze-doc': {
+        const t = mapWindow(p, 0.0, 18.0);
+        renderMaumelaFreezeFrame(ctx, w, h, t, DEFAULT_MAUMELA_FREEZE_LAYERS, {
+          ...DEFAULT_MAUMELA_FREEZE_COPY,
+          barOneText: headline || DEFAULT_MAUMELA_FREEZE_COPY.barOneText,
+          finalQuestion: subline || DEFAULT_MAUMELA_FREEZE_COPY.finalQuestion,
+          stampHex: kit.accentHex || DEFAULT_MAUMELA_FREEZE_COPY.stampHex,
+        });
+        return true;
+      }
+
+      case 'mossel-bay-history': {
+        const t = mapWindow(p, 0.0, 60.0);
+        renderMosselBayFrame(ctx, w, h, t, DEFAULT_MOSSEL_BAY_LAYERS, {
+          ...DEFAULT_MOSSEL_BAY_COPY,
+          musselBarLabel: headline || DEFAULT_MOSSEL_BAY_COPY.musselBarLabel,
+          finalQuestion: subline || DEFAULT_MOSSEL_BAY_COPY.finalQuestion,
+          stampHex: kit.accentHex || DEFAULT_MOSSEL_BAY_COPY.stampHex,
+        });
+        return true;
+      }
+
+      case 'pretoria-history': {
+        const t = mapWindow(p, 0.0, 60.0);
+        renderPretoriaFrame(ctx, w, h, t, DEFAULT_PRETORIA_LAYERS, {
+          ...DEFAULT_PRETORIA_COPY,
+          unionBarLabel: headline || DEFAULT_PRETORIA_COPY.unionBarLabel,
+          finalQuestion: subline || DEFAULT_PRETORIA_COPY.finalQuestion,
+          stampHex: kit.accentHex || DEFAULT_PRETORIA_COPY.stampHex,
+        });
+        return true;
+      }
+
+      case 'kdp-split-roof-exterior': {
+        const t = mapWindow(p, 0.0, 15.0);
+        renderKdpSplitPart1Frame(ctx, w, h, t, DEFAULT_KDP_SPLIT_LAYERS, {
+          ...DEFAULT_KDP_SPLIT_PART1_COPY,
+          brandLine1: (words[0] || DEFAULT_KDP_SPLIT_PART1_COPY.brandLine1).toUpperCase(),
+          brandLine2: (words.slice(1).join(' ') || DEFAULT_KDP_SPLIT_PART1_COPY.brandLine2).toUpperCase(),
+          ctaSub: subline || DEFAULT_KDP_SPLIT_PART1_COPY.ctaSub,
+        });
+        return true;
+      }
+
+      case 'kdp-split-estates-vacant': {
+        const t = mapWindow(p, 0.0, 15.0);
+        renderKdpSplitPart2Frame(ctx, w, h, t, DEFAULT_KDP_SPLIT_LAYERS, {
+          ...DEFAULT_KDP_SPLIT_PART2_COPY,
+          brandLine1: (words[0] || DEFAULT_KDP_SPLIT_PART2_COPY.brandLine1).toUpperCase(),
+          brandLine2: (words.slice(1).join(' ') || DEFAULT_KDP_SPLIT_PART2_COPY.brandLine2).toUpperCase(),
+          ctaSub: subline || DEFAULT_KDP_SPLIT_PART2_COPY.ctaSub,
+        });
+        return true;
+      }
+
+      case 'kdp-split-roof-exterior-4x5': {
+        const t = mapWindow(p, 0.0, 15.0);
+        renderKdpSplit4x5Part1Frame(ctx, w, h, t, DEFAULT_KDP_SPLIT_LAYERS, {
+          ...DEFAULT_KDP_SPLIT_PART1_COPY,
+          brandLine1: (words[0] || DEFAULT_KDP_SPLIT_PART1_COPY.brandLine1).toUpperCase(),
+          brandLine2: (words.slice(1).join(' ') || DEFAULT_KDP_SPLIT_PART1_COPY.brandLine2).toUpperCase(),
+          ctaSub: subline || DEFAULT_KDP_SPLIT_PART1_COPY.ctaSub,
+        });
+        return true;
+      }
+
+      case 'kdp-split-estates-vacant-4x5': {
+        const t = mapWindow(p, 0.0, 15.0);
+        renderKdpSplit4x5Part2Frame(ctx, w, h, t, DEFAULT_KDP_SPLIT_LAYERS, {
+          ...DEFAULT_KDP_SPLIT_PART2_COPY,
+          brandLine1: (words[0] || DEFAULT_KDP_SPLIT_PART2_COPY.brandLine1).toUpperCase(),
+          brandLine2: (words.slice(1).join(' ') || DEFAULT_KDP_SPLIT_PART2_COPY.brandLine2).toUpperCase(),
+          ctaSub: subline || DEFAULT_KDP_SPLIT_PART2_COPY.ctaSub,
+        });
+        return true;
+      }
+
+      case 'kdp-trendy-roof-exterior': {
+        const t = mapWindow(p, 0.0, 18.0);
+        renderKdpTrendyPart1Frame(ctx, w, h, t, DEFAULT_KDP_TRENDY_LAYERS, {
+          ...DEFAULT_KDP_TRENDY_PART1_COPY,
+          mixedBold: (words[0] || DEFAULT_KDP_TRENDY_PART1_COPY.mixedBold).toUpperCase(),
+          mixedThin: (words.slice(1).join(' ') || DEFAULT_KDP_TRENDY_PART1_COPY.mixedThin).toUpperCase(),
+          trackedLine1: (subline || DEFAULT_KDP_TRENDY_PART1_COPY.trackedLine1).toUpperCase(),
+        });
+        return true;
+      }
+
+      case 'kdp-trendy-estates-vacant': {
+        const t = mapWindow(p, 0.0, 18.0);
+        renderKdpTrendyPart2Frame(ctx, w, h, t, DEFAULT_KDP_TRENDY_LAYERS, {
+          ...DEFAULT_KDP_TRENDY_PART2_COPY,
+          mixedBold: (words[0] || DEFAULT_KDP_TRENDY_PART2_COPY.mixedBold).toUpperCase(),
+          mixedThin: (words.slice(1).join(' ') || DEFAULT_KDP_TRENDY_PART2_COPY.mixedThin).toUpperCase(),
+          trackedLine1: (subline || DEFAULT_KDP_TRENDY_PART2_COPY.trackedLine1).toUpperCase(),
+        });
+        return true;
+      }
+
+      case 'kdp-trendy-roof-exterior-4x5': {
+        const t = mapWindow(p, 0.0, 18.0);
+        renderKdpTrendy4x5Part1Frame(ctx, w, h, t, DEFAULT_KDP_TRENDY_LAYERS, {
+          ...DEFAULT_KDP_TRENDY_PART1_COPY,
+          mixedBold: (words[0] || DEFAULT_KDP_TRENDY_PART1_COPY.mixedBold).toUpperCase(),
+          mixedThin: (words.slice(1).join(' ') || DEFAULT_KDP_TRENDY_PART1_COPY.mixedThin).toUpperCase(),
+          trackedLine1: (subline || DEFAULT_KDP_TRENDY_PART1_COPY.trackedLine1).toUpperCase(),
+        });
+        return true;
+      }
+
+      case 'kdp-trendy-estates-vacant-4x5': {
+        const t = mapWindow(p, 0.0, 18.0);
+        renderKdpTrendy4x5Part2Frame(ctx, w, h, t, DEFAULT_KDP_TRENDY_LAYERS, {
+          ...DEFAULT_KDP_TRENDY_PART2_COPY,
+          mixedBold: (words[0] || DEFAULT_KDP_TRENDY_PART2_COPY.mixedBold).toUpperCase(),
+          mixedThin: (words.slice(1).join(' ') || DEFAULT_KDP_TRENDY_PART2_COPY.mixedThin).toUpperCase(),
+          trackedLine1: (subline || DEFAULT_KDP_TRENDY_PART2_COPY.trackedLine1).toUpperCase(),
+        });
+        return true;
+      }
+
+      case 'kdp-mmg-dark-16x9': {
+        const t = mapWindow(p, 0.0, 21.0);
+        renderKdpMmgDark16x9Frame(ctx, w, h, t, DEFAULT_KDP_MMG_LAYERS, {
+          ...DEFAULT_KDP_MMG_DARK_COPY,
+          scene1Line1: (words[0] || DEFAULT_KDP_MMG_DARK_COPY.scene1Line1).toUpperCase(),
+          scene1Line2: (words.slice(1).join(' ') || DEFAULT_KDP_MMG_DARK_COPY.scene1Line2).toUpperCase(),
+        });
+        return true;
+      }
+
+      case 'kdp-mmg-circles-16x9': {
+        const t = mapWindow(p, 0.0, 20.0);
+        renderKdpMmgCircles16x9Frame(ctx, w, h, t, DEFAULT_KDP_MMG_LAYERS, {
+          ...DEFAULT_KDP_MMG_CIRCLES_COPY,
+          scene1Line1: (headline || DEFAULT_KDP_MMG_CIRCLES_COPY.scene1Line1).toUpperCase(),
+        });
+        return true;
+      }
+
+      case 'kdp-mmg-light-16x9': {
+        const t = mapWindow(p, 0.0, 19.5);
+        renderKdpMmgLight16x9Frame(ctx, w, h, t, DEFAULT_KDP_MMG_LAYERS, {
+          ...DEFAULT_KDP_MMG_LIGHT_COPY,
+          scene1Line1: (words[0] || DEFAULT_KDP_MMG_LIGHT_COPY.scene1Line1).toUpperCase(),
+          scene1Line2: (words.slice(1).join(' ') || DEFAULT_KDP_MMG_LIGHT_COPY.scene1Line2).toUpperCase(),
+        });
+        return true;
+      }
+
+      case 'kdp-mmg-dark-4x5': {
+        const t = mapWindow(p, 0.0, 21.0);
+        renderKdpMmgDark4x5Frame(ctx, w, h, t, DEFAULT_KDP_MMG_LAYERS, {
+          ...DEFAULT_KDP_MMG_DARK_COPY,
+          scene1Line1: (words[0] || DEFAULT_KDP_MMG_DARK_COPY.scene1Line1).toUpperCase(),
+          scene1Line2: (words.slice(1).join(' ') || DEFAULT_KDP_MMG_DARK_COPY.scene1Line2).toUpperCase(),
+        });
+        return true;
+      }
+
+      case 'kdp-mmg-circles-4x5': {
+        const t = mapWindow(p, 0.0, 20.0);
+        renderKdpMmgCircles4x5Frame(ctx, w, h, t, DEFAULT_KDP_MMG_LAYERS, {
+          ...DEFAULT_KDP_MMG_CIRCLES_COPY,
+          scene1Line1: (headline || DEFAULT_KDP_MMG_CIRCLES_COPY.scene1Line1).toUpperCase(),
+        });
+        return true;
+      }
+
+      case 'kdp-mmg-light-4x5': {
+        const t = mapWindow(p, 0.0, 19.5);
+        renderKdpMmgLight4x5Frame(ctx, w, h, t, DEFAULT_KDP_MMG_LAYERS, {
+          ...DEFAULT_KDP_MMG_LIGHT_COPY,
+          scene1Line1: (words[0] || DEFAULT_KDP_MMG_LIGHT_COPY.scene1Line1).toUpperCase(),
+          scene1Line2: (words.slice(1).join(' ') || DEFAULT_KDP_MMG_LIGHT_COPY.scene1Line2).toUpperCase(),
+        });
+        return true;
+      }
+
+      case 'kdp-tnf-thermo-9x16': {
+        const t = mapWindow(p, 0.0, 15.0);
+        renderKdpTnfThermo9x16Frame(ctx, w, h, t, DEFAULT_KDP_TNF_LAYERS, {
+          ...DEFAULT_KDP_TNF_THERMO_COPY,
+          word1: `${(words[0] || 'EXTERIOR').replace(/\.$/, '').toUpperCase()}.`,
+          word2: `${(words[1] || 'WATERPROOF').replace(/\.$/, '').toUpperCase()}.`,
+        });
+        return true;
+      }
+
+      case 'kdp-tnf-nuptse-9x16': {
+        const t = mapWindow(p, 0.0, 15.0);
+        renderKdpTnfNuptse9x16Frame(ctx, w, h, t, DEFAULT_KDP_TNF_LAYERS, {
+          ...DEFAULT_KDP_TNF_NUPTSE_COPY,
+          word1: `${(words[0] || 'ROOFING').replace(/\.$/, '').toUpperCase()}.`,
+          word2: `${(words[1] || 'ESTATES').replace(/\.$/, '').toUpperCase()}.`,
+          accentCobaltHex: kit.accentHex || DEFAULT_KDP_TNF_NUPTSE_COPY.accentCobaltHex,
+        });
+        return true;
+      }
+
+      case 'kdp-tnf-thermo-4x5': {
+        const t = mapWindow(p, 0.0, 15.0);
+        renderKdpTnfThermo4x5Frame(ctx, w, h, t, DEFAULT_KDP_TNF_LAYERS, {
+          ...DEFAULT_KDP_TNF_THERMO_COPY,
+          word1: `${(words[0] || 'EXTERIOR').replace(/\.$/, '').toUpperCase()}.`,
+          word2: `${(words[1] || 'WATERPROOF').replace(/\.$/, '').toUpperCase()}.`,
+        });
+        return true;
+      }
+
+      case 'kdp-tnf-nuptse-4x5': {
+        const t = mapWindow(p, 0.0, 15.0);
+        renderKdpTnfNuptse4x5Frame(ctx, w, h, t, DEFAULT_KDP_TNF_LAYERS, {
+          ...DEFAULT_KDP_TNF_NUPTSE_COPY,
+          word1: `${(words[0] || 'ROOFING').replace(/\.$/, '').toUpperCase()}.`,
+          word2: `${(words[1] || 'ESTATES').replace(/\.$/, '').toUpperCase()}.`,
+          accentCobaltHex: kit.accentHex || DEFAULT_KDP_TNF_NUPTSE_COPY.accentCobaltHex,
+        });
+        return true;
+      }
+
+      case 'kdp-cardflip-9x16': {
+        const t = mapWindow(p, 0.0, 12.5);
+        renderKdpCardFlip9x16Frame(ctx, w, h, t, DEFAULT_KDP_CARDFLIP_LAYERS, {
+          ...DEFAULT_KDP_CARDFLIP_COPY,
+          card1Line1: words[0] || DEFAULT_KDP_CARDFLIP_COPY.card1Line1,
+          card1Line2: words.slice(1).join(' ') || DEFAULT_KDP_CARDFLIP_COPY.card1Line2,
+          contactLine: subline || DEFAULT_KDP_CARDFLIP_COPY.contactLine,
+        });
+        return true;
+      }
+
+      case 'kdp-cardflip-4x5': {
+        const t = mapWindow(p, 0.0, 12.5);
+        renderKdpCardFlip4x5Frame(ctx, w, h, t, DEFAULT_KDP_CARDFLIP_LAYERS, {
+          ...DEFAULT_KDP_CARDFLIP_COPY,
+          card1Line1: words[0] || DEFAULT_KDP_CARDFLIP_COPY.card1Line1,
+          card1Line2: words.slice(1).join(' ') || DEFAULT_KDP_CARDFLIP_COPY.card1Line2,
+          contactLine: subline || DEFAULT_KDP_CARDFLIP_COPY.contactLine,
+        });
+        return true;
+      }
+
+      case 'kdp-stack-9x16': {
+        const t = mapWindow(p, 0.0, 12.0);
+        renderKdpStack9x16Frame(ctx, w, h, t, DEFAULT_KDP_STACK_LAYERS, {
+          ...DEFAULT_KDP_STACK_COPY,
+          cardATag: words[0] || DEFAULT_KDP_STACK_COPY.cardATag,
+          cardBCornerLabel: subline || DEFAULT_KDP_STACK_COPY.cardBCornerLabel,
+        });
+        return true;
+      }
+
+      case 'kdp-stack-4x5': {
+        const t = mapWindow(p, 0.0, 12.0);
+        renderKdpStack4x5Frame(ctx, w, h, t, DEFAULT_KDP_STACK_LAYERS, {
+          ...DEFAULT_KDP_STACK_COPY,
+          cardATag: words[0] || DEFAULT_KDP_STACK_COPY.cardATag,
+          cardBCornerLabel: subline || DEFAULT_KDP_STACK_COPY.cardBCornerLabel,
+        });
+        return true;
+      }
+
+      case 'kdp-dynamic-9x16': {
+        const t = mapWindow(p, 0.0, 22.0);
+        renderKdpDynamic9x16Frame(ctx, w, h, t, DEFAULT_KDP_DYNAMIC_LAYERS, {
+          ...DEFAULT_KDP_DYNAMIC_COPY,
+          word1: words[0] || DEFAULT_KDP_DYNAMIC_COPY.word1,
+          brandLine: headline || DEFAULT_KDP_DYNAMIC_COPY.brandLine,
+          contactLine: subline || DEFAULT_KDP_DYNAMIC_COPY.contactLine,
+        });
+        return true;
+      }
+
+      case 'kdp-dynamic-4x5': {
+        const t = mapWindow(p, 0.0, 22.0);
+        renderKdpDynamic4x5Frame(ctx, w, h, t, DEFAULT_KDP_DYNAMIC_LAYERS, {
+          ...DEFAULT_KDP_DYNAMIC_COPY,
+          word1: words[0] || DEFAULT_KDP_DYNAMIC_COPY.word1,
+          brandLine: headline || DEFAULT_KDP_DYNAMIC_COPY.brandLine,
+          contactLine: subline || DEFAULT_KDP_DYNAMIC_COPY.contactLine,
+        });
+        return true;
+      }
+
+      case 'aor-radius-arms-9x16':
+      case 'aor-radius-arms-4x5': {
+        const t = mapWindow(p, 0.0, AOR_RADIUS_ARMS_DURATION);
+        renderAorRadiusArmsFrame(
+          ctx,
+          t,
+          w,
+          h,
+          DEFAULT_AOR_RADIUS_ARMS_LAYERS,
+          DEFAULT_AOR_RADIUS_ARMS_COPY
+        );
         return true;
       }
 

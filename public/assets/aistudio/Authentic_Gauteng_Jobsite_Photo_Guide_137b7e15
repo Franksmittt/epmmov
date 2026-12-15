@@ -1,0 +1,250 @@
+﻿Phase 2: Indistinguishable Smartphone Realism and Trade-Physics Guide
+This guide gives Krugersdorp Painting a complete, model-specific production system to eliminate the synthetic "AI look" in Google Imagen 3, Gemini, and Nano Banana outputs and pass both human visual scrutiny and South African residential trade inspections. Standard editorial prompts fail on these models because quality-stacking photography terms push the generator toward glossy 3D architectural renders (ArchViz), hyper-sharpened HDR micro-contrast, and impossible trade ergonomics. By replacing those triggers with mid-range smartphone sensor constraints, unedited Highveld daylight physics, WhatsApp compression realism, and strict Gauteng building-trade geometry, every generated progress photo reads like a genuine WhatsApp update snapped by a West Rand crew owner.
+Evidence across the domains below combines peer-reviewed human perception research, forensic imaging analysis, South African building standards (SANS 10400), and manufacturer technical specifications (Coverland, Marley, AfriSam, Sika, Macsteel, and Gyproc)1. Because no published empirical survey of South African painting-contractor social media photography or residential aluminium scaffold setups appeared in the reviewed literature, crew layout and protective drop-sheet placement rules reflect established trade physics and surface-containment practice rather than survey statistics.
+Part 1: Defeating the AI Look in Imagen and Gemini Image Generation
+Forensic Visual Artifacts That Expose Synthetic Trade Photos
+Human viewers spot synthetic architectural and contractor images in fractions of a second not usually because of grotesque anatomy errors, but because, as one prompt-engineering field guide puts it, "nothing is technically wrong, and that is the problem"9. In a peer-reviewed perception study of 104 participants classifying 50 images (25 real, 25 synthetic) across five text-to-image models, viewers identified AI-generated landscapes, architecture, and interiors in 63.7% of cases overall—dropping to only 29% on newer photorealistic models like FLUX.1-dev—with 511 qualitative explanations flagging geometric inconsistencies, lighting mismatches, semantic anomalies, and a recurring impression that outputs looked "too perfect" or faintly uncanny7. Similarly, commercial realism vendor SparkPix categorizes the human "sub-second smell test" into six repeatable rendering signals, which align closely with forensic artifact classifications1:
+
+
+Visual Artifact
+	How It Appears in Painting / House Photos
+	Forensic & Perceptual Mechanism
+	Texture uniformity & plastic sheen
+	Walls, facebrick, and painted roof tiles look injection-molded or varnished with zero chalkiness, dust, or trowel variation.
+	Diffusion upsamplers smooth diffuse micro-roughness into uniform surface reflectance1.
+	HDR local contrast & "light from nowhere"
+	Glowing golden rim-light around workers' shoulders, lifted shadows under eaves, and haloed roof edges.
+	Synthetic tone-mapping breaks single-source solar direction and inverse-square shadow falloff10.
+	Synthetic bokeh & melting backgrounds
+	Foreground brush or painter stays tack-sharp while neighbor roofs, shrubs, and fences dissolve into blurry blobs.
+	Simulates large-sensor DSLR apertures rather than deep-focus smartphone optics11.
+	Implausible symmetry & perspective drift
+	Perfectly mirrored gables, unnaturally straight garden borders, or non-converging doorframes and bracket spacing.
+	Over-training on curated architectural photography clashes with weak global vanishing-point geometry10.
+	Hand, grip & physics anomalies
+	Fused knuckles around brush handles, spray guns aimed at boots, or paint droplets suspended in mid-air.
+	Model prioritizes visual pattern over real-world gravity, leverage, and finger anatomy10.
+	Accidental text & provenance traces
+	Garbled lettering resembling "HAMILTON'S" on brush ferrules or warped labels on 20 L drums.
+	Models hallucinate common commercial branding unless explicitly constrained15.
+	At the file-forensic level, comparisons between real smartphone captures (such as a Google Pixel 8 Pro) and Google Imagen / Nano Banana images show that synthetic outputs omit authentic camera EXIF metadata, embed invisible SynthID watermarks and C2PA manifests declaring generative origin, and exhibit periodic spectral peaks under 2D Discrete Fourier Transform (DFT/FFT) analysis1. However, because WhatsApp automatically strips EXIF headers and aggressively re-encodes every standard chat image, human viewers judging social feeds and Reels rely almost entirely on visual pixel cues rather than metadata18.
+Prompt Language That Triggers ArchViz CGI or Editorial HDR
+Because Gemini and Imagen parse natural-language sentences semantically rather than weighting isolated buzzword tags, stacking commercial quality modifiers pushes generation straight into its architectural visualization (V-Ray, Octane, Blender Cycles) and stock-editorial training clusters9. Phrases such as 8K, hyper-realistic, ultra-detailed, masterpiece, cinematic lighting, golden hour, macro, 85mm f/1.8, crisp highlights, and weathered hands instruct the model to synthesize dramatic rim lighting, studio softbox clarity, shallow background blur, and exaggerated skin-pore grit9.
+Equally damaging in Gemini's conversational interface is appending long negative-prompt lists (no plastic skin, no CGI, no HDR, no airbrushing). Prompt-engineering documentation for Google Gemini notes that the consumer interface has no dedicated negative-prompt parameter, meaning long forbidden-word lists can inadvertently prime the unwanted concepts9. The reliable solution is positive physical description—specifying matte chalky exterior acrylic, flat midday daylight, visible natural skin texture—followed by one short closing constraint (zero readable text, logos, or watermarks)9. When a strong generation suffers from a single stray label or unwanted background element, Google's Nano Banana 3 (announced December 8, 2026) supports isolating and modifying individual objects or text layers without regenerating the entire frame24.
+Descriptors for Authentic Mid-Range Smartphone Jobsite Photos
+To replicate a genuine client progress update shot on a mid-range Samsung Galaxy or iPhone and sent over WhatsApp, prompts must specify imperfect optics, ungraded Highveld light, compression behavior, and ordinary suburban clutter9.
+In optical terms, describe a casual handheld smartphone photo using a standard wide-angle 1× phone lens (24–26 mm equivalent perspective—matching typical smartphone main cameras rather than compressed 50 mm or 85 mm portrait glass) with deep focus keeping both foreground wall and background fence clear, paired with slightly off-level, hurried off-center framing11. For exposure and lighting, request flat harsh midday Highveld sunlight or a bright overcast afternoon sky, slightly blown-out highlights on sunlit white walls, neutral consistent shadows with faint digital noise, unedited auto white balance, and slightly muted true-to-life colors9.
+To match real WhatsApp sharing physics, prompt for subtle smartphone JPEG compression and natural sensor softness rather than razor-sharp studio clarity9. Independent testing by developer and tech publications (including MyBroadband South Africa) demonstrates that WhatsApp's standard chat pipeline downscales photos to roughly 1,600 px on the longest side (1,280–1,600 px across clients) and re-encodes them as ~50%–70% quality JPEGs averaging 60–200 KB—and even its "HD" toggle still applies re-compression18. Finally, break sterile CGI uniformity by seeding every prompt with authentic West Rand suburban clutter: a coiled green garden hosepipe, patchy winter kikuyu lawn, faint grey tire tracks on weathered interlocking pavers, mismatched neighboring tiled roofs, fine dried plaster dust on paving, or the edge of a dusty white vehicle parked down the driveway9.
+Part 2: Real South African Jobsite Physics and Ergonomics Audit
+Every image generated for Krugersdorp Painting must pass an immediate 0.5-second physical audit. One ergonomic blunder—such as painting in shorts, gripping a brush by the tail end, or aiming a spray gun toward a boot—destroys contractor trustworthiness with homeowners and body corporates.
+Airless Roof Spraying on Double Roman Concrete Tiles
+Residential roofs across Krugersdorp are predominantly clad in extruded Double Roman concrete roof tiles (such as Coverland or Marley profiles), measuring approximately 420 × 332 mm (420 × 330 mm nominal in Concrete Manufacturers Association standards) and weighing roughly 4.2–4.4 kg per tile, laid on 320–345 mm batten centres with 75–100 mm headlaps depending on roof pitch6.
+A neat, professional 4-person Gauteng crew always wears full-length two-piece polycotton Conti-suits (80/20 polycotton jacket and long trousers in navy, royal blue, or khaki—never shorts)35. On pitched concrete tiles, hard-soled steel-toe boots concentrate 70–100 kg of load onto a tiny contact point and crack brittle concrete; roofers therefore wear flexible, grippy soft-soled work shoes or tekkies, while manufacturer Marley Roofing South Africa recommends crawling boards and cat ladders with packing to prevent point-loading cracks8. Crucially, a painter never steps on the unsupported curved crown or middle of a tile, nor on ridge caps, hip tiles, valleys, or side water channels38. Footing is placed sideways along the reinforced lower overlapping third of the tile directly over the timber batten, with feet staggered across rafters38.
+For airless spraying mechanics, technical manuals consistently specify holding the spray gun 25–30 cm from the tile surface (up to 30–38 cm for heavy coatings) and strictly perpendicular (90°) to the pitched face, sweeping the whole arm parallel to the surface rather than arcing the wrist41. The operator moves the arm before pulling the trigger and overlaps each pass by 30%–50% to counteract the fan's Gaussian film profile (thicker in the center, tapering at the edges)41. Safety and physics dictate always aiming the gun across or down-slope away from the painter's boots43. Visually, a properly calibrated airless fan shows a crisp, narrow glossy wet band meeting dull washed/primed concrete—never thick smoky fog or dry cobweb overspray, which only occur from excessive pressure or holding the gun too far back41.
+Cutting-In Cornices and Interior Trims
+Suburban Krugersdorp homes and townhouses use plain 75 mm coved gypsum plaster cornices (typified by Gyproc RhinoArt Cove), consisting of a paper-encased gypsum core with a clean, smooth concave curve—never ornate multi-stepped European crown molding5.
+Correct cutting-in requires a relaxed ferrule pinch/pencil grip: the painter's thumb rests on one side of the metal ferrule, index and middle fingers brace the opposite side, and the handle rests lightly in the webbing of the hand—never a fist grip around the handle tail49. Only the bottom one-third (1/3) of clean bristles is dipped into the paint kettle and tapped gently against the side (never wiped flat across the rim), keeping the heel clean49. Steering solely with the angled bristle tip, the painter cuts a neat 50–75 mm (2–3 inch) wet band along the cornice junction while rolling proceeds immediately wet-into-wet50. Prompts should depict subtle, believable tonal separation between flat ceiling white and slightly tinted matte or low-sheen wall acrylic51.
+Roller and Extension Pole Mechanics
+When rolling walls, the painter holds the aluminium extension pole with a balanced two-handed grip—one hand near the base, the other guiding mid-shaft—angling the pole comfortably against the wall surface rather than pushing vertically straight up. Paint is laid off in overlapping W-pattern or N-pattern strokes, working back from dry areas into the freshly cut-in perimeter so sheen and lap lines blend seamlessly54. On neat residential jobsites, the unbranded 20 L drum and roller tray sit squarely on a folded canvas or plastic drop sheet placed flush against the skirting or exterior wall base (this containment rule reflects standard surface-protection practice41, as no survey data documented tray positioning).
+Damp-Proofing and Cementitious Slurry Work
+Under South African National Building Regulations (SANS 10400:K), a masonry wall's horizontal damp-proof course (DPC) must sit at least 150 mm above adjacent finished ground or paving, and external plaster must either stop above the DPC or incorporate a 10–15 mm V-joint so moisture cannot wick past it2. Rising damp climbs up to roughly 1 m via capillary action, causing horizontal tide marks, bubbling paint, crumbling plaster, and white salt efflorescence57.
+Proper remediation requires hacking salt-damaged plaster cleanly back to firm brickwork from ground level up to two brick courses above the DPC (or higher where salt damage extends), brushing away dust, and dampening the bare masonry dark without standing water2. Two coats of cementitious waterproofing slurry are scrubbed hard into the masonry pores using a stiff block brush—the second coat brushed at right angles (90°) to the first—before waterproof-admixed plaster is reinstated2. Because cementitious slurry bonds aggressively into porous masonry60, a reputable Gauteng crew always tapes or spreads heavy plastic sheeting or canvas drop sheets tight against the wall base across driveway pavers, ensuring clean pavers never get stained with grey slurry splatters.
+IBR Steel Roofs, Carports, Scaffolding, and Krugersdorp Micro-Details
+
+
+Trade Element
+	Authentic SA Physical Reality (Pass)
+	Common AI Failure (Reject)
+	IBR roof & carport scale
+	Standard 686 mm cover trapezoidal steel sheets (gauges 0.30–0.80 mm); painter walks strictly in flat pans or over purlin screw lines, scaled accurately to full-size residential fascia boards and gutters4.
+	Hovering over unsupported ribs, warped sheet edges, or toy-sized miniature carport frames.
+	Scaffolding & ladders
+	A single compact mobile aluminium tower (wheels locked on paving) or one extension ladder leaning casually at a safe angle against the fascia (trade-physics norm; no published SA survey data).
+	Symmetrical twin ladders, floating scaffold planks, or staged orange traffic cones.
+	Wall-top electric fences
+	Straight or angled 6-line or 8-line black square-tube or solid round-bar brackets anchored along wall copings with black plastic bobbin insulators, 1.6 mm aluminium wire, and small compression springs—zero floating plaques61.
+	Floating yellow warning signs hovering in mid-air, glowing wires, or melted bracket spacing.
+	Masonry, paving & zero text
+	Recessed facebrick mortar joints, slight trowel waviness on hand-skimmed plaster, weathered interlocking pavers with faint tire tracks, and completely unbranded brushes, tins, caps, and vehicles15.
+	Plastic-smooth plaster, sterile mirror-clean pavers, or garbled brand text on tools or buckets.
+	Part 3: The WhatsApp Progress Photo Prompt Formula
+To lock Gemini, Imagen 3, and Nano Banana onto raw smartphone authenticity, write prompts as cohesive, six-part natural-language scene descriptions rather than tag lists9:
+Copy-Paste Formula Skeleton:
+Casual handheld smartphone photo taken on a mid-range phone ([1x WIDE-ANGLE PHONE LENS, 24–26mm EQUIVALENT], deep focus, slightly off-level framing) of [SUBJECT + EXACT ERGONOMIC GRIP OR STANCE] at a [KRUGERSDORP/WEST RAND PROPERTY TYPE]. [EXACT SA ARCHITECTURAL & MATERIAL TEXTURE + CONTAINMENT/DROP SHEET DETAILS]. Lit by [FLAT MIDDAY HIGHVELD SUNLIGHT / BRIGHT OVERCAST SKY] with [SLIGHT BLOWN WHITE HIGHLIGHTS / NEUTRAL SHADOWS], unedited auto white balance, slightly muted true-to-life colors, subtle WhatsApp JPEG compression, and lived-in suburban details ([SPECIFIC CLUTTER: hosepipe, patchy kikuyu grass, faint tire marks, neighbor roof]). Plain unbranded tools, buckets, and workwear with zero readable text, logos, or watermarks. [ASPECT RATIO].
+Generate 2 to 4 variations per prompt and discard any take with extra fingers, warped tool handles, or missing drop sheets10. When one minor stray mark or label spoils an otherwise convincing image, use Nano Banana 3's object-selection editing to clean only that element24.
+Banned Trigger-Words vs. Real-World Smartphone Replacements
+
+
+Banned Trigger Word / Phrase
+	Why Imagen / Gemini Fails
+	Real-World Smartphone Replacement
+	8K, hyper-realistic, masterpiece, ultra-detailed
+	Triggers hyper-sharpened synthetic detail and surreal micro-contrast9.
+	unedited casual smartphone photo, subtle WhatsApp JPEG compression9
+	macro, 85mm f/1.8, shallow depth of field, bokeh
+	Melts background cars and walls into blurry blobs unlike phone sensors11.
+	natural arm's-length phone photo, 1x wide-angle lens, deep focus11
+	cinematic lighting, volumetric, rim light
+	Creates artificial halo glows and ungrounded light sources11.
+	flat midday Highveld sunlight, neutral consistent shadows9
+	golden hour, warm sunset glow
+	Turns suburban walls into saturated ArchViz estate renders20.
+	bright midday overcast daylight, slightly muted true-to-life colors9
+	crisp natural highlights, HDR
+	Causes glowing white wall edges and tone-mapped HDR halos13.
+	gentle contrast, slightly blown highlights on sunlit white walls9
+	weathered hands, gritty skin texture
+	Triggers AI HDR pore exaggeration and uncanny wrinkled skin9.
+	natural everyday skin texture with faint dried paint dust on knuckles9
+	photorealistic, studio quality, V-Ray, Octane
+	Pushes surfaces toward glossy PBR plastic shaders20.
+	matte chalky mineral paint finish, slight trowel waviness on plaster11
+	flawless, spotless, pristine, luxury estate
+	Erases drop-sheet wear, hosepipes, and realistic suburban grit9.
+	lived-in West Rand yard with coiled hosepipe and patchy kikuyu grass9
+	ornate crown molding, European cornice
+	Generates incorrect multi-stepped trim instead of SA gypsum profiles.
+	plain smooth 75mm coved gypsum cornice with clean rounded curve5
+	dramatic spray mist cloud
+	Renders thick smoke clouds resembling dry over-pressurized fog41.
+	tight wet paint fan edge meeting dry washed concrete tile41
+	Part 4: 18 Ultra-Authentic Replacement Prompts (Casual Smartphone Style)
+All 18 prompts below eliminate every banned trigger word, enforce Krugersdorp/West Rand architectural reality, and lock down genuine crew physics9.
+A. Roof and Waterproofing (6 Prompts)
+1. Half-Sprayed Double Roman Tile Roof (0-Worker Progress Shot) — Aspect Ratio: 16:9
+Casual handheld smartphone photo taken from a driveway looking slightly upward at a pitched suburban Krugersdorp house roof clad in Double Roman concrete roof tiles, 1x wide-angle 26mm-equivalent phone lens, deep focus, slightly off-level framing. The left half of the roof is freshly coated in matte charcoal-grey roof acrylic while the right half shows faded chalky terracotta-brown tiles with mild Highveld dust, a clean straight overlap line visible between passes. White PVC gutters and plain fascia board, with a neighbor's mismatched facebrick chimney and green tree branch on the far edge. Flat midday sunlight, slightly blown highlights on the bright cream wall below the eaves, unedited auto white balance, muted true-to-life colors, subtle WhatsApp JPEG compression. Zero readable text, logos, or watermarks. 16:9.
+Why nobody will suspect this is AI: The mid-job tonal split across faded chalky tiles alongside a neighbor's mismatched roofline looks like an authentic owner WhatsApp update snapped from the driveway rather than a staged render9.
+2. Airless Roof Spraying Stance on Double Roman Tiles (1-Worker Rear/Side Shot) — Aspect Ratio: 4:5
+Candid smartphone photo taken from a ladder at eaves height looking across a pitched Double Roman concrete tile roof in Krugersdorp. One painter seen from a three-quarter rear angle wearing a worn navy two-piece polycotton Conti-suit jacket and long trousers with grippy soft-soled work tekkies, standing sideways with feet staggered carefully on the lower overlapping third of the tiles directly over the battens. Both hands steady, holding an unbranded airless spray gun perpendicular at 25 to 30 cm from the tile surface, spraying dark grey acrylic sideways and downhill away from his boots, showing a narrow wet fan edge meeting dull primed concrete tile. Bright overcast afternoon Highveld sky, flat even natural light, light shadow noise, slightly muted phone colors, subtle JPEG compression. Plain unmarked hose and workwear with zero text, logos, or watermarks. 4:5.
+Why nobody will suspect this is AI: Sideways footing on the reinforced tile overlap, full-length Conti-suit trousers, soft-soled grip, and a perpendicular 25–30 cm gun aimed away from the boots pass every roofing-physics check35.
+3. Ridge Capping Waterproofing Detail (Natural-Distance Hand/Tool Shot) — Aspect Ratio: 9:16
+Natural arm's-length smartphone photo looking down along the ridge capping of a pitched concrete tile roof under midday overcast sky, 1x wide-angle phone lens with deep focus. A painter's forearm in a rolled royal-blue Conti-suit cuff holds a clean unbranded wooden-handled block brush by the metal ferrule, brushing thick off-white liquid waterproofing membrane neatly across grey cement ridge mortar joints and tile shoulders, with woven reinforcing membrane strip embedded cleanly into the wet coat. An unbranded white 5-litre plastic bucket sits securely on a flat timber crawl board resting across the tiles beside him. Natural everyday skin texture with faint dried grey dust, muted colors, slightly off-center casual composition, subtle WhatsApp compression. Zero readable text, brand stamps, or watermarks. 9:16.
+Why nobody will suspect this is AI: Normal arm's-length phone perspective and crawl-board bucket support mirror how a foreman genuinely documents waterproofing layers without ultra-gritty HDR macro artifacts8.
+4. Freshly Coated IBR Steel Carport Roof (0-Worker After Shot) — Aspect Ratio: 16:9
+Casual handheld smartphone photo snapped from an upstairs bedroom window or step ladder looking down across a low-pitch IBR steel carport roof attached to a Krugersdorp house, 1x wide-angle 26mm-equivalent phone lens, deep focus. The crisp trapezoidal 686mm-cover IBR steel panels are freshly painted in matte dark charcoal grey with neat overlapping sheet seams and visible purlin screw rows. Below the carport fascia sits a weathered grey interlocking paver driveway with a coiled green garden hose and patchy winter kikuyu grass along the edge. Flat midday Highveld sunlight, slight blown reflection off the painted steel ribs, unedited phone white balance, subtle JPEG compression. Zero text, number plates, logos, or watermarks. 16:9.
+Why nobody will suspect this is AI: Accurate 686 mm trapezoidal IBR rib-to-pan proportions, visible purlin screw lines, and ordinary garden clutter below eliminate the miniature-carport CGI tell4.
+5. Walking Purlin Lines on an IBR Patio Roof (1-Worker Rear Shot) — Aspect Ratio: 9:16
+Candid vertical smartphone photo taken from a residential lawn looking up at a low-pitch IBR steel patio roof attached to a cream plastered house. One painter seen from behind wearing a khaki polycotton Conti-suit jacket, long pants, and soft-soled shoes stands carefully in the flat pan directly over a row of purlin screws, using a short extension pole and roller to coat the galvanized IBR pans in light grey roof acrylic. Neat white fascia and square downpipe at the roof edge, patchy grass and a plastic garden chair partly visible below. Bright hazy afternoon sky, slightly high-contrast phone exposure with minor highlight clipping on the cream wall, authentic smartphone compression. Unbranded gear with zero text, logos, or watermarks. 9:16.
+Why nobody will suspect this is AI: Standing squarely in the flat pan over purlin fixings rather than balancing on unsupported steel ribs immediately confirms authentic IBR jobsite ergonomics4.
+6. Concrete Flat Roof and Parapet Waterproofing (0-Worker In-Progress Shot) — Aspect Ratio: 4:5
+Casual handheld smartphone photo of a flat concrete slab balcony roof above a West Rand garage, 1x wide-angle phone lens, deep focus, slightly tilted framing. The concrete floor and low vertical parapet wall turn-up are freshly coated in matte light-grey fibered waterproofing membrane with realistic coarse roller stipple and visible brush marks neatly cut along the parapet flashing line. A dusty brick neighbor wall and distant Highveld trees sit behind the parapet under a bright overcast sky. Flat neutral lighting, gentle phone contrast, slight JPEG softness, zero studio sheen. Plain unmarked 20-litre drum resting on a folded plastic sheet in the corner, zero text, logos, or watermarks. 4:5.
+Why nobody will suspect this is AI: Real brush-to-roller stipple transitions at the parapet turn-up and flat overcast daylight look indistinguishable from a WhatsApp sign-off photo9.
+B. Exterior and Boundary Walls (4 Prompts)
+7. Exterior Plaster Wall Patching and First Coat (0-Worker In-Progress Shot) — Aspect Ratio: 16:9
+Casual handheld smartphone photo standing on a narrow side-passage path alongside a Krugersdorp single-storey house, 1x wide-angle 26mm-equivalent phone lens, deep focus. The rough-plastered exterior wall under deep eaves shows half-finished work: the left section has chalky faded beige paint with hairline settlement cracks opened and filled cleanly with pale grey exterior crack filler, while the right section has a fresh first coat of muted warm greige acrylic. A folded paint-speckled canvas drop sheet lies along the dusty concrete pathway covering small flowerbed shrubs. Flat shade under the eaves contrasting with bright midday sunlight on the far paving, unedited phone colors, light noise in dark shade. Zero readable text, logos, or watermarks. 16:9.
+Why nobody will suspect this is AI: Real crack-filler scars waiting under a first coat and sharp eave shade contrasting with sunlit concrete look completely un-staged9.
+8. Two-Handed Extension Pole Rolling on Mobile Aluminium Tower (1-Worker Rear/Side Shot) — Aspect Ratio: 9:16
+Candid vertical smartphone photo taken from a residential lawn looking at a two-storey plastered gable wall. One painter in a royal-blue two-piece polycotton Conti-suit and plain dark cap stands on the platform of a single compact mobile aluminium scaffold tower with locked wheels resting on grey pavers, seen from a three-quarter rear angle. Using a balanced two-handed grip on an aluminium extension pole angled comfortably against the wall, he rolls matte stone-grey exterior paint in overlapping W-pattern passes into a wet cut-in border beneath the soffit. Patchy kikuyu grass, an unbranded closed white bucket on the pavers, and a neighbor's tiled roof in the distance. Bright midday Highveld sun, neutral shadows, slightly muted phone colors, subtle WhatsApp JPEG compression. Zero text, logos, or watermarks. 9:16.
+Why nobody will suspect this is AI: A single compact aluminium tower with locked castors, realistic two-handed W-pattern rolling, and zero staged safety cones matches an actual 4-person West Rand crew setup54.
+9. Suburban Boundary Wall with Real Electric Fence (0-Worker After Shot) — Aspect Ratio: 16:9
+Casual handheld smartphone photo snapped from the curb looking diagonally along a freshly painted Krugersdorp street boundary wall, 1x wide-angle phone lens, deep focus, slightly off-level. Rectangular plastered infill panels painted in matte warm taupe sit between weathered facebrick pillars with recessed grey mortar joints. Mounted neatly along the top coping of the wall are 8-line straight black square-tube electric fence brackets fitted with small black plastic bobbin insulators carrying thin taut silver aluminium wires and tiny compression springs, with zero warning signs attached. Worn asphalt pavement, patchy green-and-brown verge grass, faint tire marks at the driveway apron, and a glimpse of a neighbor's beige wall further down the street. Flat harsh midday sunlight, slight blown highlights on the pale coping, muted true-to-life phone tones. Zero text, street numbers, logos, or watermarks. 16:9.
+Why nobody will suspect this is AI: Accurate 8-line square-tube brackets, plastic bobbins, and thin aluminium wires without floating yellow plaques—paired with dry verge grass—nail West Rand street realism61.
+10. Window Frame Cut-In on Textured Plaster (Natural-Distance Hand/Tool Shot) — Aspect Ratio: 4:5
+Natural arm's-length smartphone photo showing a painter from shoulder to hip standing beside a bronze anodized aluminium residential window set in textured exterior plaster, 1x wide-angle 26mm-equivalent phone lens, deep focus. Wearing a navy polycotton Conti-suit sleeve with faint dry paint speckles, his right hand holds an unbranded 50mm angled paintbrush by the clean silver metal ferrule in a relaxed pinch grip, paint loaded only on the bottom third of the bristles, pulling a crisp cut-in line along the window perimeter without tape. Slight natural waviness visible in the hand-plastered wall texture, glass reflecting faint backyard trees and sky. Flat shaded exterior daylight, natural skin tone without artificial sharpening, subtle JPEG compression. Zero readable text, logos, or watermarks. 4:5.
+Why nobody will suspect this is AI: The relaxed pinch grip on the ferrule, paint strictly on the bottom third of bristles, and faint plaster waviness eliminate every macro-CGI artifact9.
+C. Townhouse Complexes (3 Prompts)
+11. West Rand Facebrick and Plaster Complex Unit Mid-Refresh (0-Worker Progress Shot) — Aspect Ratio: 16:9
+Casual handheld smartphone photo standing on a paved townhouse complex internal driveway in Krugersdorp, 1x wide-angle 26mm-equivalent phone lens, deep focus. A row of attached two-storey facebrick-and-plaster townhouses shows Unit 4 freshly painted on its upper plaster gable, eaves, and fascia in matte off-white and muted greige, contrasting noticeably with the sun-faded yellowish plaster of the adjacent unit. Interlocking grey-and-terracotta pavers with faint oil stains and tire tracks fill the foreground, with a dusty unbranded white hatchback parked partly out of frame far down the driveway. Flat midday Highveld sun, slight blown highlights on the white gutter, unedited phone colors, subtle WhatsApp compression. Zero house numbers, number plates, text, logos, or watermarks. 16:9.
+Why nobody will suspect this is AI: Unit-by-unit tonal contrast against a faded neighboring townhouse, faint driveway tire wear, and a non-heroic cropped car in the background look purely documentary9.
+12. Single Extension Ladder Fascia Work on Complex Garage (1-Worker Rear Shot) — Aspect Ratio: 9:16
+Candid vertical smartphone photo taken from a complex driveway looking toward a single-storey facebrick townhouse garage. One painter seen from behind in a khaki polycotton Conti-suit and closed safety boots stands midway up a single aluminium extension ladder leaning at a steady angle against the timber fascia board, cutting in fresh white fascia paint with an unbranded brush and small metal kettle hooked safely to the rung. A folded canvas drop sheet covers the interlocking pavers cleanly beneath the ladder feet, with zero cones or barriers. Midday overcast sky, flat soft lighting, slight shadow noise under the garage overhang, muted phone color profile. Zero text, logos, or watermarks. 9:16.
+Why nobody will suspect this is AI: One realistic leaning extension ladder over a folded canvas drop sheet—with zero symmetrical twin ladders or movie-poster traffic cones—reflects actual complex maintenance.
+13. Townhouse Courtyard Wall and Palisade Gate Refresh (0-Worker After Shot) — Aspect Ratio: 4:5
+Casual handheld smartphone photo inside a compact townhouse courtyard garden, 1x wide-angle phone lens, deep focus, slightly off-center framing. A freshly painted 1.8m plastered courtyard boundary wall in matte warm sand-beige meets a plain black painted steel palisade pedestrian gate and low-profile wall-top black round-bar electric fence brackets with thin aluminium wires. On the paved patio strip beside the wall rests a folded canvas drop sheet holding a clean unbranded 20-litre plastic paint bucket and coiled garden hosepipe against patchy lawn. Bright midday sun casting a crisp diagonal roof shadow across half the wall, slightly muted true-to-life phone colors, subtle JPEG compression. Zero readable text, logos, or watermarks. 4:5.
+Why nobody will suspect this is AI: The sharp diagonal roof shadow bisecting the courtyard wall and ordinary hosepipe-and-bucket placement read immediately as a body-corporate check-in snap9.
+D. Vacant Interiors (3 Prompts)
+14. Cutting-In 75mm Coved Gypsum Cornice (Natural-Distance Hand/Tool Shot) — Aspect Ratio: 4:5
+Natural arm's-length smartphone photo inside an empty residential room looking upward at the junction between wall and ceiling, 1x wide-angle 26mm-equivalent phone lens, deep focus. A painter's hand holds an unbranded 50mm angled sash brush by the clean metal ferrule using a relaxed pencil pinch grip, with matte off-white paint loaded strictly on the bottom third of the bristles, steering the angled tip neatly below a plain, smooth South African 75mm coved gypsum cornice. Subtle visible contrast between the flat ceiling white on the smooth curved cornice and the warm stone-tinted matte wall acrylic, with a neat 50mm (2-inch) wet cut-in band ready for rolling. Bright natural daylight entering from an unseen window to the side, soft natural skin tone with zero oversharpening, subtle phone compression. Zero text, logos, or watermarks. 4:5.
+Why nobody will suspect this is AI: Smooth 75 mm coved gypsum profile (no ornate European ribs), ferrule pinch grip, and bottom-third bristle loading satisfy both South African construction and painter ergonomics5.
+15. Rolling Vacant Lounge Wall from Canvas Drop Sheet (1-Worker Rear/Side Shot) — Aspect Ratio: 9:16
+Candid vertical smartphone photo from the doorway of an empty vacant Highveld house lounge with beige ceramic floor tiles and wooden skirting. One painter seen from a three-quarter rear angle wearing a lightly paint-speckled navy polycotton Conti-suit uses both hands on an aluminium extension pole angled comfortably against the wall, rolling matte warm-ivory acrylic in overlapping W-pattern passes across the large plaster wall. A folded canvas drop sheet lies flat along the tiled floor skirting holding an unbranded white 20-litre paint bucket and roller tray. Bright natural daylight pouring through a bronze aluminium sliding window on the left, slightly blown white light outside the glass, natural indoor shadow noise, muted true-to-life phone colors. Zero readable text, logos, or watermarks. 9:16.
+Why nobody will suspect this is AI: Blown daylight through the sliding window, an unbranded roller tray on a folded drop sheet, and two-handed W-pattern pole stance look identical to an interior progress snap9.
+16. Freshly Painted Empty Gauteng Bedroom (0-Worker Completion Shot) — Aspect Ratio: 16:9
+Casual handheld smartphone photo standing in the corner of a freshly painted vacant Krugersdorp bedroom, 1x wide-angle phone lens, deep focus, slightly off-level. Smooth matte warm-ivory plastered walls meet a flat white painted ceiling via a plain 75mm coved gypsum cornice, above clean gloss-white timber skirting boards and scuffed but mopped beige floor tiles. On the main wall, a standard bronze aluminium window looks out onto a sunlit neighbor boundary wall and tree tops, with slightly overexposed bright daylight blowing out the exterior view. Subtle natural wall-plaster waviness visible in raking window light, and a single wall plug socket faceplate removed and taped neatly with blue masking tape for a clean finish. Unedited auto white balance, gentle phone contrast, subtle JPEG compression. Zero text, furniture, logos, or watermarks. 16:9.
+Why nobody will suspect this is AI: Slightly blown window light, subtle plaster waves in raking daylight, and taped-off plug faceplates are unmistakable details of a genuine contractor handover photo9.
+E. Damp Proofing and Timber/Gates (2 Prompts)
+17. Rising Damp Hacked-Back Brick Reveal and Slurry Coat (0-Worker In-Progress Shot) — Aspect Ratio: 4:5
+Casual handheld smartphone photo angled down toward the base of an exterior plastered house wall meeting a grey interlocking-paver driveway, 1x wide-angle 26mm-equivalent phone lens, deep focus. Along the bottom of the wall, old salt-damaged plaster has been hacked cleanly back to bare red clay brickwork from paving level up to roughly two brick courses above the damp-proof course, with the exposed masonry dampened and freshly brushed with an even coat of dark charcoal-grey cementitious waterproofing slurry showing stiff brush strokes. Heavy clear plastic drop sheeting is spread flat across the driveway pavers and taped flush against the base of the wall, keeping the clean grey pavers completely free of slurry drips, with one unbranded black block brush resting on the plastic sheet. Flat midday shade, muted true-to-life colors, faint brick dust on the plastic, subtle WhatsApp compression. Zero text, logos, or watermarks. 4:5.
+Why nobody will suspect this is AI: Correct two-courses-above-DPC brick reveal, stiff slurry brush texture, and continuous plastic protection flush over clean pavers demonstrate unmistakable SANS/South African damp-proofing discipline2.
+18. Exterior Meranti Door Varnishing on Driveway Drop Sheet (1-Worker Natural-Distance Shot) — Aspect Ratio: 9:16
+Natural-distance vertical smartphone photo taken in a shaded residential carport driveway, 1x wide-angle 26mm-equivalent phone lens, deep focus. A painter wearing a khaki two-piece polycotton Conti-suit crouches comfortably on a folded canvas drop sheet laid over weathered driveway pavers, brushing deep satin teak exterior varnish horizontally along the timber slats of a weathered South African meranti wooden pedestrian door. Holding a clean unbranded 50mm brush at the ferrule with varnish only on the lower bristles, he works systematically from top to bottom alongside an unbranded 5-litre metal tin resting on the drop sheet. Dappled Highveld driveway background with a brick pillar and faint dust on the pavers, flat afternoon shade, natural unedited colors, subtle WhatsApp JPEG compression. Zero readable text, logos, or watermarks. 9:16.
+Why nobody will suspect this is AI: Real meranti horizontal-slat wood grain absorbing satin varnish on top of a protective canvas drop sheet—under ordinary carport shade—shows zero studio staging9.
+Part 5: 10-Point Self-Audit Rejection Checklist
+Inspect every generated frame at 100% zoom before putting it into a video edit or social post. Reject and regenerate immediately if the image fails any single check:
+1. Smartphone sensor and compression parity: Does it show wide-angle deep focus and subtle JPEG softness rather than 85 mm shallow bokeh, glossy V-Ray reflectance, or HDR sharpening halos11?
+2. Single physical light source: Do all shadows across eaves, gutters, ladders, and workers fall consistently with one sky/sun direction, with natural highlight clipping on sunlit white walls rather than rim-light halos9?
+3. Casual asymmetric framing: Is the horizon slightly unforced and off-center rather than locked into uncanny ArchViz symmetry with warped vanishing points10?
+4. Zero readable text or accidental branding: Are brush ferrules, 20 L buckets, Conti-suits, caps, vehicle plates, and boundary fences 100% free of garbled text, distorted tool stamps, or floating yellow plaques15?
+5. Correct South African workwear: Are all workers dressed in full-length two-piece polycotton Conti-suit jackets and trousers (never shorts), wearing soft-soled grippy shoes on pitched concrete tiles or closed boots on ground/towers35?
+6. Tool and grip ergonomics: Are cutting-in brushes gripped by the metal ferrule in a relaxed pinch grip with paint strictly on the bottom third of bristles, and are airless spray guns held perpendicular 25–30 cm from tiles spraying away from boots41?
+7. Roofing and ladder footing physics: Do roof workers stand strictly on the reinforced lower overlapping third of Double Roman tiles over battens (never on tile crowns or ridge caps) or in flat IBR pans over purlin screw lines, with realistic single-ladder or mobile-tower placement4?
+8. South African architectural profile accuracy: Do vacant interiors show plain smooth 75 mm coved gypsum cornices (never ornate European moldings), proportional 686 mm IBR ribs, and real 6- or 8-line wall-top electric-fence brackets with plastic bobbins4?
+9. Containment and surface protection: Are folded canvas drop sheets or taped plastic sheets visibly protecting pavers, floor tiles, and shrubs directly beneath rollers, ladders, and especially damp-proofing cementitious slurry work41?
+10. Suburban clutter coherence: Do background trees, neighbor roofs, hosepipes, patchy kikuyu grass, and driveway tire marks resolve into recognizable physical objects rather than melting abstract shapes or impossible structural seams10?
+Works cited
+1. Types of Deepfake Detection Tools: A Complete Guide, https://www.adaptivesecurity.com/blog/types-of-deepfake-detection-tools-a-complete-guide-to-ai-forensics-deployment-models-and-enterpr
+2. WATERPROOFING RISING DAMP - AfriSam, https://www.afrisam.co.za/wp-content/uploads/2025/10/46-Waterproofing-and-Rising-Damp.pdf
+3. How to Damp Proof a Wall | Sika South Africa, https://zaf.sika.com/en/residential-and-homeimprovement/step-by-step-diy-projects/damp-proofing-system-solution.html
+4. Structural Steel Catalogue - Macsteel, https://macsteel.co.za/wp-content/uploads/2023/06/Macsteel-Trading.pdf
+5. RhinoArt Cornice - Autospec, https://www.autospec.co.za/productmedia/gyproc/pdfs/rhinoart.pdf
+6. PRODUCT AND TECHNICAL MANUAL - AutoSpec Media Server, https://media.autospec.com/za/coverland/product-guide.pdf
+7. a mixed-methods approach on human perception of AI-generated, https://pmc.ncbi.nlm.nih.gov/articles/PMC12672458/
+8. Problems and maintenance - Marley Roofing, https://marleyroofing.co.za/2019/06/06/problems-and-maintenance/
+9. Google Gemini Realistic Photo Prompts To Fix The "Fake AI" Look, https://aiartrevolution.com/google-gemini-realistic-photo-prompts/
+10. The Human Guide to Detecting AI Imagery | 2 - AI Forensics, https://aiforensics.org/uploads/Human_Guide_Detecting_AI_Imagery.pdf
+11. AI to Real: Make AI Images Look Like Real Photos - sparkpix.ai, https://sparkpix.ai/ai-to-real
+12. Forensic Detection of AI-Generated Images: A Practical Walkthrough, https://kennethghartman.com/blog/forensic-detection-of-ai-generated-images/
+13. 30 Gemini Prompts for Photo‑Quality Edits You Can Copy‑Paste, https://sider.ai/blog/ai-tools/gemini-prompts-for-photo-quality-edits-you-can-copy-paste
+14. Young people, how can you tell if an image was created with AI?, https://www.reddit.com/r/AskUK/comments/1piwz50/young_people_how_can_you_tell_if_an_image_was/
+15. Realistic AI Photo Prompts That Look Like Real Phone Shots, https://shatterprompts.com/realistic-ai-photo-prompts/
+16. "Gemini AI Photo Prompts: 10 Copy-Paste Chinese Templates and, https://doc.gpt88.cc/en/docs/blog/gemini-ai-photo-prompt-copy-paste/
+17. Detecting AI-Generated Images: Artifact Analysis & Forensics, https://www.expectexception.com/blogs/85
+18. Does WhatsApp Compress Photos? We Tested 10 Ways to Send, https://acciopix.com/blog/stop-whatsapp-compression-wedding-photos
+19. How to Send Photos on WhatsApp Without Losing Quality (2026), https://www.tooloogle.com/blogs/send-photos-on-whatsapp-without-losing-quality
+20. AI 3D Render & CGI Style Prompts - NanoPrompts, https://nanoprompts.net/articles/ai-3d-render-cgi-style-prompts/
+21. 20+ best Gemini AI photo prompts in 2026 - Pixelbin, https://www.pixelbin.io/blog/best-gemini-ai-photo-prompts
+22. The ultimate Nano Banana prompting guide | Google Cloud Blog, https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana
+23. How to Write AI Image Prompts: 10 Examples | LumiYing, https://lumiying.com/resource/how-to-write-ai-image-prompts
+24. Google Nano Banana 3: How its AI image editor can help creators, businesses and students, https://timesofindia.indiatimes.com/technology/aiq/google-nano-banana-3-how-its-ai-image-editor-can-help-creators-businesses-and-students/articleshow/136592667.cms
+25. بیش از 350+ پرامپت عکس خاص برای هوش مصنوعی - هوشیبا, https://hooshiba.com/image-prompts/36/
+26. 20 AI Photo Editing Prompts for Smartphone Photos - IMEI Check, https://www.imei.info/pt/news/ai-photo-editing-prompts-smartphone-photos/
+27. How to Generate the Most Realistic AI Images Possible | Step-by-Step, https://curiousrefuge.com/blog/how-to-create-realistic-ai-images
+28. Gemini AI Luxury Photo Prompt | Copy-Paste Editorial Looks, https://www.media.io/ai-prompts/gemini-ai-luxury-photo-prompt.html
+29. WhatsApp Image Sizes 2026: DP, Status, HD & Catalog Guide, https://fixphotolab.com/blog/whatsapp-image-sizes/
+30. WhatsApp Image Quality Loss? Fix It Before Sending [2026], https://dev.to/samma1997/whatsapp-image-quality-loss-fix-it-before-sending-2026-223
+31. Big WhatsApp photo quality upgrade - MyBroadband, https://mybroadband.co.za/news/smartphones/495065-big-whatsapp-photo-quality-upgrade.html
+32. CONCRETE ROOF TILES - TECHNICAL MANUAL | Coastal Trusses, https://www.coastaltrusses.co.za/wp-content/uploads/2017/08/Concrete-Roof-Tiles-Technical-Manual.pdf
+33. PRODUCT AND TECHNICAL MANUAL - Roof Sheeting Supplier, https://hrsroofing.co.za/wp-content/uploads/2016/04/Coverland-Technical-Guide-2015_72_low-res-for-email.pdf
+34. Concrete Roof Tiles Technical Manual | PDF - Scribd, https://www.scribd.com/document/25968047/Concrete-Roof-Tile-Manual
+35. Conti Suit | Dromex | 100% Cotton Workwear, https://www.dromex.co.za/workwear/general/conti-suit/
+36. PPE & Safety Equipment South Africa | Alrode Industrial Supplies, https://www.alrodeindustrial.co.za/collections/workwear?page=3
+37. Safety Polycotton Boiler Suit - Express Print SA, https://expressprintsa.com/product/safety-polycotton-boiler-suit/
+38. Can You Walk on Roof Tiles Without Cracking Them?, https://roofrestorersperth.com.au/posts/can-you-walk-on-roof-tiles/
+39. How to Walk on a Concrete Tile Roof Without Damaging It, https://lyonsroofing.com/blog/how-to-walk-on-a-concrete-tile-roof-without-damaging-it/
+40. How to Safely Walk on a Tile Roof Without Breaking It - wikiHow, https://www.wikihow.com/Walk-on-a-Tile-Roof
+41. How to Use an Airless Paint Sprayer: Step-by-Step Guide for, https://andersensprayer.com/how-to-use-an-airless-paint-sprayer/
+42. How to use an airless paint sprayer without making a mess - OuCheng, https://www.nbouchengtools.com/how-to-use-an-airless-paint-sprayer-without-making-a-mess
+43. How to Use a Professional Airless Paint Sprayer at Home - VEVOR, https://www.vevor.com/diy-ideas/professional-airless-paint-sprayer/
+44. ProSpray 3.21 - Paint Place | Cranbourne, https://www.paintplace.melbourne/files/Hire%20Gun%20User%20Manual.pdf
+45. Untitled - Wagner Australia, https://www.wagneraustralia.com.au/wp-content/uploads/2020/03/F230-AirCoat-Manual.pdf
+46. Gyproc: RhinoBoard for ceilings - Specifile, https://www.specifile.co.za/wp-content/uploads/2017/06/saint-gobain-gyproc-rhinoboard-2017-03-pdf.pdf
+47. BUILDING MAINTENANCE PROVISIONAL BILLS OF QUANTITIES, https://tenderbulletin.eskom.co.za/webapi/api/Files/GetFile?FileID=436502
+48. TECHNICAL SERVICES - EasyTenders, https://documents.easytenders.co.za/public/tenders/2026/05/224903/ts-006-2026-final.pdf
+49. Holding the brush by the ferrule with a relaxed grip - StudyRaid, https://app.studyraid.com/en/read/132305/6242664/holding-the-brush-by-the-ferrule-with-a-relaxed-grip
+50. Cutting In Paint: Brush Control and Clean Lines Without Tape, https://tradefoxapp.com/cutting-in-paint/
+51. How to Cut In When Painting: Brush Technique for Clean Edges, https://paintpricing.com/how-to-cut-in-when-painting/
+52. How to Cut in Paint | Dulux Trade, https://www.duluxtrade.co.za/blog/how-to-cut-in-paint
+53. How To Use A Paintbrush | Secrets To CUT IN - YouTube, https://www.youtube.com/watch?v=lmVTyYJGm4M
+54. The Best Order to Paint a Room | Sherwin-Williams, https://www.sherwin-williams.com/en-us/project-center/paint/best-order-painting-room
+55. 10 Steps to paint your walls like a Pro, https://eastgate.megapaints.co.za/10-steps-to-paint-your-walls-like-a-pro/
+56. How to Paint a Room | Step-by-Step - Paint Outlets, https://www.paintoutlets.com/blogs/paint-101/how-to-paint-a-room-a-practical-step-by-step-guide
+57. Damp Proofing & Tanking: Complete Guide for SA Properties, https://ecoproofafrica.co.za/damp-proofing-tanking-guide/
+58. Rising Damp Information - Aquagard Waterproofing Solutions, https://aquagardwaterproofingsolutions.co.za/rising-damp-information/
+59. How to Fix Rising Damp in Walls: South Africa Guide, https://pinnacleconstructionproducts.co.za/blogs/news/how-to-fix-rising-damp-in-walls-south-africa
+60. Cementitious Waterproofing: Slurry, Plaster and Crystalline, https://risingdamp.co.za/cementitious-waterproofing/
+61. 8 Line Round Bar Electric Fence Bracket, Black - Alectra Solutions, https://alectra.co.za/products/8-line-round-bar-black
+62. Electric Fencing | Nemtek Energizers, Wire and Kits - Alectra Solutions, https://alectra.co.za/collections/electric-fencing
+63. Electric Fencing for Sale | Shop Safety & Security Supplies Online, https://www.buco.co.za/departments/safety-security/fencing/electric-fencing
+64. Electric Fence Components | Quality Solutions by NJR Steel, https://www.njrsteel.com/electric-fencing
+65. Gemini AI Prompts: Complete Guide to Creating Stunning Images in, https://promptcat.io/blog/gemini-ai-prompts-complete-guide
+66. Complete List of AI UGC Prompts for Product Photos That Actually, https://james-palm.medium.com/ai-ugc-prompts-product-photos-f35baf790710

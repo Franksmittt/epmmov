@@ -251,6 +251,169 @@ import {
   FIT15_REFERENCE_URL,
   FIT15_TOTAL_FRAMES,
 } from './fitOneFiveTimeline';
+import {
+  COKE_BOTTLE_ACTS,
+  COKE_BOTTLE_DURATION,
+  COKE_BOTTLE_FRAMES,
+} from './cokeBottleTimeline';
+import {
+  COKE_NOIR_ACTS,
+  COKE_NOIR_DURATION,
+  COKE_NOIR_REFERENCE_URL,
+  COKE_NOIR_TOTAL_FRAMES,
+} from './cokeNoirTimeline';
+import {
+  THEATRE_DROSTE_ACTS,
+  THEATRE_DROSTE_DURATION,
+  THEATRE_DROSTE_REFERENCE_URL,
+  THEATRE_DROSTE_TOTAL_FRAMES,
+} from './theatreDrosteTimeline';
+import {
+  BRUTALIST_ORB_ACTS,
+  BRUTALIST_ORB_DURATION,
+  BRUTALIST_ORB_REFERENCE_URL,
+  BRUTALIST_ORB_TOTAL_FRAMES,
+} from './brutalistOrbTimeline';
+import {
+  ZIPPO_FIRE_ACTS,
+  ZIPPO_FIRE_DURATION,
+  ZIPPO_FIRE_REFERENCE_URL,
+  ZIPPO_FIRE_TOTAL_FRAMES,
+} from './zippoFireTimeline';
+import {
+  POWER_PLUS_ACTS,
+  POWER_PLUS_DURATION,
+  POWER_PLUS_REFERENCE_URL,
+  POWER_PLUS_TOTAL_FRAMES,
+} from './powerPlusTimeline';
+import {
+  MANGA_BATTERY_ACTS,
+  MANGA_BATTERY_DURATION,
+  MANGA_BATTERY_REFERENCE_URL,
+  MANGA_BATTERY_TOTAL_FRAMES,
+} from './mangaBatteryTimeline';
+import {
+  TV_FOREST_ACTS,
+  TV_FOREST_DURATION,
+  TV_FOREST_REFERENCE_URL,
+  TV_FOREST_TOTAL_FRAMES,
+} from './tvForestTimeline';
+import {
+  BORDER_BUST_ACTS,
+  BORDER_BUST_DURATION,
+  BORDER_BUST_REFERENCE_URL,
+  BORDER_BUST_TOTAL_FRAMES,
+} from './borderBustTimeline';
+import {
+  MAUMELA_FREEZE_ACTS,
+  MAUMELA_FREEZE_DURATION,
+  MAUMELA_FREEZE_REFERENCE_URL,
+  MAUMELA_FREEZE_TOTAL_FRAMES,
+} from './maumelaFreezeTimeline';
+import {
+  MOSSEL_BAY_ACTS,
+  MOSSEL_BAY_DURATION,
+  MOSSEL_BAY_REFERENCE_URL,
+  MOSSEL_BAY_TOTAL_FRAMES,
+} from './mosselBayTimeline';
+import {
+  PRETORIA_ACTS,
+  PRETORIA_DURATION,
+  PRETORIA_REFERENCE_URL,
+  PRETORIA_TOTAL_FRAMES,
+} from './pretoriaTimeline';
+import {
+  KDP_SPLIT_4X5_PART1_ACTS,
+  KDP_SPLIT_4X5_PART2_ACTS,
+  KDP_SPLIT_DURATION,
+  KDP_SPLIT_PART1_ACTS,
+  KDP_SPLIT_PART2_ACTS,
+  KDP_SPLIT_REFERENCE_URL,
+  KDP_SPLIT_TOTAL_FRAMES,
+} from './kdpSplitTimeline';
+import {
+  KDP_TRENDY_4X5_PART1_ACTS,
+  KDP_TRENDY_4X5_PART2_ACTS,
+  KDP_TRENDY_DURATION,
+  KDP_TRENDY_PART1_ACTS,
+  KDP_TRENDY_PART2_ACTS,
+  KDP_TRENDY_REFERENCE_URL,
+  KDP_TRENDY_TOTAL_FRAMES,
+} from './kdpTrendyTimeline';
+import {
+  KDP_MMG_CIRCLES_4X5_ACTS,
+  KDP_MMG_CIRCLES_ACTS,
+  KDP_MMG_CIRCLES_DURATION,
+  KDP_MMG_CIRCLES_TOTAL_FRAMES,
+  KDP_MMG_DARK_4X5_ACTS,
+  KDP_MMG_DARK_ACTS,
+  KDP_MMG_DARK_DURATION,
+  KDP_MMG_DARK_TOTAL_FRAMES,
+  KDP_MMG_LIGHT_4X5_ACTS,
+  KDP_MMG_LIGHT_ACTS,
+  KDP_MMG_LIGHT_DURATION,
+  KDP_MMG_LIGHT_TOTAL_FRAMES,
+  KDP_MMG_REFERENCE_URL,
+} from './kdpMmgTimeline';
+import {
+  KDP_TNF_DURATION,
+  KDP_TNF_NUPTSE_4X5_ACTS,
+  KDP_TNF_NUPTSE_ACTS,
+  KDP_TNF_NUPTSE_REFERENCE_URL,
+  KDP_TNF_THERMO_4X5_ACTS,
+  KDP_TNF_THERMO_ACTS,
+  KDP_TNF_THERMO_REFERENCE_URL,
+  KDP_TNF_TOTAL_FRAMES,
+} from './kdpTnfTimeline';
+import {
+  KDP_CARDFLIP_4X5_ACTS,
+  KDP_CARDFLIP_9X16_ACTS,
+  KDP_CARDFLIP_DURATION,
+  KDP_CARDFLIP_REFERENCE_URL,
+  KDP_CARDFLIP_TOTAL_FRAMES,
+} from './kdpCardFlipTimeline';
+import {
+  KDP_STACK_4X5_ACTS,
+  KDP_STACK_9X16_ACTS,
+  KDP_STACK_DURATION,
+  KDP_STACK_REFERENCE_URL,
+  KDP_STACK_TOTAL_FRAMES,
+} from './kdpStackTimeline';
+import {
+  KDP_DYNAMIC_4X5_ACTS,
+  KDP_DYNAMIC_9X16_ACTS,
+  KDP_DYNAMIC_DURATION,
+  KDP_DYNAMIC_REFERENCE_URL,
+  KDP_DYNAMIC_TOTAL_FRAMES,
+} from './kdpDynamicTimeline';
+import {
+  AOR_RADIUS_ARMS_4X5_SCENES,
+  AOR_RADIUS_ARMS_DURATION,
+  AOR_RADIUS_ARMS_REFERENCE_URL,
+  AOR_RADIUS_ARMS_SCENES,
+  AOR_RADIUS_ARMS_TOTAL_FRAMES,
+} from './aorRadiusArmsTimeline';
+import {
+  KDP_LOGO_SABLE_ACTS,
+  KDP_LOGO_SABLE_DURATION,
+  KDP_LOGO_SABLE_REFERENCE_URL,
+  KDP_LOGO_SABLE_TOTAL_FRAMES,
+} from './kdpLogoSableTimeline';
+import {
+  AS_BROKERS_ACTS,
+  AS_BROKERS_DURATION,
+  AS_BROKERS_REFERENCE_URL,
+  AS_BROKERS_TOTAL_FRAMES,
+} from './asBrokersTimeline';
+import {
+  KDP_INTRO_DURATION,
+  getKdp4x5OutroHandoff,
+  getKdp4x5OutroStart,
+  getKdp4x5TotalDuration,
+  getKdp4x5TotalFrames,
+  isKdp4x5OutroProjectId,
+  wrapKdp4x5ActsWithIntroAndOutro,
+} from './kdpOutroCompositor';
 
 export type ProjectId =
   | 'aesthetic-therapy'
@@ -301,7 +464,47 @@ export type ProjectId =
   | 'maxxis-razr-ribbon'
   | 'royal-black-mile'
   | 'royal-mile-spec-reel'
-  | 'fit-one-five-kinetic';
+  | 'fit-one-five-kinetic'
+  | 'coke-bottle-splash'
+  | 'coke-noir-heist'
+  | 'theatre-droste-loop'
+  | 'brutalist-orb-signal'
+  | 'zippo-blue-flame'
+  | 'power-plus-652-xerox'
+  | 'power-plus-652-manga'
+  | 'power-plus-652-tv-forest'
+  | 'border-bust-doc'
+  | 'maumela-freeze-doc'
+  | 'mossel-bay-history'
+  | 'pretoria-history'
+  | 'kdp-split-roof-exterior'
+  | 'kdp-split-estates-vacant'
+  | 'kdp-split-roof-exterior-4x5'
+  | 'kdp-split-estates-vacant-4x5'
+  | 'kdp-trendy-roof-exterior'
+  | 'kdp-trendy-estates-vacant'
+  | 'kdp-trendy-roof-exterior-4x5'
+  | 'kdp-trendy-estates-vacant-4x5'
+  | 'kdp-mmg-dark-16x9'
+  | 'kdp-mmg-circles-16x9'
+  | 'kdp-mmg-light-16x9'
+  | 'kdp-mmg-dark-4x5'
+  | 'kdp-mmg-circles-4x5'
+  | 'kdp-mmg-light-4x5'
+  | 'kdp-tnf-thermo-9x16'
+  | 'kdp-tnf-nuptse-9x16'
+  | 'kdp-tnf-thermo-4x5'
+  | 'kdp-tnf-nuptse-4x5'
+  | 'kdp-cardflip-9x16'
+  | 'kdp-cardflip-4x5'
+  | 'kdp-stack-9x16'
+  | 'kdp-stack-4x5'
+  | 'kdp-dynamic-9x16'
+  | 'kdp-dynamic-4x5'
+  | 'aor-radius-arms-9x16'
+  | 'aor-radius-arms-4x5'
+  | 'kdp-logo-sable'
+  | 'as-brokers-risk-ad';
 
 export interface ProjectMeta {
   id: ProjectId;
@@ -318,7 +521,7 @@ export interface ProjectMeta {
   description: string;
 }
 
-export const STUDIO_LIBRARY: ProjectMeta[] = [
+const RAW_STUDIO_LIBRARY: ProjectMeta[] = [
   {
     id: 'aesthetic-therapy',
     index: '01',
@@ -1380,7 +1583,879 @@ export const STUDIO_LIBRARY: ProjectMeta[] = [
     description:
       'Frame-accurate 16.00-second (960 frames @ 60fps, 1280×720 16:9) reverse-engineered recreation of the Fit One Five Nashville kinetic typography promo built with a custom-drawn -11.5° geometric block-italic polygon typeface (3-bar stencil E, sharp square O/D/0, cut-bevel V): 8-strip horizontal raster zip-converge into NASHVILLE & WE’RE COMING with expanding outline echoes and jumping × marks, OPENING → 2020 escalating into an exact 12.5Hz B/W polarity strobe and 3×3 tiled strobe matrix, vertical shutter-blur FIT drop into solid-grey ONE ghosts and scrolling 8-row FIVE outline column, monumental 7-row COMMUNITY/DRIVEN outline stacks over 16mm film dust interrupted by a rough white hand-painted ink-blob stutter cut into FITNESS, counter-scrolling marquee bars, 8-strip URL zip, and the condensed FIT1FIVE logo housing the Tennessee Tri-Star emblem.',
   },
+  {
+    id: 'coke-bottle-splash',
+    index: '50',
+    title: 'Coca-Cola: Contour Bottle Liquid Morph',
+    tagline: '5.03s 16:9 flat-vector liquid reveal: contour bottle slide & inertia lean, crown-cap pop & carbonated geyser, 3-wave cola flood, two-tone Spencerian script write-on & Dynamic Ribbon sweep',
+    duration: COKE_BOTTLE_DURATION,
+    totalFrames: COKE_BOTTLE_FRAMES,
+    defaultAspect: '16:9',
+    nativeResolution: '1280×720',
+    referenceVideoUrl: '/assets/aistudio/580e0f479b2feec48899028baeaa46ac_d030abca.mp4',
+    acts: COKE_BOTTLE_ACTS,
+    heroJumpTimes: {
+      'cb-act-1': 0.55,
+      'cb-act-2': 1.48,
+      'cb-act-3': 1.94,
+      'cb-act-4': 2.55,
+      'cb-act-5': 3.35,
+    },
+    description:
+      'Frame-accurate 5.033-second (302 frames @ 60fps, 1280×720 16:9) reverse-engineered recreation of the iconic flat-vector Coca-Cola Contour Bottle liquid logo animation: red contour silhouette glides in from left with +3.1° deceleration inertia lean before rocking upright, hops -12px as the crown cap pops off to unleash a flared dark-cola (#650012) carbonated geyser pinching into flying splash droplets, cascades through 3 full-bleed top-down liquid waves (#650012 → #A20624 → #E70001), writes on the exact 13-loop vectorized Spencerian Coca-Cola script with a dark-wine calligraphic lead-in trail chasing 0.13s ahead of pure white ink, and sweeps the dual-tone burgundy-to-white Dynamic Ribbon across the full viewport into a crisp 1.50s brand lockup.',
+  },
+  {
+    id: 'coke-noir-heist',
+    index: '51',
+    title: 'Coca-Cola Zero Sugar: Real Magic Noir Heist',
+    tagline: '12.75s 9:16 3-color noir cel animation: vault doors, spy boot-dolly, 9-ray sunburst can, zipper gremlin slap, bottle-cap padlock & plot-twist reveal',
+    duration: COKE_NOIR_DURATION,
+    totalFrames: COKE_NOIR_TOTAL_FRAMES,
+    defaultAspect: '9:16',
+    nativeResolution: '720×1280',
+    referenceVideoUrl: COKE_NOIR_REFERENCE_URL,
+    acts: COKE_NOIR_ACTS,
+    heroJumpTimes: {
+      'cn-act-1': 0.35,
+      'cn-act-2': 1.65,
+      'cn-act-3': 4.15,
+      'cn-act-4': 6.08,
+      'cn-act-5': 8.28,
+      'cn-act-6': 10.75,
+      'cn-act-7': 11.85,
+    },
+    description:
+      'Frame-accurate 12.75-second (765 frames @ 60fps / 306 native @ 24fps, 720×1280 9:16) 3-color risograph noir cel-animation recreation: hand-drawn red-line REAL MAGIC™ door swipe, twin blast vault doors parting over wireframe bottling vats and 4 red foreground bottles, rapid zoom into a white-trenchcoat fedora spy, spaghetti-western low-angle dolly between her red boots toward a glowing can, 9-beam crimson sunburst & heavenly choir push-in with fizzy sparkles, spotlight suitcase slam, diagonal jagged zipper peeking sneaky eyes & toothy grin before a giant 5-fingered red hand slaps the lens, 3-cut heavy iron chain whip montage, twin hands snapping a serrated 21-tooth bottle-cap padlock shut, proud triumph panning right into the hilarious unlocked second-can plot twist, and the crisp pitch-black Best Coke Ever? / #TakeATaste endcard.',
+  },
+  {
+    id: 'theatre-droste-loop',
+    index: '52',
+    title: 'Théâtre des Champs-Élysées: Art-Deco Droste Loop',
+    tagline: '11.67s 4:5 Malika Favre-style 5-ink infinite Droste zoom: opera glasses lower & blink → diagonal shadow wipe → theatre window pull-out back into her left lens',
+    duration: THEATRE_DROSTE_DURATION,
+    totalFrames: THEATRE_DROSTE_TOTAL_FRAMES,
+    defaultAspect: '4:5',
+    nativeResolution: '720×900',
+    referenceVideoUrl: THEATRE_DROSTE_REFERENCE_URL,
+    acts: THEATRE_DROSTE_ACTS,
+    heroJumpTimes: {
+      'td-act-1': 0.45,
+      'td-act-2': 6.0,
+      'td-act-3': 9.55,
+      'td-act-4': 11.15,
+    },
+    description:
+      'Mathematically seamless 11.67-second (280 frames @ 24fps / 700 @ 60fps, 720×900 4:5) infinite fixed-point Droste loop rendered in strict 5-ink Art-Deco geometry (#DC0010 crimson, #64000C oxblood, #080000 ink, #F8A46C peach limestone, #F8F4E8 ivory spotlight): opens full-frame on the three-quarter perspective Théâtre des Champs-Élysées nestled inside her left circular opera-glass lens, decelerates out in continuous logarithmic zoom space to unveil her chiaroscuro portrait, chignon bun, rose-scallop & sunburst collar, and lorgnette handle; lowers her glasses (shifting the cast shadow across her lit nose) to reveal her almond eyes for a poised slow blink before raising them; then accelerates smoothly back out through the crimson balcony window as a diagonal shadow wipes her into a stark noir silhouette and the entire grand theatre recedes seamlessly back inside her left lens.',
+  },
+  {
+    id: 'brutalist-orb-signal',
+    index: '53',
+    title: 'Waywell · Brutalist Red Orb & Urban Signal',
+    tagline: '16.9s 9:16 post-Soviet brutalist visual poem: rising red sun between slab towers → 5.70s 4-arm streetlamp energy transfer → beat-synced pulsing windows → traffic light “W” monogram finale',
+    duration: BRUTALIST_ORB_DURATION,
+    totalFrames: BRUTALIST_ORB_TOTAL_FRAMES,
+    defaultAspect: '9:16',
+    nativeResolution: '720×1280',
+    referenceVideoUrl: BRUTALIST_ORB_REFERENCE_URL,
+    acts: BRUTALIST_ORB_ACTS,
+    heroJumpTimes: {
+      'bo-act-1': 1.2,
+      'bo-act-2': 5.85,
+      'bo-act-3': 8.52,
+      'bo-act-4': 9.6,
+      'bo-act-5': 13.95,
+      'bo-act-6': 16.58,
+    },
+    description:
+      'Frame-accurate 16.90-second (507 frames @ 30fps / 1014 @ 60fps, 720×1280 9:16) surreal post-Soviet brutalist visual film graded in cold cyan-teal twilight (#003B44) and weathered precast concrete pierced by a single migrating vermilion-red signal (#FA0800): opens worm’s-eye as a giant crimson sun rises behind four converging slab towers; cuts to a 4-arm Soviet streetlamp where the sun snaps instantaneously at 5.70s into all four glowing red cobra-head bulbs; follows the living red energy pulsing beat-by-beat across curved cylindrical apartment towers, a monumental twin rotunda sky slit, and a diagonal panelka facade with cyan balconies and hanging laundry before a 1-second blackout; and resolves on a hanging urban traffic light against pebbled concrete lighting its hooded double-chevron “W” monogram lenses in a 4-step finale ([1,0,0] → [1,1,0] → [1,1,1] → [1,0,1]).',
+  },
+  {
+    id: 'zippo-blue-flame',
+    index: '54',
+    title: 'Blue-Flame Zippo Tricks · Hand-Drawn Cel Sakuga',
+    tagline: '10.57s 9:16 hand-inked anime cel animation: 202 exact vector hand keyframes flipping a turquoise Zippo with glowing cobalt-cyan fire & full-screen whiteout eruption',
+    duration: ZIPPO_FIRE_DURATION,
+    totalFrames: ZIPPO_FIRE_TOTAL_FRAMES,
+    defaultAspect: '9:16',
+    nativeResolution: '720×1280',
+    referenceVideoUrl: ZIPPO_FIRE_REFERENCE_URL,
+    acts: ZIPPO_FIRE_ACTS,
+    heroJumpTimes: {
+      'zf-act-1': 0.55,
+      'zf-act-2': 2.25,
+      'zf-act-3': 4.9,
+      'zf-act-4': 7.45,
+      'zf-act-5': 10.12,
+    },
+    description:
+      'Frame-accurate 10.57-second (317 native frames @ 30fps / 634 @ 60fps, 720×1280 9:16) hand-drawn anime cel sakuga rendered from 202 exact multi-layer quadratic-Bezier vector hand keyframes: preserves every finger silhouette, knuckle crease, fingernail highlight, studded wrist bracelet, and turquoise Zippo hinge with crisp #050308 ink outlines; pairs live multi-pass additive electric cobalt/cyan flame bloom, dynamic firelight bounce onto the lit mauve skin, and drifting ember sparks through rapid knuckle rolls, lid snap-close & re-flick, vertical toss fire waterfall, and the explosive palm fireball whiteout finale.',
+  },
+  {
+    id: 'power-plus-652-xerox',
+    index: '55',
+    title: 'Power Plus 652 · Analog Xerox Ignition',
+    tagline: '16.20s 9:16 frame-accurate 24fps analog xerox strobe & hand-scratched chalk car-battery advert transitioning straight into the real Power Plus 652 product reveal',
+    duration: POWER_PLUS_DURATION,
+    totalFrames: POWER_PLUS_TOTAL_FRAMES,
+    defaultAspect: '9:16',
+    nativeResolution: '720×1280',
+    referenceVideoUrl: POWER_PLUS_REFERENCE_URL,
+    acts: POWER_PLUS_ACTS,
+    heroJumpTimes: {
+      'pp-act-1': 0.52,
+      'pp-act-2': 2.18,
+      'pp-act-3': 4.18,
+      'pp-act-4': 6.95,
+      'pp-act-5': 12.22,
+      'pp-act-6': 14.3,
+    },
+    description:
+      'Frame-accurate 16.20-second (720×1280 9:16) reverse-engineered analog B&W xerox & hand-scratched chalk kinetic car battery advert for Power Plus 652 (70Ah · 600 CCA · 24 Months · R 1 950.00 · Fits Toyota Hilux Petrol & Ford Ranger Diesel). Frames 0–311 (0.00s–13.01s @ 23.976fps) lock 1:1 to every single rapid cut, 1-frame negative-invert strobe, scratched X-X/crown/arc graffiti doodle, 2-frame subliminal flash, multi-row counter-scrolling headlight slice, hypnotic darkening push-in, diagonal voltage streak, and 2×3 mirrored kaleidoscope of the reference video before bursting out of the 13.01s blackout through an electric yellow ignition flash straight into the actual Power Plus 652 product image and Alberton Battery Mart CTA.',
+  },
+  {
+    id: 'power-plus-652-manga',
+    index: '56',
+    title: 'Power Plus 652 · Manga Drift Surge',
+    tagline: '18.00s 9:16 Seinen Manga × Sin City B&W inked street-drift car-battery advert with selective neon, crimson taillights, white-ink outlines, and real Power Plus 652 reveal',
+    duration: MANGA_BATTERY_DURATION,
+    totalFrames: MANGA_BATTERY_TOTAL_FRAMES,
+    defaultAspect: '9:16',
+    nativeResolution: '720×1280',
+    referenceVideoUrl: MANGA_BATTERY_REFERENCE_URL,
+    acts: MANGA_BATTERY_ACTS,
+    heroJumpTimes: {
+      'mb-act-1': 0.8,
+      'mb-act-2': 2.8,
+      'mb-act-3': 7.5,
+      'mb-act-4': 10.6,
+      'mb-act-5': 13.98,
+      'mb-act-6': 15.6,
+    },
+    description:
+      'Reverse-engineered 18.00-second (720×1280 9:16) Initial D × Sin City seinen manga street-drift car battery advert for Power Plus 652 (70Ah · 600 CCA · 24 Months · R 1 950.00 · Fits Toyota Hilux Petrol & Ford Ranger Diesel). Mirrors the reference edit beat-for-beat across 13 speed-ramped cuts (0.00, 2.47, 3.30, 4.03, 5.30, 7.17, 9.73, 12.53s + 6 rapid-fire 0.26s barrage flashes): crisp sumi-ink B&W shading, billowing tire smoke, selective electric yellow & cyan neon signs, blazing crimson taillight blooms, under-bonnet 600 CCA lightning surges, and glowing white-ink contour outlines on pitch-black bodywork before flashing cleanly at 14.50s into the real Power Plus 652 product photo and Alberton Battery Mart CTA.',
+  },
+  {
+    id: 'power-plus-652-tv-forest',
+    index: '57',
+    title: 'Power Plus 652 · Cut Through The Noise',
+    tagline: '14.00s 9:16 surreal misty CRT television forest ("So many options. Everybody claims they\'re the best.") collapsing cleanly into the real Power Plus 652 reveal',
+    duration: TV_FOREST_DURATION,
+    totalFrames: TV_FOREST_TOTAL_FRAMES,
+    defaultAspect: '9:16',
+    nativeResolution: '720×1280',
+    referenceVideoUrl: TV_FOREST_REFERENCE_URL,
+    acts: TV_FOREST_ACTS,
+    heroJumpTimes: {
+      'tvf-act-1': 1.2,
+      'tvf-act-2': 4.8,
+      'tvf-act-3': 7.8,
+      'tvf-act-4': 9.45,
+      'tvf-act-5': 11.4,
+    },
+    description:
+      'Reverse-engineered 14.00-second (720×1280 9:16) surreal A24 misty CRT television forest commercial for Power Plus 652 (70Ah · 600 CCA · 24 Months · R 1 950.00 · Fits Toyota Hilux Petrol & Ford Ranger Diesel). Glides smoothly in a continuous 3D Steadicam forward dolly past 58 vintage 1980s CRT televisions hanging from gnarled mossy branches and lying tumbled across wet roots—every screen flickering live with noisy monochrome shop hype claims ("WE\'RE #1!!", "CHEAPEST!!", "CLAIMING THIS", "CLAIMING THAT", "BLAH BLAH")—before silencing every set one-by-one onto a solitary hero TV ("LET\'S MAKE IT EASY FOR YOU."), snapping shut in a classic CRT horizontal collapse, and revealing the real Power Plus 652 car battery.',
+  },
+  {
+    id: 'border-bust-doc',
+    index: '58',
+    title: 'Border Bust · 582 Passports Documentary',
+    tagline: '18.00s 9:16 Vox / EarnEdits mixed-media analog collage documentary ("582 Passports · R147,300 Cash · Intercepted") with VO-synced cues and 1.5s loop hold',
+    duration: BORDER_BUST_DURATION,
+    totalFrames: BORDER_BUST_TOTAL_FRAMES,
+    defaultAspect: '9:16',
+    nativeResolution: '720×1280',
+    referenceVideoUrl: BORDER_BUST_REFERENCE_URL,
+    acts: BORDER_BUST_ACTS,
+    heroJumpTimes: {
+      'bb-act-1': 1.4,
+      'bb-act-2': 4.6,
+      'bb-act-3': 11.4,
+      'bb-act-4': 13.9,
+      'bb-act-5': 16.0,
+    },
+    description:
+      '18.00-second (720×1280 9:16) mixed-media analog collage news documentary styled after the reference editorial video: B&W 35mm border post corridor with warm hand-cut traveler collage, rapid-fire 0 -> 582 grotesque counter over spilling green/navy passports, tactile archival newsprint serif breathers ("One suspect.", "and physical cash."), 12fps fanning South African Rand banknotes behind sliding "582 PASSPORTS" & "R147,300 CASH" bars, crimson "INTERCEPTED" stamp slams, minimalist hands-to-"?" cut, and a manila case-file cliffhanger hold synced for voiceover.',
+  },
+  {
+    id: 'maumela-freeze-doc',
+    index: '59',
+    title: 'High-Stakes Court Battle · Maumela R900M Freeze',
+    tagline: '18.00s 9:16 Quick Politics SA mixed-media court documentary ("R900,000,000 Frozen · SIU Asset Freeze Challenged · Will The Curator Stay Or Go?") with synced Gemini TTS voiceover',
+    duration: MAUMELA_FREEZE_DURATION,
+    totalFrames: MAUMELA_FREEZE_TOTAL_FRAMES,
+    defaultAspect: '9:16',
+    nativeResolution: '720×1280',
+    referenceVideoUrl: MAUMELA_FREEZE_REFERENCE_URL,
+    acts: MAUMELA_FREEZE_ACTS,
+    heroJumpTimes: {
+      'mf-act-1': 1.45,
+      'mf-act-2': 5.3,
+      'mf-act-3': 10.4,
+      'mf-act-4': 13.7,
+      'mf-act-5': 16.4,
+    },
+    description:
+      '18.00-second (720×1280 9:16) Quick Politics SA mixed-media documentary covering Hangwani Morgan Maumela and his family trust challenging the SIU R900 million asset freeze in court: archival 35mm High Court marble corridor under SOUTH AFRICAN NEWS · 11 DECEMBER 2026 dateline, frosted-ice R900,000,000 display cracking beneath a slamming hand-drawn gavel, luxury mansion & exotic supercar cutouts locked behind geometric iron bars, kinetic "SIU ASSET FREEZE / CHALLENGED IN COURT" strips, tipping archival Scales of Justice, and a High Court manila docket ending with Quick Politics SA follow nameplate.',
+  },
+  {
+    id: 'mossel-bay-history',
+    index: '60',
+    title: 'History of Mossel Bay · 164,000 Years',
+    tagline: '60.00s 9:16 Quick Politics SA historical documentary ("164,000 Yrs Ago Pinnacle Point · Dias 1488 · Post Office Tree 1501 · Mosselbaai 1601 · St Blaize 1864") with synced 60s Gemini TTS voiceover',
+    duration: MOSSEL_BAY_DURATION,
+    totalFrames: MOSSEL_BAY_TOTAL_FRAMES,
+    defaultAspect: '9:16',
+    nativeResolution: '720×1280',
+    referenceVideoUrl: MOSSEL_BAY_REFERENCE_URL,
+    acts: MOSSEL_BAY_ACTS,
+    heroJumpTimes: {
+      'mb-act-1': 2.2,
+      'mb-act-2': 16.2,
+      'mb-act-3': 26.8,
+      'mb-act-4': 36.5,
+      'mb-act-5': 47.2,
+      'mb-act-6': 56.8,
+    },
+    description:
+      '60.00-second (720×1280 9:16) Quick Politics SA mixed-media archival historical documentary tracing 164,000 years of Mossel Bay: 35mm Pinnacle Point sea cliffs with rolling 164,000 YRS AGO counter, vintage Cape nautical chart & Khoikhoi shoreline leading into Bartolomeu Dias’s 1488 landing (Bahia dos Vaqueiros), multiply-blended Milkwood Tree with Pêro de Ataíde’s swinging 1501 leather postal boot, 12fps fanning mussel shells for Paulus van Caerden’s 1601 naming of Mosselbaai, crimson pen strikethrough gag on 1848 "Aliwal South", sweeping golden Cape St Blaize Lighthouse beam (1864), 5-era archival ledger, and SA Archives manila dossier with Quick Politics SA follow nameplate.',
+  },
+  {
+    id: 'pretoria-history',
+    index: '61',
+    title: 'History of Pretoria · The Jacaranda Capital',
+    tagline: '60.00s 9:16 Quick Politics SA historical documentary ("1855 Founding · 1860 ZAR Capital · 1902 Melrose House · 1888 Jacarandas · 1913 Union Buildings · 1956 Women’s March · 1994 Mandela") with synced 60s Gemini TTS voiceover',
+    duration: PRETORIA_DURATION,
+    totalFrames: PRETORIA_TOTAL_FRAMES,
+    defaultAspect: '9:16',
+    nativeResolution: '720×1280',
+    referenceVideoUrl: PRETORIA_REFERENCE_URL,
+    acts: PRETORIA_ACTS,
+    heroJumpTimes: {
+      'pta-act-1': 2.3,
+      'pta-act-2': 16.5,
+      'pta-act-3': 26.8,
+      'pta-act-4': 36.5,
+      'pta-act-5': 47.4,
+      'pta-act-6': 56.8,
+    },
+    description:
+      '60.00-second (720×1280 9:16) Quick Politics SA mixed-media archival historical documentary tracing the history of Pretoria: 35mm Apies River valley photography with rolling 1855 counter honouring Ndebele & Sotho-Tswana valley roots and Marthinus Wessel Pretorius’s founding, vintage Highveld ZAR capital map (1860) and wax-sealed 1902 Treaty of Vereeniging scroll at Melrose House, multiply-blended botanical Jacaranda branch with drifting violet petals (1888 J.D. Cilliers & 1906 James Clark), Sir Herbert Baker’s monochrome Union Buildings (1910–1913), 9 August 1956 Women’s March breather & Church Square Palace of Justice Rivonia Trial (1963–1964), 5-era ledger culminating in Nelson Mandela’s 10 May 1994 inauguration, and SA Archives manila dossier with Quick Politics SA follow nameplate.',
+  },
+  {
+    id: 'kdp-split-roof-exterior',
+    index: '62',
+    title: 'Krugersdorp Painting · Roof & Exterior (Part 1)',
+    tagline: '15.00s 16:9 Split-Screen Minimal Bento Promo — Exterior House Painting, Tiled & IBR Roof Coating, Waterproofing & Free Site Quotes (076 471 9933)',
+    duration: KDP_SPLIT_DURATION,
+    totalFrames: KDP_SPLIT_TOTAL_FRAMES,
+    defaultAspect: '16:9',
+    nativeResolution: '1280×720',
+    referenceVideoUrl: KDP_SPLIT_REFERENCE_URL,
+    acts: KDP_SPLIT_PART1_ACTS,
+    heroJumpTimes: {
+      'kdps1-act-1': 1.9,
+      'kdps1-act-2': 4.4,
+      'kdps1-act-3': 7.2,
+      'kdps1-act-4': 10.6,
+      'kdps1-act-5': 13.5,
+    },
+    description:
+      '15.00-second (1280×720 16:9) Split-Screen Minimal Slideshow commercial (Part 1 of 2) customized for Krugersdorp Painting (krugersdorppainting.co.za): replicates the exact charcoal matte bento stage, elastic split-screen compression, white toggle switches, outline pill chips, diagonal ↗/↘ arrows, corner icon squircles, and vibrant Pink (#F577A8), Mint (#6AE1B4), and Indigo (#4E3BC9) typography cards showcasing exterior house painting, tiled & IBR roof coating, UV-rated prep & seal, and direct owner supervision by Rico.',
+  },
+  {
+    id: 'kdp-split-estates-vacant',
+    index: '63',
+    title: 'Krugersdorp Painting · Estates & New Builds (Part 2)',
+    tagline: '15.00s 16:9 Split-Screen Minimal Bento Promo — Estates, Complexes, Body Corporates & Vacant Units / New Builds Only (076 471 9933)',
+    duration: KDP_SPLIT_DURATION,
+    totalFrames: KDP_SPLIT_TOTAL_FRAMES,
+    defaultAspect: '16:9',
+    nativeResolution: '1280×720',
+    referenceVideoUrl: KDP_SPLIT_REFERENCE_URL,
+    acts: KDP_SPLIT_PART2_ACTS,
+    heroJumpTimes: {
+      'kdps2-act-1': 1.5,
+      'kdps2-act-2': 4.2,
+      'kdps2-act-3': 7.5,
+      'kdps2-act-4': 10.3,
+      'kdps2-act-5': 13.5,
+    },
+    description:
+      '15.00-second (1280×720 16:9) Split-Screen Minimal Slideshow commercial (Part 2 of 2) customized for Krugersdorp Painting (krugersdorppainting.co.za): mirrors the second half of the reference template with opposing dual-row conveyors, vertical banner transitions, 5-panel gallery layout, and 4-card outro spotlighting West Rand complexes, estates, body corporates, HOAs, and vacant unfurnished units & new builds managed directly by Rico.',
+  },
+  {
+    id: 'kdp-split-roof-exterior-4x5',
+    index: '64',
+    title: 'Krugersdorp Painting · Roof & Exterior (4:5 Vertical)',
+    tagline: '15.00s 4:5 Portrait Feed Bento Promo — Re-Architected Vertical Split-Screen Layout for Exterior Painting, Tiled & IBR Roof Coating & Free Site Quotes (076 471 9933)',
+    duration: KDP_SPLIT_DURATION,
+    totalFrames: KDP_SPLIT_TOTAL_FRAMES,
+    defaultAspect: '4:5',
+    nativeResolution: '1080×1350',
+    referenceVideoUrl: KDP_SPLIT_REFERENCE_URL,
+    acts: KDP_SPLIT_4X5_PART1_ACTS,
+    heroJumpTimes: {
+      'kdps1v-act-1': 1.9,
+      'kdps1v-act-2': 4.4,
+      'kdps1v-act-3': 7.2,
+      'kdps1v-act-4': 10.6,
+      'kdps1v-act-5': 13.5,
+    },
+    description:
+      '15.00-second native 4:5 vertical (1080×1350 HD / 720×900 preview) Split-Screen Minimal Bento commercial (Part 1 of 2) purpose-built for Instagram & Facebook portrait feeds — zero cropping! Re-architects every scene into balanced vertical tiers, interlocking staggered 2×2 bento cards, 2-column + wide banner prep/seal compositions, and a 3-tier vertical conversion outro for Krugersdorp Painting.',
+  },
+  {
+    id: 'kdp-split-estates-vacant-4x5',
+    index: '65',
+    title: 'Krugersdorp Painting · Estates & New Builds (4:5 Vertical)',
+    tagline: '15.00s 4:5 Portrait Feed Bento Promo — Re-Architected Vertical Split-Screen Layout for Estates, Body Corporates & Vacant Units / New Builds Only (076 471 9933)',
+    duration: KDP_SPLIT_DURATION,
+    totalFrames: KDP_SPLIT_TOTAL_FRAMES,
+    defaultAspect: '4:5',
+    nativeResolution: '1080×1350',
+    referenceVideoUrl: KDP_SPLIT_REFERENCE_URL,
+    acts: KDP_SPLIT_4X5_PART2_ACTS,
+    heroJumpTimes: {
+      'kdps2v-act-1': 1.5,
+      'kdps2v-act-2': 4.2,
+      'kdps2v-act-3': 7.5,
+      'kdps2v-act-4': 10.3,
+      'kdps2v-act-5': 13.5,
+    },
+    description:
+      '15.00-second native 4:5 vertical (1080×1350 HD / 720×900 preview) Split-Screen Minimal Bento commercial (Part 2 of 2) re-architected specifically for 4:5 social feeds with a 3-track opposing conveyor, vertical 3-tier vacant new-build banner lock, rotated top/bottom 5-panel editorial gallery, and full-width indigo CTA outro for Krugersdorp Painting.',
+  },
+  {
+    id: 'kdp-trendy-roof-exterior',
+    index: '66',
+    title: 'Krugersdorp Painting · Trendy Mosaic Roofs (16:9)',
+    tagline: '18.00s 16:9 Trendy Mosaic Intro (Part 1 of 2) — Roof Coating, Pressure Washing, Exterior Painting, Waterproofing & Free Site Quotes (076 471 9933)',
+    duration: KDP_TRENDY_DURATION,
+    totalFrames: KDP_TRENDY_TOTAL_FRAMES,
+    defaultAspect: '16:9',
+    nativeResolution: '1280×720',
+    referenceVideoUrl: KDP_TRENDY_REFERENCE_URL,
+    acts: KDP_TRENDY_PART1_ACTS,
+    heroJumpTimes: {
+      'kdpt1-act-1': 1.9,
+      'kdpt1-act-2': 5.1,
+      'kdpt1-act-3': 8.2,
+      'kdpt1-act-4': 11.4,
+      'kdpt1-act-5': 16.4,
+    },
+    description:
+      '18.00-second (1280×720 16:9) high-energy Trendy Mosaic Intro (Part 1 of 2) modeled directly on the reference video for Krugersdorp Painting (krugersdorppainting.co.za): deep plum-indigo (#170F30) void mosaic fly-in, brush-script intro, cross-slit 3×3 wall zoom with mixed bold+thin + hollow stroke typography ("ROOFCOATING"), 4-border mosaic frame pull-back, vertical kaleidoscope mirror-blur, 8-petal star-dot rosettes ("UVSHIELD"), opposing photo ribbons, RGB chromatic flashes, and signature plum logo outro.',
+  },
+  {
+    id: 'kdp-trendy-estates-vacant',
+    index: '67',
+    title: 'Krugersdorp Painting · Trendy Mosaic Estates (16:9)',
+    tagline: '18.00s 16:9 Trendy Mosaic Intro (Part 2 of 2) — Estates, Complexes, Body Corporates, HOAs & Vacant Units / New Builds Only (076 471 9933)',
+    duration: KDP_TRENDY_DURATION,
+    totalFrames: KDP_TRENDY_TOTAL_FRAMES,
+    defaultAspect: '16:9',
+    nativeResolution: '1280×720',
+    referenceVideoUrl: KDP_TRENDY_REFERENCE_URL,
+    acts: KDP_TRENDY_PART2_ACTS,
+    heroJumpTimes: {
+      'kdpt2-act-1': 2.6,
+      'kdpt2-act-2': 5.4,
+      'kdpt2-act-3': 9.1,
+      'kdpt2-act-4': 11.7,
+      'kdpt2-act-5': 16.4,
+    },
+    description:
+      '18.00-second (1280×720 16:9) high-energy Trendy Mosaic Intro (Part 2 of 2) mirroring the second half of the reference template for Krugersdorp Painting: edge-to-edge 2×2 quad horizon, 3-band architectural color/photo wipe, 5-plate high-speed whip-pan showcase across West Rand suburbs, multi-screen vacant-units mosaic pull-out, dark-void card punch-in ("ZEROMESS" + "OWNER-MANAGED BY RICO"), RGB chromatic split finale, and plum logo outro.',
+  },
+  {
+    id: 'kdp-trendy-roof-exterior-4x5',
+    index: '68',
+    title: 'Krugersdorp Painting · Trendy Mosaic Roofs (4:5 Vertical)',
+    tagline: '18.00s 4:5 Portrait Trendy Mosaic (Part 1 of 2) — Re-Architected Vertical Grids for Roof Coating, Exterior Painting & Waterproofing (076 471 9933)',
+    duration: KDP_TRENDY_DURATION,
+    totalFrames: KDP_TRENDY_TOTAL_FRAMES,
+    defaultAspect: '4:5',
+    nativeResolution: '1080×1350',
+    referenceVideoUrl: KDP_TRENDY_REFERENCE_URL,
+    acts: KDP_TRENDY_4X5_PART1_ACTS,
+    heroJumpTimes: {
+      'kdpt1v-act-1': 1.9,
+      'kdpt1v-act-2': 5.1,
+      'kdpt1v-act-3': 8.2,
+      'kdpt1v-act-4': 11.4,
+      'kdpt1v-act-5': 16.4,
+    },
+    description:
+      '18.00-second native 4:5 vertical (1080×1350 HD / 720×900 preview) Trendy Mosaic Intro (Part 1 of 2) re-architected from the ground up for Instagram & Facebook portrait feeds with zero cropping: tall 2×3 & 3×3 portrait mosaics, vertical opposing column ribbons, portrait-framed kaleidoscope mirror-blur, 8-petal star-dot rosettes, and crisp mobile-legible Krugersdorp Painting endcard.',
+  },
+  {
+    id: 'kdp-trendy-estates-vacant-4x5',
+    index: '69',
+    title: 'Krugersdorp Painting · Trendy Mosaic Estates (4:5 Vertical)',
+    tagline: '18.00s 4:5 Portrait Trendy Mosaic (Part 2 of 2) — Re-Architected Vertical Wipes & Whip-Pans for Estates, Complexes & Vacant New Builds (076 471 9933)',
+    duration: KDP_TRENDY_DURATION,
+    totalFrames: KDP_TRENDY_TOTAL_FRAMES,
+    defaultAspect: '4:5',
+    nativeResolution: '1080×1350',
+    referenceVideoUrl: KDP_TRENDY_REFERENCE_URL,
+    acts: KDP_TRENDY_4X5_PART2_ACTS,
+    heroJumpTimes: {
+      'kdpt2v-act-1': 2.6,
+      'kdpt2v-act-2': 5.4,
+      'kdpt2v-act-3': 9.1,
+      'kdpt2v-act-4': 11.7,
+      'kdpt2v-act-5': 16.4,
+    },
+    description:
+      '18.00-second native 4:5 vertical (1080×1350 HD / 720×900 preview) Trendy Mosaic Intro (Part 2 of 2) re-architected natively for portrait social feeds: 2×3 portrait quad horizon, 3-band horizontal architectural wipes, alternating vertical & horizontal whip-pans, tall portrait void-box punch-in, RGB chromatic flash, and Krugersdorp Painting 076 471 9933 endcard.',
+  },
+  {
+    id: 'kdp-mmg-dark-16x9',
+    index: '70',
+    title: 'Krugersdorp Painting · Clip 1 Dark Bento (16:9)',
+    tagline: '21.00s 16:9 Dark-Mode Acid-Lime Bento (Clip 1 of 3) — Exterior House Painting, Tiled & IBR Roof Coating, Pressure Wash Prep & Waterproofing (076 471 9933)',
+    duration: KDP_MMG_DARK_DURATION,
+    totalFrames: KDP_MMG_DARK_TOTAL_FRAMES,
+    defaultAspect: '16:9',
+    nativeResolution: '1280×720',
+    referenceVideoUrl: KDP_MMG_REFERENCE_URL,
+    acts: KDP_MMG_DARK_ACTS,
+    heroJumpTimes: {
+      'kdpmmg1-act-1': 2.8,
+      'kdpmmg1-act-2': 7.4,
+      'kdpmmg1-act-3': 11.4,
+      'kdpmmg1-act-4': 15.6,
+      'kdpmmg1-act-5': 19.6,
+    },
+    description:
+      '21.00-second (1280×720 16:9) Dark-Mode Bento commercial (Clip 1 of 3) modeled on the opening section of the Multi-Screen Slideshow reference for Krugersdorp Painting: pitch-black canvas, 20px rounded photo cards, B&W-to-color reveal wipes, electric Acid-Lime (#D2FF00) accent blocks, URL pills, circled (R) seal, and 110 BPM dark trap-house groove showcasing exterior walls, roof coating & waterproofing.',
+  },
+  {
+    id: 'kdp-mmg-circles-16x9',
+    index: '71',
+    title: 'Krugersdorp Painting · Clip 2 Circle Orbitals (16:9)',
+    tagline: '20.00s 16:9 Circular Orbital & Curved-Arc Showcase (Clip 2 of 3) — Estates, Complexes, Body Corporates, HOAs & Owner-Managed by Rico (076 471 9933)',
+    duration: KDP_MMG_CIRCLES_DURATION,
+    totalFrames: KDP_MMG_CIRCLES_TOTAL_FRAMES,
+    defaultAspect: '16:9',
+    nativeResolution: '1280×720',
+    referenceVideoUrl: KDP_MMG_REFERENCE_URL,
+    acts: KDP_MMG_CIRCLES_ACTS,
+    heroJumpTimes: {
+      'kdpmmg2-act-1': 2.2,
+      'kdpmmg2-act-2': 6.0,
+      'kdpmmg2-act-3': 10.0,
+      'kdpmmg2-act-4': 13.8,
+      'kdpmmg2-act-5': 18.2,
+    },
+    description:
+      '20.00-second (1280×720 16:9) Black-Void Circular Orbital showcase (Clip 2 of 3) modeled on the middle section of the Multi-Screen Slideshow reference for Krugersdorp Painting: eclipse circle bloom with curved Acid-Lime perimeter text ("ESTATES & COMPLEXES"), 9-portal orbital constellation, floating neon lime spheres spotlighting Rico, emerald fluted-glass suburb cluster, and 3-circle architectural carousel finale.',
+  },
+  {
+    id: 'kdp-mmg-light-16x9',
+    index: '72',
+    title: 'Krugersdorp Painting · Clip 3 Light Bento (16:9)',
+    tagline: '19.50s 16:9 Crisp Gallery-White Bento (Clip 3 of 3) — Vacant Units & New Builds Only, Move-In Ready Turnovers & Free Site Quotes (076 471 9933)',
+    duration: KDP_MMG_LIGHT_DURATION,
+    totalFrames: KDP_MMG_LIGHT_TOTAL_FRAMES,
+    defaultAspect: '16:9',
+    nativeResolution: '1280×720',
+    referenceVideoUrl: KDP_MMG_REFERENCE_URL,
+    acts: KDP_MMG_LIGHT_ACTS,
+    heroJumpTimes: {
+      'kdpmmg3-act-1': 2.3,
+      'kdpmmg3-act-2': 6.2,
+      'kdpmmg3-act-3': 10.1,
+      'kdpmmg3-act-4': 14.0,
+      'kdpmmg3-act-5': 17.6,
+    },
+    description:
+      '19.50-second (1280×720 16:9) Light-Mode White Bento commercial (Clip 3 of 3) modeled on the closing section of the Multi-Screen Slideshow reference for Krugersdorp Painting: crisp #FFFFFF canvas, jet-black typography cards, Acid-Lime badges & long arrows, and 118 BPM upbeat nu-disco groove built specifically around vacant units, new builds only, and rapid move-in turnovers.',
+  },
+  {
+    id: 'kdp-mmg-dark-4x5',
+    index: '73',
+    title: 'Krugersdorp Painting · Clip 1 Dark Bento (4:5 Vertical)',
+    tagline: '21.00s 4:5 Portrait Dark-Mode Acid-Lime Bento (Clip 1 of 3) — Re-Architected Vertical Grids for Exterior Painting, Roof Coating & Waterproofing (076 471 9933)',
+    duration: KDP_MMG_DARK_DURATION,
+    totalFrames: KDP_MMG_DARK_TOTAL_FRAMES,
+    defaultAspect: '4:5',
+    nativeResolution: '1080×1350',
+    referenceVideoUrl: KDP_MMG_REFERENCE_URL,
+    acts: KDP_MMG_DARK_4X5_ACTS,
+    heroJumpTimes: {
+      'kdpmmg1v-act-1': 2.8,
+      'kdpmmg1v-act-2': 7.4,
+      'kdpmmg1v-act-3': 11.4,
+      'kdpmmg1v-act-4': 15.6,
+      'kdpmmg1v-act-5': 19.6,
+    },
+    description:
+      '21.00-second native 4:5 vertical (1080×1350 HD / 720×900 preview) Dark-Mode Acid-Lime Bento commercial (Clip 1 of 3) re-architected from scratch for Instagram & Facebook portrait feeds with zero cropping: tall 3-tier stacks, interlocking 2×2 roof/prep splits, vertical B&W-to-color craft columns, and bold circled-(R) conversion outro.',
+  },
+  {
+    id: 'kdp-mmg-circles-4x5',
+    index: '74',
+    title: 'Krugersdorp Painting · Clip 2 Circle Orbitals (4:5 Vertical)',
+    tagline: '20.00s 4:5 Portrait Circular Orbital Showcase (Clip 2 of 3) — Re-Architected Vertical Constellations for Estates, Body Corporates & HOAs (076 471 9933)',
+    duration: KDP_MMG_CIRCLES_DURATION,
+    totalFrames: KDP_MMG_CIRCLES_TOTAL_FRAMES,
+    defaultAspect: '4:5',
+    nativeResolution: '1080×1350',
+    referenceVideoUrl: KDP_MMG_REFERENCE_URL,
+    acts: KDP_MMG_CIRCLES_4X5_ACTS,
+    heroJumpTimes: {
+      'kdpmmg2v-act-1': 2.2,
+      'kdpmmg2v-act-2': 6.0,
+      'kdpmmg2v-act-3': 10.0,
+      'kdpmmg2v-act-4': 13.8,
+      'kdpmmg2v-act-5': 18.2,
+    },
+    description:
+      '20.00-second native 4:5 vertical (1080×1350 HD / 720×900 preview) Circular Orbital showcase (Clip 2 of 3) re-architected natively for portrait social feeds: diagonal vertical eclipse bloom with safe curved Acid-Lime arc typography, tall 9-portal diamond constellation, vertical spotlight portrait, and 3-circle pyramid brand lockup.',
+  },
+  {
+    id: 'kdp-mmg-light-4x5',
+    index: '75',
+    title: 'Krugersdorp Painting · Clip 3 Light Bento (4:5 Vertical)',
+    tagline: '19.50s 4:5 Portrait Gallery-White Bento (Clip 3 of 3) — Re-Architected Vertical Stack for Vacant Units, New Builds Only & Free Quotes (076 471 9933)',
+    duration: KDP_MMG_LIGHT_DURATION,
+    totalFrames: KDP_MMG_LIGHT_TOTAL_FRAMES,
+    defaultAspect: '4:5',
+    nativeResolution: '1080×1350',
+    referenceVideoUrl: KDP_MMG_REFERENCE_URL,
+    acts: KDP_MMG_LIGHT_4X5_ACTS,
+    heroJumpTimes: {
+      'kdpmmg3v-act-1': 2.3,
+      'kdpmmg3v-act-2': 6.2,
+      'kdpmmg3v-act-3': 10.1,
+      'kdpmmg3v-act-4': 14.0,
+      'kdpmmg3v-act-5': 17.6,
+    },
+    description:
+      '19.50-second native 4:5 vertical (1080×1350 HD / 720×900 preview) Crisp White Light-Mode Bento commercial (Clip 3 of 3) purpose-built for portrait feeds: vertical black & acid-lime editorial tiers, sunlit empty-interior banners, tall craft side column, and 5-panel gallery-white conversion finale.',
+  },
+  {
+    id: 'kdp-tnf-thermo-9x16',
+    index: '76',
+    title: 'Krugersdorp Painting · Split-Pulse 01 (9:16 Vertical)',
+    tagline: '15.00s 9:16 Reels/TikTok Kinetic Editorial — EXTERIOR. / WATERPROOF. / FLAWLESS. · Split-Worlds, Framed Strip Hero Cuts & 4-Tile Scatter (076 471 9933)',
+    duration: KDP_TNF_DURATION,
+    totalFrames: KDP_TNF_TOTAL_FRAMES,
+    defaultAspect: '9:16',
+    nativeResolution: '720×1280',
+    referenceVideoUrl: KDP_TNF_THERMO_REFERENCE_URL,
+    acts: KDP_TNF_THERMO_ACTS,
+    heroJumpTimes: {
+      'kdptnf1-act-1': 2.0,
+      'kdptnf1-act-2': 3.5,
+      'kdptnf1-act-3': 8.6,
+      'kdptnf1-act-4': 12.4,
+      'kdptnf1-act-5': 13.6,
+    },
+    description:
+      '15.00-second (720×1280 9:16) high-impact vertical kinetic spot for Krugersdorp Painting modeled on the Thermoball editorial rhythm: 50/50 split-world opener & 3-band sliding offset collage, mottled matte-charcoal Swiss title cards (EXTERIOR. / WATERPROOF. / FLAWLESS.), top/bottom framed strip hero cuts, double-time progressive zoom strobe cuts, staggered 4-tile dark grid scatter, and dual-column editorial endcard with 076 471 9933.',
+  },
+  {
+    id: 'kdp-tnf-nuptse-9x16',
+    index: '77',
+    title: 'Krugersdorp Painting · Cobalt Pillar 02 (9:16 Vertical)',
+    tagline: '15.00s 9:16 Reels/TikTok Cobalt Block Editorial — ROOFING. / ESTATES. / FOREVER. · Narrow Pillar, 3-Row IBR Bands & Macro Tile Sheen (076 471 9933)',
+    duration: KDP_TNF_DURATION,
+    totalFrames: KDP_TNF_TOTAL_FRAMES,
+    defaultAspect: '9:16',
+    nativeResolution: '720×1280',
+    referenceVideoUrl: KDP_TNF_NUPTSE_REFERENCE_URL,
+    acts: KDP_TNF_NUPTSE_ACTS,
+    heroJumpTimes: {
+      'kdptnf2-act-1': 1.1,
+      'kdptnf2-act-2': 3.0,
+      'kdptnf2-act-3': 5.5,
+      'kdptnf2-act-4': 7.8,
+      'kdptnf2-act-5': 13.0,
+    },
+    description:
+      '15.00-second (720×1280 9:16) vertical editorial spot for Krugersdorp Painting modeled on the Nuptse campaign choreography: narrow vertical pillar reveal expanding into a 50/50 roof & cobalt-brick split, Swiss blackout cards (ROOFING. / ESTATES. / FOREVER.), 3-row corrugated cobalt IBR horizontal bands, solid Cobalt Blue & matte-black flanks framing Rico & vacant builds, extreme concrete roof tile macro sheen, 2-tile diagonal scatter, and dual-column editorial lockup.',
+  },
+  {
+    id: 'kdp-tnf-thermo-4x5',
+    index: '78',
+    title: 'Krugersdorp Painting · Split-Pulse 01 (4:5 Vertical)',
+    tagline: '15.00s 4:5 Portrait Feed Re-Architecture — EXTERIOR. / WATERPROOF. / FLAWLESS. · Re-Balanced Wide Gallery Strips & 4×3 Scatter (076 471 9933)',
+    duration: KDP_TNF_DURATION,
+    totalFrames: KDP_TNF_TOTAL_FRAMES,
+    defaultAspect: '4:5',
+    nativeResolution: '1080×1350',
+    referenceVideoUrl: KDP_TNF_THERMO_REFERENCE_URL,
+    acts: KDP_TNF_THERMO_4X5_ACTS,
+    heroJumpTimes: {
+      'kdptnf1v-act-1': 2.0,
+      'kdptnf1v-act-2': 3.5,
+      'kdptnf1v-act-3': 8.6,
+      'kdptnf1v-act-4': 12.4,
+      'kdptnf1v-act-5': 13.6,
+    },
+    description:
+      '15.00-second native 4:5 portrait (1080×1350 HD / 720×900 preview) re-architected version of Split-Pulse 01 built specifically for Instagram & Facebook portrait feeds with zero cropping: re-proportioned asymmetric 48/52 split opener, balanced 14.5% top/bottom gallery strips framing exterior & craft heroes, 4×3 scattered dark grid matrix, and wide dual-column Krugersdorp Painting lockup.',
+  },
+  {
+    id: 'kdp-tnf-nuptse-4x5',
+    index: '79',
+    title: 'Krugersdorp Painting · Cobalt Pillar 02 (4:5 Vertical)',
+    tagline: '15.00s 4:5 Portrait Feed Re-Architecture — ROOFING. / ESTATES. / FOREVER. · Wide 58% Hero Column & Cobalt Architectural Flanks (076 471 9933)',
+    duration: KDP_TNF_DURATION,
+    totalFrames: KDP_TNF_TOTAL_FRAMES,
+    defaultAspect: '4:5',
+    nativeResolution: '1080×1350',
+    referenceVideoUrl: KDP_TNF_NUPTSE_REFERENCE_URL,
+    acts: KDP_TNF_NUPTSE_4X5_ACTS,
+    heroJumpTimes: {
+      'kdptnf2v-act-1': 1.1,
+      'kdptnf2v-act-2': 3.0,
+      'kdptnf2v-act-3': 5.5,
+      'kdptnf2v-act-4': 7.8,
+      'kdptnf2v-act-5': 13.0,
+    },
+    description:
+      '15.00-second native 4:5 portrait (1080×1350 HD / 720×900 preview) re-architected version of Cobalt Pillar 02 built natively for portrait feeds with zero cropping: tall 22%×58% opening portal expanding into balanced portrait splits, 24%/50%/26% horizontal IBR bands, wider 58% centered vertical column flanked by bold 21% cobalt & charcoal blocks, 34%-tall diagonal 2-tile scatter, and wide editorial lockup.',
+  },
+  {
+    id: 'kdp-cardflip-9x16',
+    index: '80',
+    title: 'Krugersdorp Painting · 3D Postcard Flip (9:16 Vertical)',
+    tagline: '12.50s 9:16 Reels/TikTok 3D Optical Postcard Carousel — Oversized 69% Card Photo Window, Zero Subtext/Icons, Exterior · Roof · Estates · Vacant · Rico (076 471 9933)',
+    duration: KDP_CARDFLIP_DURATION,
+    totalFrames: KDP_CARDFLIP_TOTAL_FRAMES,
+    defaultAspect: '9:16',
+    nativeResolution: '720×1280',
+    referenceVideoUrl: KDP_CARDFLIP_REFERENCE_URL,
+    acts: KDP_CARDFLIP_9X16_ACTS,
+    heroJumpTimes: {
+      'kdpcf-act-1': 0.55,
+      'kdpcf-act-2': 3.05,
+      'kdpcf-act-3': 5.55,
+      'kdpcf-act-4': 8.05,
+      'kdpcf-act-5': 10.55,
+    },
+    description:
+      '12.50-second seamless looping 9:16 vertical (720×1280) 3D Postcard Flip Carousel for Krugersdorp Painting: continuous full-bleed right-to-left architectural photography paired with a centered warm-cream (#F5F3EC) floating postcard executing projective 3D Y-axis 180° flips right as each vertical seam passes behind the card. Customized with zero subtext or icons and an oversized 69%-tall rounded photo aperture paired with bold Fraunces display headlines across Exterior Painting, Roof Coating, Estates & Complexes, Vacant & New Builds, and Krugersdorp Painting (076 471 9933).',
+  },
+  {
+    id: 'kdp-cardflip-4x5',
+    index: '81',
+    title: 'Krugersdorp Painting · 3D Postcard Flip (4:5 Vertical)',
+    tagline: '12.50s 4:5 Portrait Feed 3D Optical Postcard Carousel — Native 4:5 Card Geometry (Zero Cropping), Oversized Photo Window & Zero Subtext/Icons (076 471 9933)',
+    duration: KDP_CARDFLIP_DURATION,
+    totalFrames: KDP_CARDFLIP_TOTAL_FRAMES,
+    defaultAspect: '4:5',
+    nativeResolution: '1080×1350',
+    referenceVideoUrl: KDP_CARDFLIP_REFERENCE_URL,
+    acts: KDP_CARDFLIP_4X5_ACTS,
+    heroJumpTimes: {
+      'kdpcf4x5-act-1': 0.55,
+      'kdpcf4x5-act-2': 3.05,
+      'kdpcf4x5-act-3': 5.55,
+      'kdpcf4x5-act-4': 8.05,
+      'kdpcf4x5-act-5': 10.55,
+    },
+    description:
+      '12.50-second seamless looping native 4:5 vertical (1080×1350 HD / 720×900 preview) 3D Postcard Flip Carousel purpose-built for Instagram & Facebook portrait feeds with zero cropping: matches the reference postcard proportion (52%W × 62%H) while eliminating all bottom subtext & icon clutter and expanding the inner rounded photo window to 69% of card height so there is zero wasted white space.',
+  },
+  {
+    id: 'kdp-stack-9x16',
+    index: '82',
+    title: 'Krugersdorp Painting · 3D Vertical Card Stack (9:16 Vertical)',
+    tagline: '12.00s 9:16 Reels/TikTok 3D Perspective Rolodex Card Stack — 6 Exclusive Documentary Trade Photos + 2 Alabaster Editorial Type Cards (#Krugersdorp / Painting ↓ & HOMES · 076 471 9933)',
+    duration: KDP_STACK_DURATION,
+    totalFrames: KDP_STACK_TOTAL_FRAMES,
+    defaultAspect: '9:16',
+    nativeResolution: '720×1280',
+    referenceVideoUrl: KDP_STACK_REFERENCE_URL,
+    acts: KDP_STACK_9X16_ACTS,
+    heroJumpTimes: {
+      'kdpstk-act-1': 0.2,
+      'kdpstk-act-2': 3.2,
+      'kdpstk-act-3': 4.7,
+      'kdpstk-act-4': 7.7,
+      'kdpstk-act-5': 10.7,
+    },
+    description:
+      '12.00-second seamless looping 9:16 vertical (720×1280) 3D Vertical Card-Stack Rolodex for Krugersdorp Painting on a pitch-black (#000000) stage: 8 rounded portrait cards cascade with 3 recessed depth tiers above and below the active front frame, alternating 6 brand-new 100% exclusive documentary West Rand trade photos (complex finish, scraping blistered plaster, roof ridge mortar, rising-damp block-brush slurry, cornice sash cut-in, meranti UV sealer) with 2 signature alabaster (#EDEDED) typographic hero cards (#Krugersdorp / Painting ↓ and HOMES · 076 471 9933).',
+  },
+  {
+    id: 'kdp-stack-4x5',
+    index: '83',
+    title: 'Krugersdorp Painting · 3D Vertical Card Stack (4:5 Vertical)',
+    tagline: '12.00s 4:5 Portrait Feed 3D Perspective Rolodex Card Stack — Native 4:5 Stack Geometry (Zero Cropping), 6 Exclusive Trade Photos + 2 Editorial Type Cards (076 471 9933)',
+    duration: KDP_STACK_DURATION,
+    totalFrames: KDP_STACK_TOTAL_FRAMES,
+    defaultAspect: '4:5',
+    nativeResolution: '1080×1350',
+    referenceVideoUrl: KDP_STACK_REFERENCE_URL,
+    acts: KDP_STACK_4X5_ACTS,
+    heroJumpTimes: {
+      'kdpstk4x5-act-1': 0.2,
+      'kdpstk4x5-act-2': 3.2,
+      'kdpstk4x5-act-3': 4.7,
+      'kdpstk4x5-act-4': 7.7,
+      'kdpstk4x5-act-5': 10.7,
+    },
+    description:
+      '12.00-second seamless looping native 4:5 vertical (1080×1350 HD / 720×900 preview) 3D Vertical Card-Stack Rolodex re-architected for Instagram & Facebook portrait feeds with zero cropping: preserves all 3 recessed top/bottom perspective depth tiers, cast shadows, 6 exclusive Krugersdorp Painting documentary photos, and both calligraphic-grotesque alabaster typography cards.',
+  },
+  {
+    id: 'kdp-dynamic-9x16',
+    index: '84',
+    title: 'Krugersdorp Painting · Dynamic Kinetic Opener (9:16 Vertical)',
+    tagline: '22.00s 9:16 Reels/TikTok Fast-Cut Kinetic Opener — 9 Rhythm-Synced Motion Scenes over Midnight Indigo (#0B0414→#00174A), 6 Exclusive Logic-Proof Krugersdorp Photos & Photo-Masked Knockout Endcard',
+    duration: KDP_DYNAMIC_DURATION,
+    totalFrames: KDP_DYNAMIC_TOTAL_FRAMES,
+    defaultAspect: '9:16',
+    nativeResolution: '720×1280',
+    referenceVideoUrl: KDP_DYNAMIC_REFERENCE_URL,
+    acts: KDP_DYNAMIC_9X16_ACTS,
+    heroJumpTimes: {
+      'kdpdyn-act-1': 0.35,
+      'kdpdyn-act-2': 6.45,
+      'kdpdyn-act-3': 11.4,
+      'kdpdyn-act-4': 15.6,
+      'kdpdyn-act-5': 18.6,
+    },
+    description:
+      '22.00-second 9:16 vertical (720×1280) high-energy Dynamic Kinetic Opener for Krugersdorp Painting over a signature midnight-indigo gradient (#0B0414→#00174A): recreates all 9 reference kinetic choreography beats — full-bleed to centered portrait zoom-out, horizontal wipe with italic stacked echo, whip-cut tracking expansion, diagonally offset dual collage with deep-navy typography flip, -13° tilted slash into a 3-layer stepped offset depth-echo card trail, 3-column horizontal panoramic filmstrip under giant hollow white-outlined type, -20° rotating pure-white photo-masked knockout typography sheet, and midnight-indigo brand & phone lockup (076 471 9933) — powered by 6 brand-new, 100% exclusive logic-proof Krugersdorp jobsite photos.',
+  },
+  {
+    id: 'kdp-dynamic-4x5',
+    index: '85',
+    title: 'Krugersdorp Painting · Dynamic Kinetic Opener (4:5 Vertical)',
+    tagline: '22.00s 4:5 Portrait Feed Fast-Cut Kinetic Opener — Native 4:5 Feed Geometry (Zero Cropping), All 9 Kinetic Motion Beats, 6 Exclusive Krugersdorp Photos & Photo-Masked Knockout Sheet',
+    duration: KDP_DYNAMIC_DURATION,
+    totalFrames: KDP_DYNAMIC_TOTAL_FRAMES,
+    defaultAspect: '4:5',
+    nativeResolution: '1080×1350',
+    referenceVideoUrl: KDP_DYNAMIC_REFERENCE_URL,
+    acts: KDP_DYNAMIC_4X5_ACTS,
+    heroJumpTimes: {
+      'kdpdyn4x5-act-1': 0.35,
+      'kdpdyn4x5-act-2': 6.45,
+      'kdpdyn4x5-act-3': 11.4,
+      'kdpdyn4x5-act-4': 15.6,
+      'kdpdyn4x5-act-5': 18.6,
+    },
+    description:
+      '22.00-second native 4:5 vertical (1080×1350 HD / 720×900 preview) Dynamic Kinetic Opener purpose-built for Instagram & Facebook portrait feeds with zero cropping: preserves every kinetic move — centered portrait pull-back, dual stacked italic echo, diagonally offset collage with navy type flip, -13° tilted slash + 3-layer stepped echo trail, 3-column panoramic filmstrip with hollow outlined typography, -20° rotating white photo-masked knockout sheet, and midnight-indigo contact lockup (076 471 9933).',
+  },
+  {
+    id: 'aor-radius-arms-9x16',
+    index: '86',
+    title: 'Absolute Offroad · Land Cruiser Radius Arms 3D (9:16 Vertical)',
+    tagline:
+      '11.00s 9:16 True 3D Three.js WebGL Commercial — CAD-Accurate 3D Extruded Steel Radius Arms, Live Any-Colour PBR Powder Coat, 3D Camera Angles & 3D Glossy Liquid Splash Finale',
+    duration: AOR_RADIUS_ARMS_DURATION,
+    totalFrames: AOR_RADIUS_ARMS_TOTAL_FRAMES,
+    defaultAspect: '9:16',
+    nativeResolution: '720×1280',
+    referenceVideoUrl: AOR_RADIUS_ARMS_REFERENCE_URL,
+    acts: AOR_RADIUS_ARMS_SCENES,
+    heroJumpTimes: {
+      'aorarm-act-1': 0.95,
+      'aorarm-act-2': 2.75,
+      'aorarm-act-3': 4.18,
+      'aorarm-act-4': 5.22,
+      'aorarm-act-5': 9.85,
+    },
+    description:
+      '11.00-second 9:16 vertical true 3D Three.js WebGL product commercial for Absolute Offroad Toyota Land Cruiser Heavy-Duty Radius Arms: modeled in full 3D with chamfered steel plate geometry, 3 hollow cylindrical bushing sleeves, weld collars, and dual-sided raised ABSOLUTE OFFROAD stencil badges — supporting instant PBR powder-coat colour switching, hammer/gloss finishes, interactive 3D camera inspection views, and a pure 3D liquid paint splash finale.',
+  },
+  {
+    id: 'aor-radius-arms-4x5',
+    index: '87',
+    title: 'Absolute Offroad · Land Cruiser Radius Arms 3D (4:5 Vertical)',
+    tagline:
+      '11.00s 4:5 Native Portrait Feed True 3D Three.js WebGL Commercial — CAD 3D Radius Arms, Live Any-Colour PBR Powder Coat, 3D Camera Modes & Pure 3D Liquid Splash Finale',
+    duration: AOR_RADIUS_ARMS_DURATION,
+    totalFrames: AOR_RADIUS_ARMS_TOTAL_FRAMES,
+    defaultAspect: '4:5',
+    nativeResolution: '1080×1350',
+    referenceVideoUrl: AOR_RADIUS_ARMS_REFERENCE_URL,
+    acts: AOR_RADIUS_ARMS_4X5_SCENES,
+    heroJumpTimes: {
+      'aorarm4x5-act-1': 0.95,
+      'aorarm4x5-act-2': 2.75,
+      'aorarm4x5-act-3': 4.18,
+      'aorarm4x5-act-4': 5.22,
+      'aorarm4x5-act-5': 9.85,
+    },
+    description:
+      '11.00-second native 4:5 portrait feed true 3D Three.js WebGL commercial (1080×1350 HD) for Absolute Offroad Toyota Land Cruiser Radius Arms with zero cropping: full 3D tumbling V-lineup, zero-G 3D diagonal trio, whip-pan colour carousel, beat-locked 3D macro colour swaps, and pure 3D glossy liquid splash burst.',
+  },
+  {
+    id: 'kdp-logo-sable',
+    index: '88',
+    title: 'Krugersdorp Painting · Kinetic Polarity Logo Reveal',
+    tagline:
+      '6.50s Sable-Concept Polarity Iris & Paint-Roller Bloom — Smooth Feathered Centerline K → D → Roller Reveal, Oversized Mobile-Readable 076 471 9933 & 3.75s Contact Hold',
+    duration: KDP_LOGO_SABLE_DURATION,
+    totalFrames: KDP_LOGO_SABLE_TOTAL_FRAMES,
+    defaultAspect: '4:5',
+    nativeResolution: '1080×1350',
+    referenceVideoUrl: KDP_LOGO_SABLE_REFERENCE_URL,
+    acts: KDP_LOGO_SABLE_ACTS,
+    heroJumpTimes: {
+      'kdpls-act-1': 0.14,
+      'kdpls-act-2': 0.56,
+      'kdpls-act-3': 1.48,
+      'kdpls-act-4': 2.42,
+      'kdpls-act-5': 4.15,
+    },
+    description:
+      '6.50-second (390 frames @ 60fps, native 4:5 portrait) kinetic logo reveal customized for Krugersdorp Painting using their real KD + Paint Roller PNG dynamically re-tinted via offscreen alpha compositing: smooth round-capped feathered centerline trim-paths eliminate hard mask edges across K, the continuous K→D ribbon, D inner bar, rounded roller sleeve, and bent wire handle before blooming radially outward from the paint roller head into a full 3.75-second mobile-readable brand & 076 471 9933 contact hold.',
+  },
+  {
+    id: 'as-brokers-risk-ad',
+    index: '89',
+    title: 'AS Brokers CC · Business Risk Review Ad',
+    tagline:
+      '18.60s 9:16 Commercial — 3D Rising Phone Claim Hook, 9-Card 3D Coverage-Gap Burst, Radar Pivot, Obsidian Teal Orb & 4-Pillar Business Risk Review Window',
+    duration: AS_BROKERS_DURATION,
+    totalFrames: AS_BROKERS_TOTAL_FRAMES,
+    defaultAspect: '9:16',
+    nativeResolution: '720×1280',
+    referenceVideoUrl: AS_BROKERS_REFERENCE_URL,
+    acts: AS_BROKERS_ACTS,
+    heroJumpTimes: {
+      'asb-act-1': 1.15,
+      'asb-act-2': 3.65,
+      'asb-act-3': 7.55,
+      'asb-act-4': 13.75,
+      'asb-act-5': 17.1,
+    },
+    description:
+      'Custom 18.60-second (1,116 frames @ 60fps) motion commercial built for AS Brokers CC (Authorised FSP 17273 · Independent Commercial Brokers since 1998, Krugersdorp): adapts the viral 3D-phone → notification-storm → radar-pivot → obsidian-orb-UI → kinetic-punchline blueprint to AS Brokers’ flagship Business Risk Review & Commercial Insurance proposition, highlighting hidden underinsurance clauses, fleet & cyber gaps, independent market comparison (Santam, Bryte, King Price), and a bold mobile-readable CTA (011 954 6641 · WhatsApp 066 227 6044 · asbrokers.co.za).',
+  },
 ];
+
+export const STUDIO_LIBRARY: ProjectMeta[] = RAW_STUDIO_LIBRARY.map((p) => {
+  if (!isKdp4x5OutroProjectId(p.id)) return p;
+  const handoff = getKdp4x5OutroHandoff(p.id);
+  const outroStart = getKdp4x5OutroStart(p.id);
+  const introActId = `${p.id}-kinetic-intro`;
+  const outroActId = `${p.id}-circle-outro`;
+  const shiftedJumps: Record<string, number> = {
+    [introActId]: 0.92,
+  };
+  Object.entries(p.heroJumpTimes).forEach(([k, v]) => {
+    shiftedJumps[k] = Number((v + KDP_INTRO_DURATION).toFixed(2));
+  });
+  shiftedJumps[outroActId] = Number((outroStart + 3.2).toFixed(2));
+  return {
+    ...p,
+    duration: getKdp4x5TotalDuration(p.id),
+    totalFrames: getKdp4x5TotalFrames(p.id),
+    acts: wrapKdp4x5ActsWithIntroAndOutro(p.acts, handoff, introActId, outroActId),
+    heroJumpTimes: shiftedJumps,
+  };
+});
 
 export function getProjectById(id: ProjectId): ProjectMeta {
   return STUDIO_LIBRARY.find((p) => p.id === id) ?? STUDIO_LIBRARY[STUDIO_LIBRARY.length - 1];

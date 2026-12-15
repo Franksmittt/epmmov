@@ -174,10 +174,110 @@ import {
   FitOneFiveSoundEngine,
   renderFitOneFiveOfflineAudioBuffer,
 } from './engine/fitOneFiveSoundEngine';
+import {
+  CokeBottleSoundEngine,
+  renderCokeBottleOfflineAudioBuffer,
+} from './audio/cokeBottleSoundEngine';
+import {
+  CokeNoirSoundEngine,
+  renderCokeNoirOfflineAudioBuffer,
+} from './audio/cokeNoirSoundEngine';
+import {
+  TheatreDrosteSoundEngine,
+  renderTheatreDrosteOfflineAudioBuffer,
+} from './audio/theatreDrosteSoundEngine';
+import {
+  BrutalistOrbSoundEngine,
+  renderBrutalistOrbOfflineAudioBuffer,
+} from './audio/brutalistOrbSoundEngine';
+import {
+  ZippoFireSoundEngine,
+  renderZippoFireOfflineAudioBuffer,
+} from './audio/zippoFireSoundEngine';
+import {
+  PowerPlusSoundEngine,
+  renderPowerPlusOfflineAudioBuffer,
+} from './audio/powerPlusSoundEngine';
+import {
+  MangaBatterySoundEngine,
+  renderMangaBatteryOfflineAudioBuffer,
+} from './audio/mangaBatterySoundEngine';
+import {
+  TvForestSoundEngine,
+  renderTvForestOfflineAudioBuffer,
+} from './audio/tvForestSoundEngine';
+import {
+  BorderBustSoundEngine,
+  renderBorderBustOfflineAudioBuffer,
+  setBorderBustVoiceoverUrl,
+} from './audio/borderBustSoundEngine';
+import {
+  MaumelaFreezeSoundEngine,
+  renderMaumelaFreezeOfflineAudioBuffer,
+  setMaumelaFreezeVoiceoverUrl,
+} from './audio/maumelaFreezeSoundEngine';
+import {
+  MosselBaySoundEngine,
+  renderMosselBayOfflineAudioBuffer,
+  setMosselBayVoiceoverUrl,
+} from './audio/mosselBaySoundEngine';
+import {
+  PretoriaSoundEngine,
+  renderPretoriaOfflineAudioBuffer,
+  setPretoriaVoiceoverUrl,
+} from './audio/pretoriaSoundEngine';
+import {
+  KdpSplitSoundEngine,
+  renderKdpSplitOfflineAudioBuffer,
+} from './audio/kdpSplitSoundEngine';
+import {
+  KdpTrendySoundEngine,
+  renderKdpTrendyOfflineAudioBuffer,
+} from './audio/kdpTrendySoundEngine';
+import {
+  KdpMmgSoundEngine,
+  renderKdpMmgOfflineAudioBuffer,
+} from './audio/kdpMmgSoundEngine';
+import {
+  KdpTnfSoundEngine,
+  renderKdpTnfOfflineAudioBuffer,
+} from './audio/kdpTnfSoundEngine';
+import {
+  KdpCardFlipSoundEngine,
+  renderKdpCardFlipOfflineAudioBuffer,
+} from './audio/kdpCardFlipSoundEngine';
+import {
+  KdpStackSoundEngine,
+  renderKdpStackOfflineAudioBuffer,
+} from './audio/kdpStackSoundEngine';
+import {
+  KdpDynamicSoundEngine,
+  renderKdpDynamicOfflineAudioBuffer,
+} from './audio/kdpDynamicSoundEngine';
+import {
+  AorRadiusArmsSoundEngine,
+  renderAorRadiusArmsOfflineAudioBuffer,
+} from './audio/aorRadiusArmsSoundEngine';
+import {
+  KdpLogoSableSoundEngine,
+  renderKdpLogoSableOfflineAudioBuffer,
+  stitchBodyWithKdpOutroAudioBuffer,
+} from './audio/kdpLogoSableSoundEngine';
+import {
+  AsBrokersSoundEngine,
+  renderAsBrokersOfflineAudioBuffer,
+} from './audio/asBrokersSoundEngine';
+import {
+  getKdpWeeklyMusicTrack,
+  hasKdpWeeklyMusic,
+  KdpWeeklyMusicPlayer,
+  renderKdpWeeklyMusicWithOutroOfflineBuffer,
+} from './audio/kdpWeeklyMusic';
 import { BreakdownMonograph } from './components/BreakdownMonograph';
 import { CanvasStage } from './components/CanvasStage';
 import { ExportModal } from './components/ExportModal';
 import { InspectorPanel } from './components/InspectorPanel';
+import { KdpWeeklyQueue } from './components/KdpWeeklyQueue';
 import { MixMatchStudio } from './components/MixMatchStudio';
 import { renderFrame as renderAestheticFrame } from './engine/renderer';
 import { renderGoogleFrame } from './engine/googleRenderer';
@@ -226,6 +326,59 @@ import { renderMaxxisRibbonFrame } from './engine/maxxisRibbonRenderer';
 import { renderRoyalMileFrame } from './engine/royalMileRenderer';
 import { renderRoyalSpecFrame } from './engine/royalSpecRenderer';
 import { renderFitOneFiveFrame } from './engine/fitOneFiveRenderer';
+import { renderCokeBottleFrame } from './engine/cokeBottleRenderer';
+import { renderCokeNoirFrame } from './engine/cokeNoirRenderer';
+import { renderTheatreDrosteFrame } from './engine/theatreDrosteRenderer';
+import { renderBrutalistOrbFrame } from './engine/brutalistOrbRenderer';
+import { renderZippoFireFrame } from './engine/zippoFireRenderer';
+import { renderPowerPlusFrame } from './engine/powerPlusRenderer';
+import { renderMangaBatteryFrame } from './engine/mangaBatteryRenderer';
+import { renderTvForestFrame } from './engine/tvForestRenderer';
+import { renderBorderBustFrame } from './engine/borderBustRenderer';
+import { renderMaumelaFreezeFrame } from './engine/maumelaFreezeRenderer';
+import { renderMosselBayFrame } from './engine/mosselBayRenderer';
+import { renderPretoriaFrame } from './engine/pretoriaRenderer';
+import {
+  renderKdpSplit4x5Part1Frame,
+  renderKdpSplit4x5Part2Frame,
+  renderKdpSplitPart1Frame,
+  renderKdpSplitPart2Frame,
+} from './engine/kdpSplitRenderer';
+import {
+  renderKdpTrendy4x5Part1Frame,
+  renderKdpTrendy4x5Part2Frame,
+  renderKdpTrendyPart1Frame,
+  renderKdpTrendyPart2Frame,
+} from './engine/kdpTrendyRenderer';
+import {
+  renderKdpMmgCircles16x9Frame,
+  renderKdpMmgCircles4x5Frame,
+  renderKdpMmgDark16x9Frame,
+  renderKdpMmgDark4x5Frame,
+  renderKdpMmgLight16x9Frame,
+  renderKdpMmgLight4x5Frame,
+} from './engine/kdpMmgRenderer';
+import {
+  renderKdpTnfNuptse4x5Frame,
+  renderKdpTnfNuptse9x16Frame,
+  renderKdpTnfThermo4x5Frame,
+  renderKdpTnfThermo9x16Frame,
+} from './engine/kdpTnfRenderer';
+import {
+  renderKdpCardFlip4x5Frame,
+  renderKdpCardFlip9x16Frame,
+} from './engine/kdpCardFlipRenderer';
+import {
+  renderKdpStack4x5Frame,
+  renderKdpStack9x16Frame,
+} from './engine/kdpStackRenderer';
+import {
+  renderKdpDynamic4x5Frame,
+  renderKdpDynamic9x16Frame,
+} from './engine/kdpDynamicRenderer';
+import { renderAorRadiusArmsFrame } from './engine/aorRadiusArmsRenderer';
+import { renderKdpLogoSableFrame } from './engine/kdpLogoSableRenderer';
+import { renderAsBrokersFrame } from './engine/asBrokersRenderer';
 import {
   AspectMode,
   CustomCopy,
@@ -599,6 +752,198 @@ import {
   FitOneFiveLayerFlags,
   getActiveFit15Act,
 } from './engine/fitOneFiveTimeline';
+import {
+  CokeBottleCustomCopy,
+  CokeBottleLayerFlags,
+  DEFAULT_COKE_BOTTLE_COPY,
+  DEFAULT_COKE_BOTTLE_LAYERS,
+  getActiveCokeBottleAct,
+} from './engine/cokeBottleTimeline';
+import {
+  CokeNoirCustomCopy,
+  CokeNoirLayerFlags,
+  DEFAULT_COKE_NOIR_COPY,
+  DEFAULT_COKE_NOIR_LAYERS,
+  getActiveCokeNoirAct,
+} from './engine/cokeNoirTimeline';
+import {
+  DEFAULT_THEATRE_DROSTE_COPY,
+  DEFAULT_THEATRE_DROSTE_LAYERS,
+  TheatreDrosteCustomCopy,
+  TheatreDrosteLayerFlags,
+  getActiveTheatreDrosteAct,
+} from './engine/theatreDrosteTimeline';
+import {
+  BrutalistOrbCustomCopy,
+  BrutalistOrbLayerFlags,
+  DEFAULT_BRUTALIST_ORB_COPY,
+  DEFAULT_BRUTALIST_ORB_LAYERS,
+  getActiveBrutalistOrbAct,
+} from './engine/brutalistOrbTimeline';
+import {
+  DEFAULT_ZIPPO_FIRE_COPY,
+  DEFAULT_ZIPPO_FIRE_LAYERS,
+  ZippoFireCustomCopy,
+  ZippoFireLayerFlags,
+  getActiveZippoFireAct,
+} from './engine/zippoFireTimeline';
+import {
+  DEFAULT_POWER_PLUS_COPY,
+  DEFAULT_POWER_PLUS_LAYERS,
+  PowerPlusCustomCopy,
+  PowerPlusLayerFlags,
+  getActivePowerPlusAct,
+} from './engine/powerPlusTimeline';
+import {
+  DEFAULT_MANGA_BATTERY_COPY,
+  DEFAULT_MANGA_BATTERY_LAYERS,
+  MangaBatteryCustomCopy,
+  MangaBatteryLayerFlags,
+  getActiveMangaBatteryAct,
+} from './engine/mangaBatteryTimeline';
+import {
+  DEFAULT_TV_FOREST_COPY,
+  DEFAULT_TV_FOREST_LAYERS,
+  TvForestCustomCopy,
+  TvForestLayerFlags,
+  getActiveTvForestAct,
+} from './engine/tvForestTimeline';
+import {
+  BorderBustCustomCopy,
+  BorderBustLayerFlags,
+  DEFAULT_BORDER_BUST_COPY,
+  DEFAULT_BORDER_BUST_LAYERS,
+  getActiveBorderBustAct,
+} from './engine/borderBustTimeline';
+import {
+  DEFAULT_MAUMELA_FREEZE_COPY,
+  DEFAULT_MAUMELA_FREEZE_LAYERS,
+  MaumelaFreezeCustomCopy,
+  MaumelaFreezeLayerFlags,
+  getActiveMaumelaFreezeAct,
+} from './engine/maumelaFreezeTimeline';
+import {
+  DEFAULT_MOSSEL_BAY_COPY,
+  DEFAULT_MOSSEL_BAY_LAYERS,
+  MosselBayCustomCopy,
+  MosselBayLayerFlags,
+  getActiveMosselBayAct,
+} from './engine/mosselBayTimeline';
+import {
+  DEFAULT_PRETORIA_COPY,
+  DEFAULT_PRETORIA_LAYERS,
+  PretoriaCustomCopy,
+  PretoriaLayerFlags,
+  getActivePretoriaAct,
+} from './engine/pretoriaTimeline';
+import {
+  DEFAULT_KDP_SPLIT_LAYERS,
+  DEFAULT_KDP_SPLIT_PART1_COPY,
+  DEFAULT_KDP_SPLIT_PART2_COPY,
+  KdpSplitCustomCopy,
+  KdpSplitLayerFlags,
+  getActiveKdpSplit4x5Part1Act,
+  getActiveKdpSplit4x5Part2Act,
+  getActiveKdpSplitPart1Act,
+  getActiveKdpSplitPart2Act,
+} from './engine/kdpSplitTimeline';
+import {
+  DEFAULT_KDP_TRENDY_LAYERS,
+  DEFAULT_KDP_TRENDY_PART1_COPY,
+  DEFAULT_KDP_TRENDY_PART2_COPY,
+  KdpTrendyCustomCopy,
+  KdpTrendyLayerFlags,
+  getActiveKdpTrendy4x5Part1Act,
+  getActiveKdpTrendy4x5Part2Act,
+  getActiveKdpTrendyPart1Act,
+  getActiveKdpTrendyPart2Act,
+} from './engine/kdpTrendyTimeline';
+import {
+  DEFAULT_KDP_MMG_CIRCLES_COPY,
+  DEFAULT_KDP_MMG_DARK_COPY,
+  DEFAULT_KDP_MMG_LAYERS,
+  DEFAULT_KDP_MMG_LIGHT_COPY,
+  KdpMmgCustomCopy,
+  KdpMmgLayerFlags,
+  KdpMmgMode,
+  getActiveKdpMmgCircles4x5Act,
+  getActiveKdpMmgCirclesAct,
+  getActiveKdpMmgDark4x5Act,
+  getActiveKdpMmgDarkAct,
+  getActiveKdpMmgLight4x5Act,
+  getActiveKdpMmgLightAct,
+} from './engine/kdpMmgTimeline';
+import {
+  DEFAULT_KDP_TNF_LAYERS,
+  DEFAULT_KDP_TNF_NUPTSE_COPY,
+  DEFAULT_KDP_TNF_THERMO_COPY,
+  KdpTnfCustomCopy,
+  KdpTnfLayerFlags,
+  KdpTnfMode,
+  getActiveKdpTnfNuptse4x5Act,
+  getActiveKdpTnfNuptse9x16Act,
+  getActiveKdpTnfThermo4x5Act,
+  getActiveKdpTnfThermo9x16Act,
+} from './engine/kdpTnfTimeline';
+import {
+  DEFAULT_KDP_CARDFLIP_COPY,
+  DEFAULT_KDP_CARDFLIP_LAYERS,
+  KdpCardFlipCustomCopy,
+  KdpCardFlipLayerFlags,
+  getActiveKdpCardFlip4x5Act,
+  getActiveKdpCardFlip9x16Act,
+} from './engine/kdpCardFlipTimeline';
+import {
+  DEFAULT_KDP_STACK_COPY,
+  DEFAULT_KDP_STACK_LAYERS,
+  KdpStackCustomCopy,
+  KdpStackLayerFlags,
+  getActiveKdpStack4x5Act,
+  getActiveKdpStack9x16Act,
+} from './engine/kdpStackTimeline';
+import {
+  DEFAULT_KDP_DYNAMIC_COPY,
+  DEFAULT_KDP_DYNAMIC_LAYERS,
+  KdpDynamicCustomCopy,
+  KdpDynamicLayerFlags,
+  getActiveKdpDynamic4x5Act,
+  getActiveKdpDynamic9x16Act,
+} from './engine/kdpDynamicTimeline';
+import {
+  AOR_COLOUR_PRESETS,
+  AorRadiusArmsCustomCopy,
+  AorRadiusArmsLayerFlags,
+  DEFAULT_AOR_RADIUS_ARMS_COPY,
+  DEFAULT_AOR_RADIUS_ARMS_LAYERS,
+  getActiveAorRadiusArmsScene,
+} from './engine/aorRadiusArmsTimeline';
+import {
+  DEFAULT_KDP_LOGO_SABLE_COPY,
+  DEFAULT_KDP_LOGO_SABLE_LAYERS,
+  KDP_LOGO_ENDCARD_STYLES,
+  KDP_LOGO_THEMES,
+  KdpLogoSableCustomCopy,
+  KdpLogoSableLayerFlags,
+  getActiveKdpLogoSableAct,
+} from './engine/kdpLogoSableTimeline';
+import {
+  AsBrokersCustomCopy,
+  AsBrokersLayerFlags,
+  DEFAULT_AS_BROKERS_COPY,
+  DEFAULT_AS_BROKERS_LAYERS,
+  getActiveAsBrokersAct,
+} from './engine/asBrokersTimeline';
+import {
+  KDP_4X5_BODY_DURATIONS,
+  KDP_CIRCLE_IRIS_DUR,
+  KDP_CIRCLE_OUTRO_TOTAL_DUR,
+  KDP_INTRO_DURATION,
+  KDP_LOGO_OUTRO_START_OFFSET,
+  getKdp4x5OutroHandoff,
+  getKdp4x5OutroStart,
+  isKdp4x5OutroProjectId,
+  renderWithKdpCircleOutro,
+} from './engine/kdpOutroCompositor';
 import { getProjectById, ProjectId, STUDIO_LIBRARY } from './engine/projects';
 import {
   BOESMAN_DEFAULT_FOLDER_URL,
@@ -610,14 +955,14 @@ import {
   signOutGoogleDrive,
 } from './services/googleDriveBoesman';
 
-type StudioTab = 'recreation' | 'compare' | 'mix-match';
+type StudioTab = 'recreation' | 'compare' | 'mix-match' | 'kdp-week';
 type AudioSource = 'synth' | 'original' | 'muted';
 
 export default function App() {
-  // Default to Project 49 ("Fit One Five: Nashville Kinetic Opener", 16.00s 16:9)
-  const [projectId, setProjectId] = useState<ProjectId>('fit-one-five-kinetic');
+  // Default to the new AS Brokers CC Commercial Ad (9:16) live in Studio; KDP Weekly 3-Video Lineup stays 1 click away in the top bar
+  const [projectId, setProjectId] = useState<ProjectId>('as-brokers-risk-ad');
   const [activeTab, setActiveTab] = useState<StudioTab>('recreation');
-  const [aspectMode, setAspectMode] = useState<AspectMode>('16:9');
+  const [aspectMode, setAspectMode] = useState<AspectMode>('9:16');
   const [isPlaying, setIsPlaying] = useState(true);
   const [speed, setSpeed] = useState<number>(1);
   const [currentTime, setCurrentTime] = useState<number>(0);
@@ -1008,6 +1353,206 @@ export default function App() {
   // Project 49: Fit One Five Nashville — 16s 16:9 Kinetic Typography Opener
   const [fit15Layers, setFit15Layers] = useState<FitOneFiveLayerFlags>(DEFAULT_FIT15_LAYERS);
   const [fit15Copy, setFit15Copy] = useState<FitOneFiveCustomCopy>(DEFAULT_FIT15_COPY);
+  // Project 50: Coca-Cola Contour Bottle Liquid Morph (5.03s 16:9)
+  const [cokeBottleLayers, setCokeBottleLayers] = useState<CokeBottleLayerFlags>(
+    DEFAULT_COKE_BOTTLE_LAYERS
+  );
+  const [cokeBottleCopy, setCokeBottleCopy] = useState<CokeBottleCustomCopy>(
+    DEFAULT_COKE_BOTTLE_COPY
+  );
+  // Project 51: Coca-Cola Zero Sugar Real Magic Noir Heist (12.75s 9:16)
+  const [cokeNoirLayers, setCokeNoirLayers] = useState<CokeNoirLayerFlags>(
+    DEFAULT_COKE_NOIR_LAYERS
+  );
+  const [cokeNoirCopy, setCokeNoirCopy] = useState<CokeNoirCustomCopy>(
+    DEFAULT_COKE_NOIR_COPY
+  );
+  // Project 52: Théâtre des Champs-Élysées Art-Deco Droste Loop (11.67s 4:5)
+  const [theatreDrosteLayers, setTheatreDrosteLayers] = useState<TheatreDrosteLayerFlags>(
+    DEFAULT_THEATRE_DROSTE_LAYERS
+  );
+  const [theatreDrosteCopy, setTheatreDrosteCopy] = useState<TheatreDrosteCustomCopy>(
+    DEFAULT_THEATRE_DROSTE_COPY
+  );
+  // Project 53: Waywell Brutalist Red Orb & Urban Signal (16.90s 9:16)
+  const [brutalistOrbLayers, setBrutalistOrbLayers] = useState<BrutalistOrbLayerFlags>(
+    DEFAULT_BRUTALIST_ORB_LAYERS
+  );
+  const [brutalistOrbCopy, setBrutalistOrbCopy] = useState<BrutalistOrbCustomCopy>(
+    DEFAULT_BRUTALIST_ORB_COPY
+  );
+  // Project 54: Hand-Drawn Blue-Flame Zippo Tricks (10.57s 9:16)
+  const [zippoFireLayers, setZippoFireLayers] = useState<ZippoFireLayerFlags>(
+    DEFAULT_ZIPPO_FIRE_LAYERS
+  );
+  const [zippoFireCopy, setZippoFireCopy] = useState<ZippoFireCustomCopy>(
+    DEFAULT_ZIPPO_FIRE_COPY
+  );
+  // Project 55: Power Plus 652 Analog Xerox Ignition (16.20s 9:16)
+  const [powerPlusLayers, setPowerPlusLayers] = useState<PowerPlusLayerFlags>(
+    DEFAULT_POWER_PLUS_LAYERS
+  );
+  const [powerPlusCopy, setPowerPlusCopy] = useState<PowerPlusCustomCopy>(
+    DEFAULT_POWER_PLUS_COPY
+  );
+  // Project 56: Power Plus 652 Manga Drift Surge (18.00s 9:16)
+  const [mangaBatteryLayers, setMangaBatteryLayers] = useState<MangaBatteryLayerFlags>(
+    DEFAULT_MANGA_BATTERY_LAYERS
+  );
+  const [mangaBatteryCopy, setMangaBatteryCopy] = useState<MangaBatteryCustomCopy>(
+    DEFAULT_MANGA_BATTERY_COPY
+  );
+  // Project 57: Power Plus 652 Cut Through The Noise — CRT TV Forest (14.00s 9:16)
+  const [tvForestLayers, setTvForestLayers] = useState<TvForestLayerFlags>(
+    DEFAULT_TV_FOREST_LAYERS
+  );
+  const [tvForestCopy, setTvForestCopy] = useState<TvForestCustomCopy>(
+    DEFAULT_TV_FOREST_COPY
+  );
+  // Project 58: Border Bust Mixed-Media Documentary — 582 Passports & R147,300 Cash (18.00s 9:16)
+  const [borderBustLayers, setBorderBustLayers] = useState<BorderBustLayerFlags>(
+    DEFAULT_BORDER_BUST_LAYERS
+  );
+  const [borderBustCopy, setBorderBustCopy] = useState<BorderBustCustomCopy>(
+    DEFAULT_BORDER_BUST_COPY
+  );
+  const [borderBustVoice, setBorderBustVoice] = useState<'Charon' | 'Kore' | 'Fenrir' | 'Puck' | 'Zephyr'>('Charon');
+  const [borderBustVoUrl, setBorderBustVoUrl] = useState<string | null>(null);
+  const [borderBustVoLoading, setBorderBustVoLoading] = useState(false);
+  const [borderBustVoError, setBorderBustVoError] = useState<string | null>(null);
+  // Project 59: Maumela R900M SIU Asset Freeze Documentary (18.00s 9:16)
+  const [maumelaFreezeLayers, setMaumelaFreezeLayers] = useState<MaumelaFreezeLayerFlags>(
+    DEFAULT_MAUMELA_FREEZE_LAYERS
+  );
+  const [maumelaFreezeCopy, setMaumelaFreezeCopy] = useState<MaumelaFreezeCustomCopy>(
+    DEFAULT_MAUMELA_FREEZE_COPY
+  );
+  const [maumelaVoice, setMaumelaVoice] = useState<'Charon' | 'Kore' | 'Fenrir' | 'Puck' | 'Zephyr'>('Charon');
+  const [maumelaVoUrl, setMaumelaVoUrl] = useState<string | null>(null);
+  const [maumelaVoLoading, setMaumelaVoLoading] = useState(false);
+  const [maumelaVoError, setMaumelaVoError] = useState<string | null>(null);
+  // Project 60: History of Mossel Bay · 164,000 Years Documentary (60.00s 9:16)
+  const [mosselBayLayers, setMosselBayLayers] = useState<MosselBayLayerFlags>(
+    DEFAULT_MOSSEL_BAY_LAYERS
+  );
+  const [mosselBayCopy, setMosselBayCopy] = useState<MosselBayCustomCopy>(
+    DEFAULT_MOSSEL_BAY_COPY
+  );
+  const [mosselVoice, setMosselVoice] = useState<'Charon' | 'Kore' | 'Fenrir' | 'Puck' | 'Zephyr'>('Charon');
+  const [mosselVoUrl, setMosselVoUrl] = useState<string | null>(null);
+  const [mosselVoLoading, setMosselVoLoading] = useState(false);
+  const [mosselVoError, setMosselVoError] = useState<string | null>(null);
+  // Project 61: History of Pretoria · The Jacaranda Capital Documentary (60.00s 9:16)
+  const [pretoriaLayers, setPretoriaLayers] = useState<PretoriaLayerFlags>(
+    DEFAULT_PRETORIA_LAYERS
+  );
+  const [pretoriaCopy, setPretoriaCopy] = useState<PretoriaCustomCopy>(
+    DEFAULT_PRETORIA_COPY
+  );
+  const [pretoriaVoice, setPretoriaVoice] = useState<'Charon' | 'Kore' | 'Fenrir' | 'Puck' | 'Zephyr'>('Charon');
+  const [pretoriaVoUrl, setPretoriaVoUrl] = useState<string | null>(null);
+  const [pretoriaVoLoading, setPretoriaVoLoading] = useState(false);
+  const [pretoriaVoError, setPretoriaVoError] = useState<string | null>(null);
+  // Projects 62 & 63: Krugersdorp Painting Split-Screen Minimal Bento (Parts 1 & 2, 15.00s 16:9)
+  const [kdpSplitPart1Layers, setKdpSplitPart1Layers] = useState<KdpSplitLayerFlags>(
+    DEFAULT_KDP_SPLIT_LAYERS
+  );
+  const [kdpSplitPart1Copy, setKdpSplitPart1Copy] = useState<KdpSplitCustomCopy>(
+    DEFAULT_KDP_SPLIT_PART1_COPY
+  );
+  const [kdpSplitPart2Layers, setKdpSplitPart2Layers] = useState<KdpSplitLayerFlags>(
+    DEFAULT_KDP_SPLIT_LAYERS
+  );
+  const [kdpSplitPart2Copy, setKdpSplitPart2Copy] = useState<KdpSplitCustomCopy>(
+    DEFAULT_KDP_SPLIT_PART2_COPY
+  );
+  // Projects 66–69: Krugersdorp Painting Trendy Mosaic Intro (16:9 & 4:5 Vertical, Parts 1 & 2, 18.00s)
+  const [kdpTrendyPart1Layers, setKdpTrendyPart1Layers] = useState<KdpTrendyLayerFlags>(
+    DEFAULT_KDP_TRENDY_LAYERS
+  );
+  const [kdpTrendyPart1Copy, setKdpTrendyPart1Copy] = useState<KdpTrendyCustomCopy>(
+    DEFAULT_KDP_TRENDY_PART1_COPY
+  );
+  const [kdpTrendyPart2Layers, setKdpTrendyPart2Layers] = useState<KdpTrendyLayerFlags>(
+    DEFAULT_KDP_TRENDY_LAYERS
+  );
+  const [kdpTrendyPart2Copy, setKdpTrendyPart2Copy] = useState<KdpTrendyCustomCopy>(
+    DEFAULT_KDP_TRENDY_PART2_COPY
+  );
+  // Projects 70–75: Krugersdorp Painting 3-in-1 Multi-Screen Slideshow (Clips 1–3, 16:9 & 4:5)
+  const [kdpMmgDarkLayers, setKdpMmgDarkLayers] = useState<KdpMmgLayerFlags>(
+    DEFAULT_KDP_MMG_LAYERS
+  );
+  const [kdpMmgDarkCopy, setKdpMmgDarkCopy] = useState<KdpMmgCustomCopy>(
+    DEFAULT_KDP_MMG_DARK_COPY
+  );
+  const [kdpMmgCirclesLayers, setKdpMmgCirclesLayers] = useState<KdpMmgLayerFlags>(
+    DEFAULT_KDP_MMG_LAYERS
+  );
+  const [kdpMmgCirclesCopy, setKdpMmgCirclesCopy] = useState<KdpMmgCustomCopy>(
+    DEFAULT_KDP_MMG_CIRCLES_COPY
+  );
+  const [kdpMmgLightLayers, setKdpMmgLightLayers] = useState<KdpMmgLayerFlags>(
+    DEFAULT_KDP_MMG_LAYERS
+  );
+  const [kdpMmgLightCopy, setKdpMmgLightCopy] = useState<KdpMmgCustomCopy>(
+    DEFAULT_KDP_MMG_LIGHT_COPY
+  );
+  // Projects 76–79: Krugersdorp Painting 9:16 & 4:5 Split-Pulse & Cobalt Pillar Verticals
+  const [kdpTnfThermoLayers, setKdpTnfThermoLayers] = useState<KdpTnfLayerFlags>(
+    DEFAULT_KDP_TNF_LAYERS
+  );
+  const [kdpTnfThermoCopy, setKdpTnfThermoCopy] = useState<KdpTnfCustomCopy>(
+    DEFAULT_KDP_TNF_THERMO_COPY
+  );
+  const [kdpTnfNuptseLayers, setKdpTnfNuptseLayers] = useState<KdpTnfLayerFlags>(
+    DEFAULT_KDP_TNF_LAYERS
+  );
+  const [kdpTnfNuptseCopy, setKdpTnfNuptseCopy] = useState<KdpTnfCustomCopy>(
+    DEFAULT_KDP_TNF_NUPTSE_COPY
+  );
+  // Projects 80–81: Krugersdorp Painting 3D Postcard Flip Carousel (9:16 & 4:5 Vertical)
+  const [kdpCardFlipLayers, setKdpCardFlipLayers] = useState<KdpCardFlipLayerFlags>(
+    DEFAULT_KDP_CARDFLIP_LAYERS
+  );
+  const [kdpCardFlipCopy, setKdpCardFlipCopy] = useState<KdpCardFlipCustomCopy>(
+    DEFAULT_KDP_CARDFLIP_COPY
+  );
+  // Projects 82–83: Krugersdorp Painting 3D Vertical Card Stack (9:16 & 4:5 Vertical)
+  const [kdpStackLayers, setKdpStackLayers] = useState<KdpStackLayerFlags>(
+    DEFAULT_KDP_STACK_LAYERS
+  );
+  const [kdpStackCopy, setKdpStackCopy] = useState<KdpStackCustomCopy>(
+    DEFAULT_KDP_STACK_COPY
+  );
+  // Projects 84–85: Krugersdorp Painting Dynamic Kinetic Opener (9:16 & 4:5 Vertical)
+  const [kdpDynamicLayers, setKdpDynamicLayers] = useState<KdpDynamicLayerFlags>(
+    DEFAULT_KDP_DYNAMIC_LAYERS
+  );
+  const [kdpDynamicCopy, setKdpDynamicCopy] = useState<KdpDynamicCustomCopy>(
+    DEFAULT_KDP_DYNAMIC_COPY
+  );
+  // Projects 86–87: Absolute Offroad · Toyota Land Cruiser Radius Arms (9:16 & 4:5 Vertical)
+  const [aorRadiusArmsLayers, setAorRadiusArmsLayers] = useState<AorRadiusArmsLayerFlags>(
+    DEFAULT_AOR_RADIUS_ARMS_LAYERS
+  );
+  const [aorRadiusArmsCopy, setAorRadiusArmsCopy] = useState<AorRadiusArmsCustomCopy>(
+    DEFAULT_AOR_RADIUS_ARMS_COPY
+  );
+  // Project 88: Krugersdorp Painting · Kinetic Polarity Logo Reveal (Sable concept)
+  const [kdpLogoSableLayers, setKdpLogoSableLayers] = useState<KdpLogoSableLayerFlags>(
+    DEFAULT_KDP_LOGO_SABLE_LAYERS
+  );
+  const [kdpLogoSableCopy, setKdpLogoSableCopy] = useState<KdpLogoSableCustomCopy>(
+    DEFAULT_KDP_LOGO_SABLE_COPY
+  );
+  // Project 89: AS Brokers CC · Business Risk Review Commercial Ad
+  const [asBrokersLayers, setAsBrokersLayers] = useState<AsBrokersLayerFlags>(
+    DEFAULT_AS_BROKERS_LAYERS
+  );
+  const [asBrokersCopy, setAsBrokersCopy] = useState<AsBrokersCustomCopy>(
+    DEFAULT_AS_BROKERS_COPY
+  );
 
   const replaceResistancePhotos = useCallback((nextPhotos: LoadedDrivePhoto[]) => {
     setResistancePhotos((prev) => {
@@ -1221,6 +1766,33 @@ export default function App() {
   const royalMileSoundRef = useRef<RoyalMileSoundEngine | null>(null);
   const royalSpecSoundRef = useRef<RoyalSpecSoundEngine | null>(null);
   const fit15SoundRef = useRef<FitOneFiveSoundEngine | null>(null);
+  const cokeBottleSoundRef = useRef<CokeBottleSoundEngine | null>(null);
+  const cokeNoirSoundRef = useRef<CokeNoirSoundEngine | null>(null);
+  const theatreDrosteSoundRef = useRef<TheatreDrosteSoundEngine | null>(null);
+  const brutalistOrbSoundRef = useRef<BrutalistOrbSoundEngine | null>(null);
+  const zippoFireSoundRef = useRef<ZippoFireSoundEngine | null>(null);
+  const powerPlusSoundRef = useRef<PowerPlusSoundEngine | null>(null);
+  const mangaBatterySoundRef = useRef<MangaBatterySoundEngine | null>(null);
+  const tvForestSoundRef = useRef<TvForestSoundEngine | null>(null);
+  const borderBustSoundRef = useRef<BorderBustSoundEngine | null>(null);
+  const maumelaFreezeSoundRef = useRef<MaumelaFreezeSoundEngine | null>(null);
+  const mosselBaySoundRef = useRef<MosselBaySoundEngine | null>(null);
+  const pretoriaSoundRef = useRef<PretoriaSoundEngine | null>(null);
+  const kdpSplitSoundRef = useRef<KdpSplitSoundEngine | null>(null);
+  const kdpTrendySoundRef = useRef<KdpTrendySoundEngine | null>(null);
+  const kdpMmgSoundRef = useRef<KdpMmgSoundEngine | null>(null);
+  const kdpTnfSoundRef = useRef<KdpTnfSoundEngine | null>(null);
+  const kdpCardFlipSoundRef = useRef<KdpCardFlipSoundEngine | null>(null);
+  const kdpStackSoundRef = useRef<KdpStackSoundEngine | null>(null);
+  const kdpDynamicSoundRef = useRef<KdpDynamicSoundEngine | null>(null);
+  const aorRadiusArmsSoundRef = useRef<AorRadiusArmsSoundEngine | null>(null);
+  const kdpLogoSableSoundRef = useRef<KdpLogoSableSoundEngine | null>(null);
+  const asBrokersSoundRef = useRef<AsBrokersSoundEngine | null>(null);
+  const kdpWeeklyMusicRef = useRef<KdpWeeklyMusicPlayer | null>(null);
+  const audioSourceRef = useRef<AudioSource>(audioSource);
+  audioSourceRef.current = audioSource;
+  const activeTabRef = useRef(activeTab);
+  activeTabRef.current = activeTab;
   const rafRef = useRef<number | null>(null);
   const lastFrameRef = useRef<number | null>(null);
   const timeRef = useRef<number>(0);
@@ -1313,6 +1885,75 @@ export default function App() {
   if (!fit15SoundRef.current) {
     fit15SoundRef.current = new FitOneFiveSoundEngine();
   }
+  if (!cokeBottleSoundRef.current) {
+    cokeBottleSoundRef.current = new CokeBottleSoundEngine();
+  }
+  if (!cokeNoirSoundRef.current) {
+    cokeNoirSoundRef.current = new CokeNoirSoundEngine();
+  }
+  if (!theatreDrosteSoundRef.current) {
+    theatreDrosteSoundRef.current = new TheatreDrosteSoundEngine();
+  }
+  if (!brutalistOrbSoundRef.current) {
+    brutalistOrbSoundRef.current = new BrutalistOrbSoundEngine();
+  }
+  if (!zippoFireSoundRef.current) {
+    zippoFireSoundRef.current = new ZippoFireSoundEngine();
+  }
+  if (!powerPlusSoundRef.current) {
+    powerPlusSoundRef.current = new PowerPlusSoundEngine();
+  }
+  if (!mangaBatterySoundRef.current) {
+    mangaBatterySoundRef.current = new MangaBatterySoundEngine();
+  }
+  if (!tvForestSoundRef.current) {
+    tvForestSoundRef.current = new TvForestSoundEngine();
+  }
+  if (!borderBustSoundRef.current) {
+    borderBustSoundRef.current = new BorderBustSoundEngine();
+  }
+  if (!maumelaFreezeSoundRef.current) {
+    maumelaFreezeSoundRef.current = new MaumelaFreezeSoundEngine();
+  }
+  if (!mosselBaySoundRef.current) {
+    mosselBaySoundRef.current = new MosselBaySoundEngine();
+  }
+  if (!pretoriaSoundRef.current) {
+    pretoriaSoundRef.current = new PretoriaSoundEngine();
+  }
+  if (!kdpSplitSoundRef.current) {
+    kdpSplitSoundRef.current = new KdpSplitSoundEngine();
+  }
+  if (!kdpTrendySoundRef.current) {
+    kdpTrendySoundRef.current = new KdpTrendySoundEngine();
+  }
+  if (!kdpMmgSoundRef.current) {
+    kdpMmgSoundRef.current = new KdpMmgSoundEngine();
+  }
+  if (!kdpTnfSoundRef.current) {
+    kdpTnfSoundRef.current = new KdpTnfSoundEngine();
+  }
+  if (!kdpCardFlipSoundRef.current) {
+    kdpCardFlipSoundRef.current = new KdpCardFlipSoundEngine();
+  }
+  if (!kdpStackSoundRef.current) {
+    kdpStackSoundRef.current = new KdpStackSoundEngine();
+  }
+  if (!kdpDynamicSoundRef.current) {
+    kdpDynamicSoundRef.current = new KdpDynamicSoundEngine();
+  }
+  if (!aorRadiusArmsSoundRef.current) {
+    aorRadiusArmsSoundRef.current = new AorRadiusArmsSoundEngine();
+  }
+  if (!kdpLogoSableSoundRef.current) {
+    kdpLogoSableSoundRef.current = new KdpLogoSableSoundEngine();
+  }
+  if (!asBrokersSoundRef.current) {
+    asBrokersSoundRef.current = new AsBrokersSoundEngine();
+  }
+  if (!kdpWeeklyMusicRef.current) {
+    kdpWeeklyMusicRef.current = new KdpWeeklyMusicPlayer();
+  }
 
   // Sync synth mute states across all sound engines
   useEffect(() => {
@@ -1383,6 +2024,80 @@ export default function App() {
       audioSource === 'synth' && projectId === 'royal-mile-spec-reel';
     const playFit15 =
       audioSource === 'synth' && projectId === 'fit-one-five-kinetic';
+    const playCokeBottle =
+      audioSource === 'synth' && projectId === 'coke-bottle-splash';
+    const playCokeNoir =
+      audioSource === 'synth' && projectId === 'coke-noir-heist';
+    const playTheatreDroste =
+      audioSource === 'synth' && projectId === 'theatre-droste-loop';
+    const playBrutalistOrb =
+      audioSource === 'synth' && projectId === 'brutalist-orb-signal';
+    const playZippoFire =
+      audioSource === 'synth' && projectId === 'zippo-blue-flame';
+    const playPowerPlus =
+      audioSource === 'synth' && projectId === 'power-plus-652-xerox';
+    const playMangaBattery =
+      audioSource === 'synth' && projectId === 'power-plus-652-manga';
+    const playTvForest =
+      audioSource === 'synth' && projectId === 'power-plus-652-tv-forest';
+    const playBorderBust =
+      audioSource === 'synth' && projectId === 'border-bust-doc';
+    const playMaumelaFreeze =
+      audioSource === 'synth' && projectId === 'maumela-freeze-doc';
+    const playMosselBay =
+      audioSource === 'synth' && projectId === 'mossel-bay-history';
+    const playPretoria =
+      audioSource === 'synth' && projectId === 'pretoria-history';
+    const usesKdpWeeklyMusic = !customAudioUrl && hasKdpWeeklyMusic(projectId);
+    const playKdpSplit =
+      audioSource === 'synth' &&
+      !usesKdpWeeklyMusic &&
+      (projectId === 'kdp-split-roof-exterior' ||
+        projectId === 'kdp-split-estates-vacant' ||
+        projectId === 'kdp-split-roof-exterior-4x5' ||
+        projectId === 'kdp-split-estates-vacant-4x5');
+    const playKdpTrendy =
+      audioSource === 'synth' &&
+      (projectId === 'kdp-trendy-roof-exterior' ||
+        projectId === 'kdp-trendy-estates-vacant' ||
+        projectId === 'kdp-trendy-roof-exterior-4x5' ||
+        projectId === 'kdp-trendy-estates-vacant-4x5');
+    const playKdpMmg =
+      audioSource === 'synth' &&
+      (projectId === 'kdp-mmg-dark-16x9' ||
+        projectId === 'kdp-mmg-circles-16x9' ||
+        projectId === 'kdp-mmg-light-16x9' ||
+        projectId === 'kdp-mmg-dark-4x5' ||
+        projectId === 'kdp-mmg-circles-4x5' ||
+        projectId === 'kdp-mmg-light-4x5');
+    const playKdpTnf =
+      audioSource === 'synth' &&
+      (projectId === 'kdp-tnf-thermo-9x16' ||
+        projectId === 'kdp-tnf-nuptse-9x16' ||
+        projectId === 'kdp-tnf-thermo-4x5' ||
+        projectId === 'kdp-tnf-nuptse-4x5');
+    const playKdpCardFlip =
+      audioSource === 'synth' &&
+      (projectId === 'kdp-cardflip-9x16' || projectId === 'kdp-cardflip-4x5');
+    const playKdpStack =
+      audioSource === 'synth' &&
+      !usesKdpWeeklyMusic &&
+      (projectId === 'kdp-stack-9x16' || projectId === 'kdp-stack-4x5');
+    const playKdpDynamic =
+      audioSource === 'synth' &&
+      !usesKdpWeeklyMusic &&
+      (projectId === 'kdp-dynamic-9x16' || projectId === 'kdp-dynamic-4x5');
+    const playAorRadiusArms =
+      audioSource === 'synth' &&
+      (projectId === 'aor-radius-arms-9x16' || projectId === 'aor-radius-arms-4x5');
+    const playKdpLogoSable =
+      audioSource === 'synth' &&
+      activeTab !== 'kdp-week' &&
+      (projectId === 'kdp-logo-sable' || isKdp4x5OutroProjectId(projectId));
+    const playAsBrokers =
+      audioSource === 'synth' &&
+      activeTab !== 'kdp-week' &&
+      projectId === 'as-brokers-risk-ad';
     aestheticSoundRef.current?.setMuted(!playAesthetic);
     googleSoundRef.current?.setMuted(!playGoogle);
     stompSoundRef.current?.setMuted(!playStomp);
@@ -1428,7 +2143,159 @@ export default function App() {
     royalMileSoundRef.current?.setMuted(!playRoyalMile);
     royalSpecSoundRef.current?.setMuted(!playRoyalSpec);
     fit15SoundRef.current?.setMuted(!playFit15);
-  }, [audioSource, projectId]);
+    cokeBottleSoundRef.current?.setMuted(!playCokeBottle);
+    cokeNoirSoundRef.current?.setMuted(!playCokeNoir);
+    theatreDrosteSoundRef.current?.setMuted(!playTheatreDroste);
+    brutalistOrbSoundRef.current?.setMuted(!playBrutalistOrb);
+    zippoFireSoundRef.current?.setMuted(!playZippoFire);
+    powerPlusSoundRef.current?.setMuted(!playPowerPlus);
+    mangaBatterySoundRef.current?.setMuted(!playMangaBattery);
+    tvForestSoundRef.current?.setMuted(!playTvForest);
+    borderBustSoundRef.current?.setMuted(!playBorderBust);
+    maumelaFreezeSoundRef.current?.setMuted(!playMaumelaFreeze);
+    mosselBaySoundRef.current?.setMuted(!playMosselBay);
+    pretoriaSoundRef.current?.setMuted(!playPretoria);
+    kdpSplitSoundRef.current?.setMuted(!playKdpSplit);
+    kdpTrendySoundRef.current?.setMuted(!playKdpTrendy);
+    kdpMmgSoundRef.current?.setMuted(!playKdpMmg);
+    kdpTnfSoundRef.current?.setMuted(!playKdpTnf);
+    kdpCardFlipSoundRef.current?.setMuted(!playKdpCardFlip);
+    kdpStackSoundRef.current?.setMuted(!playKdpStack);
+    kdpDynamicSoundRef.current?.setMuted(!playKdpDynamic);
+    aorRadiusArmsSoundRef.current?.setMuted(!playAorRadiusArms);
+    kdpLogoSableSoundRef.current?.setMuted(!playKdpLogoSable);
+    asBrokersSoundRef.current?.setMuted(!playAsBrokers);
+    if (usesKdpWeeklyMusic) {
+      kdpWeeklyMusicRef.current?.preload(projectId);
+    }
+    if (!usesKdpWeeklyMusic || audioSource === 'muted' || activeTab === 'kdp-week') {
+      kdpWeeklyMusicRef.current?.stop();
+    }
+  }, [audioSource, projectId, customAudioUrl, activeTab]);
+
+  // Automatically load or synthesize the timed 18.00s Gemini TTS voiceover when Study 58 is active
+  useEffect(() => {
+    if (projectId !== 'border-bust-doc' || borderBustVoUrl) return;
+    let cancelled = false;
+    setBorderBustVoLoading(true);
+    setBorderBustVoError(null);
+    fetch('/api/voiceover/border-bust')
+      .then(async (res) => {
+        const data = await res.json();
+        if (!res.ok || !data?.ok || !data?.url) {
+          throw new Error(data?.error || 'Could not generate documentary voiceover');
+        }
+        if (cancelled) return;
+        setBorderBustVoUrl(data.url);
+        if (data.voiceName) setBorderBustVoice(data.voiceName);
+        setBorderBustVoiceoverUrl(data.url);
+        await borderBustSoundRef.current?.preloadVoiceover(data.url);
+      })
+      .catch((err) => {
+        if (!cancelled) {
+          setBorderBustVoError(err instanceof Error ? err.message : 'Voiceover generation failed');
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setBorderBustVoLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [projectId, borderBustVoUrl]);
+
+  // Automatically load or synthesize the timed 18.00s Gemini TTS voiceover when Study 59 is active
+  useEffect(() => {
+    if (projectId !== 'maumela-freeze-doc' || maumelaVoUrl) return;
+    let cancelled = false;
+    setMaumelaVoLoading(true);
+    setMaumelaVoError(null);
+    fetch('/api/voiceover/maumela-freeze')
+      .then(async (res) => {
+        const data = await res.json();
+        if (!res.ok || !data?.ok || !data?.url) {
+          throw new Error(data?.error || 'Could not generate court documentary voiceover');
+        }
+        if (cancelled) return;
+        setMaumelaVoUrl(data.url);
+        if (data.voiceName) setMaumelaVoice(data.voiceName);
+        setMaumelaFreezeVoiceoverUrl(data.url);
+        await maumelaFreezeSoundRef.current?.preloadVoiceover(data.url);
+      })
+      .catch((err) => {
+        if (!cancelled) {
+          setMaumelaVoError(err instanceof Error ? err.message : 'Voiceover generation failed');
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setMaumelaVoLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [projectId, maumelaVoUrl]);
+
+  // Automatically load or synthesize the timed 60.00s Gemini TTS voiceover when Study 60 is active
+  useEffect(() => {
+    if (projectId !== 'mossel-bay-history' || mosselVoUrl) return;
+    let cancelled = false;
+    setMosselVoLoading(true);
+    setMosselVoError(null);
+    fetch('/api/voiceover/mossel-bay')
+      .then(async (res) => {
+        const data = await res.json();
+        if (!res.ok || !data?.ok || !data?.url) {
+          throw new Error(data?.error || 'Could not generate Mossel Bay documentary voiceover');
+        }
+        if (cancelled) return;
+        setMosselVoUrl(data.url);
+        if (data.voiceName) setMosselVoice(data.voiceName);
+        setMosselBayVoiceoverUrl(data.url);
+        await mosselBaySoundRef.current?.preloadVoiceover(data.url);
+      })
+      .catch((err) => {
+        if (!cancelled) {
+          setMosselVoError(err instanceof Error ? err.message : 'Voiceover generation failed');
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setMosselVoLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [projectId, mosselVoUrl]);
+
+  // Automatically load or synthesize the timed 60.00s Gemini TTS voiceover when Study 61 is active
+  useEffect(() => {
+    if (projectId !== 'pretoria-history' || pretoriaVoUrl) return;
+    let cancelled = false;
+    setPretoriaVoLoading(true);
+    setPretoriaVoError(null);
+    fetch('/api/voiceover/pretoria')
+      .then(async (res) => {
+        const data = await res.json();
+        if (!res.ok || !data?.ok || !data?.url) {
+          throw new Error(data?.error || 'Could not generate Pretoria documentary voiceover');
+        }
+        if (cancelled) return;
+        setPretoriaVoUrl(data.url);
+        if (data.voiceName) setPretoriaVoice(data.voiceName);
+        setPretoriaVoiceoverUrl(data.url);
+        await pretoriaSoundRef.current?.preloadVoiceover(data.url);
+      })
+      .catch((err) => {
+        if (!cancelled) {
+          setPretoriaVoError(err instanceof Error ? err.message : 'Voiceover generation failed');
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setPretoriaVoLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [projectId, pretoriaVoUrl]);
 
   // Switch projects cleanly while preserving each project's independent state
   const handleSelectProject = useCallback((nextId: ProjectId) => {
@@ -1482,11 +2349,34 @@ export default function App() {
     royalMileSoundRef.current?.resetEvents();
     royalSpecSoundRef.current?.resetEvents();
     fit15SoundRef.current?.resetEvents();
+    cokeNoirSoundRef.current?.stop();
+    theatreDrosteSoundRef.current?.stop();
+    brutalistOrbSoundRef.current?.stop();
+    zippoFireSoundRef.current?.stop();
+    powerPlusSoundRef.current?.stop();
+    mangaBatterySoundRef.current?.stop();
+    tvForestSoundRef.current?.stop();
+    borderBustSoundRef.current?.stop();
+    maumelaFreezeSoundRef.current?.stop();
+    mosselBaySoundRef.current?.stop();
+    pretoriaSoundRef.current?.stop();
+    kdpSplitSoundRef.current?.stop();
+    kdpTrendySoundRef.current?.stop();
+    kdpMmgSoundRef.current?.stop();
+    kdpTnfSoundRef.current?.stop();
+    kdpCardFlipSoundRef.current?.stop();
+    kdpStackSoundRef.current?.stop();
+    kdpDynamicSoundRef.current?.stop();
+    aorRadiusArmsSoundRef.current?.stop();
+    kdpLogoSableSoundRef.current?.resetEvents();
+    asBrokersSoundRef.current?.resetEvents();
+    kdpWeeklyMusicRef.current?.stop();
   }, []);
 
   // 60fps Master Playback Loop
   useEffect(() => {
     if (!isPlaying) {
+      kdpWeeklyMusicRef.current?.stop();
       lastFrameRef.current = null;
       return;
     }
@@ -1593,6 +2483,134 @@ export default function App() {
         royalSpecSoundRef.current?.tick(nextT, true);
       } else if (projectId === 'fit-one-five-kinetic') {
         fit15SoundRef.current?.tick(nextT, true);
+      } else if (projectId === 'coke-bottle-splash') {
+        cokeBottleSoundRef.current?.syncToTime(nextT, true);
+      } else if (projectId === 'coke-noir-heist') {
+        cokeNoirSoundRef.current?.sync(nextT, true);
+      } else if (projectId === 'theatre-droste-loop') {
+        theatreDrosteSoundRef.current?.sync(nextT, true);
+      } else if (projectId === 'brutalist-orb-signal') {
+        brutalistOrbSoundRef.current?.sync(nextT, true);
+      } else if (projectId === 'zippo-blue-flame') {
+        zippoFireSoundRef.current?.sync(nextT, true);
+      } else if (projectId === 'power-plus-652-xerox') {
+        powerPlusSoundRef.current?.sync(nextT, true);
+      } else if (projectId === 'power-plus-652-manga') {
+        mangaBatterySoundRef.current?.sync(nextT, true);
+      } else if (projectId === 'power-plus-652-tv-forest') {
+        tvForestSoundRef.current?.sync(nextT, true);
+      } else if (projectId === 'border-bust-doc') {
+        borderBustSoundRef.current?.sync(nextT, true);
+      } else if (projectId === 'maumela-freeze-doc') {
+        maumelaFreezeSoundRef.current?.sync(nextT, true);
+      } else if (projectId === 'mossel-bay-history') {
+        mosselBaySoundRef.current?.sync(nextT, true);
+      } else if (projectId === 'pretoria-history') {
+        pretoriaSoundRef.current?.sync(nextT, true);
+      } else if (isKdp4x5OutroProjectId(projectId) && !customAudioUrlRef.current && hasKdpWeeklyMusic(projectId)) {
+        // Real drop-synced music track across Intro + Body (0.00s → outroStartSec), fading cleanly into KDP Logo Outro SFX
+        const outroStart = getKdp4x5OutroStart(projectId);
+        const allowStudioAudio = audioSourceRef.current !== 'muted' && activeTabRef.current !== 'kdp-week';
+        kdpWeeklyMusicRef.current?.sync(
+          projectId,
+          nextT,
+          true,
+          !allowStudioAudio,
+          outroStart,
+          speed
+        );
+        if (allowStudioAudio && nextT >= outroStart) {
+          const outroElapsed = nextT - outroStart;
+          const mappedLogoT =
+            outroElapsed < KDP_CIRCLE_IRIS_DUR
+              ? 0.35 + (outroElapsed / KDP_CIRCLE_IRIS_DUR) * 0.45
+              : KDP_LOGO_OUTRO_START_OFFSET + (outroElapsed - KDP_CIRCLE_IRIS_DUR);
+          kdpLogoSableSoundRef.current?.update(mappedLogoT, true);
+        }
+      } else if (isKdp4x5OutroProjectId(projectId) && nextT < KDP_INTRO_DURATION) {
+        // Inside the 2.20s Kinetic Typography Intro: crisp editorial ticks & curtain wipe
+        kdpLogoSableSoundRef.current?.updateIntro(nextT, true);
+      } else if (isKdp4x5OutroProjectId(projectId) && nextT >= getKdp4x5OutroStart(projectId)) {
+        // Inside the Circle-Iris → KDP Logo Reveal Outro: trigger the iris suction, stroke ticks & bloom chord
+        const outroElapsed = nextT - getKdp4x5OutroStart(projectId);
+        const mappedLogoT =
+          outroElapsed < KDP_CIRCLE_IRIS_DUR
+            ? 0.35 + (outroElapsed / KDP_CIRCLE_IRIS_DUR) * 0.45
+            : KDP_LOGO_OUTRO_START_OFFSET + (outroElapsed - KDP_CIRCLE_IRIS_DUR);
+        kdpLogoSableSoundRef.current?.update(mappedLogoT, true);
+      } else if (
+        projectId === 'kdp-split-roof-exterior' ||
+        projectId === 'kdp-split-estates-vacant' ||
+        projectId === 'kdp-split-roof-exterior-4x5' ||
+        projectId === 'kdp-split-estates-vacant-4x5'
+      ) {
+        const syncT = isKdp4x5OutroProjectId(projectId) ? Math.max(0, nextT - KDP_INTRO_DURATION) : nextT;
+        kdpSplitSoundRef.current?.sync(syncT, true);
+      } else if (
+        projectId === 'kdp-trendy-roof-exterior' ||
+        projectId === 'kdp-trendy-estates-vacant' ||
+        projectId === 'kdp-trendy-roof-exterior-4x5' ||
+        projectId === 'kdp-trendy-estates-vacant-4x5'
+      ) {
+        const syncT = isKdp4x5OutroProjectId(projectId) ? Math.max(0, nextT - KDP_INTRO_DURATION) : nextT;
+        kdpTrendySoundRef.current?.sync(syncT, true);
+      } else if (
+        projectId === 'kdp-mmg-dark-16x9' ||
+        projectId === 'kdp-mmg-dark-4x5'
+      ) {
+        const syncT = isKdp4x5OutroProjectId(projectId) ? Math.max(0, nextT - KDP_INTRO_DURATION) : nextT;
+        kdpMmgSoundRef.current?.sync(syncT, true, 'dark');
+      } else if (
+        projectId === 'kdp-mmg-circles-16x9' ||
+        projectId === 'kdp-mmg-circles-4x5'
+      ) {
+        const syncT = isKdp4x5OutroProjectId(projectId) ? Math.max(0, nextT - KDP_INTRO_DURATION) : nextT;
+        kdpMmgSoundRef.current?.sync(syncT, true, 'circles');
+      } else if (
+        projectId === 'kdp-mmg-light-16x9' ||
+        projectId === 'kdp-mmg-light-4x5'
+      ) {
+        const syncT = isKdp4x5OutroProjectId(projectId) ? Math.max(0, nextT - KDP_INTRO_DURATION) : nextT;
+        kdpMmgSoundRef.current?.sync(syncT, true, 'light');
+      } else if (
+        projectId === 'kdp-tnf-thermo-9x16' ||
+        projectId === 'kdp-tnf-thermo-4x5'
+      ) {
+        const syncT = isKdp4x5OutroProjectId(projectId) ? Math.max(0, nextT - KDP_INTRO_DURATION) : nextT;
+        kdpTnfSoundRef.current?.sync(syncT, true, 'thermo');
+      } else if (
+        projectId === 'kdp-tnf-nuptse-9x16' ||
+        projectId === 'kdp-tnf-nuptse-4x5'
+      ) {
+        const syncT = isKdp4x5OutroProjectId(projectId) ? Math.max(0, nextT - KDP_INTRO_DURATION) : nextT;
+        kdpTnfSoundRef.current?.sync(syncT, true, 'nuptse');
+      } else if (
+        projectId === 'kdp-cardflip-9x16' ||
+        projectId === 'kdp-cardflip-4x5'
+      ) {
+        const syncT = isKdp4x5OutroProjectId(projectId) ? Math.max(0, nextT - KDP_INTRO_DURATION) : nextT;
+        kdpCardFlipSoundRef.current?.sync(syncT, true);
+      } else if (
+        projectId === 'kdp-stack-9x16' ||
+        projectId === 'kdp-stack-4x5'
+      ) {
+        const syncT = isKdp4x5OutroProjectId(projectId) ? Math.max(0, nextT - KDP_INTRO_DURATION) : nextT;
+        kdpStackSoundRef.current?.sync(syncT, true);
+      } else if (
+        projectId === 'kdp-dynamic-9x16' ||
+        projectId === 'kdp-dynamic-4x5'
+      ) {
+        const syncT = isKdp4x5OutroProjectId(projectId) ? Math.max(0, nextT - KDP_INTRO_DURATION) : nextT;
+        kdpDynamicSoundRef.current?.sync(syncT, true);
+      } else if (
+        projectId === 'aor-radius-arms-9x16' ||
+        projectId === 'aor-radius-arms-4x5'
+      ) {
+        aorRadiusArmsSoundRef.current?.sync(nextT, true);
+      } else if (projectId === 'kdp-logo-sable') {
+        kdpLogoSableSoundRef.current?.update(nextT, true);
+      } else if (projectId === 'as-brokers-risk-ad') {
+        asBrokersSoundRef.current?.update(nextT, true);
       } else if (
         projectId === 'hello-flip-stack' ||
         projectId === 'coming-soon-stretch' ||
@@ -1664,6 +2682,7 @@ export default function App() {
       royalMileSoundRef.current?.resetEvents();
       royalSpecSoundRef.current?.resetEvents();
       fit15SoundRef.current?.resetEvents();
+      asBrokersSoundRef.current?.resetEvents();
       if (realAudioRef.current) {
         const durAudio = realAudioRef.current.duration;
         const target = activeRealTrackOffset + wrapped;
@@ -2187,6 +3206,126 @@ export default function App() {
     } else if (projectId === 'fit-one-five-kinetic') {
       setFit15Layers(DEFAULT_FIT15_LAYERS);
       setFit15Copy(DEFAULT_FIT15_COPY);
+    } else if (projectId === 'coke-bottle-splash') {
+      setCokeBottleLayers(DEFAULT_COKE_BOTTLE_LAYERS);
+      setCokeBottleCopy(DEFAULT_COKE_BOTTLE_COPY);
+    } else if (projectId === 'coke-noir-heist') {
+      setCokeNoirLayers(DEFAULT_COKE_NOIR_LAYERS);
+      setCokeNoirCopy(DEFAULT_COKE_NOIR_COPY);
+    } else if (projectId === 'theatre-droste-loop') {
+      setTheatreDrosteLayers(DEFAULT_THEATRE_DROSTE_LAYERS);
+      setTheatreDrosteCopy(DEFAULT_THEATRE_DROSTE_COPY);
+    } else if (projectId === 'brutalist-orb-signal') {
+      setBrutalistOrbLayers(DEFAULT_BRUTALIST_ORB_LAYERS);
+      setBrutalistOrbCopy(DEFAULT_BRUTALIST_ORB_COPY);
+    } else if (projectId === 'zippo-blue-flame') {
+      setZippoFireLayers(DEFAULT_ZIPPO_FIRE_LAYERS);
+      setZippoFireCopy(DEFAULT_ZIPPO_FIRE_COPY);
+    } else if (projectId === 'power-plus-652-xerox') {
+      setPowerPlusLayers(DEFAULT_POWER_PLUS_LAYERS);
+      setPowerPlusCopy(DEFAULT_POWER_PLUS_COPY);
+    } else if (projectId === 'power-plus-652-manga') {
+      setMangaBatteryLayers(DEFAULT_MANGA_BATTERY_LAYERS);
+      setMangaBatteryCopy(DEFAULT_MANGA_BATTERY_COPY);
+    } else if (projectId === 'power-plus-652-tv-forest') {
+      setTvForestLayers(DEFAULT_TV_FOREST_LAYERS);
+      setTvForestCopy(DEFAULT_TV_FOREST_COPY);
+    } else if (projectId === 'border-bust-doc') {
+      setBorderBustLayers(DEFAULT_BORDER_BUST_LAYERS);
+      setBorderBustCopy(DEFAULT_BORDER_BUST_COPY);
+    } else if (projectId === 'maumela-freeze-doc') {
+      setMaumelaFreezeLayers(DEFAULT_MAUMELA_FREEZE_LAYERS);
+      setMaumelaFreezeCopy(DEFAULT_MAUMELA_FREEZE_COPY);
+    } else if (projectId === 'mossel-bay-history') {
+      setMosselBayLayers(DEFAULT_MOSSEL_BAY_LAYERS);
+      setMosselBayCopy(DEFAULT_MOSSEL_BAY_COPY);
+    } else if (projectId === 'pretoria-history') {
+      setPretoriaLayers(DEFAULT_PRETORIA_LAYERS);
+      setPretoriaCopy(DEFAULT_PRETORIA_COPY);
+    } else if (
+      projectId === 'kdp-split-roof-exterior' ||
+      projectId === 'kdp-split-roof-exterior-4x5'
+    ) {
+      setKdpSplitPart1Layers(DEFAULT_KDP_SPLIT_LAYERS);
+      setKdpSplitPart1Copy(DEFAULT_KDP_SPLIT_PART1_COPY);
+    } else if (
+      projectId === 'kdp-split-estates-vacant' ||
+      projectId === 'kdp-split-estates-vacant-4x5'
+    ) {
+      setKdpSplitPart2Layers(DEFAULT_KDP_SPLIT_LAYERS);
+      setKdpSplitPart2Copy(DEFAULT_KDP_SPLIT_PART2_COPY);
+    } else if (
+      projectId === 'kdp-trendy-roof-exterior' ||
+      projectId === 'kdp-trendy-roof-exterior-4x5'
+    ) {
+      setKdpTrendyPart1Layers(DEFAULT_KDP_TRENDY_LAYERS);
+      setKdpTrendyPart1Copy(DEFAULT_KDP_TRENDY_PART1_COPY);
+    } else if (
+      projectId === 'kdp-trendy-estates-vacant' ||
+      projectId === 'kdp-trendy-estates-vacant-4x5'
+    ) {
+      setKdpTrendyPart2Layers(DEFAULT_KDP_TRENDY_LAYERS);
+      setKdpTrendyPart2Copy(DEFAULT_KDP_TRENDY_PART2_COPY);
+    } else if (
+      projectId === 'kdp-mmg-dark-16x9' ||
+      projectId === 'kdp-mmg-dark-4x5'
+    ) {
+      setKdpMmgDarkLayers(DEFAULT_KDP_MMG_LAYERS);
+      setKdpMmgDarkCopy(DEFAULT_KDP_MMG_DARK_COPY);
+    } else if (
+      projectId === 'kdp-mmg-circles-16x9' ||
+      projectId === 'kdp-mmg-circles-4x5'
+    ) {
+      setKdpMmgCirclesLayers(DEFAULT_KDP_MMG_LAYERS);
+      setKdpMmgCirclesCopy(DEFAULT_KDP_MMG_CIRCLES_COPY);
+    } else if (
+      projectId === 'kdp-mmg-light-16x9' ||
+      projectId === 'kdp-mmg-light-4x5'
+    ) {
+      setKdpMmgLightLayers(DEFAULT_KDP_MMG_LAYERS);
+      setKdpMmgLightCopy(DEFAULT_KDP_MMG_LIGHT_COPY);
+    } else if (
+      projectId === 'kdp-tnf-thermo-9x16' ||
+      projectId === 'kdp-tnf-thermo-4x5'
+    ) {
+      setKdpTnfThermoLayers(DEFAULT_KDP_TNF_LAYERS);
+      setKdpTnfThermoCopy(DEFAULT_KDP_TNF_THERMO_COPY);
+    } else if (
+      projectId === 'kdp-tnf-nuptse-9x16' ||
+      projectId === 'kdp-tnf-nuptse-4x5'
+    ) {
+      setKdpTnfNuptseLayers(DEFAULT_KDP_TNF_LAYERS);
+      setKdpTnfNuptseCopy(DEFAULT_KDP_TNF_NUPTSE_COPY);
+    } else if (
+      projectId === 'kdp-cardflip-9x16' ||
+      projectId === 'kdp-cardflip-4x5'
+    ) {
+      setKdpCardFlipLayers(DEFAULT_KDP_CARDFLIP_LAYERS);
+      setKdpCardFlipCopy(DEFAULT_KDP_CARDFLIP_COPY);
+    } else if (
+      projectId === 'kdp-stack-9x16' ||
+      projectId === 'kdp-stack-4x5'
+    ) {
+      setKdpStackLayers(DEFAULT_KDP_STACK_LAYERS);
+      setKdpStackCopy(DEFAULT_KDP_STACK_COPY);
+    } else if (
+      projectId === 'kdp-dynamic-9x16' ||
+      projectId === 'kdp-dynamic-4x5'
+    ) {
+      setKdpDynamicLayers(DEFAULT_KDP_DYNAMIC_LAYERS);
+      setKdpDynamicCopy(DEFAULT_KDP_DYNAMIC_COPY);
+    } else if (
+      projectId === 'aor-radius-arms-9x16' ||
+      projectId === 'aor-radius-arms-4x5'
+    ) {
+      setAorRadiusArmsLayers(DEFAULT_AOR_RADIUS_ARMS_LAYERS);
+      setAorRadiusArmsCopy(DEFAULT_AOR_RADIUS_ARMS_COPY);
+    } else if (projectId === 'kdp-logo-sable') {
+      setKdpLogoSableLayers(DEFAULT_KDP_LOGO_SABLE_LAYERS);
+      setKdpLogoSableCopy(DEFAULT_KDP_LOGO_SABLE_COPY);
+    } else if (projectId === 'as-brokers-risk-ad') {
+      setAsBrokersLayers(DEFAULT_AS_BROKERS_LAYERS);
+      setAsBrokersCopy(DEFAULT_AS_BROKERS_COPY);
     } else {
       setResistanceLayers(DEFAULT_RESISTANCE_LAYERS);
       setResistanceCopy(DEFAULT_RESISTANCE_COPY);
@@ -3331,6 +4470,384 @@ export default function App() {
     []
   );
 
+  const handleToggleCokeBottleLayer = useCallback(
+    (key: keyof CokeBottleLayerFlags) => {
+      setCokeBottleLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+    },
+    []
+  );
+
+  const handleChangeCokeBottleCopy = useCallback(
+    (patch: Partial<CokeBottleCustomCopy>) => {
+      setCokeBottleCopy((prev) => ({ ...prev, ...patch }));
+    },
+    []
+  );
+
+  const handleToggleCokeNoirLayer = useCallback(
+    (key: keyof CokeNoirLayerFlags) => {
+      setCokeNoirLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+    },
+    []
+  );
+
+  const handleChangeCokeNoirCopy = useCallback(
+    (patch: Partial<CokeNoirCustomCopy>) => {
+      setCokeNoirCopy((prev) => ({ ...prev, ...patch }));
+    },
+    []
+  );
+
+  const handleToggleTheatreDrosteLayer = useCallback(
+    (key: keyof TheatreDrosteLayerFlags) => {
+      setTheatreDrosteLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+    },
+    []
+  );
+
+  const handleChangeTheatreDrosteCopy = useCallback(
+    (patch: Partial<TheatreDrosteCustomCopy>) => {
+      setTheatreDrosteCopy((prev) => ({ ...prev, ...patch }));
+    },
+    []
+  );
+
+  const handleToggleBrutalistOrbLayer = useCallback(
+    (key: keyof BrutalistOrbLayerFlags) => {
+      setBrutalistOrbLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+    },
+    []
+  );
+
+  const handleChangeBrutalistOrbCopy = useCallback(
+    (patch: Partial<BrutalistOrbCustomCopy>) => {
+      setBrutalistOrbCopy((prev) => ({ ...prev, ...patch }));
+    },
+    []
+  );
+
+  const handleToggleZippoFireLayer = useCallback(
+    (key: keyof ZippoFireLayerFlags) => {
+      setZippoFireLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+    },
+    []
+  );
+
+  const handleChangeZippoFireCopy = useCallback(
+    (patch: Partial<ZippoFireCustomCopy>) => {
+      setZippoFireCopy((prev) => ({ ...prev, ...patch }));
+    },
+    []
+  );
+
+  const handleTogglePowerPlusLayer = useCallback(
+    (key: keyof PowerPlusLayerFlags) => {
+      setPowerPlusLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+    },
+    []
+  );
+
+  const handleChangePowerPlusCopy = useCallback(
+    (patch: Partial<PowerPlusCustomCopy>) => {
+      setPowerPlusCopy((prev) => ({ ...prev, ...patch }));
+    },
+    []
+  );
+
+  const handleToggleMangaBatteryLayer = useCallback(
+    (key: keyof MangaBatteryLayerFlags) => {
+      setMangaBatteryLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+    },
+    []
+  );
+
+  const handleChangeMangaBatteryCopy = useCallback(
+    (patch: Partial<MangaBatteryCustomCopy>) => {
+      setMangaBatteryCopy((prev) => ({ ...prev, ...patch }));
+    },
+    []
+  );
+
+  const handleToggleTvForestLayer = useCallback(
+    (key: keyof TvForestLayerFlags) => {
+      setTvForestLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+    },
+    []
+  );
+
+  const handleChangeTvForestCopy = useCallback(
+    (patch: Partial<TvForestCustomCopy>) => {
+      setTvForestCopy((prev) => ({ ...prev, ...patch }));
+    },
+    []
+  );
+
+  const handleToggleBorderBustLayer = useCallback(
+    (key: keyof BorderBustLayerFlags) => {
+      setBorderBustLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+    },
+    []
+  );
+
+  const handleChangeBorderBustCopy = useCallback(
+    (patch: Partial<BorderBustCustomCopy>) => {
+      setBorderBustCopy((prev) => ({ ...prev, ...patch }));
+    },
+    []
+  );
+
+  const handleToggleMaumelaFreezeLayer = useCallback(
+    (key: keyof MaumelaFreezeLayerFlags) => {
+      setMaumelaFreezeLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+    },
+    []
+  );
+
+  const handleChangeMaumelaFreezeCopy = useCallback(
+    (patch: Partial<MaumelaFreezeCustomCopy>) => {
+      setMaumelaFreezeCopy((prev) => ({ ...prev, ...patch }));
+    },
+    []
+  );
+
+  const handleToggleMosselBayLayer = useCallback(
+    (key: keyof MosselBayLayerFlags) => {
+      setMosselBayLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+    },
+    []
+  );
+
+  const handleChangeMosselBayCopy = useCallback(
+    (patch: Partial<MosselBayCustomCopy>) => {
+      setMosselBayCopy((prev) => ({ ...prev, ...patch }));
+    },
+    []
+  );
+
+  const handleTogglePretoriaLayer = useCallback(
+    (key: keyof PretoriaLayerFlags) => {
+      setPretoriaLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+    },
+    []
+  );
+
+  const handleChangePretoriaCopy = useCallback(
+    (patch: Partial<PretoriaCustomCopy>) => {
+      setPretoriaCopy((prev) => ({ ...prev, ...patch }));
+    },
+    []
+  );
+
+  const handleToggleKdpSplitPart1Layer = useCallback(
+    (key: keyof KdpSplitLayerFlags) => {
+      setKdpSplitPart1Layers((prev) => ({ ...prev, [key]: !prev[key] }));
+    },
+    []
+  );
+
+  const handleChangeKdpSplitPart1Copy = useCallback(
+    (patch: Partial<KdpSplitCustomCopy>) => {
+      setKdpSplitPart1Copy((prev) => ({ ...prev, ...patch }));
+    },
+    []
+  );
+
+  const handleToggleKdpSplitPart2Layer = useCallback(
+    (key: keyof KdpSplitLayerFlags) => {
+      setKdpSplitPart2Layers((prev) => ({ ...prev, [key]: !prev[key] }));
+    },
+    []
+  );
+
+  const handleChangeKdpSplitPart2Copy = useCallback(
+    (patch: Partial<KdpSplitCustomCopy>) => {
+      setKdpSplitPart2Copy((prev) => ({ ...prev, ...patch }));
+    },
+    []
+  );
+
+  const handleToggleKdpTrendyPart1Layer = useCallback(
+    (key: keyof KdpTrendyLayerFlags) => {
+      setKdpTrendyPart1Layers((prev) => ({ ...prev, [key]: !prev[key] }));
+    },
+    []
+  );
+
+  const handleChangeKdpTrendyPart1Copy = useCallback(
+    (patch: Partial<KdpTrendyCustomCopy>) => {
+      setKdpTrendyPart1Copy((prev) => ({ ...prev, ...patch }));
+    },
+    []
+  );
+
+  const handleToggleKdpTrendyPart2Layer = useCallback(
+    (key: keyof KdpTrendyLayerFlags) => {
+      setKdpTrendyPart2Layers((prev) => ({ ...prev, [key]: !prev[key] }));
+    },
+    []
+  );
+
+  const handleChangeKdpTrendyPart2Copy = useCallback(
+    (patch: Partial<KdpTrendyCustomCopy>) => {
+      setKdpTrendyPart2Copy((prev) => ({ ...prev, ...patch }));
+    },
+    []
+  );
+
+  const handleToggleKdpMmgDarkLayer = useCallback(
+    (key: keyof KdpMmgLayerFlags) => {
+      setKdpMmgDarkLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+    },
+    []
+  );
+
+  const handleChangeKdpMmgDarkCopy = useCallback(
+    (patch: Partial<KdpMmgCustomCopy>) => {
+      setKdpMmgDarkCopy((prev) => ({ ...prev, ...patch }));
+    },
+    []
+  );
+
+  const handleToggleKdpMmgCirclesLayer = useCallback(
+    (key: keyof KdpMmgLayerFlags) => {
+      setKdpMmgCirclesLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+    },
+    []
+  );
+
+  const handleChangeKdpMmgCirclesCopy = useCallback(
+    (patch: Partial<KdpMmgCustomCopy>) => {
+      setKdpMmgCirclesCopy((prev) => ({ ...prev, ...patch }));
+    },
+    []
+  );
+
+  const handleToggleKdpMmgLightLayer = useCallback(
+    (key: keyof KdpMmgLayerFlags) => {
+      setKdpMmgLightLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+    },
+    []
+  );
+
+  const handleChangeKdpMmgLightCopy = useCallback(
+    (patch: Partial<KdpMmgCustomCopy>) => {
+      setKdpMmgLightCopy((prev) => ({ ...prev, ...patch }));
+    },
+    []
+  );
+
+  const handleToggleKdpTnfThermoLayer = useCallback(
+    (key: keyof KdpTnfLayerFlags) => {
+      setKdpTnfThermoLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+    },
+    []
+  );
+
+  const handleChangeKdpTnfThermoCopy = useCallback(
+    (patch: Partial<KdpTnfCustomCopy>) => {
+      setKdpTnfThermoCopy((prev) => ({ ...prev, ...patch }));
+    },
+    []
+  );
+
+  const handleToggleKdpTnfNuptseLayer = useCallback(
+    (key: keyof KdpTnfLayerFlags) => {
+      setKdpTnfNuptseLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+    },
+    []
+  );
+
+  const handleChangeKdpTnfNuptseCopy = useCallback(
+    (patch: Partial<KdpTnfCustomCopy>) => {
+      setKdpTnfNuptseCopy((prev) => ({ ...prev, ...patch }));
+    },
+    []
+  );
+
+  const handleToggleKdpCardFlipLayer = useCallback(
+    (key: keyof KdpCardFlipLayerFlags) => {
+      setKdpCardFlipLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+    },
+    []
+  );
+
+  const handleChangeKdpCardFlipCopy = useCallback(
+    (patch: Partial<KdpCardFlipCustomCopy>) => {
+      setKdpCardFlipCopy((prev) => ({ ...prev, ...patch }));
+    },
+    []
+  );
+
+  const handleToggleKdpStackLayer = useCallback(
+    (key: keyof KdpStackLayerFlags) => {
+      setKdpStackLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+    },
+    []
+  );
+
+  const handleChangeKdpStackCopy = useCallback(
+    (patch: Partial<KdpStackCustomCopy>) => {
+      setKdpStackCopy((prev) => ({ ...prev, ...patch }));
+    },
+    []
+  );
+
+  const handleToggleKdpDynamicLayer = useCallback(
+    (key: keyof KdpDynamicLayerFlags) => {
+      setKdpDynamicLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+    },
+    []
+  );
+
+  const handleChangeKdpDynamicCopy = useCallback(
+    (patch: Partial<KdpDynamicCustomCopy>) => {
+      setKdpDynamicCopy((prev) => ({ ...prev, ...patch }));
+    },
+    []
+  );
+
+  const handleToggleAorRadiusArmsLayer = useCallback(
+    (key: keyof AorRadiusArmsLayerFlags) => {
+      setAorRadiusArmsLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+    },
+    []
+  );
+
+  const handleChangeAorRadiusArmsCopy = useCallback(
+    (patch: Partial<AorRadiusArmsCustomCopy>) => {
+      setAorRadiusArmsCopy((prev) => ({ ...prev, ...patch }));
+    },
+    []
+  );
+
+  const handleToggleKdpLogoSableLayer = useCallback(
+    (key: keyof KdpLogoSableLayerFlags) => {
+      setKdpLogoSableLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+    },
+    []
+  );
+
+  const handleChangeKdpLogoSableCopy = useCallback(
+    (patch: Partial<KdpLogoSableCustomCopy>) => {
+      setKdpLogoSableCopy((prev) => ({ ...prev, ...patch }));
+    },
+    []
+  );
+
+  const handleToggleAsBrokersLayer = useCallback(
+    (key: keyof AsBrokersLayerFlags) => {
+      setAsBrokersLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+    },
+    []
+  );
+
+  const handleChangeAsBrokersCopy = useCallback(
+    (patch: Partial<AsBrokersCustomCopy>) => {
+      setAsBrokersCopy((prev) => ({ ...prev, ...patch }));
+    },
+    []
+  );
+
   const handleJumpToHeroFrame = useCallback(
     (timeSeconds: number) => {
       setIsPlaying(false);
@@ -3527,12 +5044,18 @@ export default function App() {
       return;
     }
 
+    if (hasKdpWeeklyMusic(projectId)) {
+      kdpWeeklyMusicRef.current?.unlock();
+    }
+    if (projectId === 'as-brokers-risk-ad') {
+      asBrokersSoundRef.current?.unlock();
+    }
     setAudioSource((prev) => {
       if (prev === 'muted') return 'synth';
       if (prev === 'synth' && activeTab === 'compare') return 'original';
       return 'muted';
     });
-  }, [activeTab, audioSource, usesRealTrackPlayer, activeRealTrackOffset]);
+  }, [activeTab, audioSource, usesRealTrackPlayer, activeRealTrackOffset, projectId]);
 
   const handleToggleBoesmanMusic = useCallback(() => {
     if (audioSource === 'original') {
@@ -3570,6 +5093,19 @@ export default function App() {
     setIsPlaying(false);
     setExportModalOpen(true);
   }, []);
+
+  const handleOpenWeeklyProject = useCallback(
+    (nextId: ProjectId, openExport = false) => {
+      handleSelectProject(nextId);
+      setActiveTab('recreation');
+      if (openExport) {
+        setIsPlaying(false);
+        setExportModalOpen(true);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [handleSelectProject]
+  );
 
   // Unified render function bound to active project's state (used by both Stage & Offline Exporter)
   const renderActiveCanvasFrame = useCallback(
@@ -4000,6 +5536,392 @@ export default function App() {
           fit15Layers,
           fit15Copy
         );
+      } else if (projectId === 'coke-bottle-splash') {
+        renderCokeBottleFrame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          aspect,
+          cokeBottleLayers,
+          cokeBottleCopy
+        );
+      } else if (projectId === 'coke-noir-heist') {
+        renderCokeNoirFrame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          cokeNoirLayers,
+          cokeNoirCopy
+        );
+      } else if (projectId === 'theatre-droste-loop') {
+        renderTheatreDrosteFrame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          theatreDrosteLayers,
+          theatreDrosteCopy
+        );
+      } else if (projectId === 'brutalist-orb-signal') {
+        renderBrutalistOrbFrame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          brutalistOrbLayers,
+          brutalistOrbCopy
+        );
+      } else if (projectId === 'zippo-blue-flame') {
+        renderZippoFireFrame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          zippoFireLayers,
+          zippoFireCopy
+        );
+      } else if (projectId === 'power-plus-652-xerox') {
+        renderPowerPlusFrame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          powerPlusLayers,
+          powerPlusCopy
+        );
+      } else if (projectId === 'power-plus-652-manga') {
+        renderMangaBatteryFrame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          mangaBatteryLayers,
+          mangaBatteryCopy
+        );
+      } else if (projectId === 'power-plus-652-tv-forest') {
+        renderTvForestFrame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          tvForestLayers,
+          tvForestCopy
+        );
+      } else if (projectId === 'border-bust-doc') {
+        renderBorderBustFrame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          borderBustLayers,
+          borderBustCopy
+        );
+      } else if (projectId === 'maumela-freeze-doc') {
+        renderMaumelaFreezeFrame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          maumelaFreezeLayers,
+          maumelaFreezeCopy
+        );
+      } else if (projectId === 'mossel-bay-history') {
+        renderMosselBayFrame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          mosselBayLayers,
+          mosselBayCopy
+        );
+      } else if (projectId === 'pretoria-history') {
+        renderPretoriaFrame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          pretoriaLayers,
+          pretoriaCopy
+        );
+      } else if (projectId === 'kdp-split-roof-exterior') {
+        renderKdpSplitPart1Frame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          kdpSplitPart1Layers,
+          kdpSplitPart1Copy
+        );
+      } else if (projectId === 'kdp-split-estates-vacant') {
+        renderKdpSplitPart2Frame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          kdpSplitPart2Layers,
+          kdpSplitPart2Copy
+        );
+      } else if (projectId === 'kdp-split-roof-exterior-4x5') {
+        renderWithKdpCircleOutro(
+          ctx,
+          width,
+          height,
+          timeSec,
+          getKdp4x5OutroHandoff(projectId),
+          (c, w, h, bt) =>
+            renderKdpSplit4x5Part1Frame(c, w, h, bt, kdpSplitPart1Layers, kdpSplitPart1Copy),
+          kdpLogoSableLayers,
+          kdpLogoSableCopy,
+          projectId
+        );
+      } else if (projectId === 'kdp-split-estates-vacant-4x5') {
+        renderWithKdpCircleOutro(
+          ctx,
+          width,
+          height,
+          timeSec,
+          getKdp4x5OutroHandoff(projectId),
+          (c, w, h, bt) =>
+            renderKdpSplit4x5Part2Frame(c, w, h, bt, kdpSplitPart2Layers, kdpSplitPart2Copy),
+          kdpLogoSableLayers,
+          kdpLogoSableCopy,
+          projectId
+        );
+      } else if (projectId === 'kdp-trendy-roof-exterior') {
+        renderKdpTrendyPart1Frame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          kdpTrendyPart1Layers,
+          kdpTrendyPart1Copy
+        );
+      } else if (projectId === 'kdp-trendy-estates-vacant') {
+        renderKdpTrendyPart2Frame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          kdpTrendyPart2Layers,
+          kdpTrendyPart2Copy
+        );
+      } else if (projectId === 'kdp-trendy-roof-exterior-4x5') {
+        renderWithKdpCircleOutro(
+          ctx,
+          width,
+          height,
+          timeSec,
+          getKdp4x5OutroHandoff(projectId),
+          (c, w, h, bt) =>
+            renderKdpTrendy4x5Part1Frame(c, w, h, bt, kdpTrendyPart1Layers, kdpTrendyPart1Copy),
+          kdpLogoSableLayers,
+          kdpLogoSableCopy,
+          projectId
+        );
+      } else if (projectId === 'kdp-trendy-estates-vacant-4x5') {
+        renderWithKdpCircleOutro(
+          ctx,
+          width,
+          height,
+          timeSec,
+          getKdp4x5OutroHandoff(projectId),
+          (c, w, h, bt) =>
+            renderKdpTrendy4x5Part2Frame(c, w, h, bt, kdpTrendyPart2Layers, kdpTrendyPart2Copy),
+          kdpLogoSableLayers,
+          kdpLogoSableCopy,
+          projectId
+        );
+      } else if (projectId === 'kdp-mmg-dark-16x9') {
+        renderKdpMmgDark16x9Frame(ctx, width, height, timeSec, kdpMmgDarkLayers, kdpMmgDarkCopy);
+      } else if (projectId === 'kdp-mmg-circles-16x9') {
+        renderKdpMmgCircles16x9Frame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          kdpMmgCirclesLayers,
+          kdpMmgCirclesCopy
+        );
+      } else if (projectId === 'kdp-mmg-light-16x9') {
+        renderKdpMmgLight16x9Frame(ctx, width, height, timeSec, kdpMmgLightLayers, kdpMmgLightCopy);
+      } else if (projectId === 'kdp-mmg-dark-4x5') {
+        renderWithKdpCircleOutro(
+          ctx,
+          width,
+          height,
+          timeSec,
+          getKdp4x5OutroHandoff(projectId),
+          (c, w, h, bt) => renderKdpMmgDark4x5Frame(c, w, h, bt, kdpMmgDarkLayers, kdpMmgDarkCopy),
+          kdpLogoSableLayers,
+          kdpLogoSableCopy,
+          projectId
+        );
+      } else if (projectId === 'kdp-mmg-circles-4x5') {
+        renderWithKdpCircleOutro(
+          ctx,
+          width,
+          height,
+          timeSec,
+          getKdp4x5OutroHandoff(projectId),
+          (c, w, h, bt) =>
+            renderKdpMmgCircles4x5Frame(c, w, h, bt, kdpMmgCirclesLayers, kdpMmgCirclesCopy),
+          kdpLogoSableLayers,
+          kdpLogoSableCopy,
+          projectId
+        );
+      } else if (projectId === 'kdp-mmg-light-4x5') {
+        renderWithKdpCircleOutro(
+          ctx,
+          width,
+          height,
+          timeSec,
+          getKdp4x5OutroHandoff(projectId),
+          (c, w, h, bt) =>
+            renderKdpMmgLight4x5Frame(c, w, h, bt, kdpMmgLightLayers, kdpMmgLightCopy),
+          kdpLogoSableLayers,
+          kdpLogoSableCopy,
+          projectId
+        );
+      } else if (projectId === 'kdp-tnf-thermo-9x16') {
+        renderKdpTnfThermo9x16Frame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          kdpTnfThermoLayers,
+          kdpTnfThermoCopy
+        );
+      } else if (projectId === 'kdp-tnf-nuptse-9x16') {
+        renderKdpTnfNuptse9x16Frame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          kdpTnfNuptseLayers,
+          kdpTnfNuptseCopy
+        );
+      } else if (projectId === 'kdp-tnf-thermo-4x5') {
+        renderWithKdpCircleOutro(
+          ctx,
+          width,
+          height,
+          timeSec,
+          getKdp4x5OutroHandoff(projectId),
+          (c, w, h, bt) =>
+            renderKdpTnfThermo4x5Frame(c, w, h, bt, kdpTnfThermoLayers, kdpTnfThermoCopy),
+          kdpLogoSableLayers,
+          kdpLogoSableCopy,
+          projectId
+        );
+      } else if (projectId === 'kdp-tnf-nuptse-4x5') {
+        renderWithKdpCircleOutro(
+          ctx,
+          width,
+          height,
+          timeSec,
+          getKdp4x5OutroHandoff(projectId),
+          (c, w, h, bt) =>
+            renderKdpTnfNuptse4x5Frame(c, w, h, bt, kdpTnfNuptseLayers, kdpTnfNuptseCopy),
+          kdpLogoSableLayers,
+          kdpLogoSableCopy,
+          projectId
+        );
+      } else if (projectId === 'kdp-cardflip-9x16') {
+        renderKdpCardFlip9x16Frame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          kdpCardFlipLayers,
+          kdpCardFlipCopy
+        );
+      } else if (projectId === 'kdp-cardflip-4x5') {
+        renderWithKdpCircleOutro(
+          ctx,
+          width,
+          height,
+          timeSec,
+          getKdp4x5OutroHandoff(projectId),
+          (c, w, h, bt) =>
+            renderKdpCardFlip4x5Frame(c, w, h, bt, kdpCardFlipLayers, kdpCardFlipCopy),
+          kdpLogoSableLayers,
+          kdpLogoSableCopy,
+          projectId
+        );
+      } else if (projectId === 'kdp-stack-9x16') {
+        renderKdpStack9x16Frame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          kdpStackLayers,
+          kdpStackCopy
+        );
+      } else if (projectId === 'kdp-stack-4x5') {
+        renderWithKdpCircleOutro(
+          ctx,
+          width,
+          height,
+          timeSec,
+          getKdp4x5OutroHandoff(projectId),
+          (c, w, h, bt) => renderKdpStack4x5Frame(c, w, h, bt, kdpStackLayers, kdpStackCopy),
+          kdpLogoSableLayers,
+          kdpLogoSableCopy,
+          projectId
+        );
+      } else if (projectId === 'kdp-dynamic-9x16') {
+        renderKdpDynamic9x16Frame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          kdpDynamicLayers,
+          kdpDynamicCopy
+        );
+      } else if (projectId === 'kdp-dynamic-4x5') {
+        renderWithKdpCircleOutro(
+          ctx,
+          width,
+          height,
+          timeSec,
+          getKdp4x5OutroHandoff(projectId),
+          (c, w, h, bt) => renderKdpDynamic4x5Frame(c, w, h, bt, kdpDynamicLayers, kdpDynamicCopy),
+          kdpLogoSableLayers,
+          kdpLogoSableCopy,
+          projectId
+        );
+      } else if (
+        projectId === 'aor-radius-arms-9x16' ||
+        projectId === 'aor-radius-arms-4x5'
+      ) {
+        renderAorRadiusArmsFrame(
+          ctx,
+          timeSec,
+          width,
+          height,
+          aorRadiusArmsLayers,
+          aorRadiusArmsCopy
+        );
+      } else if (projectId === 'kdp-logo-sable') {
+        renderKdpLogoSableFrame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          kdpLogoSableLayers,
+          kdpLogoSableCopy
+        );
+      } else if (projectId === 'as-brokers-risk-ad') {
+        renderAsBrokersFrame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          asBrokersLayers,
+          asBrokersCopy
+        );
       } else {
         renderResistanceFrame(
           ctx,
@@ -4143,6 +6065,60 @@ export default function App() {
       royalSpecImages,
       fit15Layers,
       fit15Copy,
+      cokeBottleLayers,
+      cokeBottleCopy,
+      cokeNoirLayers,
+      cokeNoirCopy,
+      theatreDrosteLayers,
+      theatreDrosteCopy,
+      brutalistOrbLayers,
+      brutalistOrbCopy,
+      zippoFireLayers,
+      zippoFireCopy,
+      powerPlusLayers,
+      powerPlusCopy,
+      mangaBatteryLayers,
+      mangaBatteryCopy,
+      tvForestLayers,
+      tvForestCopy,
+      borderBustLayers,
+      borderBustCopy,
+      maumelaFreezeLayers,
+      maumelaFreezeCopy,
+      mosselBayLayers,
+      mosselBayCopy,
+      pretoriaLayers,
+      pretoriaCopy,
+      kdpSplitPart1Layers,
+      kdpSplitPart1Copy,
+      kdpSplitPart2Layers,
+      kdpSplitPart2Copy,
+      kdpTrendyPart1Layers,
+      kdpTrendyPart1Copy,
+      kdpTrendyPart2Layers,
+      kdpTrendyPart2Copy,
+      kdpMmgDarkLayers,
+      kdpMmgDarkCopy,
+      kdpMmgCirclesLayers,
+      kdpMmgCirclesCopy,
+      kdpMmgLightLayers,
+      kdpMmgLightCopy,
+      kdpTnfThermoLayers,
+      kdpTnfThermoCopy,
+      kdpTnfNuptseLayers,
+      kdpTnfNuptseCopy,
+      kdpCardFlipLayers,
+      kdpCardFlipCopy,
+      kdpStackLayers,
+      kdpStackCopy,
+      kdpDynamicLayers,
+      kdpDynamicCopy,
+      aorRadiusArmsLayers,
+      aorRadiusArmsCopy,
+      kdpLogoSableLayers,
+      kdpLogoSableCopy,
+      asBrokersLayers,
+      asBrokersCopy,
     ]
   );
 
@@ -4428,6 +6404,349 @@ export default function App() {
         }
         return renderFitOneFiveOfflineAudioBuffer(sampleRate);
       }
+      if (projectId === 'coke-bottle-splash') {
+        if (customAudioUrl) {
+          return renderAudioTrackOfflineBuffer(
+            customAudioUrl,
+            project.duration,
+            loops,
+            sampleRate
+          ).catch(() => renderCokeBottleOfflineAudioBuffer(sampleRate));
+        }
+        return renderCokeBottleOfflineAudioBuffer(sampleRate);
+      }
+      if (projectId === 'coke-noir-heist') {
+        if (customAudioUrl) {
+          return renderAudioTrackOfflineBuffer(
+            customAudioUrl,
+            project.duration,
+            loops,
+            sampleRate
+          ).catch(() => renderCokeNoirOfflineAudioBuffer(sampleRate));
+        }
+        return renderCokeNoirOfflineAudioBuffer(sampleRate);
+      }
+      if (projectId === 'theatre-droste-loop') {
+        if (customAudioUrl) {
+          return renderAudioTrackOfflineBuffer(
+            customAudioUrl,
+            project.duration,
+            loops,
+            sampleRate
+          ).catch(() => renderTheatreDrosteOfflineAudioBuffer(sampleRate));
+        }
+        return renderTheatreDrosteOfflineAudioBuffer(sampleRate);
+      }
+      if (projectId === 'brutalist-orb-signal') {
+        if (customAudioUrl) {
+          return renderAudioTrackOfflineBuffer(
+            customAudioUrl,
+            project.duration,
+            loops,
+            sampleRate
+          ).catch(() => renderBrutalistOrbOfflineAudioBuffer(sampleRate));
+        }
+        return renderBrutalistOrbOfflineAudioBuffer(sampleRate);
+      }
+      if (projectId === 'zippo-blue-flame') {
+        if (customAudioUrl) {
+          return renderAudioTrackOfflineBuffer(
+            customAudioUrl,
+            project.duration,
+            loops,
+            sampleRate
+          ).catch(() => renderZippoFireOfflineAudioBuffer(sampleRate));
+        }
+        return renderZippoFireOfflineAudioBuffer(sampleRate);
+      }
+      if (projectId === 'power-plus-652-xerox') {
+        if (customAudioUrl) {
+          return renderAudioTrackOfflineBuffer(
+            customAudioUrl,
+            project.duration,
+            loops,
+            sampleRate
+          ).catch(() => renderPowerPlusOfflineAudioBuffer(sampleRate));
+        }
+        return renderPowerPlusOfflineAudioBuffer(sampleRate);
+      }
+      if (projectId === 'power-plus-652-manga') {
+        if (customAudioUrl) {
+          return renderAudioTrackOfflineBuffer(
+            customAudioUrl,
+            project.duration,
+            loops,
+            sampleRate
+          ).catch(() => renderMangaBatteryOfflineAudioBuffer(sampleRate));
+        }
+        return renderMangaBatteryOfflineAudioBuffer(sampleRate);
+      }
+      if (projectId === 'power-plus-652-tv-forest') {
+        if (customAudioUrl) {
+          return renderAudioTrackOfflineBuffer(
+            customAudioUrl,
+            project.duration,
+            loops,
+            sampleRate
+          ).catch(() => renderTvForestOfflineAudioBuffer(sampleRate));
+        }
+        return renderTvForestOfflineAudioBuffer(sampleRate);
+      }
+      if (projectId === 'border-bust-doc') {
+        if (customAudioUrl) {
+          return renderAudioTrackOfflineBuffer(
+            customAudioUrl,
+            project.duration,
+            loops,
+            sampleRate
+          ).catch(() => renderBorderBustOfflineAudioBuffer(sampleRate));
+        }
+        return renderBorderBustOfflineAudioBuffer(sampleRate);
+      }
+      if (projectId === 'maumela-freeze-doc') {
+        if (customAudioUrl) {
+          return renderAudioTrackOfflineBuffer(
+            customAudioUrl,
+            project.duration,
+            loops,
+            sampleRate
+          ).catch(() => renderMaumelaFreezeOfflineAudioBuffer(project.duration, sampleRate));
+        }
+        return renderMaumelaFreezeOfflineAudioBuffer(project.duration, sampleRate);
+      }
+      if (projectId === 'mossel-bay-history') {
+        if (customAudioUrl) {
+          return renderAudioTrackOfflineBuffer(
+            customAudioUrl,
+            project.duration,
+            loops,
+            sampleRate
+          ).catch(() => renderMosselBayOfflineAudioBuffer(project.duration, sampleRate));
+        }
+        return renderMosselBayOfflineAudioBuffer(project.duration, sampleRate);
+      }
+      if (projectId === 'pretoria-history') {
+        if (customAudioUrl) {
+          return renderAudioTrackOfflineBuffer(
+            customAudioUrl,
+            project.duration,
+            loops,
+            sampleRate
+          ).catch(() => renderPretoriaOfflineAudioBuffer(project.duration, sampleRate));
+        }
+        return renderPretoriaOfflineAudioBuffer(project.duration, sampleRate);
+      }
+      if (isKdp4x5OutroProjectId(projectId)) {
+        const handoff = getKdp4x5OutroHandoff(projectId);
+        const bodyDur = KDP_4X5_BODY_DURATIONS[projectId];
+        const weeklyTrack = !customAudioUrl ? getKdpWeeklyMusicTrack(projectId) : null;
+        if (weeklyTrack) {
+          return renderKdpWeeklyMusicWithOutroOfflineBuffer(
+            weeklyTrack.projectId,
+            handoff,
+            KDP_CIRCLE_OUTRO_TOTAL_DUR,
+            KDP_CIRCLE_IRIS_DUR,
+            KDP_INTRO_DURATION,
+            loops,
+            sampleRate
+          );
+        }
+        const buildBodyAudio = (): Promise<AudioBuffer> => {
+          if (
+            projectId === 'kdp-split-roof-exterior-4x5' ||
+            projectId === 'kdp-split-estates-vacant-4x5'
+          ) {
+            return renderKdpSplitOfflineAudioBuffer(1, sampleRate);
+          }
+          if (
+            projectId === 'kdp-trendy-roof-exterior-4x5' ||
+            projectId === 'kdp-trendy-estates-vacant-4x5'
+          ) {
+            return renderKdpTrendyOfflineAudioBuffer(1, sampleRate);
+          }
+          if (
+            projectId === 'kdp-mmg-dark-4x5' ||
+            projectId === 'kdp-mmg-circles-4x5' ||
+            projectId === 'kdp-mmg-light-4x5'
+          ) {
+            const mmgMode: KdpMmgMode = projectId.includes('circles')
+              ? 'circles'
+              : projectId.includes('light')
+              ? 'light'
+              : 'dark';
+            return renderKdpMmgOfflineAudioBuffer(mmgMode, bodyDur, 1, sampleRate);
+          }
+          if (projectId === 'kdp-tnf-thermo-4x5' || projectId === 'kdp-tnf-nuptse-4x5') {
+            const tnfMode: KdpTnfMode = projectId.includes('nuptse') ? 'nuptse' : 'thermo';
+            return renderKdpTnfOfflineAudioBuffer(tnfMode, bodyDur, 1, sampleRate);
+          }
+          if (projectId === 'kdp-cardflip-4x5') {
+            return renderKdpCardFlipOfflineAudioBuffer(bodyDur, 1, sampleRate);
+          }
+          if (projectId === 'kdp-stack-4x5') {
+            return renderKdpStackOfflineAudioBuffer(bodyDur, 1, sampleRate);
+          }
+          return renderKdpDynamicOfflineAudioBuffer(bodyDur, 1, sampleRate);
+        };
+
+        const bodyBufPromise = customAudioUrl
+          ? renderAudioTrackOfflineBuffer(customAudioUrl, bodyDur, 1, sampleRate).catch(
+              buildBodyAudio
+            )
+          : buildBodyAudio();
+
+        return bodyBufPromise.then((bodyBuf) =>
+          stitchBodyWithKdpOutroAudioBuffer(
+            bodyBuf,
+            handoff,
+            KDP_CIRCLE_OUTRO_TOTAL_DUR,
+            KDP_CIRCLE_IRIS_DUR,
+            loops,
+            sampleRate,
+            KDP_INTRO_DURATION
+          )
+        );
+      }
+      if (
+        projectId === 'kdp-split-roof-exterior' ||
+        projectId === 'kdp-split-estates-vacant'
+      ) {
+        if (customAudioUrl) {
+          return renderAudioTrackOfflineBuffer(
+            customAudioUrl,
+            project.duration,
+            loops,
+            sampleRate
+          ).catch(() => renderKdpSplitOfflineAudioBuffer(loops, sampleRate));
+        }
+        return renderKdpSplitOfflineAudioBuffer(loops, sampleRate);
+      }
+      if (
+        projectId === 'kdp-trendy-roof-exterior' ||
+        projectId === 'kdp-trendy-estates-vacant'
+      ) {
+        if (customAudioUrl) {
+          return renderAudioTrackOfflineBuffer(
+            customAudioUrl,
+            project.duration,
+            loops,
+            sampleRate
+          ).catch(() => renderKdpTrendyOfflineAudioBuffer(loops, sampleRate));
+        }
+        return renderKdpTrendyOfflineAudioBuffer(loops, sampleRate);
+      }
+      if (
+        projectId === 'kdp-mmg-dark-16x9' ||
+        projectId === 'kdp-mmg-circles-16x9' ||
+        projectId === 'kdp-mmg-light-16x9'
+      ) {
+        const mmgMode: KdpMmgMode =
+          projectId.includes('circles')
+            ? 'circles'
+            : projectId.includes('light')
+            ? 'light'
+            : 'dark';
+        if (customAudioUrl) {
+          return renderAudioTrackOfflineBuffer(
+            customAudioUrl,
+            project.duration,
+            loops,
+            sampleRate
+          ).catch(() =>
+            renderKdpMmgOfflineAudioBuffer(mmgMode, project.duration, loops, sampleRate)
+          );
+        }
+        return renderKdpMmgOfflineAudioBuffer(mmgMode, project.duration, loops, sampleRate);
+      }
+      if (
+        projectId === 'kdp-tnf-thermo-9x16' ||
+        projectId === 'kdp-tnf-nuptse-9x16'
+      ) {
+        const tnfMode: KdpTnfMode = projectId.includes('nuptse') ? 'nuptse' : 'thermo';
+        if (customAudioUrl) {
+          return renderAudioTrackOfflineBuffer(
+            customAudioUrl,
+            project.duration,
+            loops,
+            sampleRate
+          ).catch(() =>
+            renderKdpTnfOfflineAudioBuffer(tnfMode, project.duration, loops, sampleRate)
+          );
+        }
+        return renderKdpTnfOfflineAudioBuffer(tnfMode, project.duration, loops, sampleRate);
+      }
+      if (projectId === 'kdp-cardflip-9x16') {
+        if (customAudioUrl) {
+          return renderAudioTrackOfflineBuffer(
+            customAudioUrl,
+            project.duration,
+            loops,
+            sampleRate
+          ).catch(() =>
+            renderKdpCardFlipOfflineAudioBuffer(project.duration, loops, sampleRate)
+          );
+        }
+        return renderKdpCardFlipOfflineAudioBuffer(project.duration, loops, sampleRate);
+      }
+      if (projectId === 'kdp-stack-9x16') {
+        if (customAudioUrl) {
+          return renderAudioTrackOfflineBuffer(
+            customAudioUrl,
+            project.duration,
+            loops,
+            sampleRate
+          ).catch(() =>
+            renderKdpStackOfflineAudioBuffer(project.duration, loops, sampleRate)
+          );
+        }
+        return renderKdpStackOfflineAudioBuffer(project.duration, loops, sampleRate);
+      }
+      if (projectId === 'kdp-dynamic-9x16') {
+        if (customAudioUrl) {
+          return renderAudioTrackOfflineBuffer(
+            customAudioUrl,
+            project.duration,
+            loops,
+            sampleRate
+          ).catch(() =>
+            renderKdpDynamicOfflineAudioBuffer(project.duration, loops, sampleRate)
+          );
+        }
+        return renderKdpDynamicOfflineAudioBuffer(project.duration, loops, sampleRate);
+      }
+      if (projectId === 'aor-radius-arms-9x16' || projectId === 'aor-radius-arms-4x5') {
+        if (customAudioUrl) {
+          return renderAudioTrackOfflineBuffer(
+            customAudioUrl,
+            project.duration,
+            loops,
+            sampleRate
+          ).catch(() => renderAorRadiusArmsOfflineAudioBuffer(loops, sampleRate));
+        }
+        return renderAorRadiusArmsOfflineAudioBuffer(loops, sampleRate);
+      }
+      if (projectId === 'kdp-logo-sable') {
+        if (customAudioUrl) {
+          return renderAudioTrackOfflineBuffer(
+            customAudioUrl,
+            project.duration,
+            loops,
+            sampleRate
+          ).catch(() => renderKdpLogoSableOfflineAudioBuffer(loops, sampleRate));
+        }
+        return renderKdpLogoSableOfflineAudioBuffer(loops, sampleRate);
+      }
+      if (projectId === 'as-brokers-risk-ad') {
+        if (customAudioUrl) {
+          return renderAudioTrackOfflineBuffer(
+            customAudioUrl,
+            project.duration,
+            loops,
+            sampleRate
+          ).catch(() => renderAsBrokersOfflineAudioBuffer(loops, sampleRate));
+        }
+        return renderAsBrokersOfflineAudioBuffer(loops, sampleRate);
+      }
       if (
         projectId === 'hello-flip-stack' ||
         projectId === 'coming-soon-stretch' ||
@@ -4568,8 +6887,67 @@ export default function App() {
         ? getActiveRoyalSpecAct(currentTime)
         : projectId === 'fit-one-five-kinetic'
         ? getActiveFit15Act(currentTime)
+        : projectId === 'coke-bottle-splash'
+        ? getActiveCokeBottleAct(currentTime)
+        : projectId === 'coke-noir-heist'
+        ? getActiveCokeNoirAct(currentTime)
+        : projectId === 'theatre-droste-loop'
+        ? getActiveTheatreDrosteAct(currentTime)
+        : projectId === 'brutalist-orb-signal'
+        ? getActiveBrutalistOrbAct(currentTime)
+        : projectId === 'zippo-blue-flame'
+        ? getActiveZippoFireAct(currentTime)
+        : projectId === 'power-plus-652-xerox'
+        ? getActivePowerPlusAct(currentTime)
+        : projectId === 'power-plus-652-manga'
+        ? getActiveMangaBatteryAct(currentTime)
+        : projectId === 'power-plus-652-tv-forest'
+        ? getActiveTvForestAct(currentTime)
+        : projectId === 'border-bust-doc'
+        ? getActiveBorderBustAct(currentTime)
+        : projectId === 'maumela-freeze-doc'
+        ? getActiveMaumelaFreezeAct(currentTime)
+        : projectId === 'mossel-bay-history'
+        ? getActiveMosselBayAct(currentTime)
+        : projectId === 'pretoria-history'
+        ? getActivePretoriaAct(currentTime)
+        : projectId === 'kdp-split-roof-exterior'
+        ? getActiveKdpSplitPart1Act(currentTime)
+        : projectId === 'kdp-split-estates-vacant'
+        ? getActiveKdpSplitPart2Act(currentTime)
+        : isKdp4x5OutroProjectId(projectId)
+        ? project.acts.find((act) => currentTime >= act.start && currentTime < act.end) ??
+          project.acts[project.acts.length - 1]
+        : projectId === 'kdp-trendy-roof-exterior'
+        ? getActiveKdpTrendyPart1Act(currentTime)
+        : projectId === 'kdp-trendy-estates-vacant'
+        ? getActiveKdpTrendyPart2Act(currentTime)
+        : projectId === 'kdp-mmg-dark-16x9'
+        ? getActiveKdpMmgDarkAct(currentTime)
+        : projectId === 'kdp-mmg-circles-16x9'
+        ? getActiveKdpMmgCirclesAct(currentTime)
+        : projectId === 'kdp-mmg-light-16x9'
+        ? getActiveKdpMmgLightAct(currentTime)
+        : projectId === 'kdp-tnf-thermo-9x16'
+        ? getActiveKdpTnfThermo9x16Act(currentTime)
+        : projectId === 'kdp-tnf-nuptse-9x16'
+        ? getActiveKdpTnfNuptse9x16Act(currentTime)
+        : projectId === 'kdp-cardflip-9x16'
+        ? getActiveKdpCardFlip9x16Act(currentTime)
+        : projectId === 'kdp-stack-9x16'
+        ? getActiveKdpStack9x16Act(currentTime)
+        : projectId === 'kdp-dynamic-9x16'
+        ? getActiveKdpDynamic9x16Act(currentTime)
+        : projectId === 'aor-radius-arms-9x16'
+        ? getActiveAorRadiusArmsScene(currentTime, false)
+        : projectId === 'aor-radius-arms-4x5'
+        ? getActiveAorRadiusArmsScene(currentTime, true)
+        : projectId === 'kdp-logo-sable'
+        ? getActiveKdpLogoSableAct(currentTime)
+        : projectId === 'as-brokers-risk-ad'
+        ? getActiveAsBrokersAct(currentTime)
         : getActiveResistanceAct(currentTime),
-    [projectId, currentTime]
+    [projectId, currentTime, project.acts]
   );
 
   const currentFrame = Math.min(project.totalFrames, Math.floor(currentTime * TARGET_FPS) + 1);
@@ -4589,6 +6967,19 @@ export default function App() {
 
           {/* Zone 2: Clean single-line text navigation links */}
           <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-400">
+            <button
+              type="button"
+              onClick={() => {
+                setIsPlaying(false);
+                setActiveTab('kdp-week');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className={`hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                activeTab === 'kdp-week' ? 'text-blue-400 font-semibold' : ''
+              }`}
+            >
+              KDP · This Week (3)
+            </button>
             <a href="#library" className="hover:text-white transition-colors whitespace-nowrap shrink-0">
               Library
             </a>
@@ -4596,6 +6987,7 @@ export default function App() {
               type="button"
               onClick={() => {
                 setActiveTab('recreation');
+                setIsPlaying(true);
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
               className={`hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
@@ -4609,6 +7001,7 @@ export default function App() {
               onClick={() => {
                 setActiveTab('compare');
                 setAspectMode(project.defaultAspect);
+                setIsPlaying(true);
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
               className={`hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
@@ -4640,7 +7033,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => {
-                if (activeTab === 'mix-match') {
+                if (activeTab === 'mix-match' || activeTab === 'kdp-week') {
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 } else {
                   handleOpenExport();
@@ -4659,6 +7052,13 @@ export default function App() {
       <main id="stage" className="flex-1 max-w-[1360px] w-full mx-auto px-6 pt-7 pb-16">
         {activeTab === 'mix-match' ? (
           <MixMatchStudio isActive={true} />
+        ) : activeTab === 'kdp-week' ? (
+          <KdpWeeklyQueue
+            onOpenInStudio={(id) => handleOpenWeeklyProject(id, false)}
+            onExportProject={(id) => handleOpenWeeklyProject(id, true)}
+            outroLayers={kdpLogoSableLayers}
+            outroCopy={kdpLogoSableCopy}
+          />
         ) : (
           <>
         {/* Active Study Sub-header & Mode Switcher (Immediately Above the Fold) */}
@@ -4679,6 +7079,16 @@ export default function App() {
           <div className="flex flex-wrap items-center gap-3">
             {/* View Mode Segmented Control */}
             <div className="inline-flex items-center p-1 bg-[#0B0B0F] border border-zinc-800/80 rounded-lg">
+              <button
+                type="button"
+                onClick={() => {
+                  setIsPlaying(false);
+                  setActiveTab('kdp-week');
+                }}
+                className="px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer text-emerald-400 hover:text-emerald-300"
+              >
+                KDP · This Week (3)
+              </button>
               <button
                 type="button"
                 onClick={() => setActiveTab('recreation')}
@@ -6355,6 +8765,2005 @@ export default function App() {
               </div>
             )}
 
+            {/* Project 50 (Coca-Cola Contour Bottle Liquid Morph 5.03s) Quick Scene Jump Bar */}
+            {projectId === 'coke-bottle-splash' && (
+              <div className="bg-[#0B0B0F] border border-zinc-800/80 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                  {(
+                    [
+                      { label: '01 · Bottle Glide', t: 0.05, end: 1.23 },
+                      { label: '02 · Cap Pop & Geyser', t: 1.24, end: 1.83 },
+                      { label: '03 · Dual Cola Pour', t: 1.84, end: 2.13 },
+                      { label: '04 · Script Write-On', t: 2.14, end: 3.40 },
+                      { label: '05 · Dynamic Ribbon', t: 3.10, end: 5.04 },
+                    ] as { label: string; t: number; end: number }[]
+                  ).map((jump) => {
+                    const active = currentTime >= jump.t && currentTime < jump.end;
+                    return (
+                      <button
+                        key={jump.label}
+                        type="button"
+                        onClick={() => {
+                          seekTo(jump.t);
+                          setIsPlaying(true);
+                        }}
+                        className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                          active
+                            ? 'bg-red-600 text-white border-red-500'
+                            : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800 hover:border-zinc-700'
+                        }`}
+                      >
+                        {jump.label}
+                      </button>
+                    );
+                  })}
+                </div>
+                <span className="text-[11px] font-mono text-zinc-500 whitespace-nowrap">
+                  5.03s · 16:9 1280×720 · Exact Vector Script & Side-by-Side Compare Ready
+                </span>
+              </div>
+            )}
+
+            {/* Project 51 (Coca-Cola Zero Sugar Real Magic Noir Heist 12.75s) Quick Scene Jump Bar */}
+            {projectId === 'coke-noir-heist' && (
+              <div className="bg-[#0B0B0F] border border-zinc-800/80 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                  {(
+                    [
+                      { label: '01 · REAL MAGIC', t: 0.05, end: 1.125 },
+                      { label: '02 · Vault & Boots', t: 1.15, end: 3.25 },
+                      { label: '03 · Sunburst Can', t: 3.28, end: 5.083 },
+                      { label: '04 · Bag & Zipper', t: 5.10, end: 6.75 },
+                      { label: '05 · Chains & Lock', t: 6.78, end: 8.667 },
+                      { label: '06 · Plot Twist', t: 8.70, end: 11.167 },
+                      { label: '07 · Best Coke Ever?', t: 11.20, end: 12.76 },
+                    ] as { label: string; t: number; end: number }[]
+                  ).map((jump) => {
+                    const active = currentTime >= jump.t && currentTime < jump.end;
+                    return (
+                      <button
+                        key={jump.label}
+                        type="button"
+                        onClick={() => {
+                          seekTo(jump.t);
+                          setIsPlaying(true);
+                        }}
+                        className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                          active
+                            ? 'bg-red-600 text-white border-red-500'
+                            : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800 hover:border-zinc-700'
+                        }`}
+                      >
+                        {jump.label}
+                      </button>
+                    );
+                  })}
+                </div>
+                <span className="text-[11px] font-mono text-zinc-500 whitespace-nowrap">
+                  12.75s · 9:16 720×1280 · 3-Ink Noir Cel Animation & Side-by-Side Compare Ready
+                </span>
+              </div>
+            )}
+
+            {/* Project 52 (Théâtre des Champs-Élysées Art-Deco Droste Loop 11.67s) Quick Scene Jump Bar */}
+            {projectId === 'theatre-droste-loop' && (
+              <div className="bg-[#0B0B0F] border border-zinc-800/80 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                  {(
+                    [
+                      { label: '01 · Lens Emergence', t: 0.05, end: 3.55 },
+                      { label: '02 · Glasses Lower & Blink', t: 4.5, end: 8.45 },
+                      { label: '03 · Shadow Wipe', t: 9.25, end: 10.05 },
+                      { label: '04 · Theatre Pull-Back', t: 10.1, end: 11.67 },
+                    ] as { label: string; t: number; end: number }[]
+                  ).map((jump) => {
+                    const active = currentTime >= jump.t && currentTime < jump.end;
+                    return (
+                      <button
+                        key={jump.label}
+                        type="button"
+                        onClick={() => {
+                          seekTo(jump.t);
+                          setIsPlaying(true);
+                        }}
+                        className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                          active
+                            ? 'bg-red-600 text-white border-red-500'
+                            : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800 hover:border-zinc-700'
+                        }`}
+                      >
+                        {jump.label}
+                      </button>
+                    );
+                  })}
+                </div>
+                <span className="text-[11px] font-mono text-zinc-500 whitespace-nowrap">
+                  11.67s · 4:5 720×900 · Infinite Fixed-Point Droste Loop & Side-by-Side Compare Ready
+                </span>
+              </div>
+            )}
+
+            {/* Project 53 (Waywell Brutalist Red Orb & Urban Signal 16.90s) Quick Scene Jump Bar */}
+            {projectId === 'brutalist-orb-signal' && (
+              <div className="bg-[#0B0B0F] border border-zinc-800/80 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                  {(
+                    [
+                      { label: '01 · Rising Sun', t: 0.05, end: 2.9 },
+                      { label: '02 · 4-Lamp Transfer', t: 4.8, end: 6.6 },
+                      { label: '03 · Tower Pulse', t: 6.65, end: 9.567 },
+                      { label: '04 · Twin Rotunda', t: 9.58, end: 12.233 },
+                      { label: '05 · Panelka Grid', t: 12.25, end: 15.6 },
+                      { label: '06 · “W” Traffic Signal', t: 15.62, end: 16.9 },
+                    ] as { label: string; t: number; end: number }[]
+                  ).map((jump) => {
+                    const active = currentTime >= jump.t && currentTime < jump.end;
+                    return (
+                      <button
+                        key={jump.label}
+                        type="button"
+                        onClick={() => {
+                          seekTo(jump.t);
+                          setIsPlaying(true);
+                        }}
+                        className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                          active
+                            ? 'bg-red-600 text-white border-red-500'
+                            : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800 hover:border-zinc-700'
+                        }`}
+                      >
+                        {jump.label}
+                      </button>
+                    );
+                  })}
+                </div>
+                <span className="text-[11px] font-mono text-zinc-500 whitespace-nowrap">
+                  16.90s · 9:16 720×1280 · 6-Shot Brutalist Red Signal & Side-by-Side Compare Ready
+                </span>
+              </div>
+            )}
+
+            {/* Project 54 (Hand-Drawn Blue-Flame Zippo Tricks 10.57s) Quick Scene Jump Bar */}
+            {projectId === 'zippo-blue-flame' && (
+              <div className="bg-[#0B0B0F] border border-zinc-800/80 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                  {(
+                    [
+                      { label: '01 · Flick & Ignite', t: 0.05, end: 1.25 },
+                      { label: '02 · Knuckle Rolls', t: 1.3, end: 4.15 },
+                      { label: '03 · Snap & Re-Light', t: 4.2, end: 6.65 },
+                      { label: '04 · Toss & Cascade', t: 6.7, end: 8.92 },
+                      { label: '05 · Fireball Whiteout', t: 9.0, end: 10.57 },
+                    ] as { label: string; t: number; end: number }[]
+                  ).map((jump) => {
+                    const active = currentTime >= jump.t && currentTime < jump.end;
+                    return (
+                      <button
+                        key={jump.label}
+                        type="button"
+                        onClick={() => {
+                          seekTo(jump.t);
+                          setIsPlaying(true);
+                        }}
+                        className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                          active
+                            ? 'bg-sky-500 text-white border-sky-400'
+                            : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800 hover:border-zinc-700'
+                        }`}
+                      >
+                        {jump.label}
+                      </button>
+                    );
+                  })}
+                </div>
+                <span className="text-[11px] font-mono text-zinc-500 whitespace-nowrap">
+                  10.57s · 9:16 720×1280 · 202 Hand-Drawn Vector Cels & Side-by-Side Compare Ready
+                </span>
+              </div>
+            )}
+
+            {/* Project 55 (Power Plus 652 · Analog Xerox Ignition 16.20s) Quick Scene Jump Bar */}
+            {projectId === 'power-plus-652-xerox' && (
+              <div className="bg-[#0B0B0F] border border-zinc-800/80 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                  {(
+                    [
+                      { label: '01 · 600 CCA Hook', t: 0.05, end: 2.08 },
+                      { label: '02 · Monolith & Hilux', t: 2.1, end: 4.16 },
+                      { label: '03 · Clamps & Chalk', t: 4.18, end: 6.7 },
+                      { label: '04 · Headlight Slices', t: 6.72, end: 8.79 },
+                      { label: '05 · Strobes & Grid', t: 8.81, end: 13.0 },
+                      { label: '06 · Real 652 Reveal', t: 13.3, end: 16.2 },
+                    ] as { label: string; t: number; end: number }[]
+                  ).map((jump) => {
+                    const active = currentTime >= jump.t && currentTime < jump.end;
+                    return (
+                      <button
+                        key={jump.label}
+                        type="button"
+                        onClick={() => {
+                          seekTo(jump.t);
+                          setIsPlaying(true);
+                        }}
+                        className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                          active
+                            ? 'bg-amber-400 text-zinc-950 border-amber-300'
+                            : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800 hover:border-zinc-700'
+                        }`}
+                      >
+                        {jump.label}
+                      </button>
+                    );
+                  })}
+                </div>
+                <span className="text-[11px] font-mono text-zinc-500 whitespace-nowrap">
+                  16.20s · 9:16 720×1280 · 1:1 24fps Xerox Cuts + Real Power Plus 652 Reveal
+                </span>
+              </div>
+            )}
+
+            {/* Project 56 (Power Plus 652 · Manga Drift Surge 18.00s) Quick Scene Jump Bar */}
+            {projectId === 'power-plus-652-manga' && (
+              <div className="bg-[#0B0B0F] border border-zinc-800/80 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                  {(
+                    [
+                      { label: '01 · Hilux Ink Drift', t: 0.05, end: 2.47 },
+                      { label: '02 · Ranger Neon Sprint', t: 2.48, end: 5.3 },
+                      { label: '03 · Night & Crimson Tail', t: 5.32, end: 9.73 },
+                      { label: '04 · 652 Voltage Surge', t: 9.75, end: 12.53 },
+                      { label: '05 · White-Outline Barrage', t: 12.55, end: 14.5 },
+                      { label: '06 · Real 652 Reveal', t: 14.55, end: 18.0 },
+                    ] as { label: string; t: number; end: number }[]
+                  ).map((jump) => {
+                    const active = currentTime >= jump.t && currentTime < jump.end;
+                    return (
+                      <button
+                        key={jump.label}
+                        type="button"
+                        onClick={() => {
+                          seekTo(jump.t);
+                          setIsPlaying(true);
+                        }}
+                        className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                          active
+                            ? 'bg-amber-400 text-zinc-950 border-amber-300'
+                            : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800 hover:border-zinc-700'
+                        }`}
+                      >
+                        {jump.label}
+                      </button>
+                    );
+                  })}
+                </div>
+                <span className="text-[11px] font-mono text-zinc-500 whitespace-nowrap">
+                  18.00s · 9:16 720×1280 · Seinen Manga Drift + Real Power Plus 652 Reveal
+                </span>
+              </div>
+            )}
+
+            {/* Project 57 (Power Plus 652 · Cut Through The Noise 14.00s) Quick Scene Jump Bar */}
+            {projectId === 'power-plus-652-tv-forest' && (
+              <div className="bg-[#0B0B0F] border border-zinc-800/80 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                  {(
+                    [
+                      { label: '01 · So Many Options', t: 0.25, end: 3.4 },
+                      { label: '02 · Endless Claims', t: 3.55, end: 6.8 },
+                      { label: '03 · Make It Easy', t: 6.95, end: 9.2 },
+                      { label: '04 · CRT Collapse', t: 9.22, end: 10.3 },
+                      { label: '05 · Real 652 Reveal', t: 10.45, end: 14.0 },
+                    ] as { label: string; t: number; end: number }[]
+                  ).map((jump) => {
+                    const active = currentTime >= jump.t && currentTime < jump.end;
+                    return (
+                      <button
+                        key={jump.label}
+                        type="button"
+                        onClick={() => {
+                          seekTo(jump.t);
+                          setIsPlaying(true);
+                        }}
+                        className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                          active
+                            ? 'bg-amber-400 text-zinc-950 border-amber-300'
+                            : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800 hover:border-zinc-700'
+                        }`}
+                      >
+                        {jump.label}
+                      </button>
+                    );
+                  })}
+                </div>
+                <span className="text-[11px] font-mono text-zinc-500 whitespace-nowrap">
+                  14.00s · 9:16 720×1280 · 58 Live CRT TVs in Misty Forest + Real 652 Reveal
+                </span>
+              </div>
+            )}
+
+            {/* Project 58 (Border Bust · 582 Passports Documentary 18.00s) Scene Jump & Voiceover Bar */}
+            {projectId === 'border-bust-doc' && (
+              <div className="bg-[#0B0B0F] border border-zinc-800/80 rounded-xl px-4 py-3 flex flex-col gap-3">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                    {(
+                      [
+                        { label: '01 · 0→582 Hook', t: 0.1, end: 3.5 },
+                        { label: '02 · Intercepted Stack', t: 3.55, end: 7.4 },
+                        { label: '03 · R147,300 Cash & Stamp', t: 8.4, end: 12.8 },
+                        { label: '04 · The Big Question', t: 12.85, end: 14.55 },
+                        { label: '05 · Case File Closed', t: 14.6, end: 18.0 },
+                      ] as { label: string; t: number; end: number }[]
+                    ).map((jump) => {
+                      const active = currentTime >= jump.t && currentTime < jump.end;
+                      return (
+                        <button
+                          key={jump.label}
+                          type="button"
+                          onClick={() => {
+                            seekTo(jump.t);
+                            setIsPlaying(true);
+                          }}
+                          className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                            active
+                              ? 'bg-red-600 text-white border-red-500'
+                              : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800 hover:border-zinc-700'
+                          }`}
+                        >
+                          {jump.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <span className="text-[11px] font-mono text-zinc-500 whitespace-nowrap">
+                    18.00s · 9:16 720×1280 · Mixed-Media News Documentary
+                  </span>
+                </div>
+
+                {/* Synced Studio Voiceover Controls */}
+                <div className="pt-2.5 border-t border-zinc-800/70 flex flex-wrap items-center justify-between gap-2.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      disabled={borderBustVoLoading}
+                      onClick={() => {
+                        setAudioSource('synth');
+                        seekTo(0);
+                        setIsPlaying(true);
+                      }}
+                      className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        audioSource === 'synth'
+                          ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+                          : 'bg-zinc-100 text-zinc-950 border-zinc-200 hover:bg-white'
+                      }`}
+                    >
+                      {audioSource === 'synth' ? 'Voiceover Audio On · Replay 0s' : 'Play with Voiceover'}
+                    </button>
+
+                    <select
+                      aria-label="Narrator voice"
+                      value={borderBustVoice}
+                      onChange={(e) =>
+                        setBorderBustVoice(
+                          e.target.value as 'Charon' | 'Kore' | 'Fenrir' | 'Puck' | 'Zephyr'
+                        )
+                      }
+                      className="px-2.5 py-1.5 text-xs bg-zinc-900 text-zinc-200 border border-zinc-800 rounded-lg focus:outline-none focus:border-zinc-600"
+                    >
+                      <option value="Charon">Charon · Deep Investigative</option>
+                      <option value="Kore">Kore · Crisp Editorial</option>
+                      <option value="Fenrir">Fenrir · Gritty Documentary</option>
+                      <option value="Puck">Puck · Sharp Reporter</option>
+                      <option value="Zephyr">Zephyr · Calm Narrator</option>
+                    </select>
+
+                    <button
+                      type="button"
+                      disabled={borderBustVoLoading}
+                      onClick={async () => {
+                        setBorderBustVoLoading(true);
+                        setBorderBustVoError(null);
+                        try {
+                          const res = await fetch('/api/voiceover/border-bust', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ voiceName: borderBustVoice }),
+                          });
+                          const data = await res.json();
+                          if (!res.ok || !data?.ok || !data?.url) {
+                            throw new Error(data?.error || 'Could not regenerate voiceover');
+                          }
+                          setBorderBustVoUrl(data.url);
+                          setBorderBustVoiceoverUrl(data.url);
+                          await borderBustSoundRef.current?.preloadVoiceover(data.url);
+                          setAudioSource('synth');
+                          seekTo(0);
+                          setIsPlaying(true);
+                        } catch (err) {
+                          setBorderBustVoError(
+                            err instanceof Error ? err.message : 'Voiceover generation failed'
+                          );
+                        } finally {
+                          setBorderBustVoLoading(false);
+                        }
+                      }}
+                      className="px-3 py-1.5 text-xs font-medium rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
+                    >
+                      {borderBustVoLoading ? 'Generating Voiceover…' : 'Regenerate Voiceover'}
+                    </button>
+
+                    {borderBustVoUrl && (
+                      <a
+                        href={borderBustVoUrl}
+                        download="border-bust-582-voiceover.wav"
+                        className="px-3 py-1.5 text-xs font-medium rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 transition-colors whitespace-nowrap shrink-0"
+                      >
+                        Download VO .WAV
+                      </a>
+                    )}
+                  </div>
+
+                  <span className="text-[11px] text-zinc-400">
+                    {borderBustVoLoading
+                      ? 'Synthesizing 6 timed voiceover cues…'
+                      : borderBustVoError
+                      ? borderBustVoError
+                      : borderBustVoUrl
+                      ? 'Synced 18.00s voiceover baked into playback & video export'
+                      : 'Preparing voiceover…'}
+                  </span>
+                </div>
+              </div>
+            )}
+
+            {/* Project 59 (Maumela R900M SIU Asset Freeze Documentary 18.00s) Scene Jump & Voiceover Bar */}
+            {projectId === 'maumela-freeze-doc' && (
+              <div className="bg-[#0B0B0F] border border-zinc-800/80 rounded-xl px-4 py-3 flex flex-col gap-3">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                    {(
+                      [
+                        { label: '01 · R900M Ice Crack', t: 0.1, end: 3.95 },
+                        { label: '02 · Assets Behind Bars', t: 4.0, end: 7.55 },
+                        { label: '03 · SIU Challenged', t: 7.6, end: 12.65 },
+                        { label: '04 · Scales of Justice', t: 12.7, end: 14.65 },
+                        { label: '05 · Docket & Quick Politics SA', t: 14.7, end: 18.0 },
+                      ] as { label: string; t: number; end: number }[]
+                    ).map((jump) => {
+                      const active = currentTime >= jump.t && currentTime < jump.end;
+                      return (
+                        <button
+                          key={jump.label}
+                          type="button"
+                          onClick={() => {
+                            seekTo(jump.t);
+                            setIsPlaying(true);
+                          }}
+                          className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                            active
+                              ? 'bg-red-600 text-white border-red-500'
+                              : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800 hover:border-zinc-700'
+                          }`}
+                        >
+                          {jump.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <span className="text-[11px] font-mono text-zinc-500 whitespace-nowrap">
+                    18.00s · 9:16 720×1280 · Quick Politics SA Documentary
+                  </span>
+                </div>
+
+                {/* Synced Studio Voiceover Controls */}
+                <div className="pt-2.5 border-t border-zinc-800/70 flex flex-wrap items-center justify-between gap-2.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      disabled={maumelaVoLoading}
+                      onClick={() => {
+                        setAudioSource('synth');
+                        seekTo(0);
+                        setIsPlaying(true);
+                      }}
+                      className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        audioSource === 'synth'
+                          ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+                          : 'bg-zinc-100 text-zinc-950 border-zinc-200 hover:bg-white'
+                      }`}
+                    >
+                      {audioSource === 'synth' ? 'Voiceover Audio On · Replay 0s' : 'Play with Voiceover'}
+                    </button>
+
+                    <select
+                      aria-label="Narrator voice"
+                      value={maumelaVoice}
+                      onChange={(e) =>
+                        setMaumelaVoice(
+                          e.target.value as 'Charon' | 'Kore' | 'Fenrir' | 'Puck' | 'Zephyr'
+                        )
+                      }
+                      className="px-2.5 py-1.5 text-xs bg-zinc-900 text-zinc-200 border border-zinc-800 rounded-lg focus:outline-none focus:border-zinc-600"
+                    >
+                      <option value="Charon">Charon · Deep Investigative</option>
+                      <option value="Kore">Kore · Crisp Editorial</option>
+                      <option value="Fenrir">Fenrir · Gritty Documentary</option>
+                      <option value="Puck">Puck · Sharp Reporter</option>
+                      <option value="Zephyr">Zephyr · Calm Narrator</option>
+                    </select>
+
+                    <button
+                      type="button"
+                      disabled={maumelaVoLoading}
+                      onClick={async () => {
+                        setMaumelaVoLoading(true);
+                        setMaumelaVoError(null);
+                        try {
+                          const res = await fetch('/api/voiceover/maumela-freeze', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ voiceName: maumelaVoice }),
+                          });
+                          const data = await res.json();
+                          if (!res.ok || !data?.ok || !data?.url) {
+                            throw new Error(data?.error || 'Could not regenerate voiceover');
+                          }
+                          setMaumelaVoUrl(data.url);
+                          setMaumelaFreezeVoiceoverUrl(data.url);
+                          await maumelaFreezeSoundRef.current?.preloadVoiceover(data.url);
+                          setAudioSource('synth');
+                          seekTo(0);
+                          setIsPlaying(true);
+                        } catch (err) {
+                          setMaumelaVoError(
+                            err instanceof Error ? err.message : 'Voiceover generation failed'
+                          );
+                        } finally {
+                          setMaumelaVoLoading(false);
+                        }
+                      }}
+                      className="px-3 py-1.5 text-xs font-medium rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
+                    >
+                      {maumelaVoLoading ? 'Generating Voiceover…' : 'Regenerate Voiceover'}
+                    </button>
+
+                    {maumelaVoUrl && (
+                      <a
+                        href={maumelaVoUrl}
+                        download="maumela-r900m-freeze-voiceover.wav"
+                        className="px-3 py-1.5 text-xs font-medium rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 transition-colors whitespace-nowrap shrink-0"
+                      >
+                        Download VO .WAV
+                      </a>
+                    )}
+                  </div>
+
+                  <span className="text-[11px] text-zinc-400">
+                    {maumelaVoLoading
+                      ? 'Synthesizing 3-act court documentary voiceover…'
+                      : maumelaVoError
+                      ? maumelaVoError
+                      : maumelaVoUrl
+                      ? 'Synced 18.00s voiceover baked into playback & video export'
+                      : 'Preparing voiceover…'}
+                  </span>
+                </div>
+              </div>
+            )}
+
+            {/* Project 60 (History of Mossel Bay · 164,000 Years, 60.00s) Scene Jump & Voiceover Bar */}
+            {projectId === 'mossel-bay-history' && (
+              <div className="bg-[#0B0B0F] border border-zinc-800/80 rounded-xl px-4 py-3 flex flex-col gap-3">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                    {(
+                      [
+                        { label: '01 · 164k Yrs Caves', t: 0.1, end: 10.3 },
+                        { label: '02 · Dias 1488', t: 10.35, end: 20.9 },
+                        { label: '03 · Post Office Tree', t: 20.95, end: 32.6 },
+                        { label: '04 · Mosselbaai 1601', t: 32.65, end: 42.3 },
+                        { label: '05 · St Blaize 1864', t: 42.35, end: 51.9 },
+                        { label: '06 · Heritage Outro', t: 51.95, end: 60.0 },
+                      ] as { label: string; t: number; end: number }[]
+                    ).map((jump) => {
+                      const active = currentTime >= jump.t && currentTime < jump.end;
+                      return (
+                        <button
+                          key={jump.label}
+                          type="button"
+                          onClick={() => {
+                            seekTo(jump.t);
+                            setIsPlaying(true);
+                          }}
+                          className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                            active
+                              ? 'bg-red-600 text-white border-red-500'
+                              : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800 hover:border-zinc-700'
+                          }`}
+                        >
+                          {jump.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <span className="text-[11px] font-mono text-zinc-500 whitespace-nowrap">
+                    60.00s · 9:16 720×1280 · Quick Politics SA History
+                  </span>
+                </div>
+
+                {/* Synced 60s Studio Voiceover Controls */}
+                <div className="pt-2.5 border-t border-zinc-800/70 flex flex-wrap items-center justify-between gap-2.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      disabled={mosselVoLoading}
+                      onClick={() => {
+                        setAudioSource('synth');
+                        seekTo(0);
+                        setIsPlaying(true);
+                      }}
+                      className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        audioSource === 'synth'
+                          ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+                          : 'bg-zinc-100 text-zinc-950 border-zinc-200 hover:bg-white'
+                      }`}
+                    >
+                      {audioSource === 'synth' ? 'Voiceover Audio On · Replay 0s' : 'Play with Voiceover'}
+                    </button>
+
+                    <select
+                      aria-label="Narrator voice"
+                      value={mosselVoice}
+                      onChange={(e) =>
+                        setMosselVoice(
+                          e.target.value as 'Charon' | 'Kore' | 'Fenrir' | 'Puck' | 'Zephyr'
+                        )
+                      }
+                      className="px-2.5 py-1.5 text-xs bg-zinc-900 text-zinc-200 border border-zinc-800 rounded-lg focus:outline-none focus:border-zinc-600"
+                    >
+                      <option value="Charon">Charon · Deep Investigative</option>
+                      <option value="Kore">Kore · Crisp Editorial</option>
+                      <option value="Fenrir">Fenrir · Gritty Documentary</option>
+                      <option value="Puck">Puck · Sharp Reporter</option>
+                      <option value="Zephyr">Zephyr · Calm Narrator</option>
+                    </select>
+
+                    <button
+                      type="button"
+                      disabled={mosselVoLoading}
+                      onClick={async () => {
+                        setMosselVoLoading(true);
+                        setMosselVoError(null);
+                        try {
+                          const res = await fetch('/api/voiceover/mossel-bay', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ voiceName: mosselVoice }),
+                          });
+                          const data = await res.json();
+                          if (!res.ok || !data?.ok || !data?.url) {
+                            throw new Error(data?.error || 'Could not regenerate voiceover');
+                          }
+                          setMosselVoUrl(data.url);
+                          setMosselBayVoiceoverUrl(data.url);
+                          await mosselBaySoundRef.current?.preloadVoiceover(data.url);
+                          setAudioSource('synth');
+                          seekTo(0);
+                          setIsPlaying(true);
+                        } catch (err) {
+                          setMosselVoError(
+                            err instanceof Error ? err.message : 'Voiceover generation failed'
+                          );
+                        } finally {
+                          setMosselVoLoading(false);
+                        }
+                      }}
+                      className="px-3 py-1.5 text-xs font-medium rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
+                    >
+                      {mosselVoLoading ? 'Generating Voiceover…' : 'Regenerate Voiceover'}
+                    </button>
+
+                    {mosselVoUrl && (
+                      <a
+                        href={mosselVoUrl}
+                        download="mossel-bay-history-60s-voiceover.wav"
+                        className="px-3 py-1.5 text-xs font-medium rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 transition-colors whitespace-nowrap shrink-0"
+                      >
+                        Download VO .WAV
+                      </a>
+                    )}
+                  </div>
+
+                  <span className="text-[11px] text-zinc-400">
+                    {mosselVoLoading
+                      ? 'Synthesizing 6-chapter 60s historical voiceover…'
+                      : mosselVoError
+                      ? mosselVoError
+                      : mosselVoUrl
+                      ? 'Synced 60.00s voiceover baked into playback & video export'
+                      : 'Preparing voiceover…'}
+                  </span>
+                </div>
+              </div>
+            )}
+
+            {/* Project 61 (History of Pretoria · The Jacaranda Capital, 60.00s) Scene Jump & Voiceover Bar */}
+            {projectId === 'pretoria-history' && (
+              <div className="bg-[#0B0B0F] border border-zinc-800/80 rounded-xl px-4 py-3 flex flex-col gap-3">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                    {(
+                      [
+                        { label: '01 · 1855 Founding', t: 0.1, end: 10.3 },
+                        { label: '02 · 1860 & Melrose 1902', t: 10.35, end: 20.9 },
+                        { label: '03 · Jacaranda City', t: 20.95, end: 32.6 },
+                        { label: '04 · Union Buildings 1913', t: 32.65, end: 42.3 },
+                        { label: '05 · 1956 & Rivonia', t: 42.35, end: 51.9 },
+                        { label: '06 · Mandela 1994', t: 51.95, end: 60.0 },
+                      ] as { label: string; t: number; end: number }[]
+                    ).map((jump) => {
+                      const active = currentTime >= jump.t && currentTime < jump.end;
+                      return (
+                        <button
+                          key={jump.label}
+                          type="button"
+                          onClick={() => {
+                            seekTo(jump.t);
+                            setIsPlaying(true);
+                          }}
+                          className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                            active
+                              ? 'bg-red-600 text-white border-red-500'
+                              : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800 hover:border-zinc-700'
+                          }`}
+                        >
+                          {jump.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <span className="text-[11px] font-mono text-zinc-500 whitespace-nowrap">
+                    60.00s · 9:16 720×1280 · Quick Politics SA History
+                  </span>
+                </div>
+
+                {/* Synced 60s Studio Voiceover Controls */}
+                <div className="pt-2.5 border-t border-zinc-800/70 flex flex-wrap items-center justify-between gap-2.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      disabled={pretoriaVoLoading}
+                      onClick={() => {
+                        setAudioSource('synth');
+                        seekTo(0);
+                        setIsPlaying(true);
+                      }}
+                      className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        audioSource === 'synth'
+                          ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+                          : 'bg-zinc-100 text-zinc-950 border-zinc-200 hover:bg-white'
+                      }`}
+                    >
+                      {audioSource === 'synth' ? 'Voiceover Audio On · Replay 0s' : 'Play with Voiceover'}
+                    </button>
+
+                    <select
+                      aria-label="Narrator voice"
+                      value={pretoriaVoice}
+                      onChange={(e) =>
+                        setPretoriaVoice(
+                          e.target.value as 'Charon' | 'Kore' | 'Fenrir' | 'Puck' | 'Zephyr'
+                        )
+                      }
+                      className="px-2.5 py-1.5 text-xs bg-zinc-900 text-zinc-200 border border-zinc-800 rounded-lg focus:outline-none focus:border-zinc-600"
+                    >
+                      <option value="Charon">Charon · Deep Investigative</option>
+                      <option value="Kore">Kore · Crisp Editorial</option>
+                      <option value="Fenrir">Fenrir · Gritty Documentary</option>
+                      <option value="Puck">Puck · Sharp Reporter</option>
+                      <option value="Zephyr">Zephyr · Calm Narrator</option>
+                    </select>
+
+                    <button
+                      type="button"
+                      disabled={pretoriaVoLoading}
+                      onClick={async () => {
+                        setPretoriaVoLoading(true);
+                        setPretoriaVoError(null);
+                        try {
+                          const res = await fetch('/api/voiceover/pretoria', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ voiceName: pretoriaVoice }),
+                          });
+                          const data = await res.json();
+                          if (!res.ok || !data?.ok || !data?.url) {
+                            throw new Error(data?.error || 'Could not regenerate voiceover');
+                          }
+                          setPretoriaVoUrl(data.url);
+                          setPretoriaVoiceoverUrl(data.url);
+                          await pretoriaSoundRef.current?.preloadVoiceover(data.url);
+                          setAudioSource('synth');
+                          seekTo(0);
+                          setIsPlaying(true);
+                        } catch (err) {
+                          setPretoriaVoError(
+                            err instanceof Error ? err.message : 'Voiceover generation failed'
+                          );
+                        } finally {
+                          setPretoriaVoLoading(false);
+                        }
+                      }}
+                      className="px-3 py-1.5 text-xs font-medium rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
+                    >
+                      {pretoriaVoLoading ? 'Generating Voiceover…' : 'Regenerate Voiceover'}
+                    </button>
+
+                    {pretoriaVoUrl && (
+                      <a
+                        href={pretoriaVoUrl}
+                        download="pretoria-history-60s-voiceover.wav"
+                        className="px-3 py-1.5 text-xs font-medium rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 transition-colors whitespace-nowrap shrink-0"
+                      >
+                        Download VO .WAV
+                      </a>
+                    )}
+                  </div>
+
+                  <span className="text-[11px] text-zinc-400">
+                    {pretoriaVoLoading
+                      ? 'Synthesizing 6-chapter 60s Pretoria voiceover…'
+                      : pretoriaVoError
+                      ? pretoriaVoError
+                      : pretoriaVoUrl
+                      ? 'Synced 60.00s voiceover baked into playback & video export'
+                      : 'Preparing voiceover…'}
+                  </span>
+                </div>
+              </div>
+            )}
+
+            {(projectId === 'kdp-split-roof-exterior' ||
+              projectId === 'kdp-split-estates-vacant' ||
+              projectId === 'kdp-split-roof-exterior-4x5' ||
+              projectId === 'kdp-split-estates-vacant-4x5') && (
+              <div className="bg-[#0B0B0F] border border-zinc-800/80 rounded-xl px-4 py-3 flex flex-col gap-3">
+                {/* 4-Way Format & Part Switcher (16:9 Landscape + Native 4:5 Vertical) */}
+                <div className="flex flex-wrap items-center justify-between gap-2.5">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => handleSelectProject('kdp-split-roof-exterior-4x5')}
+                      className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        projectId === 'kdp-split-roof-exterior-4x5'
+                          ? 'bg-[#F577A8] text-zinc-950 border-[#F577A8]'
+                          : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800 hover:border-zinc-700'
+                      }`}
+                    >
+                      4:5 Vertical · Video 1 (Roofs)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleSelectProject('kdp-split-estates-vacant-4x5')}
+                      className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        projectId === 'kdp-split-estates-vacant-4x5'
+                          ? 'bg-[#6AE1B4] text-zinc-950 border-[#6AE1B4]'
+                          : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800 hover:border-zinc-700'
+                      }`}
+                    >
+                      4:5 Vertical · Video 2 (Estates)
+                    </button>
+                    <span className="text-zinc-700 px-0.5 select-none">|</span>
+                    <button
+                      type="button"
+                      onClick={() => handleSelectProject('kdp-split-roof-exterior')}
+                      className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        projectId === 'kdp-split-roof-exterior'
+                          ? 'bg-[#F577A8] text-zinc-950 border-[#F577A8]'
+                          : 'bg-zinc-900 text-zinc-400 hover:text-white border-zinc-800 hover:border-zinc-700'
+                      }`}
+                    >
+                      16:9 · Video 1 (Roofs)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleSelectProject('kdp-split-estates-vacant')}
+                      className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        projectId === 'kdp-split-estates-vacant'
+                          ? 'bg-[#6AE1B4] text-zinc-950 border-[#6AE1B4]'
+                          : 'bg-zinc-900 text-zinc-400 hover:text-white border-zinc-800 hover:border-zinc-700'
+                      }`}
+                    >
+                      16:9 · Video 2 (Estates)
+                    </button>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        kdpWeeklyMusicRef.current?.unlock();
+                        setAudioSource((prev) => (prev === 'synth' ? 'muted' : 'synth'));
+                        setIsPlaying(true);
+                      }}
+                      className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        audioSource === 'synth'
+                          ? 'bg-[#4E3BC9] text-white border-[#6754E6]'
+                          : 'bg-zinc-900 text-zinc-200 hover:bg-zinc-800 border-zinc-700'
+                      }`}
+                    >
+                      {audioSource === 'synth'
+                        ? projectId === 'kdp-split-roof-exterior-4x5'
+                          ? 'Music: Post 3 On'
+                          : 'Beat Audio: On'
+                        : projectId === 'kdp-split-roof-exterior-4x5'
+                        ? 'Play Post 3 Music'
+                        : 'Play With Beat Audio'}
+                    </button>
+                    <span className="text-[11px] font-mono text-zinc-500 whitespace-nowrap">
+                      {projectId.endsWith('-4x5')
+                        ? '15.00s · 4:5 Portrait (1080×1350) · Krugersdorp Painting'
+                        : '15.00s · 16:9 (1280×720) · Krugersdorp Painting'}
+                    </span>
+                  </div>
+                </div>
+
+                {/* 5-Scene Jump Strip */}
+                <div className="pt-2.5 border-t border-zinc-800/70 flex flex-wrap items-center gap-1.5">
+                  {(projectId === 'kdp-split-roof-exterior' ||
+                  projectId === 'kdp-split-roof-exterior-4x5'
+                    ? [
+                        { label: '01 · Split Opener', t: 0.05, end: 2.7 },
+                        { label: '02 · Exterior & Roofs', t: 2.75, end: 5.6 },
+                        { label: '03 · Prep & Seal Grid', t: 5.65, end: 8.3 },
+                        { label: '04 · 2×2 Service Bento', t: 8.35, end: 11.8 },
+                        { label: '05 · Free Quote CTA', t: 11.85, end: 15.0 },
+                      ]
+                    : [
+                        { label: '01 · Estates Opener', t: 0.05, end: 2.8 },
+                        { label: '02 · Opposing Conveyor', t: 2.85, end: 5.6 },
+                        { label: '03 · Vacant & New Builds', t: 5.65, end: 8.6 },
+                        { label: '04 · 5-Panel Gallery', t: 8.65, end: 11.8 },
+                        { label: '05 · Book Site Visit', t: 11.85, end: 15.0 },
+                      ]
+                  ).map((jump) => {
+                    const active = currentTime >= jump.t && currentTime < jump.end;
+                    return (
+                      <button
+                        key={jump.label}
+                        type="button"
+                        onClick={() => {
+                          seekTo(jump.t);
+                          setIsPlaying(true);
+                        }}
+                        className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                          active
+                            ? 'bg-zinc-100 text-zinc-950 border-white'
+                            : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800 hover:border-zinc-700'
+                        }`}
+                      >
+                        {jump.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {(projectId === 'kdp-trendy-roof-exterior' ||
+              projectId === 'kdp-trendy-estates-vacant' ||
+              projectId === 'kdp-trendy-roof-exterior-4x5' ||
+              projectId === 'kdp-trendy-estates-vacant-4x5') && (
+              <div className="bg-[#0B0B12] border border-zinc-800/80 rounded-xl px-4 py-3 flex flex-col gap-3">
+                {/* 4-Way Format & Part Switcher (16:9 Landscape + Native 4:5 Vertical) */}
+                <div className="flex flex-wrap items-center justify-between gap-2.5">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => handleSelectProject('kdp-trendy-roof-exterior')}
+                      className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        projectId === 'kdp-trendy-roof-exterior'
+                          ? 'bg-[#FF4F9A] text-white border-[#FF4F9A]'
+                          : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800 hover:border-zinc-700'
+                      }`}
+                    >
+                      16:9 · Video 1 (Roofs)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleSelectProject('kdp-trendy-estates-vacant')}
+                      className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        projectId === 'kdp-trendy-estates-vacant'
+                          ? 'bg-[#38BDF8] text-zinc-950 border-[#38BDF8]'
+                          : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800 hover:border-zinc-700'
+                      }`}
+                    >
+                      16:9 · Video 2 (Estates)
+                    </button>
+                    <span className="text-zinc-700 px-0.5 select-none">|</span>
+                    <button
+                      type="button"
+                      onClick={() => handleSelectProject('kdp-trendy-roof-exterior-4x5')}
+                      className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        projectId === 'kdp-trendy-roof-exterior-4x5'
+                          ? 'bg-[#FF4F9A] text-white border-[#FF4F9A]'
+                          : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800 hover:border-zinc-700'
+                      }`}
+                    >
+                      4:5 Vertical · Video 1 (Roofs)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleSelectProject('kdp-trendy-estates-vacant-4x5')}
+                      className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        projectId === 'kdp-trendy-estates-vacant-4x5'
+                          ? 'bg-[#38BDF8] text-zinc-950 border-[#38BDF8]'
+                          : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800 hover:border-zinc-700'
+                      }`}
+                    >
+                      4:5 Vertical · Video 2 (Estates)
+                    </button>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        kdpTrendySoundRef.current?.unlock();
+                        setAudioSource((prev) => (prev === 'synth' ? 'muted' : 'synth'));
+                        setIsPlaying(true);
+                      }}
+                      className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        audioSource === 'synth'
+                          ? 'bg-[#287BFF] text-white border-[#4F94FF]'
+                          : 'bg-zinc-900 text-zinc-200 hover:bg-zinc-800 border-zinc-700'
+                      }`}
+                    >
+                      {audioSource === 'synth' ? '126 BPM Beat: On' : 'Play With Beat Audio'}
+                    </button>
+                    <span className="text-[11px] font-mono text-zinc-500 whitespace-nowrap">
+                      {projectId.endsWith('-4x5')
+                        ? '18.00s · 4:5 Portrait (1080×1350) · Krugersdorp Painting'
+                        : '18.00s · 16:9 (1280×720) · Krugersdorp Painting'}
+                    </span>
+                  </div>
+                </div>
+
+                {/* 5-Scene Jump Strip */}
+                <div className="pt-2.5 border-t border-zinc-800/70 flex flex-wrap items-center gap-1.5">
+                  {(projectId === 'kdp-trendy-roof-exterior' ||
+                  projectId === 'kdp-trendy-roof-exterior-4x5'
+                    ? [
+                        { label: '01 · Mosaic Fly-In', t: 0.05, end: 2.8 },
+                        { label: '02 · Cross-Slit Roofs', t: 2.85, end: 6.4 },
+                        { label: '03 · Frame & Kaleidoscope', t: 6.45, end: 10.6 },
+                        { label: '04 · Rosettes & Ribbons', t: 10.65, end: 14.4 },
+                        { label: '05 · RGB Flash & Outro', t: 14.45, end: 18.0 },
+                      ]
+                    : [
+                        { label: '01 · Quad & 3-Band Wipe', t: 0.05, end: 3.8 },
+                        { label: '02 · Whip-Pan Estates', t: 3.85, end: 7.4 },
+                        { label: '03 · Vacant Units Wall', t: 7.45, end: 10.8 },
+                        { label: '04 · Void Box Punch-In', t: 10.85, end: 14.4 },
+                        { label: '05 · RGB Flash & Outro', t: 14.45, end: 18.0 },
+                      ]
+                  ).map((jump) => {
+                    const active = currentTime >= jump.t && currentTime < jump.end;
+                    return (
+                      <button
+                        key={jump.label}
+                        type="button"
+                        onClick={() => {
+                          seekTo(jump.t);
+                          setIsPlaying(true);
+                        }}
+                        className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                          active
+                            ? 'bg-zinc-100 text-zinc-950 border-white'
+                            : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800 hover:border-zinc-700'
+                        }`}
+                      >
+                        {jump.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {(projectId === 'kdp-mmg-dark-16x9' ||
+              projectId === 'kdp-mmg-circles-16x9' ||
+              projectId === 'kdp-mmg-light-16x9' ||
+              projectId === 'kdp-mmg-dark-4x5' ||
+              projectId === 'kdp-mmg-circles-4x5' ||
+              projectId === 'kdp-mmg-light-4x5') &&
+              (() => {
+                const is4x5 = projectId.endsWith('-4x5');
+                const activeClip: 'dark' | 'circles' | 'light' = projectId.includes('circles')
+                  ? 'circles'
+                  : projectId.includes('light')
+                  ? 'light'
+                  : 'dark';
+                const targetFor = (clip: 'dark' | 'circles' | 'light', vertical: boolean): ProjectId =>
+                  `kdp-mmg-${clip}-${vertical ? '4x5' : '16x9'}` as ProjectId;
+                const jumps =
+                  activeClip === 'dark'
+                    ? [
+                        { label: '01 · Dark Bento Opener', t: 0.05, end: 4.4 },
+                        { label: '02 · Roof & Acid-Lime', t: 4.45, end: 8.8 },
+                        { label: '03 · Zero Shortcuts', t: 8.85, end: 12.8 },
+                        { label: '04 · 3-Col Color Reveal', t: 12.85, end: 17.0 },
+                        { label: '05 · Free Site Quotes', t: 17.05, end: 21.0 },
+                      ]
+                    : activeClip === 'circles'
+                    ? [
+                        { label: '01 · Eclipse Arc Title', t: 0.05, end: 4.0 },
+                        { label: '02 · 9-Portal Estates', t: 4.05, end: 8.0 },
+                        { label: '03 · Managed by Rico', t: 8.05, end: 12.0 },
+                        { label: '04 · West Rand Suburbs', t: 12.05, end: 16.0 },
+                        { label: '05 · 3-Circle Carousel', t: 16.05, end: 20.0 },
+                      ]
+                    : [
+                        { label: '01 · White Bento Split', t: 0.05, end: 3.9 },
+                        { label: '02 · Vacant Units Only', t: 3.95, end: 7.8 },
+                        { label: '03 · New Builds', t: 7.85, end: 11.7 },
+                        { label: '04 · Move-In Ready', t: 11.75, end: 15.6 },
+                        { label: '05 · 5-Panel Quote CTA', t: 15.65, end: 19.5 },
+                      ];
+
+                return (
+                  <div className="bg-[#0A0A0D] border border-zinc-800/80 rounded-xl px-4 py-3 flex flex-col gap-3">
+                    {/* 3-Clip + 16:9 / 4:5 Ratio Switcher */}
+                    <div className="flex flex-wrap items-center justify-between gap-2.5">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => handleSelectProject(targetFor('dark', is4x5))}
+                          className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                            activeClip === 'dark'
+                              ? 'bg-[#D2FF00] text-zinc-950 border-[#D2FF00]'
+                              : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800 hover:border-zinc-700'
+                          }`}
+                        >
+                          Clip 1 · Dark Bento (21s)
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleSelectProject(targetFor('circles', is4x5))}
+                          className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                            activeClip === 'circles'
+                              ? 'bg-[#D2FF00] text-zinc-950 border-[#D2FF00]'
+                              : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800 hover:border-zinc-700'
+                          }`}
+                        >
+                          Clip 2 · Circle Orbitals (20s)
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleSelectProject(targetFor('light', is4x5))}
+                          className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                            activeClip === 'light'
+                              ? 'bg-[#D2FF00] text-zinc-950 border-[#D2FF00]'
+                              : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800 hover:border-zinc-700'
+                          }`}
+                        >
+                          Clip 3 · Light Bento (19.5s)
+                        </button>
+                        <span className="text-zinc-700 px-0.5 select-none">|</span>
+                        <button
+                          type="button"
+                          onClick={() => handleSelectProject(targetFor(activeClip, false))}
+                          className={`px-2.5 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                            !is4x5
+                              ? 'bg-white text-zinc-950 border-white'
+                              : 'bg-zinc-900 text-zinc-400 hover:text-white border-zinc-800 hover:border-zinc-700'
+                          }`}
+                        >
+                          16:9 Landscape
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleSelectProject(targetFor(activeClip, true))}
+                          className={`px-2.5 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                            is4x5
+                              ? 'bg-white text-zinc-950 border-white'
+                              : 'bg-zinc-900 text-zinc-400 hover:text-white border-zinc-800 hover:border-zinc-700'
+                          }`}
+                        >
+                          4:5 Vertical
+                        </button>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            kdpMmgSoundRef.current?.unlock();
+                            setAudioSource((prev) => (prev === 'synth' ? 'muted' : 'synth'));
+                            setIsPlaying(true);
+                          }}
+                          className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                            audioSource === 'synth'
+                              ? 'bg-[#D2FF00] text-zinc-950 border-[#D2FF00]'
+                              : 'bg-zinc-900 text-zinc-200 hover:bg-zinc-800 border-zinc-700'
+                          }`}
+                        >
+                          {audioSource === 'synth' ? 'Beat Audio: On' : 'Play With Beat Audio'}
+                        </button>
+                        <span className="text-[11px] font-mono text-zinc-500 whitespace-nowrap">
+                          {project.duration.toFixed(1)}s ·{' '}
+                          {is4x5 ? '4:5 Portrait (1080×1350)' : '16:9 (1280×720)'} · Krugersdorp Painting
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* 5-Scene Jump Strip */}
+                    <div className="pt-2.5 border-t border-zinc-800/70 flex flex-wrap items-center gap-1.5">
+                      {jumps.map((jump) => {
+                        const active = currentTime >= jump.t && currentTime < jump.end;
+                        return (
+                          <button
+                            key={jump.label}
+                            type="button"
+                            onClick={() => {
+                              seekTo(jump.t);
+                              setIsPlaying(true);
+                            }}
+                            className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                              active
+                                ? 'bg-zinc-100 text-zinc-950 border-white'
+                                : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800 hover:border-zinc-700'
+                            }`}
+                          >
+                            {jump.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })()}
+
+            {(projectId === 'kdp-tnf-thermo-9x16' ||
+              projectId === 'kdp-tnf-nuptse-9x16' ||
+              projectId === 'kdp-tnf-thermo-4x5' ||
+              projectId === 'kdp-tnf-nuptse-4x5') &&
+              (() => {
+                const is4x5 = projectId.endsWith('-4x5');
+                const activeClip: 'thermo' | 'nuptse' = projectId.includes('nuptse')
+                  ? 'nuptse'
+                  : 'thermo';
+                const targetFor = (clip: 'thermo' | 'nuptse', vertical4x5: boolean): ProjectId =>
+                  `kdp-tnf-${clip}-${vertical4x5 ? '4x5' : '9x16'}` as ProjectId;
+                const jumps =
+                  activeClip === 'thermo'
+                    ? [
+                        { label: '01 · Split + EXTERIOR.', t: 0.05, end: 2.94 },
+                        { label: '02 · Strips + WATERPROOF.', t: 2.96, end: 5.94 },
+                        { label: '03 · Full-Bleed Strobe', t: 5.96, end: 10.71 },
+                        { label: '04 · FLAWLESS. + 4-Tile', t: 10.73, end: 12.75 },
+                        { label: '05 · Dual-Col Outro', t: 12.77, end: 15.0 },
+                      ]
+                    : [
+                        { label: '01 · Pillar + ROOFING.', t: 0.05, end: 2.77 },
+                        { label: '02 · 3-Row IBR + ESTATES.', t: 2.79, end: 4.87 },
+                        { label: '03 · Cobalt Flanks', t: 4.89, end: 7.51 },
+                        { label: '04 · Roof Macro + FOREVER.', t: 7.53, end: 10.88 },
+                        { label: '05 · 2-Tile + Outro', t: 10.90, end: 15.0 },
+                      ];
+
+                return (
+                  <div className="bg-[#0A0A0D] border border-zinc-800/80 rounded-xl px-4 py-3 flex flex-col gap-3">
+                    {/* 2-Video + 9:16 / 4:5 Ratio Switcher */}
+                    <div className="flex flex-wrap items-center justify-between gap-2.5">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => handleSelectProject(targetFor('thermo', is4x5))}
+                          className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                            activeClip === 'thermo'
+                              ? 'bg-white text-zinc-950 border-white'
+                              : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800 hover:border-zinc-700'
+                          }`}
+                        >
+                          Video 1 · Split-Pulse (15s)
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleSelectProject(targetFor('nuptse', is4x5))}
+                          className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                            activeClip === 'nuptse'
+                              ? 'bg-[#1546B5] text-white border-[#2563EB]'
+                              : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800 hover:border-zinc-700'
+                          }`}
+                        >
+                          Video 2 · Cobalt Pillar (15s)
+                        </button>
+                        <span className="text-zinc-700 px-0.5 select-none">|</span>
+                        <button
+                          type="button"
+                          onClick={() => handleSelectProject(targetFor(activeClip, false))}
+                          className={`px-2.5 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                            !is4x5
+                              ? 'bg-white text-zinc-950 border-white'
+                              : 'bg-zinc-900 text-zinc-400 hover:text-white border-zinc-800 hover:border-zinc-700'
+                          }`}
+                        >
+                          9:16 Vertical (Reels)
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleSelectProject(targetFor(activeClip, true))}
+                          className={`px-2.5 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                            is4x5
+                              ? 'bg-white text-zinc-950 border-white'
+                              : 'bg-zinc-900 text-zinc-400 hover:text-white border-zinc-800 hover:border-zinc-700'
+                          }`}
+                        >
+                          4:5 Vertical (Feed)
+                        </button>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            kdpTnfSoundRef.current?.unlock();
+                            setAudioSource((prev) => (prev === 'synth' ? 'muted' : 'synth'));
+                            setIsPlaying(true);
+                          }}
+                          className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                            audioSource === 'synth'
+                              ? 'bg-[#1546B5] text-white border-[#2563EB]'
+                              : 'bg-zinc-900 text-zinc-200 hover:bg-zinc-800 border-zinc-700'
+                          }`}
+                        >
+                          {audioSource === 'synth' ? 'Beat Audio: On' : 'Play With Beat Audio'}
+                        </button>
+                        <span className="text-[11px] font-mono text-zinc-500 whitespace-nowrap">
+                          {project.duration.toFixed(1)}s ·{' '}
+                          {is4x5 ? '4:5 Portrait (1080×1350)' : '9:16 Vertical (720×1280)'} · Krugersdorp Painting
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* 5-Scene Jump Strip */}
+                    <div className="pt-2.5 border-t border-zinc-800/70 flex flex-wrap items-center gap-1.5">
+                      {jumps.map((jump) => {
+                        const active = currentTime >= jump.t && currentTime < jump.end;
+                        return (
+                          <button
+                            key={jump.label}
+                            type="button"
+                            onClick={() => {
+                              seekTo(jump.t);
+                              setIsPlaying(true);
+                            }}
+                            className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                              active
+                                ? 'bg-zinc-100 text-zinc-950 border-white'
+                                : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800 hover:border-zinc-700'
+                            }`}
+                          >
+                            {jump.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })()}
+
+            {(projectId === 'kdp-cardflip-9x16' || projectId === 'kdp-cardflip-4x5') &&
+              (() => {
+                const is4x5 = projectId === 'kdp-cardflip-4x5';
+                const cardJumps = [
+                  { label: '01 · Exterior Painting', t: 0.35, end: 2.5 },
+                  { label: '02 · Roof Coating', t: 2.85, end: 5.0 },
+                  { label: '03 · Estates & Complexes', t: 5.35, end: 7.5 },
+                  { label: '04 · Vacant & New Builds', t: 7.85, end: 10.0 },
+                  { label: '05 · Krugersdorp Painting', t: 10.35, end: 12.5 },
+                ];
+                return (
+                  <div className="bg-[#0A0A0D] border border-zinc-800/80 rounded-xl px-4 py-3 flex flex-col gap-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2.5">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => handleSelectProject('kdp-cardflip-9x16')}
+                          className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                            !is4x5
+                              ? 'bg-[#F5F3EC] text-[#0E1A15] border-[#F5F3EC]'
+                              : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800 hover:border-zinc-700'
+                          }`}
+                        >
+                          9:16 Vertical (Reels / TikTok)
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleSelectProject('kdp-cardflip-4x5')}
+                          className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                            is4x5
+                              ? 'bg-[#F5F3EC] text-[#0E1A15] border-[#F5F3EC]'
+                              : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800 hover:border-zinc-700'
+                          }`}
+                        >
+                          4:5 Vertical (Feed · Zero Crop)
+                        </button>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            kdpCardFlipSoundRef.current?.unlock();
+                            setAudioSource((prev) => (prev === 'synth' ? 'muted' : 'synth'));
+                            setIsPlaying(true);
+                          }}
+                          className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                            audioSource === 'synth'
+                              ? 'bg-[#F5F3EC] text-[#0E1A15] border-[#F5F3EC]'
+                              : 'bg-zinc-900 text-zinc-200 hover:bg-zinc-800 border-zinc-700'
+                          }`}
+                        >
+                          {audioSource === 'synth' ? 'Audio: On' : 'Play With Audio'}
+                        </button>
+                        <span className="text-[11px] font-mono text-zinc-500 whitespace-nowrap">
+                          12.5s Loop · {is4x5 ? '4:5 Portrait (1080×1350)' : '9:16 Vertical (720×1280)'} · Krugersdorp Painting
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="pt-2.5 border-t border-zinc-800/70 flex flex-wrap items-center gap-1.5">
+                      {cardJumps.map((jump) => {
+                        const active = currentTime >= jump.t - 0.35 && currentTime < jump.end;
+                        return (
+                          <button
+                            key={jump.label}
+                            type="button"
+                            onClick={() => {
+                              seekTo(jump.t);
+                              setIsPlaying(true);
+                            }}
+                            className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                              active
+                                ? 'bg-[#F5F3EC] text-[#0E1A15] border-[#F5F3EC]'
+                                : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800 hover:border-zinc-700'
+                            }`}
+                          >
+                            {jump.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })()}
+
+            {(projectId === 'kdp-stack-9x16' || projectId === 'kdp-stack-4x5') &&
+              (() => {
+                const is4x5 = projectId === 'kdp-stack-4x5';
+                const cardJumps = [
+                  { label: '01 · Duplex Facade Split', t: 0.15, start: 0.0, end: 1.5 },
+                  { label: '02 · Masked Window Roll', t: 1.65, start: 1.5, end: 3.0 },
+                  { label: '03 · Zero Shortcuts', t: 3.15, start: 3.0, end: 4.5 },
+                  { label: '04 · Roof Airless Spray', t: 4.65, start: 4.5, end: 6.0 },
+                  { label: '05 · Rising Damp Slurry', t: 6.15, start: 6.0, end: 7.5 },
+                  { label: '06 · Horizontal Cornice', t: 7.65, start: 7.5, end: 9.0 },
+                  { label: '07 · Meranti With-Grain', t: 9.15, start: 9.0, end: 10.5 },
+                  { label: '08 · Built To Last · 076 471 9933', t: 10.65, start: 10.5, end: 12.0 },
+                ];
+                return (
+                  <div className="bg-[#0A0A0D] border border-zinc-800/80 rounded-xl px-4 py-3 flex flex-col gap-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2.5">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => handleSelectProject('kdp-stack-9x16')}
+                          className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                            !is4x5
+                              ? 'bg-[#EDEDED] text-[#111111] border-[#EDEDED]'
+                              : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800 hover:border-zinc-700'
+                          }`}
+                        >
+                          9:16 Vertical (Reels / TikTok)
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleSelectProject('kdp-stack-4x5')}
+                          className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                            is4x5
+                              ? 'bg-[#EDEDED] text-[#111111] border-[#EDEDED]'
+                              : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800 hover:border-zinc-700'
+                          }`}
+                        >
+                          4:5 Vertical (Feed · Zero Crop)
+                        </button>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            kdpStackSoundRef.current?.unlock();
+                            kdpWeeklyMusicRef.current?.unlock();
+                            setAudioSource((prev) => (prev === 'synth' ? 'muted' : 'synth'));
+                            setIsPlaying(true);
+                          }}
+                          className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                            audioSource === 'synth'
+                              ? 'bg-[#EDEDED] text-[#111111] border-[#EDEDED]'
+                              : 'bg-zinc-900 text-zinc-200 hover:bg-zinc-800 border-zinc-700'
+                          }`}
+                        >
+                          {audioSource === 'synth'
+                            ? is4x5
+                              ? 'Music: Post 1 On'
+                              : 'Audio: On'
+                            : is4x5
+                            ? 'Play Post 1 Music'
+                            : 'Play With Audio'}
+                        </button>
+                        <span className="text-[11px] font-mono text-zinc-500 whitespace-nowrap">
+                          12.0s Loop · {is4x5 ? '4:5 Portrait (1080×1350)' : '9:16 Vertical (720×1280)'} · 6 Exclusive Photos
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="pt-2.5 border-t border-zinc-800/70 flex flex-wrap items-center gap-1.5">
+                      {cardJumps.map((jump) => {
+                        const active = currentTime >= jump.start && currentTime < jump.end;
+                        return (
+                          <button
+                            key={jump.label}
+                            type="button"
+                            onClick={() => {
+                              seekTo(jump.t);
+                              setIsPlaying(true);
+                            }}
+                            className={`px-2.5 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                              active
+                                ? 'bg-[#EDEDED] text-[#111111] border-[#EDEDED]'
+                                : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800 hover:border-zinc-700'
+                            }`}
+                          >
+                            {jump.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })()}
+
+            {(projectId === 'kdp-dynamic-9x16' || projectId === 'kdp-dynamic-4x5') &&
+              (() => {
+                const is4x5 = projectId === 'kdp-dynamic-4x5';
+                const sceneJumps = [
+                  { label: '01 · Roofing Zoom-Out', t: 1.25, start: 0.0, end: 1.95 },
+                  { label: '02 · Exterior Echo', t: 3.15, start: 1.95, end: 4.55 },
+                  { label: '03 · Wall Prep Whip', t: 5.2, start: 4.55, end: 6.2 },
+                  { label: '04 · Estates Collage', t: 6.65, start: 6.2, end: 9.15 },
+                  { label: '05 · Sealing Echo Trail', t: 11.45, start: 9.15, end: 13.85 },
+                  { label: '06 · Filmstrip + Hollow', t: 15.6, start: 13.85, end: 17.65 },
+                  { label: '07 · White Knockout', t: 18.6, start: 17.65, end: 19.85 },
+                  { label: '08 · Painting Punch', t: 20.15, start: 19.85, end: 20.65 },
+                  { label: '09 · Brand Lockup', t: 21.3, start: 20.65, end: 22.0 },
+                ];
+                return (
+                  <div className="bg-[#0A0A12] border border-indigo-950/80 rounded-xl px-4 py-3 flex flex-col gap-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2.5">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => handleSelectProject('kdp-dynamic-9x16')}
+                          className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                            !is4x5
+                              ? 'bg-white text-[#001446] border-white'
+                              : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800 hover:border-zinc-700'
+                          }`}
+                        >
+                          9:16 Vertical (Reels / TikTok)
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleSelectProject('kdp-dynamic-4x5')}
+                          className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                            is4x5
+                              ? 'bg-white text-[#001446] border-white'
+                              : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800 hover:border-zinc-700'
+                          }`}
+                        >
+                          4:5 Vertical (Feed · Zero Crop)
+                        </button>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            kdpDynamicSoundRef.current?.unlock();
+                            kdpWeeklyMusicRef.current?.unlock();
+                            setAudioSource((prev) => (prev === 'synth' ? 'muted' : 'synth'));
+                            setIsPlaying(true);
+                          }}
+                          className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                            audioSource === 'synth'
+                              ? 'bg-white text-[#001446] border-white'
+                              : 'bg-zinc-900 text-zinc-200 hover:bg-zinc-800 border-zinc-700'
+                          }`}
+                        >
+                          {audioSource === 'synth'
+                            ? is4x5
+                              ? 'Music: Post 2 On'
+                              : 'Audio: On'
+                            : is4x5
+                            ? 'Play Post 2 Music'
+                            : 'Play With Audio'}
+                        </button>
+                        <span className="text-[11px] font-mono text-zinc-500 whitespace-nowrap">
+                          22.0s Kinetic Opener · {is4x5 ? '4:5 Portrait (1080×1350)' : '9:16 Vertical (720×1280)'} · 6 Exclusive Photos
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="pt-2.5 border-t border-zinc-800/70 flex flex-wrap items-center gap-1.5">
+                      {sceneJumps.map((jump) => {
+                        const active = currentTime >= jump.start && currentTime < jump.end;
+                        return (
+                          <button
+                            key={jump.label}
+                            type="button"
+                            onClick={() => {
+                              seekTo(jump.t);
+                              setIsPlaying(true);
+                            }}
+                            className={`px-2.5 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                              active
+                                ? 'bg-white text-[#001446] border-white'
+                                : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800 hover:border-zinc-700'
+                            }`}
+                          >
+                            {jump.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })()}
+
+            {(projectId === 'aor-radius-arms-9x16' || projectId === 'aor-radius-arms-4x5') &&
+              (() => {
+                const is4x5 = projectId === 'aor-radius-arms-4x5';
+                const sceneJumps = [
+                  { label: '01 · 5-Arm Drop-In', t: 0.95, start: 0.0, end: 1.6 },
+                  { label: '02 · Zero-G Trio', t: 2.75, start: 1.6, end: 3.55 },
+                  { label: '03 · Whip-Pan', t: 4.18, start: 3.55, end: 4.77 },
+                  { label: '04 · Any-Colour Swap', t: 5.22, start: 4.77, end: 5.85 },
+                  { label: '05 · Lineup Snap', t: 6.75, start: 5.85, end: 7.57 },
+                  { label: '06 · Hero Rise', t: 8.45, start: 7.57, end: 9.27 },
+                  { label: '07 · Pigment Splash', t: 9.85, start: 9.27, end: 11.0 },
+                ];
+                return (
+                  <div className="bg-[#0C0F0D] border border-emerald-950/80 rounded-xl px-4 py-3 flex flex-col gap-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2.5">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => handleSelectProject('aor-radius-arms-9x16')}
+                          className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                            !is4x5
+                              ? 'bg-[#69CF17] text-black border-[#69CF17]'
+                              : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800 hover:border-zinc-700'
+                          }`}
+                        >
+                          9:16 Vertical (Reels / TikTok)
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleSelectProject('aor-radius-arms-4x5')}
+                          className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                            is4x5
+                              ? 'bg-[#69CF17] text-black border-[#69CF17]'
+                              : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800 hover:border-zinc-700'
+                          }`}
+                        >
+                          4:5 Vertical (Feed · Zero Crop)
+                        </button>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            aorRadiusArmsSoundRef.current?.unlock();
+                            setAudioSource((prev) => (prev === 'synth' ? 'muted' : 'synth'));
+                            setIsPlaying(true);
+                          }}
+                          className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                            audioSource === 'synth'
+                              ? 'bg-[#69CF17] text-black border-[#69CF17]'
+                              : 'bg-zinc-900 text-zinc-200 hover:bg-zinc-800 border-zinc-700'
+                          }`}
+                        >
+                          {audioSource === 'synth' ? 'Audio: On' : 'Play With Audio'}
+                        </button>
+                        <span className="text-[11px] font-mono text-zinc-400 whitespace-nowrap">
+                          11.0s True 3D WebGL · {is4x5 ? '4:5 Portrait (1080×1350)' : '9:16 Vertical (720×1280)'}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Live 3D Camera Angle & "Any Colour You Want" Swatch Strip */}
+                    <div className="pt-2.5 border-t border-zinc-800/70 flex flex-wrap items-center gap-1.5">
+                      <span className="text-[11px] font-semibold text-zinc-400 mr-1">
+                        3D View:
+                      </span>
+                      {(
+                        [
+                          ['commercial', 'Commercial Cut'],
+                          ['turntable', '360° Turntable'],
+                          ['axle-macro', 'Axle Eyes'],
+                          ['badge-macro', 'Badge Macro'],
+                        ] as const
+                      ).map(([mode, label]) => (
+                        <button
+                          key={mode}
+                          type="button"
+                          onClick={() => handleChangeAorRadiusArmsCopy({ cameraMode: mode })}
+                          className={`px-2.5 py-1 text-[11px] font-semibold rounded-lg border transition-colors cursor-pointer ${
+                            aorRadiusArmsCopy.cameraMode === mode
+                              ? 'bg-white text-black border-white'
+                              : 'bg-zinc-900/80 border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-600'
+                          }`}
+                        >
+                          {label}
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="pt-2.5 border-t border-zinc-800/70 flex flex-wrap items-center gap-1.5">
+                      <span className="text-[11px] font-semibold text-zinc-400 mr-1">
+                        Hero Colour:
+                      </span>
+                      {AOR_COLOUR_PRESETS.map((preset) => {
+                        const active = aorRadiusArmsCopy.heroColourId === preset.id;
+                        return (
+                          <button
+                            key={preset.id}
+                            type="button"
+                            onClick={() =>
+                              handleChangeAorRadiusArmsCopy({ heroColourId: preset.id })
+                            }
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold rounded-lg border transition-all cursor-pointer ${
+                              active
+                                ? 'bg-zinc-800 border-white text-white'
+                                : 'bg-zinc-900/80 border-zinc-800 text-zinc-400 hover:text-zinc-100 hover:border-zinc-600'
+                            }`}
+                          >
+                            <span
+                              className="w-2.5 h-2.5 rounded-full border border-white/30"
+                              style={{ backgroundColor: preset.hex }}
+                            />
+                            {preset.label}
+                          </button>
+                        );
+                      })}
+                      <label className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold rounded-lg border border-zinc-700 bg-zinc-900 text-zinc-200 hover:border-white cursor-pointer">
+                        <input
+                          type="color"
+                          value={aorRadiusArmsCopy.customHex}
+                          onChange={(e) =>
+                            handleChangeAorRadiusArmsCopy({
+                              heroColourId: 'custom',
+                              customHex: e.target.value,
+                            })
+                          }
+                          className="w-4 h-4 rounded bg-transparent border-0 cursor-pointer p-0"
+                        />
+                        Any Colour
+                      </label>
+                    </div>
+
+                    <div className="pt-2.5 border-t border-zinc-800/70 flex flex-wrap items-center gap-1.5">
+                      {sceneJumps.map((jump) => {
+                        const active =
+                          aorRadiusArmsCopy.cameraMode === 'commercial' &&
+                          currentTime >= jump.start &&
+                          currentTime < jump.end;
+                        return (
+                          <button
+                            key={jump.label}
+                            type="button"
+                            onClick={() => {
+                              handleChangeAorRadiusArmsCopy({ cameraMode: 'commercial' });
+                              seekTo(jump.t);
+                              setIsPlaying(true);
+                            }}
+                            className={`px-2.5 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                              active
+                                ? 'bg-white text-black border-white'
+                                : 'bg-zinc-900 text-zinc-300 hover:text-white border-zinc-800 hover:border-zinc-700'
+                            }`}
+                          >
+                            {jump.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })()}
+
+            {projectId === 'kdp-logo-sable' && (
+              <div className="mb-3 px-3 py-2.5 rounded-lg bg-[#09090D] border border-zinc-800/80 space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  {/* Endcard Layout Switcher */}
+                  <div className="inline-flex items-center p-0.5 rounded-md bg-zinc-950 border border-zinc-800">
+                    {KDP_LOGO_ENDCARD_STYLES.map((st) => {
+                      const active = kdpLogoSableCopy.endcardStyle === st.id;
+                      return (
+                        <button
+                          key={st.id}
+                          type="button"
+                          onClick={() => handleChangeKdpLogoSableCopy({ endcardStyle: st.id })}
+                          className={`px-2.5 py-1 text-[11px] font-medium rounded transition-colors cursor-pointer ${
+                            active
+                              ? 'bg-zinc-100 text-zinc-950'
+                              : 'text-zinc-400 hover:text-zinc-200'
+                          }`}
+                        >
+                          {st.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Minimal toggles */}
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => handleToggleKdpLogoSableLayer('brandWordmark')}
+                      className={`px-2.5 py-1 text-[11px] font-medium rounded border transition-colors cursor-pointer ${
+                        kdpLogoSableLayers.brandWordmark
+                          ? 'bg-zinc-800 text-white border-zinc-600'
+                          : 'bg-zinc-950 text-zinc-500 border-zinc-800 hover:text-zinc-300'
+                      }`}
+                    >
+                      Wordmark
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleToggleKdpLogoSableLayer('rollerAccentTint')}
+                      className={`px-2.5 py-1 text-[11px] font-medium rounded border transition-colors cursor-pointer ${
+                        kdpLogoSableLayers.rollerAccentTint
+                          ? 'bg-zinc-800 text-white border-zinc-600'
+                          : 'bg-zinc-950 text-zinc-500 border-zinc-800 hover:text-zinc-300'
+                      }`}
+                    >
+                      2-Tone Roller
+                    </button>
+                  </div>
+                </div>
+
+                {/* Clean Swatch Palette Row */}
+                <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-zinc-900">
+                  {KDP_LOGO_THEMES.map((theme) => {
+                    const active = kdpLogoSableCopy.themeId === theme.id;
+                    return (
+                      <button
+                        key={theme.id}
+                        type="button"
+                        onClick={() =>
+                          handleChangeKdpLogoSableCopy({
+                            themeId: theme.id,
+                            customLightBg: theme.lightBg,
+                            customDarkBg: theme.darkBg,
+                            customLightLogo: theme.lightStageLogo,
+                            customDarkLogo: theme.darkStageLogo,
+                            customRollerAccent: theme.rollerAccent,
+                          })
+                        }
+                        className={`inline-flex items-center gap-1.5 px-2 py-1 rounded text-[11px] font-medium border transition-colors cursor-pointer ${
+                          active
+                            ? 'bg-zinc-100 text-zinc-950 border-zinc-100'
+                            : 'bg-zinc-950 text-zinc-400 border-zinc-800/90 hover:border-zinc-600 hover:text-zinc-200'
+                        }`}
+                      >
+                        <span
+                          className="w-2 h-2 rounded-xs border border-black/30"
+                          style={{ backgroundColor: theme.rollerAccent }}
+                        />
+                        {theme.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {projectId === 'as-brokers-risk-ad' && (
+              <div className="mb-3 px-3 py-2.5 rounded-lg bg-[#09090D] border border-zinc-800/80 space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        asBrokersSoundRef.current?.unlock();
+                        if (audioSource === 'synth') {
+                          setAudioSource('muted');
+                        } else {
+                          setAudioSource('synth');
+                          setIsPlaying(true);
+                        }
+                      }}
+                      className={`px-2.5 py-1 text-[11px] font-medium rounded border transition-colors cursor-pointer ${
+                        audioSource === 'synth'
+                          ? 'bg-teal-600 text-white border-teal-500'
+                          : 'bg-zinc-900 text-zinc-200 border-zinc-700 hover:border-zinc-500'
+                      }`}
+                    >
+                      {audioSource === 'synth' ? 'Audio: On' : 'Play With Audio'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setActiveTab((prev) => (prev === 'compare' ? 'recreation' : 'compare'))
+                      }
+                      className={`px-2.5 py-1 text-[11px] font-medium rounded border transition-colors cursor-pointer ${
+                        activeTab === 'compare'
+                          ? 'bg-zinc-100 text-zinc-950 border-zinc-100'
+                          : 'bg-zinc-950 text-zinc-400 border-zinc-800 hover:text-zinc-200'
+                      }`}
+                    >
+                      {activeTab === 'compare' ? 'Exit Side-by-Side' : 'Side-by-Side vs Reference'}
+                    </button>
+                  </div>
+
+                  <div className="inline-flex items-center p-0.5 rounded-md bg-zinc-950 border border-zinc-800">
+                    {(['9:16', '4:5'] as AspectMode[]).map((mode) => (
+                      <button
+                        key={mode}
+                        type="button"
+                        onClick={() => setAspectMode(mode)}
+                        className={`px-2 py-0.5 text-[11px] font-medium rounded transition-colors cursor-pointer ${
+                          aspectMode === mode
+                            ? 'bg-zinc-100 text-zinc-950'
+                            : 'text-zinc-400 hover:text-zinc-200'
+                        }`}
+                      >
+                        {mode === '9:16' ? '9:16 Reels' : '4:5 Feed'}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-zinc-900">
+                  {[
+                    { label: '01 · 3D Phone', t: 1.55 },
+                    { label: '02 · Gap Storm', t: 4.18 },
+                    { label: '03 · Cyan Slam', t: 7.92 },
+                    { label: '04 · Dark Orb', t: 10.45 },
+                    { label: '05 · Risk Window', t: 14.35 },
+                    { label: '06 · CTA Finale', t: 17.2 },
+                  ].map((scene) => (
+                    <button
+                      key={scene.label}
+                      type="button"
+                      onClick={() => {
+                        seekTo(scene.t);
+                        setIsPlaying(true);
+                      }}
+                      className="px-2 py-1 rounded text-[11px] font-medium bg-zinc-950 text-zinc-300 border border-zinc-800/90 hover:border-teal-600/70 hover:text-white transition-colors cursor-pointer"
+                    >
+                      {scene.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
             <div
               onDragOver={(e) => {
                 if (
@@ -6623,6 +11032,8 @@ export default function App() {
                           projectId === 'aline-destiny-showcase'
                         ? '125 BPM Track'
                         : 'Original Soundtrack'
+                      : !customAudioUrl && getKdpWeeklyMusicTrack(projectId)
+                      ? getKdpWeeklyMusicTrack(projectId)!.shortName
                       : 'Synth Audio'}
                   </button>
                 </div>
@@ -6929,6 +11340,114 @@ export default function App() {
               onToggleFit15Layer={handleToggleFit15Layer}
               fit15Copy={fit15Copy}
               onChangeFit15Copy={handleChangeFit15Copy}
+              cokeBottleLayers={cokeBottleLayers}
+              onToggleCokeBottleLayer={handleToggleCokeBottleLayer}
+              cokeBottleCopy={cokeBottleCopy}
+              onChangeCokeBottleCopy={handleChangeCokeBottleCopy}
+              cokeNoirLayers={cokeNoirLayers}
+              onToggleCokeNoirLayer={handleToggleCokeNoirLayer}
+              cokeNoirCopy={cokeNoirCopy}
+              onChangeCokeNoirCopy={handleChangeCokeNoirCopy}
+              theatreDrosteLayers={theatreDrosteLayers}
+              onToggleTheatreDrosteLayer={handleToggleTheatreDrosteLayer}
+              theatreDrosteCopy={theatreDrosteCopy}
+              onChangeTheatreDrosteCopy={handleChangeTheatreDrosteCopy}
+              brutalistOrbLayers={brutalistOrbLayers}
+              onToggleBrutalistOrbLayer={handleToggleBrutalistOrbLayer}
+              brutalistOrbCopy={brutalistOrbCopy}
+              onChangeBrutalistOrbCopy={handleChangeBrutalistOrbCopy}
+              zippoFireLayers={zippoFireLayers}
+              onToggleZippoFireLayer={handleToggleZippoFireLayer}
+              zippoFireCopy={zippoFireCopy}
+              onChangeZippoFireCopy={handleChangeZippoFireCopy}
+              powerPlusLayers={powerPlusLayers}
+              onTogglePowerPlusLayer={handleTogglePowerPlusLayer}
+              powerPlusCopy={powerPlusCopy}
+              onChangePowerPlusCopy={handleChangePowerPlusCopy}
+              mangaBatteryLayers={mangaBatteryLayers}
+              onToggleMangaBatteryLayer={handleToggleMangaBatteryLayer}
+              mangaBatteryCopy={mangaBatteryCopy}
+              onChangeMangaBatteryCopy={handleChangeMangaBatteryCopy}
+              tvForestLayers={tvForestLayers}
+              onToggleTvForestLayer={handleToggleTvForestLayer}
+              tvForestCopy={tvForestCopy}
+              onChangeTvForestCopy={handleChangeTvForestCopy}
+              borderBustLayers={borderBustLayers}
+              onToggleBorderBustLayer={handleToggleBorderBustLayer}
+              borderBustCopy={borderBustCopy}
+              onChangeBorderBustCopy={handleChangeBorderBustCopy}
+              maumelaFreezeLayers={maumelaFreezeLayers}
+              onToggleMaumelaFreezeLayer={handleToggleMaumelaFreezeLayer}
+              maumelaFreezeCopy={maumelaFreezeCopy}
+              onChangeMaumelaFreezeCopy={handleChangeMaumelaFreezeCopy}
+              mosselBayLayers={mosselBayLayers}
+              onToggleMosselBayLayer={handleToggleMosselBayLayer}
+              mosselBayCopy={mosselBayCopy}
+              onChangeMosselBayCopy={handleChangeMosselBayCopy}
+              pretoriaLayers={pretoriaLayers}
+              onTogglePretoriaLayer={handleTogglePretoriaLayer}
+              pretoriaCopy={pretoriaCopy}
+              onChangePretoriaCopy={handleChangePretoriaCopy}
+              kdpSplitPart1Layers={kdpSplitPart1Layers}
+              onToggleKdpSplitPart1Layer={handleToggleKdpSplitPart1Layer}
+              kdpSplitPart1Copy={kdpSplitPart1Copy}
+              onChangeKdpSplitPart1Copy={handleChangeKdpSplitPart1Copy}
+              kdpSplitPart2Layers={kdpSplitPart2Layers}
+              onToggleKdpSplitPart2Layer={handleToggleKdpSplitPart2Layer}
+              kdpSplitPart2Copy={kdpSplitPart2Copy}
+              onChangeKdpSplitPart2Copy={handleChangeKdpSplitPart2Copy}
+              kdpTrendyPart1Layers={kdpTrendyPart1Layers}
+              onToggleKdpTrendyPart1Layer={handleToggleKdpTrendyPart1Layer}
+              kdpTrendyPart1Copy={kdpTrendyPart1Copy}
+              onChangeKdpTrendyPart1Copy={handleChangeKdpTrendyPart1Copy}
+              kdpTrendyPart2Layers={kdpTrendyPart2Layers}
+              onToggleKdpTrendyPart2Layer={handleToggleKdpTrendyPart2Layer}
+              kdpTrendyPart2Copy={kdpTrendyPart2Copy}
+              onChangeKdpTrendyPart2Copy={handleChangeKdpTrendyPart2Copy}
+              kdpMmgDarkLayers={kdpMmgDarkLayers}
+              onToggleKdpMmgDarkLayer={handleToggleKdpMmgDarkLayer}
+              kdpMmgDarkCopy={kdpMmgDarkCopy}
+              onChangeKdpMmgDarkCopy={handleChangeKdpMmgDarkCopy}
+              kdpMmgCirclesLayers={kdpMmgCirclesLayers}
+              onToggleKdpMmgCirclesLayer={handleToggleKdpMmgCirclesLayer}
+              kdpMmgCirclesCopy={kdpMmgCirclesCopy}
+              onChangeKdpMmgCirclesCopy={handleChangeKdpMmgCirclesCopy}
+              kdpMmgLightLayers={kdpMmgLightLayers}
+              onToggleKdpMmgLightLayer={handleToggleKdpMmgLightLayer}
+              kdpMmgLightCopy={kdpMmgLightCopy}
+              onChangeKdpMmgLightCopy={handleChangeKdpMmgLightCopy}
+              kdpTnfThermoLayers={kdpTnfThermoLayers}
+              onToggleKdpTnfThermoLayer={handleToggleKdpTnfThermoLayer}
+              kdpTnfThermoCopy={kdpTnfThermoCopy}
+              onChangeKdpTnfThermoCopy={handleChangeKdpTnfThermoCopy}
+              kdpTnfNuptseLayers={kdpTnfNuptseLayers}
+              onToggleKdpTnfNuptseLayer={handleToggleKdpTnfNuptseLayer}
+              kdpTnfNuptseCopy={kdpTnfNuptseCopy}
+              onChangeKdpTnfNuptseCopy={handleChangeKdpTnfNuptseCopy}
+              kdpCardFlipLayers={kdpCardFlipLayers}
+              onToggleKdpCardFlipLayer={handleToggleKdpCardFlipLayer}
+              kdpCardFlipCopy={kdpCardFlipCopy}
+              onChangeKdpCardFlipCopy={handleChangeKdpCardFlipCopy}
+              kdpStackLayers={kdpStackLayers}
+              onToggleKdpStackLayer={handleToggleKdpStackLayer}
+              kdpStackCopy={kdpStackCopy}
+              onChangeKdpStackCopy={handleChangeKdpStackCopy}
+              kdpDynamicLayers={kdpDynamicLayers}
+              onToggleKdpDynamicLayer={handleToggleKdpDynamicLayer}
+              kdpDynamicCopy={kdpDynamicCopy}
+              onChangeKdpDynamicCopy={handleChangeKdpDynamicCopy}
+              aorRadiusArmsLayers={aorRadiusArmsLayers}
+              onToggleAorRadiusArmsLayer={handleToggleAorRadiusArmsLayer}
+              aorRadiusArmsCopy={aorRadiusArmsCopy}
+              onChangeAorRadiusArmsCopy={handleChangeAorRadiusArmsCopy}
+              kdpLogoSableLayers={kdpLogoSableLayers}
+              onToggleKdpLogoSableLayer={handleToggleKdpLogoSableLayer}
+              kdpLogoSableCopy={kdpLogoSableCopy}
+              onChangeKdpLogoSableCopy={handleChangeKdpLogoSableCopy}
+              asBrokersLayers={asBrokersLayers}
+              onToggleAsBrokersLayer={handleToggleAsBrokersLayer}
+              asBrokersCopy={asBrokersCopy}
+              onChangeAsBrokersCopy={handleChangeAsBrokersCopy}
               onResetCurrent={handleResetCurrent}
             />
           </div>
@@ -6958,13 +11477,14 @@ export default function App() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {STUDIO_LIBRARY.map((item) => {
-              const selected = item.id === projectId && activeTab !== 'mix-match';
+              const selected =
+                item.id === projectId && activeTab !== 'mix-match' && activeTab !== 'kdp-week';
               return (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => {
-                    if (activeTab === 'mix-match') {
+                    if (activeTab === 'mix-match' || activeTab === 'kdp-week') {
                       setActiveTab('recreation');
                     }
                     handleSelectProject(item.id);
