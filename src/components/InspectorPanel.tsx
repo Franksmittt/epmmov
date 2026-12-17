@@ -448,6 +448,18 @@ import {
   DEFAULT_AS_BROKERS_LAYERS,
 } from '../engine/asBrokersTimeline';
 import {
+  AlbertonBatteryCustomCopy,
+  AlbertonBatteryLayerFlags,
+  DEFAULT_ALBERTON_BATTERY_COPY,
+  DEFAULT_ALBERTON_BATTERY_LAYERS,
+} from '../engine/albertonBatteryTimeline';
+import {
+  AlbertonPowerPlusCustomCopy,
+  AlbertonPowerPlusLayerFlags,
+  DEFAULT_ALBERTON_POWERPLUS_COPY,
+  DEFAULT_ALBERTON_POWERPLUS_LAYERS,
+} from '../engine/albertonPowerPlusTimeline';
+import {
   DEFAULT_SA_BRIEFING_COPY,
   DEFAULT_SA_BRIEFING_LAYERS,
   SaBriefingCustomCopy,
@@ -882,6 +894,14 @@ interface InspectorPanelProps {
   onToggleAsBrokersLayer: (key: keyof AsBrokersLayerFlags) => void;
   asBrokersCopy: AsBrokersCustomCopy;
   onChangeAsBrokersCopy: (patch: Partial<AsBrokersCustomCopy>) => void;
+  albertonBatteryLayers: AlbertonBatteryLayerFlags;
+  onToggleAlbertonBatteryLayer: (key: keyof AlbertonBatteryLayerFlags) => void;
+  albertonBatteryCopy: AlbertonBatteryCustomCopy;
+  onChangeAlbertonBatteryCopy: (patch: Partial<AlbertonBatteryCustomCopy>) => void;
+  albertonPowerPlusLayers: AlbertonPowerPlusLayerFlags;
+  onToggleAlbertonPowerPlusLayer: (key: keyof AlbertonPowerPlusLayerFlags) => void;
+  albertonPowerPlusCopy: AlbertonPowerPlusCustomCopy;
+  onChangeAlbertonPowerPlusCopy: (patch: Partial<AlbertonPowerPlusCustomCopy>) => void;
   onResetCurrent: () => void;
 }
 
@@ -1663,6 +1683,29 @@ const AS_BROKERS_LAYER_ITEMS: {
   { key: 'ctaFooter', label: 'AS Brokers Contact & FSP Lockup', detail: 'Monogram, FSP 17273, 011 954 6641 & WhatsApp CTA finale' },
 ];
 
+const ALBERTON_BATTERY_LAYER_ITEMS: {
+  key: keyof AlbertonBatteryLayerFlags;
+  label: string;
+  detail: string;
+}[] = [
+  { key: 'studioPhotos', label: 'Top-Down White Service Bakkie', detail: 'Sculpted top-down delivery vehicle with panoramic glass & brake lights' },
+  { key: 'liveWaveforms', label: 'Emergency-Red GPS Pin & Radar Cone', detail: 'Sweeping volumetric tracking beam locking live onto the arriving bakkie' },
+  { key: 'brandStripFooter', label: 'Brands & Warranty Footer', detail: 'Willard · Exide · Enertec · Up to 36-month warranty on black endcard' },
+];
+
+const ALBERTON_POWERPLUS_LAYER_ITEMS: {
+  key: keyof AlbertonPowerPlusLayerFlags;
+  label: string;
+  detail: string;
+}[] = [
+  { key: 'batteryCutout', label: 'Power Plus 652 Transparent Cutout', detail: 'Background-removed studio photo floating in Act 2 card & Act 5 finale' },
+  { key: 'concentricRings', label: 'Dual Concentric Halo Rings', detail: 'Breathing crimson/gold pulse rings behind the 3D-tilted card' },
+  { key: 'telemetryRings', label: '3 Neon Telemetry Rings', detail: '680 CCA Power (Green), 24-Mo Warranty (Gold) & Free Fitment (Red)' },
+  { key: 'progressBarCard', label: 'Midtronics Load Test Bar', detail: 'Glossy emergency-red progress bar with diagonal glass sheen sweep' },
+  { key: 'albertonStreetMap', label: 'Dark Alberton Street Map Iris', detail: 'Voortrekker Rd, St Columb Rd & New Redruth dark vector map + GPS beam' },
+  { key: 'glassCallCapsule', label: '3D Refracting Glass Call Capsule', detail: 'Optical liquid-glass pill with Red → Gold → Green Slide-to-Call orb' },
+];
+
 export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   projectId,
   aestheticLayers,
@@ -2054,6 +2097,14 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   onToggleAsBrokersLayer,
   asBrokersCopy,
   onChangeAsBrokersCopy,
+  albertonBatteryLayers,
+  onToggleAlbertonBatteryLayer,
+  albertonBatteryCopy,
+  onChangeAlbertonBatteryCopy,
+  albertonPowerPlusLayers,
+  onToggleAlbertonPowerPlusLayer,
+  albertonPowerPlusCopy,
+  onChangeAlbertonPowerPlusCopy,
   onResetCurrent,
 }) => {
   const isModified =
@@ -2312,6 +2363,16 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
       : projectId === 'as-brokers-risk-ad'
       ? JSON.stringify(asBrokersLayers) !== JSON.stringify(DEFAULT_AS_BROKERS_LAYERS) ||
         JSON.stringify(asBrokersCopy) !== JSON.stringify(DEFAULT_AS_BROKERS_COPY)
+      : projectId === 'alberton-battery-mart'
+      ? JSON.stringify(albertonBatteryLayers) !==
+          JSON.stringify(DEFAULT_ALBERTON_BATTERY_LAYERS) ||
+        JSON.stringify(albertonBatteryCopy) !==
+          JSON.stringify(DEFAULT_ALBERTON_BATTERY_COPY)
+      : projectId === 'alberton-powerplus-ui'
+      ? JSON.stringify(albertonPowerPlusLayers) !==
+          JSON.stringify(DEFAULT_ALBERTON_POWERPLUS_LAYERS) ||
+        JSON.stringify(albertonPowerPlusCopy) !==
+          JSON.stringify(DEFAULT_ALBERTON_POWERPLUS_COPY)
       : JSON.stringify(resistanceLayers) !== JSON.stringify(DEFAULT_RESISTANCE_LAYERS) ||
         JSON.stringify(resistanceCopy) !== JSON.stringify(DEFAULT_RESISTANCE_COPY) ||
         resistanceCustomPhotos.length > 0;
@@ -3120,6 +3181,26 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 item.detail,
                 asBrokersLayers[item.key],
                 () => onToggleAsBrokersLayer(item.key)
+              )
+            )
+          : projectId === 'alberton-battery-mart'
+          ? ALBERTON_BATTERY_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                albertonBatteryLayers[item.key],
+                () => onToggleAlbertonBatteryLayer(item.key)
+              )
+            )
+          : projectId === 'alberton-powerplus-ui'
+          ? ALBERTON_POWERPLUS_LAYER_ITEMS.map((item) =>
+              renderToggleRow(
+                item.key,
+                item.label,
+                item.detail,
+                albertonPowerPlusLayers[item.key],
+                () => onToggleAlbertonPowerPlusLayer(item.key)
               )
             )
           : WAGTAIL_LAYER_ITEMS.map((item) =>
@@ -10818,6 +10899,121 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                   value={asBrokersCopy[field]}
                   onChange={(e) => onChangeAsBrokersCopy({ [field]: e.target.value })}
                   className="w-full px-2.5 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 text-xs text-zinc-100 focus:outline-none focus:border-teal-500"
+                />
+              </div>
+            ))}
+          </div>
+        ) : projectId === 'alberton-battery-mart' ? (
+          <div className="space-y-3">
+            <div className="grid grid-cols-2 gap-2 pb-2 border-b border-zinc-800/70">
+              <label className="flex items-center gap-2 px-2 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-[10px] text-zinc-300 cursor-pointer">
+                <input
+                  type="color"
+                  value={albertonBatteryCopy.primaryAccentHex}
+                  onChange={(e) =>
+                    onChangeAlbertonBatteryCopy({ primaryAccentHex: e.target.value })
+                  }
+                  className="w-5 h-5 rounded border-0 bg-transparent cursor-pointer shrink-0"
+                />
+                <span className="truncate">GPS Radar Blue</span>
+              </label>
+              <label className="flex items-center gap-2 px-2 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-[10px] text-zinc-300 cursor-pointer">
+                <input
+                  type="color"
+                  value={albertonBatteryCopy.warmAccentHex}
+                  onChange={(e) =>
+                    onChangeAlbertonBatteryCopy({ warmAccentHex: e.target.value })
+                  }
+                  className="w-5 h-5 rounded border-0 bg-transparent cursor-pointer shrink-0"
+                />
+                <span className="truncate">Ink Accent</span>
+              </label>
+            </div>
+            {(
+              [
+                ['brandName', 'Brand Name (Endcard)'],
+                ['hookLeft', 'Act 01 · Opening Hook Line 1'],
+                ['hookRight', 'Act 01 · Opening Hook Line 2'],
+                ['selectionLeft', 'Act 02 · Speech Bubble'],
+                ['selectionRight', 'Act 03 · Statement 1'],
+                ['punchLine1', 'Act 03 · Statement 2'],
+                ['punchLine2', 'Act 03 · Statement 3'],
+                ['addressLine', 'Act 04 · Endcard Tagline'],
+                ['phoneNumber', 'Act 04 · Contact Number Pill'],
+                ['directionNote', 'Act 04 · Alberton Address Line'],
+                ['brandsLine', 'Battery Brands Strip'],
+                ['warrantyNote', 'Warranty Line'],
+              ] as [keyof AlbertonBatteryCustomCopy, string][]
+            ).map(([field, label]) => (
+              <div key={field}>
+                <label className="block text-[10px] font-mono uppercase tracking-wider text-zinc-500 mb-1">
+                  {label}
+                </label>
+                <input
+                  type="text"
+                  value={albertonBatteryCopy[field]}
+                  onChange={(e) =>
+                    onChangeAlbertonBatteryCopy({ [field]: e.target.value })
+                  }
+                  className="w-full px-2.5 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 text-xs text-zinc-100 focus:outline-none focus:border-blue-500"
+                />
+              </div>
+            ))}
+          </div>
+        ) : projectId === 'alberton-powerplus-ui' ? (
+          <div className="space-y-2.5">
+            <div className="grid grid-cols-2 gap-2 pb-1">
+              <label className="flex items-center gap-2 px-2 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 text-[11px] text-zinc-300">
+                <input
+                  type="color"
+                  value={albertonPowerPlusCopy.accentHex}
+                  onChange={(e) =>
+                    onChangeAlbertonPowerPlusCopy({ accentHex: e.target.value })
+                  }
+                  className="w-5 h-5 rounded border-0 bg-transparent cursor-pointer shrink-0"
+                />
+                <span className="truncate">Emergency Red</span>
+              </label>
+              <label className="flex items-center gap-2 px-2 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 text-[11px] text-zinc-300">
+                <input
+                  type="color"
+                  value={albertonPowerPlusCopy.goldAccentHex}
+                  onChange={(e) =>
+                    onChangeAlbertonPowerPlusCopy({ goldAccentHex: e.target.value })
+                  }
+                  className="w-5 h-5 rounded border-0 bg-transparent cursor-pointer shrink-0"
+                />
+                <span className="truncate">Power Plus Gold</span>
+              </label>
+            </div>
+            {(
+              [
+                ['hookLead', 'Act 01 · Hook Lead'],
+                ['hookAccent', 'Act 01 · Glowing Hook Word'],
+                ['productTitle', 'Act 02 · Product Title'],
+                ['productSpecsLine1', 'Act 02 · Specs Line 1'],
+                ['productSpecsLine2', 'Act 02 · Specs Line 2'],
+                ['ring1Label', 'Act 03 · Green Ring Label'],
+                ['ring2Label', 'Act 03 · Gold Ring Label'],
+                ['ring3Label', 'Act 03 · Red Ring Label'],
+                ['progressTitle', 'Act 03 · Progress Bar Title'],
+                ['progressValue', 'Act 03 · Progress Readout'],
+                ['brandName', 'Brand Name'],
+                ['phoneNumber', 'Contact Number Pill'],
+                ['addressLine', 'Act 05 · Alberton Address'],
+              ] as [keyof AlbertonPowerPlusCustomCopy, string][]
+            ).map(([field, label]) => (
+              <div key={field}>
+                <label className="block text-[10px] font-mono uppercase tracking-wider text-zinc-500 mb-1">
+                  {label}
+                </label>
+                <input
+                  type="text"
+                  value={albertonPowerPlusCopy[field]}
+                  onChange={(e) =>
+                    onChangeAlbertonPowerPlusCopy({ [field]: e.target.value })
+                  }
+                  className="w-full px-2.5 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 text-xs text-zinc-100 focus:outline-none focus:border-red-500"
                 />
               </div>
             ))}

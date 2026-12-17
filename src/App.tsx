@@ -268,6 +268,14 @@ import {
   renderAsBrokersOfflineAudioBuffer,
 } from './audio/asBrokersSoundEngine';
 import {
+  AlbertonBatterySoundEngine,
+  renderAlbertonBatteryOfflineAudioBuffer,
+} from './audio/albertonBatterySoundEngine';
+import {
+  AlbertonPowerPlusSoundEngine,
+  renderAlbertonPowerPlusOfflineAudioBuffer,
+} from './audio/albertonPowerPlusSoundEngine';
+import {
   getKdpWeeklyMusicTrack,
   hasKdpWeeklyMusic,
   KdpWeeklyMusicPlayer,
@@ -278,6 +286,13 @@ import { CanvasStage } from './components/CanvasStage';
 import { ExportModal } from './components/ExportModal';
 import { InspectorPanel } from './components/InspectorPanel';
 import { KdpWeeklyQueue } from './components/KdpWeeklyQueue';
+import { LizzardBottle3DStudio } from './components/LizzardBottle3DStudio';
+import { LizzardBumper3DStudio } from './components/LizzardBumper3DStudio';
+import { LizzardCommercial9x16 } from './components/LizzardCommercial9x16';
+import { LizzardCStrawLid3DStudio } from './components/LizzardCStrawLid3DStudio';
+import { LizzardFlowLid3DStudio } from './components/LizzardFlowLid3DStudio';
+import { LizzardSiliconeBand3DStudio } from './components/LizzardSiliconeBand3DStudio';
+import { LizzardSpoutLid3DStudio } from './components/LizzardSpoutLid3DStudio';
 import { MixMatchStudio } from './components/MixMatchStudio';
 import { renderFrame as renderAestheticFrame } from './engine/renderer';
 import { renderGoogleFrame } from './engine/googleRenderer';
@@ -379,6 +394,11 @@ import {
 import { renderAorRadiusArmsFrame } from './engine/aorRadiusArmsRenderer';
 import { renderKdpLogoSableFrame } from './engine/kdpLogoSableRenderer';
 import { renderAsBrokersFrame } from './engine/asBrokersRenderer';
+import { renderAlbertonBatteryFrame } from './engine/albertonBatteryRenderer';
+import {
+  preloadAlbertonPowerPlusAssets,
+  renderAlbertonPowerPlusFrame,
+} from './engine/albertonPowerPlusRenderer';
 import {
   AspectMode,
   CustomCopy,
@@ -934,6 +954,20 @@ import {
   getActiveAsBrokersAct,
 } from './engine/asBrokersTimeline';
 import {
+  AlbertonBatteryCustomCopy,
+  AlbertonBatteryLayerFlags,
+  DEFAULT_ALBERTON_BATTERY_COPY,
+  DEFAULT_ALBERTON_BATTERY_LAYERS,
+  getActiveAlbertonBatteryAct,
+} from './engine/albertonBatteryTimeline';
+import {
+  AlbertonPowerPlusCustomCopy,
+  AlbertonPowerPlusLayerFlags,
+  DEFAULT_ALBERTON_POWERPLUS_COPY,
+  DEFAULT_ALBERTON_POWERPLUS_LAYERS,
+  getActiveAlbertonPowerPlusAct,
+} from './engine/albertonPowerPlusTimeline';
+import {
   KDP_4X5_BODY_DURATIONS,
   KDP_CIRCLE_IRIS_DUR,
   KDP_CIRCLE_OUTRO_TOTAL_DUR,
@@ -955,15 +989,26 @@ import {
   signOutGoogleDrive,
 } from './services/googleDriveBoesman';
 
-type StudioTab = 'recreation' | 'compare' | 'mix-match' | 'kdp-week';
+type StudioTab =
+  | 'bumper-3d'
+  | 'silicone-band-3d'
+  | 'c-straw-lid-3d'
+  | 'spout-lid-3d'
+  | 'flow-lid-3d'
+  | 'lizzard-film'
+  | 'lizzard-3d'
+  | 'recreation'
+  | 'compare'
+  | 'mix-match'
+  | 'kdp-week';
 type AudioSource = 'synth' | 'original' | 'muted';
 
 export default function App() {
-  // Default to the new AS Brokers CC Commercial Ad (9:16) live in Studio; KDP Weekly 3-Video Lineup stays 1 click away in the top bar
-  const [projectId, setProjectId] = useState<ProjectId>('as-brokers-risk-ad');
-  const [activeTab, setActiveTab] = useState<StudioTab>('recreation');
+  // Default to Protective Silicone Bumper 3D Studio (all lids, bands & flask 1 click away)
+  const [projectId, setProjectId] = useState<ProjectId>('alberton-powerplus-ui');
+  const [activeTab, setActiveTab] = useState<StudioTab>('bumper-3d');
   const [aspectMode, setAspectMode] = useState<AspectMode>('9:16');
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(false);
   const [speed, setSpeed] = useState<number>(1);
   const [currentTime, setCurrentTime] = useState<number>(0);
   const [audioSource, setAudioSource] = useState<AudioSource>('muted');
@@ -1553,6 +1598,16 @@ export default function App() {
   const [asBrokersCopy, setAsBrokersCopy] = useState<AsBrokersCustomCopy>(
     DEFAULT_AS_BROKERS_COPY
   );
+  // Project 90: Alberton Battery Mart · 14s Minimalist Delivery Ad
+  const [albertonBatteryLayers, setAlbertonBatteryLayers] =
+    useState<AlbertonBatteryLayerFlags>(DEFAULT_ALBERTON_BATTERY_LAYERS);
+  const [albertonBatteryCopy, setAlbertonBatteryCopy] =
+    useState<AlbertonBatteryCustomCopy>(DEFAULT_ALBERTON_BATTERY_COPY);
+  // Project 91: Alberton Battery Mart · Power Plus 652 Motion UI (21.5s)
+  const [albertonPowerPlusLayers, setAlbertonPowerPlusLayers] =
+    useState<AlbertonPowerPlusLayerFlags>(DEFAULT_ALBERTON_POWERPLUS_LAYERS);
+  const [albertonPowerPlusCopy, setAlbertonPowerPlusCopy] =
+    useState<AlbertonPowerPlusCustomCopy>(DEFAULT_ALBERTON_POWERPLUS_COPY);
 
   const replaceResistancePhotos = useCallback((nextPhotos: LoadedDrivePhoto[]) => {
     setResistancePhotos((prev) => {
@@ -1788,6 +1843,8 @@ export default function App() {
   const aorRadiusArmsSoundRef = useRef<AorRadiusArmsSoundEngine | null>(null);
   const kdpLogoSableSoundRef = useRef<KdpLogoSableSoundEngine | null>(null);
   const asBrokersSoundRef = useRef<AsBrokersSoundEngine | null>(null);
+  const albertonBatterySoundRef = useRef<AlbertonBatterySoundEngine | null>(null);
+  const albertonPowerPlusSoundRef = useRef<AlbertonPowerPlusSoundEngine | null>(null);
   const kdpWeeklyMusicRef = useRef<KdpWeeklyMusicPlayer | null>(null);
   const audioSourceRef = useRef<AudioSource>(audioSource);
   audioSourceRef.current = audioSource;
@@ -1951,6 +2008,12 @@ export default function App() {
   if (!asBrokersSoundRef.current) {
     asBrokersSoundRef.current = new AsBrokersSoundEngine();
   }
+  if (!albertonBatterySoundRef.current) {
+    albertonBatterySoundRef.current = new AlbertonBatterySoundEngine();
+  }
+  if (!albertonPowerPlusSoundRef.current) {
+    albertonPowerPlusSoundRef.current = new AlbertonPowerPlusSoundEngine();
+  }
   if (!kdpWeeklyMusicRef.current) {
     kdpWeeklyMusicRef.current = new KdpWeeklyMusicPlayer();
   }
@@ -2093,11 +2156,47 @@ export default function App() {
     const playKdpLogoSable =
       audioSource === 'synth' &&
       activeTab !== 'kdp-week' &&
+      activeTab !== 'bumper-3d' &&
+      activeTab !== 'silicone-band-3d' &&
+      activeTab !== 'c-straw-lid-3d' &&
+      activeTab !== 'spout-lid-3d' &&
+      activeTab !== 'flow-lid-3d' &&
+      activeTab !== 'lizzard-3d' &&
+      activeTab !== 'lizzard-film' &&
       (projectId === 'kdp-logo-sable' || isKdp4x5OutroProjectId(projectId));
     const playAsBrokers =
       audioSource === 'synth' &&
       activeTab !== 'kdp-week' &&
+      activeTab !== 'bumper-3d' &&
+      activeTab !== 'silicone-band-3d' &&
+      activeTab !== 'c-straw-lid-3d' &&
+      activeTab !== 'spout-lid-3d' &&
+      activeTab !== 'flow-lid-3d' &&
+      activeTab !== 'lizzard-3d' &&
+      activeTab !== 'lizzard-film' &&
       projectId === 'as-brokers-risk-ad';
+    const playAlbertonBattery =
+      audioSource === 'synth' &&
+      activeTab !== 'kdp-week' &&
+      activeTab !== 'bumper-3d' &&
+      activeTab !== 'silicone-band-3d' &&
+      activeTab !== 'c-straw-lid-3d' &&
+      activeTab !== 'spout-lid-3d' &&
+      activeTab !== 'flow-lid-3d' &&
+      activeTab !== 'lizzard-3d' &&
+      activeTab !== 'lizzard-film' &&
+      projectId === 'alberton-battery-mart';
+    const playAlbertonPowerPlus =
+      audioSource === 'synth' &&
+      activeTab !== 'kdp-week' &&
+      activeTab !== 'bumper-3d' &&
+      activeTab !== 'silicone-band-3d' &&
+      activeTab !== 'c-straw-lid-3d' &&
+      activeTab !== 'spout-lid-3d' &&
+      activeTab !== 'flow-lid-3d' &&
+      activeTab !== 'lizzard-3d' &&
+      activeTab !== 'lizzard-film' &&
+      projectId === 'alberton-powerplus-ui';
     aestheticSoundRef.current?.setMuted(!playAesthetic);
     googleSoundRef.current?.setMuted(!playGoogle);
     stompSoundRef.current?.setMuted(!playStomp);
@@ -2165,10 +2264,29 @@ export default function App() {
     aorRadiusArmsSoundRef.current?.setMuted(!playAorRadiusArms);
     kdpLogoSableSoundRef.current?.setMuted(!playKdpLogoSable);
     asBrokersSoundRef.current?.setMuted(!playAsBrokers);
+    albertonBatterySoundRef.current?.setMuted(!playAlbertonBattery);
+    albertonPowerPlusSoundRef.current?.setMuted(!playAlbertonPowerPlus);
+    if (projectId === 'alberton-battery-mart') {
+      albertonBatterySoundRef.current?.preload();
+    }
+    if (projectId === 'alberton-powerplus-ui') {
+      preloadAlbertonPowerPlusAssets();
+    }
     if (usesKdpWeeklyMusic) {
       kdpWeeklyMusicRef.current?.preload(projectId);
     }
-    if (!usesKdpWeeklyMusic || audioSource === 'muted' || activeTab === 'kdp-week') {
+    if (
+      !usesKdpWeeklyMusic ||
+      audioSource === 'muted' ||
+      activeTab === 'kdp-week' ||
+      activeTab === 'bumper-3d' ||
+      activeTab === 'silicone-band-3d' ||
+      activeTab === 'c-straw-lid-3d' ||
+      activeTab === 'spout-lid-3d' ||
+      activeTab === 'flow-lid-3d' ||
+      activeTab === 'lizzard-3d' ||
+      activeTab === 'lizzard-film'
+    ) {
       kdpWeeklyMusicRef.current?.stop();
     }
   }, [audioSource, projectId, customAudioUrl, activeTab]);
@@ -2370,6 +2488,8 @@ export default function App() {
     aorRadiusArmsSoundRef.current?.stop();
     kdpLogoSableSoundRef.current?.resetEvents();
     asBrokersSoundRef.current?.resetEvents();
+    albertonBatterySoundRef.current?.stop();
+    albertonPowerPlusSoundRef.current?.stop();
     kdpWeeklyMusicRef.current?.stop();
   }, []);
 
@@ -2377,6 +2497,8 @@ export default function App() {
   useEffect(() => {
     if (!isPlaying) {
       kdpWeeklyMusicRef.current?.stop();
+      albertonBatterySoundRef.current?.stop();
+      albertonPowerPlusSoundRef.current?.stop();
       lastFrameRef.current = null;
       return;
     }
@@ -2611,6 +2733,10 @@ export default function App() {
         kdpLogoSableSoundRef.current?.update(nextT, true);
       } else if (projectId === 'as-brokers-risk-ad') {
         asBrokersSoundRef.current?.update(nextT, true);
+      } else if (projectId === 'alberton-battery-mart') {
+        albertonBatterySoundRef.current?.update(nextT, true, speed);
+      } else if (projectId === 'alberton-powerplus-ui') {
+        albertonPowerPlusSoundRef.current?.update(nextT, true);
       } else if (
         projectId === 'hello-flip-stack' ||
         projectId === 'coming-soon-stretch' ||
@@ -2683,6 +2809,8 @@ export default function App() {
       royalSpecSoundRef.current?.resetEvents();
       fit15SoundRef.current?.resetEvents();
       asBrokersSoundRef.current?.resetEvents();
+      albertonBatterySoundRef.current?.resetEvents();
+      albertonPowerPlusSoundRef.current?.resetEvents();
       if (realAudioRef.current) {
         const durAudio = realAudioRef.current.duration;
         const target = activeRealTrackOffset + wrapped;
@@ -3326,6 +3454,12 @@ export default function App() {
     } else if (projectId === 'as-brokers-risk-ad') {
       setAsBrokersLayers(DEFAULT_AS_BROKERS_LAYERS);
       setAsBrokersCopy(DEFAULT_AS_BROKERS_COPY);
+    } else if (projectId === 'alberton-battery-mart') {
+      setAlbertonBatteryLayers(DEFAULT_ALBERTON_BATTERY_LAYERS);
+      setAlbertonBatteryCopy(DEFAULT_ALBERTON_BATTERY_COPY);
+    } else if (projectId === 'alberton-powerplus-ui') {
+      setAlbertonPowerPlusLayers(DEFAULT_ALBERTON_POWERPLUS_LAYERS);
+      setAlbertonPowerPlusCopy(DEFAULT_ALBERTON_POWERPLUS_COPY);
     } else {
       setResistanceLayers(DEFAULT_RESISTANCE_LAYERS);
       setResistanceCopy(DEFAULT_RESISTANCE_COPY);
@@ -4848,6 +4982,34 @@ export default function App() {
     []
   );
 
+  const handleToggleAlbertonBatteryLayer = useCallback(
+    (key: keyof AlbertonBatteryLayerFlags) => {
+      setAlbertonBatteryLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+    },
+    []
+  );
+
+  const handleChangeAlbertonBatteryCopy = useCallback(
+    (patch: Partial<AlbertonBatteryCustomCopy>) => {
+      setAlbertonBatteryCopy((prev) => ({ ...prev, ...patch }));
+    },
+    []
+  );
+
+  const handleToggleAlbertonPowerPlusLayer = useCallback(
+    (key: keyof AlbertonPowerPlusLayerFlags) => {
+      setAlbertonPowerPlusLayers((prev) => ({ ...prev, [key]: !prev[key] }));
+    },
+    []
+  );
+
+  const handleChangeAlbertonPowerPlusCopy = useCallback(
+    (patch: Partial<AlbertonPowerPlusCustomCopy>) => {
+      setAlbertonPowerPlusCopy((prev) => ({ ...prev, ...patch }));
+    },
+    []
+  );
+
   const handleJumpToHeroFrame = useCallback(
     (timeSeconds: number) => {
       setIsPlaying(false);
@@ -5049,6 +5211,12 @@ export default function App() {
     }
     if (projectId === 'as-brokers-risk-ad') {
       asBrokersSoundRef.current?.unlock();
+    }
+    if (projectId === 'alberton-battery-mart') {
+      albertonBatterySoundRef.current?.unlock();
+    }
+    if (projectId === 'alberton-powerplus-ui') {
+      albertonPowerPlusSoundRef.current?.unlock();
     }
     setAudioSource((prev) => {
       if (prev === 'muted') return 'synth';
@@ -5922,6 +6090,24 @@ export default function App() {
           asBrokersLayers,
           asBrokersCopy
         );
+      } else if (projectId === 'alberton-battery-mart') {
+        renderAlbertonBatteryFrame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          albertonBatteryLayers,
+          albertonBatteryCopy
+        );
+      } else if (projectId === 'alberton-powerplus-ui') {
+        renderAlbertonPowerPlusFrame(
+          ctx,
+          width,
+          height,
+          timeSec,
+          albertonPowerPlusLayers,
+          albertonPowerPlusCopy
+        );
       } else {
         renderResistanceFrame(
           ctx,
@@ -6119,6 +6305,10 @@ export default function App() {
       kdpLogoSableCopy,
       asBrokersLayers,
       asBrokersCopy,
+      albertonBatteryLayers,
+      albertonBatteryCopy,
+      albertonPowerPlusLayers,
+      albertonPowerPlusCopy,
     ]
   );
 
@@ -6747,6 +6937,28 @@ export default function App() {
         }
         return renderAsBrokersOfflineAudioBuffer(loops, sampleRate);
       }
+      if (projectId === 'alberton-battery-mart') {
+        if (customAudioUrl) {
+          return renderAudioTrackOfflineBuffer(
+            customAudioUrl,
+            project.duration,
+            loops,
+            sampleRate
+          ).catch(() => renderAlbertonBatteryOfflineAudioBuffer(loops, sampleRate));
+        }
+        return renderAlbertonBatteryOfflineAudioBuffer(loops, sampleRate);
+      }
+      if (projectId === 'alberton-powerplus-ui') {
+        if (customAudioUrl) {
+          return renderAudioTrackOfflineBuffer(
+            customAudioUrl,
+            project.duration,
+            loops,
+            sampleRate
+          ).catch(() => renderAlbertonPowerPlusOfflineAudioBuffer(loops, sampleRate));
+        }
+        return renderAlbertonPowerPlusOfflineAudioBuffer(loops, sampleRate);
+      }
       if (
         projectId === 'hello-flip-stack' ||
         projectId === 'coming-soon-stretch' ||
@@ -6946,6 +7158,10 @@ export default function App() {
         ? getActiveKdpLogoSableAct(currentTime)
         : projectId === 'as-brokers-risk-ad'
         ? getActiveAsBrokersAct(currentTime)
+        : projectId === 'alberton-battery-mart'
+        ? getActiveAlbertonBatteryAct(currentTime)
+        : projectId === 'alberton-powerplus-ui'
+        ? getActiveAlbertonPowerPlusAct(currentTime)
         : getActiveResistanceAct(currentTime),
     [projectId, currentTime, project.acts]
   );
@@ -6966,7 +7182,98 @@ export default function App() {
           </a>
 
           {/* Zone 2: Clean single-line text navigation links */}
-          <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-400">
+          <nav className="hidden md:flex items-center gap-5 text-sm font-medium text-zinc-400">
+            <button
+              type="button"
+              onClick={() => {
+                setIsPlaying(false);
+                setActiveTab('bumper-3d');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className={`hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                activeTab === 'bumper-3d' ? 'text-white font-semibold' : ''
+              }`}
+            >
+              Bumper 3D
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setIsPlaying(false);
+                setActiveTab('silicone-band-3d');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className={`hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                activeTab === 'silicone-band-3d' ? 'text-white font-semibold' : ''
+              }`}
+            >
+              Silicone Band 3D
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setIsPlaying(false);
+                setActiveTab('c-straw-lid-3d');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className={`hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                activeTab === 'c-straw-lid-3d' ? 'text-white font-semibold' : ''
+              }`}
+            >
+              C-Straw Lid 3D
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setIsPlaying(false);
+                setActiveTab('spout-lid-3d');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className={`hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                activeTab === 'spout-lid-3d' ? 'text-white font-semibold' : ''
+              }`}
+            >
+              Spout Lid 3D
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setIsPlaying(false);
+                setActiveTab('flow-lid-3d');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className={`hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                activeTab === 'flow-lid-3d' ? 'text-white font-semibold' : ''
+              }`}
+            >
+              Flow Lid 3D
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setIsPlaying(false);
+                setActiveTab('lizzard-film');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className={`hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                activeTab === 'lizzard-film' ? 'text-white font-semibold' : ''
+              }`}
+            >
+              Lizzard 9:16 Film
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setIsPlaying(false);
+                setActiveTab('lizzard-3d');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className={`hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                activeTab === 'lizzard-3d' ? 'text-white font-semibold' : ''
+              }`}
+            >
+              Lizzard 3D
+            </button>
             <button
               type="button"
               onClick={() => {
@@ -7023,9 +7330,6 @@ export default function App() {
             >
               Mix & Match
             </button>
-            <a href="#breakdown" className="hover:text-white transition-colors whitespace-nowrap shrink-0">
-              Breakdown
-            </a>
           </nav>
 
           {/* Zone 3: 1 Primary CTA */}
@@ -7033,7 +7337,37 @@ export default function App() {
             <button
               type="button"
               onClick={() => {
-                if (activeTab === 'mix-match' || activeTab === 'kdp-week') {
+                if (activeTab === 'bumper-3d') {
+                  setIsPlaying(false);
+                  setActiveTab('silicone-band-3d');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else if (activeTab === 'silicone-band-3d') {
+                  setIsPlaying(false);
+                  setActiveTab('spout-lid-3d');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else if (activeTab === 'c-straw-lid-3d') {
+                  setIsPlaying(false);
+                  setActiveTab('spout-lid-3d');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else if (activeTab === 'spout-lid-3d') {
+                  setIsPlaying(false);
+                  setActiveTab('flow-lid-3d');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else if (activeTab === 'flow-lid-3d') {
+                  setIsPlaying(false);
+                  setActiveTab('lizzard-3d');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else if (activeTab === 'lizzard-film') {
+                  setIsPlaying(false);
+                  setActiveTab('bumper-3d');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else if (activeTab === 'lizzard-3d') {
+                  setIsPlaying(false);
+                  setActiveTab('lizzard-film');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else if (activeTab === 'mix-match' || activeTab === 'kdp-week') {
+                  setActiveTab('recreation');
+                  setIsPlaying(true);
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 } else {
                   handleOpenExport();
@@ -7042,15 +7376,43 @@ export default function App() {
               className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-blue-600 hover:bg-blue-500 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
-              Export Video
+              {activeTab === 'bumper-3d'
+                ? 'Inspect Silicone Bands'
+                : activeTab === 'silicone-band-3d'
+                ? 'Inspect Spout Lid'
+                : activeTab === 'c-straw-lid-3d'
+                ? 'Inspect Spout Lid'
+                : activeTab === 'spout-lid-3d'
+                ? 'Inspect Flow Lid'
+                : activeTab === 'flow-lid-3d'
+                ? 'Inspect 3D Bottle'
+                : activeTab === 'lizzard-film'
+                ? 'Inspect Bumper'
+                : activeTab === 'lizzard-3d'
+                ? '9:16 Launch Film'
+                : 'Export Video'}
             </button>
           </div>
         </div>
       </header>
 
       {/* Main Content Container */}
-      <main id="stage" className="flex-1 max-w-[1360px] w-full mx-auto px-6 pt-7 pb-16">
-        {activeTab === 'mix-match' ? (
+      <main id="stage" className="flex-1 max-w-[1360px] w-full mx-auto px-6 pt-5 pb-16">
+        {activeTab === 'bumper-3d' ? (
+          <LizzardBumper3DStudio />
+        ) : activeTab === 'silicone-band-3d' ? (
+          <LizzardSiliconeBand3DStudio />
+        ) : activeTab === 'c-straw-lid-3d' ? (
+          <LizzardCStrawLid3DStudio />
+        ) : activeTab === 'spout-lid-3d' ? (
+          <LizzardSpoutLid3DStudio />
+        ) : activeTab === 'flow-lid-3d' ? (
+          <LizzardFlowLid3DStudio />
+        ) : activeTab === 'lizzard-film' ? (
+          <LizzardCommercial9x16 />
+        ) : activeTab === 'lizzard-3d' ? (
+          <LizzardBottle3DStudio />
+        ) : activeTab === 'mix-match' ? (
           <MixMatchStudio isActive={true} />
         ) : activeTab === 'kdp-week' ? (
           <KdpWeeklyQueue
@@ -10683,6 +11045,157 @@ export default function App() {
               </div>
             )}
 
+            {projectId === 'alberton-battery-mart' && (
+              <div className="mb-3 px-3 py-2.5 rounded-lg bg-[#09090D] border border-zinc-800/80 space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        albertonBatterySoundRef.current?.unlock();
+                        if (audioSource === 'synth') {
+                          setAudioSource('muted');
+                        } else {
+                          setAudioSource('synth');
+                          setIsPlaying(true);
+                        }
+                      }}
+                      className={`px-2.5 py-1 text-[11px] font-medium rounded border transition-colors cursor-pointer ${
+                        audioSource === 'synth'
+                          ? 'bg-blue-600 text-white border-blue-500'
+                          : 'bg-zinc-900 text-zinc-200 border-zinc-700 hover:border-zinc-500'
+                      }`}
+                    >
+                      {audioSource === 'synth'
+                        ? 'Minimalistic 110 BPM: On'
+                        : 'Play With Soundtrack (110 BPM)'}
+                    </button>
+                  </div>
+
+                  <div className="inline-flex items-center p-0.5 rounded-md bg-zinc-950 border border-zinc-800">
+                    {(['4:5', '9:16', '16:9'] as AspectMode[]).map((mode) => (
+                      <button
+                        key={mode}
+                        type="button"
+                        onClick={() => setAspectMode(mode)}
+                        className={`px-2 py-0.5 text-[11px] font-medium rounded transition-colors cursor-pointer ${
+                          aspectMode === mode
+                            ? 'bg-zinc-100 text-zinc-950'
+                            : 'text-zinc-400 hover:text-zinc-200'
+                        }`}
+                      >
+                        {mode === '4:5'
+                          ? '4:5 Feed (Native)'
+                          : mode === '9:16'
+                          ? '9:16 Reels'
+                          : '16:9 Wide'}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-zinc-900">
+                  {[
+                    { label: '01 · Squircle Tap', t: 2.05 },
+                    { label: '02 · Bakkie & Radar', t: 4.15 },
+                    { label: '03 · 14° Tilt + Bubble', t: 5.65 },
+                    { label: '04 · Delivered', t: 7.75 },
+                    { label: '05 · Fitted On Spot', t: 9.05 },
+                    { label: '06 · Tested', t: 10.3 },
+                    { label: '07 · Black Endcard', t: 12.85 },
+                  ].map((scene) => (
+                    <button
+                      key={scene.label}
+                      type="button"
+                      onClick={() => {
+                        seekTo(scene.t);
+                        setIsPlaying(false);
+                      }}
+                      className="px-2 py-1 text-[10px] font-mono rounded bg-zinc-950 text-zinc-400 border border-zinc-800 hover:text-zinc-100 hover:border-zinc-600 transition-colors cursor-pointer"
+                    >
+                      {scene.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {projectId === 'alberton-powerplus-ui' && (
+              <div className="mb-3 px-3 py-2.5 rounded-lg bg-[#09090D] border border-zinc-800/80 space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        albertonPowerPlusSoundRef.current?.unlock();
+                        if (audioSource === 'synth') {
+                          setAudioSource('muted');
+                        } else {
+                          setAudioSource('synth');
+                          setIsPlaying(true);
+                        }
+                      }}
+                      className={`px-2.5 py-1 text-[11px] font-medium rounded border transition-colors cursor-pointer ${
+                        audioSource === 'synth'
+                          ? 'bg-red-600 text-white border-red-500'
+                          : 'bg-zinc-900 text-zinc-200 border-zinc-700 hover:border-zinc-500'
+                      }`}
+                    >
+                      {audioSource === 'synth'
+                        ? '116 BPM Score + SFX: On'
+                        : 'Play With Audio (116 BPM)'}
+                    </button>
+                  </div>
+
+                  <div className="inline-flex items-center p-0.5 rounded-md bg-zinc-950 border border-zinc-800">
+                    {(['9:16', '4:5', '16:9'] as AspectMode[]).map((mode) => (
+                      <button
+                        key={mode}
+                        type="button"
+                        onClick={() => setAspectMode(mode)}
+                        className={`px-2 py-0.5 text-[11px] font-medium rounded transition-colors cursor-pointer ${
+                          aspectMode === mode
+                            ? 'bg-zinc-100 text-zinc-950'
+                            : 'text-zinc-400 hover:text-zinc-200'
+                        }`}
+                      >
+                        {mode === '9:16'
+                          ? '9:16 Reels (Native)'
+                          : mode === '4:5'
+                          ? '4:5 Feed'
+                          : '16:9 Wide'}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-zinc-900">
+                  {[
+                    { label: '01 · Hook', t: 0.75 },
+                    { label: '02 · Power Plus 652 Card', t: 3.35 },
+                    { label: '03 · 680 CCA Ring', t: 6.9 },
+                    { label: '04 · Midtronics Bar', t: 8.85 },
+                    { label: '05 · 3-Ring Pullback', t: 13.5 },
+                    { label: '06 · Alberton Map', t: 15.65 },
+                    { label: '07 · 3D Glass Call', t: 17.85 },
+                    { label: '08 · Finale Pill', t: 20.4 },
+                  ].map((scene) => (
+                    <button
+                      key={scene.label}
+                      type="button"
+                      onClick={() => {
+                        seekTo(scene.t);
+                        setIsPlaying(false);
+                      }}
+                      className="px-2 py-1 text-[10px] font-mono rounded bg-zinc-950 text-zinc-400 border border-zinc-800 hover:text-zinc-100 hover:border-zinc-600 transition-colors cursor-pointer"
+                    >
+                      {scene.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {projectId === 'as-brokers-risk-ad' && (
               <div className="mb-3 px-3 py-2.5 rounded-lg bg-[#09090D] border border-zinc-800/80 space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -11448,6 +11961,14 @@ export default function App() {
               onToggleAsBrokersLayer={handleToggleAsBrokersLayer}
               asBrokersCopy={asBrokersCopy}
               onChangeAsBrokersCopy={handleChangeAsBrokersCopy}
+              albertonBatteryLayers={albertonBatteryLayers}
+              onToggleAlbertonBatteryLayer={handleToggleAlbertonBatteryLayer}
+              albertonBatteryCopy={albertonBatteryCopy}
+              onChangeAlbertonBatteryCopy={handleChangeAlbertonBatteryCopy}
+              albertonPowerPlusLayers={albertonPowerPlusLayers}
+              onToggleAlbertonPowerPlusLayer={handleToggleAlbertonPowerPlusLayer}
+              albertonPowerPlusCopy={albertonPowerPlusCopy}
+              onChangeAlbertonPowerPlusCopy={handleChangeAlbertonPowerPlusCopy}
               onResetCurrent={handleResetCurrent}
             />
           </div>
@@ -11478,13 +11999,32 @@ export default function App() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {STUDIO_LIBRARY.map((item) => {
               const selected =
-                item.id === projectId && activeTab !== 'mix-match' && activeTab !== 'kdp-week';
+                item.id === projectId &&
+                activeTab !== 'bumper-3d' &&
+                activeTab !== 'silicone-band-3d' &&
+                activeTab !== 'c-straw-lid-3d' &&
+                activeTab !== 'spout-lid-3d' &&
+                activeTab !== 'flow-lid-3d' &&
+                activeTab !== 'lizzard-3d' &&
+                activeTab !== 'lizzard-film' &&
+                activeTab !== 'mix-match' &&
+                activeTab !== 'kdp-week';
               return (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => {
-                    if (activeTab === 'mix-match' || activeTab === 'kdp-week') {
+                    if (
+                      activeTab === 'bumper-3d' ||
+                      activeTab === 'silicone-band-3d' ||
+                      activeTab === 'c-straw-lid-3d' ||
+                      activeTab === 'spout-lid-3d' ||
+                      activeTab === 'flow-lid-3d' ||
+                      activeTab === 'lizzard-3d' ||
+                      activeTab === 'lizzard-film' ||
+                      activeTab === 'mix-match' ||
+                      activeTab === 'kdp-week'
+                    ) {
                       setActiveTab('recreation');
                     }
                     handleSelectProject(item.id);

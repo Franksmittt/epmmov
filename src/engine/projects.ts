@@ -406,6 +406,17 @@ import {
   AS_BROKERS_TOTAL_FRAMES,
 } from './asBrokersTimeline';
 import {
+  ALBERTON_BATTERY_ACTS,
+  ALBERTON_BATTERY_DURATION,
+  ALBERTON_BATTERY_TOTAL_FRAMES,
+} from './albertonBatteryTimeline';
+import {
+  ALBERTON_POWERPLUS_ACTS,
+  ALBERTON_POWERPLUS_DURATION,
+  ALBERTON_POWERPLUS_REFERENCE_URL,
+  ALBERTON_POWERPLUS_TOTAL_FRAMES,
+} from './albertonPowerPlusTimeline';
+import {
   KDP_INTRO_DURATION,
   getKdp4x5OutroHandoff,
   getKdp4x5OutroStart,
@@ -504,7 +515,9 @@ export type ProjectId =
   | 'aor-radius-arms-9x16'
   | 'aor-radius-arms-4x5'
   | 'kdp-logo-sable'
-  | 'as-brokers-risk-ad';
+  | 'as-brokers-risk-ad'
+  | 'alberton-battery-mart'
+  | 'alberton-powerplus-ui';
 
 export interface ProjectMeta {
   id: ProjectId;
@@ -2432,6 +2445,49 @@ const RAW_STUDIO_LIBRARY: ProjectMeta[] = [
     },
     description:
       'Custom 18.60-second (1,116 frames @ 60fps) motion commercial built for AS Brokers CC (Authorised FSP 17273 · Independent Commercial Brokers since 1998, Krugersdorp): adapts the viral 3D-phone → notification-storm → radar-pivot → obsidian-orb-UI → kinetic-punchline blueprint to AS Brokers’ flagship Business Risk Review & Commercial Insurance proposition, highlighting hidden underinsurance clauses, fleet & cyber gaps, independent market comparison (Santam, Bryte, King Price), and a bold mobile-readable CTA (011 954 6641 · WhatsApp 066 227 6044 · asbrokers.co.za).',
+  },
+  {
+    id: 'alberton-battery-mart',
+    index: '90',
+    title: 'Alberton Battery Mart · Delivered & Fitted in Alberton (14s)',
+    tagline:
+      '14.00s Reverse-Engineered Minimalist Delivery Commercial — Elastic ABM Squircle & Hand Tap, Top-Down White Bakkie + Electric-Blue GPS Radar & 14° Tilt, RGB Kinetic Statements & Polarity-Flip Black Endcard',
+    duration: ALBERTON_BATTERY_DURATION,
+    totalFrames: ALBERTON_BATTERY_TOTAL_FRAMES,
+    defaultAspect: '4:5',
+    nativeResolution: '1080×1350',
+    referenceVideoUrl: '/assets/aistudio/e537093efe3c24e240fe2a1f5009a9dd_720w_67bf297a.mp4',
+    acts: ALBERTON_BATTERY_ACTS,
+    heroJumpTimes: {
+      'abm-act-1': 2.05,
+      'abm-act-2': 5.65,
+      'abm-act-3': 7.75,
+      'abm-act-4': 12.85,
+    },
+    description:
+      '14.00-second (840 frames @ 60fps) reverse-engineered minimalist delivery & fitment commercial for Alberton Battery Mart: opens on a soft light-studio cyclorama where the black ABM squircle bounces cleanly beneath "Need a battery delivered in Alberton?" and is tapped by a classic white pointing hand cursor, morphs into a rounded black map viewport with an upward-shooting studio road, sculpted top-down white service bakkie, live tracking emergency-red GPS radar cone, smooth 14° road rotation & "Battery’s here!" bubble pop, holds 3 unhurried 1.30s statements ("Delivered in Alberton." → "Fitted on the spot." → "Battery & alternator tested.") with subtle chromatic velocity flips, then collapses the entire white studio into an inverted white ABM squircle on pure black to reveal "Alberton Battery Mart — We come to you." and a bold 010 109 6211 contact pill.',
+  },
+  {
+    id: 'alberton-powerplus-ui',
+    index: '91',
+    title: 'Alberton Battery Mart · Power Plus 652 Motion UI (21.5s)',
+    tagline:
+      '21.50s Reverse-Engineered 5-Act Motion UI Commercial — Atmospheric "Need a Battery?" Hook, 3D-Tilted Rim-Lit Power Plus 652 Cutout Card + Concentric Pulse Rings, 2.5D Camera-Pan Telemetry Rings & Midtronics Bar, Dark Alberton Street Map Iris + 3D Refracting Glass Slide-to-Call Capsule & Bright Finale',
+    duration: ALBERTON_POWERPLUS_DURATION,
+    totalFrames: ALBERTON_POWERPLUS_TOTAL_FRAMES,
+    defaultAspect: '9:16',
+    nativeResolution: '1080×1920',
+    referenceVideoUrl: ALBERTON_POWERPLUS_REFERENCE_URL,
+    acts: ALBERTON_POWERPLUS_ACTS,
+    heroJumpTimes: {
+      'abm-pp-act-1': 0.75,
+      'abm-pp-act-2': 3.35,
+      'abm-pp-act-3': 13.5,
+      'abm-pp-act-4': 17.85,
+      'abm-pp-act-5': 20.4,
+    },
+    description:
+      '21.50-second (1,290 frames @ 60fps) reverse-engineered 5-act Motion UI commercial tailored for Alberton Battery Mart featuring the Power Plus 652 (12V 75Ah · 680 CCA · 24-Month Warranty): opens on an atmospheric dark gradient with glowing "Need a Battery?" focus-pull, swoops into a 3D-tilted rim-lit showcase card with concentric breathing rings and a clean background-removed Power Plus 652 studio cutout, glides through a 2.5D virtual camera pan across 3 glowing neon telemetry rings (680 CCA Power · 24-Mo Warranty · Free Fitment) and a glossy Midtronics Battery Test bar, expands via circular iris into a dark street map of Alberton & New Redruth topped by a 3D optical-refracting liquid-glass Slide-to-Call capsule (morphing red → gold → green across 010 109 6211), and collapses into a bright studio finale.',
   },
 ];
 
