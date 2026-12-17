@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import {
   createLizzardBottle,
-  LIZZARD_FINISHES,
+  LIZZARD_650_FINISHES,
   LizzardBottleRig,
   LizzardFinishSpec,
 } from '../three/lizzardBottle/lizzardBottleGeometry';
@@ -94,25 +94,8 @@ const BUMPER_CAM_PRESETS: BumperCamPreset[] = [
   },
 ];
 
-/** Photo-matched cool light grey flask finish matching `/assets/aistudio/image_4ff15436.png` */
-const PHOTO_COOL_GREY_FINISH: LizzardFinishSpec = {
-  id: 'sage-mist',
-  label: 'Cool Grey',
-  swatchHex: '#b4b7bc',
-  bodyColor: '#b4b7bc',
-  bodyMetalness: 0.05,
-  bodyRoughness: 0.44,
-  bodyClearcoat: 0.08,
-  capColor: '#b4b7bc',
-  capRoughness: 0.44,
-  capMetalness: 0.04,
-  defaultHandleDeg: 4,
-};
-
-const BUMPER_FLASK_OPTIONS: Array<{ key: string; spec: LizzardFinishSpec }> = [
-  { key: 'cool-grey', spec: PHOTO_COOL_GREY_FINISH },
-  ...LIZZARD_FINISHES.map((spec) => ({ key: spec.id, spec })),
-];
+const BUMPER_FLASK_OPTIONS: Array<{ key: string; spec: LizzardFinishSpec }> =
+  LIZZARD_650_FINISHES.map((spec) => ({ key: spec.id, spec }));
 
 interface BackdropSpec {
   id: BackdropMode;
@@ -199,7 +182,7 @@ export const LizzardBumper3DStudio: React.FC = () => {
 
   const [displayMode, setDisplayMode] = useState<BumperDisplayMode>('on-flask');
   const [bumperColorId, setBumperColorId] = useState<SiliconeBumperColorId>('black');
-  const [flaskKey, setFlaskKey] = useState<string>('cool-grey');
+  const [flaskKey, setFlaskKey] = useState<string>('black');
   const [backdropMode, setBackdropMode] = useState<BackdropMode>('studio-white');
   const [toolMode, setToolMode] = useState<NavToolMode>('orbit');
   const [spacePanning, setSpacePanning] = useState(false);
@@ -569,7 +552,10 @@ export const LizzardBumper3DStudio: React.FC = () => {
 
     // Mode 1: Mounted on real 3D Lizzard Flask (snugly seated at y = -soleThickness so flask base rests on sole!)
     const onFlaskGroup = new THREE.Group();
-    const flaskRig = createLizzardBottle(lizzardTextures, PHOTO_COOL_GREY_FINISH);
+    const flaskRig = createLizzardBottle(
+      lizzardTextures,
+      LIZZARD_650_FINISHES.find((f) => f.id === 'black') ?? LIZZARD_650_FINISHES[0]
+    );
     flaskRigRef.current = flaskRig;
     onFlaskGroup.add(flaskRig.root);
 

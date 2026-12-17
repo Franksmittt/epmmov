@@ -16,7 +16,7 @@ import { createLizzardTextures } from '../three/lizzardBottle/lizzardTextures';
 import { loadLizzardLogoImage } from '../three/lizzardBottle/lizzardLogoRelief';
 import {
   createLizzardBottle,
-  LIZZARD_FINISHES,
+  LIZZARD_650_FINISHES,
   LizzardBottleRig,
   LizzardFinishId,
 } from '../three/lizzardBottle/lizzardBottleGeometry';
@@ -113,7 +113,7 @@ function detectSoftwareWebGL(): boolean {
 export const LizzardBottle3DStudio: React.FC = () => {
   const containerRef = useRef<HTMLDivElement | null>(null);
 
-  const [finishId, setFinishId] = useState<LizzardFinishId>('sage-mist');
+  const [finishId, setFinishId] = useState<LizzardFinishId>('black');
   const [sceneId, setSceneId] = useState<NaturalSceneId>('product-dark');
   const [toolMode, setToolMode] = useState<NavToolMode>('orbit');
   const [spacePanning, setSpacePanning] = useState<boolean>(false);
@@ -152,7 +152,7 @@ export const LizzardBottle3DStudio: React.FC = () => {
   const animActiveRef = useRef<boolean>(false);
 
   const activeFinish =
-    LIZZARD_FINISHES.find((f) => f.id === finishId) ?? LIZZARD_FINISHES[0];
+    LIZZARD_650_FINISHES.find((f) => f.id === finishId) ?? LIZZARD_650_FINISHES[0];
   const activeScene =
     NATURAL_SCENES.find((s) => s.id === sceneId) ?? NATURAL_SCENES[0];
   const effectiveTool: NavToolMode = spacePanning ? 'pan' : toolMode;
@@ -189,7 +189,7 @@ export const LizzardBottle3DStudio: React.FC = () => {
   }, []);
 
   const handleSelectFinish = useCallback((id: LizzardFinishId) => {
-    const spec = LIZZARD_FINISHES.find((f) => f.id === id);
+    const spec = LIZZARD_650_FINISHES.find((f) => f.id === id);
     if (!spec) return;
     setFinishId(id);
     setHandleDeg(spec.defaultHandleDeg);
@@ -460,7 +460,7 @@ export const LizzardBottle3DStudio: React.FC = () => {
 
     // --- Procedural Textures & Composite Lizzard Bottle (isolated, NO floor for clean video compositing!) ---
     const textures = createLizzardTextures(maxAniso);
-    const initialSpec = LIZZARD_FINISHES.find((f) => f.id === 'sage-mist') ?? LIZZARD_FINISHES[0];
+    const initialSpec = LIZZARD_650_FINISHES.find((f) => f.id === 'black') ?? LIZZARD_650_FINISHES[0];
     const rig = createLizzardBottle(textures, initialSpec);
     rig.setLidVisible(false);
     rigRef.current = rig;
@@ -795,7 +795,7 @@ export const LizzardBottle3DStudio: React.FC = () => {
               <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 mr-1">
                 Finish
               </span>
-              {LIZZARD_FINISHES.map((item) => {
+              {LIZZARD_650_FINISHES.map((item) => {
                 const selected = item.id === finishId;
                 return (
                   <button

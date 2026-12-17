@@ -16,7 +16,12 @@ export type SiliconeBumperColorId =
   | 'green'
   | 'hydrangea-blue'
   | 'lavender'
-  | 'midnight-blue';
+  | 'midnight-blue'
+  | 'olive'
+  | 'ocean-blue'
+  | 'pink'
+  | 'sage'
+  | 'sand';
 
 export interface SiliconeBumperColorSpec {
   id: SiliconeBumperColorId;
@@ -32,7 +37,7 @@ export interface SiliconeBumperColorSpec {
 }
 
 /**
- * Official Lizzard Silicone Protective Bumper colorway lineup (12 colors so far):
+ * Official Lizzard Silicone Protective Bumper colorway lineup (17 colors):
  * Batch 1: Black, Blush, Bushwillow, Butter Yellow, Cream, Desert
  * Batch 2 (3-region pixel-averaged directly from official studio photos):
  *   - Froth (`image_580611ee.png`) -> avg #ded9c8
@@ -181,6 +186,71 @@ export const SILICONE_BUMPER_COLORS: SiliconeBumperColorSpec[] = [
     sheen: 0.13,
     envMapIntensity: 0.58,
     refPhoto: '/assets/aistudio/image_98cc011b.png',
+  },
+  {
+    // 3 face patches averaged: #3a4d34, #3a5134, #35472f
+    id: 'olive',
+    label: 'Olive',
+    hex: '#30442a',
+    swatchHex: '#384c32',
+    sheenHex: '#6e7c68',
+    roughness: 0.63,
+    specularIntensity: 0.44,
+    sheen: 0.14,
+    envMapIntensity: 0.64,
+    refPhoto: '/assets/lizzard/bumper-olive.png',
+  },
+  {
+    // 3 face patches averaged: #3e70a7, #3e70a7, #3b6ca4
+    id: 'ocean-blue',
+    label: 'Ocean Blue',
+    hex: '#35669e',
+    swatchHex: '#3d6ea6',
+    sheenHex: '#7396bf',
+    roughness: 0.60,
+    specularIntensity: 0.44,
+    sheen: 0.14,
+    envMapIntensity: 0.66,
+    refPhoto: '/assets/lizzard/bumper-ocean-blue.png',
+  },
+  {
+    // 3 face patches averaged: #d55578, #d65776, #d14f71
+    id: 'pink',
+    label: 'Pink',
+    hex: '#cc4b6d',
+    swatchHex: '#d45375',
+    sheenHex: '#e0839b',
+    roughness: 0.61,
+    specularIntensity: 0.46,
+    sheen: 0.15,
+    envMapIntensity: 0.68,
+    refPhoto: '/assets/lizzard/bumper-pink.png',
+  },
+  {
+    // 3 face patches averaged: #7ca09e, #7da29b, #789e99
+    id: 'sage',
+    label: 'Sage',
+    hex: '#739893',
+    swatchHex: '#7ba09b',
+    sheenHex: '#a0bbb7',
+    roughness: 0.61,
+    specularIntensity: 0.46,
+    sheen: 0.16,
+    envMapIntensity: 0.70,
+    refPhoto: '/assets/lizzard/bumper-sage.png',
+  },
+  {
+    // 3 face patches averaged: #9d8f76, #9d8d77, #9b8c74
+    id: 'sand',
+    label: 'Sand',
+    hex: '#94856d',
+    swatchHex: '#9c8d75',
+    sheenHex: '#b8ad9b',
+    roughness: 0.62,
+    specularIntensity: 0.46,
+    sheen: 0.15,
+    envMapIntensity: 0.68,
+    refPhoto: '/assets/lizzard/bumper-sand.png',
   },
 ];
 

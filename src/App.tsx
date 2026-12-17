@@ -286,7 +286,7 @@ import { CanvasStage } from './components/CanvasStage';
 import { ExportModal } from './components/ExportModal';
 import { InspectorPanel } from './components/InspectorPanel';
 import { KdpWeeklyQueue } from './components/KdpWeeklyQueue';
-import { LizzardBottle3DStudio } from './components/LizzardBottle3DStudio';
+import { LizzardFitStudio } from './components/LizzardFitStudio';
 import { LizzardBumper3DStudio } from './components/LizzardBumper3DStudio';
 import { LizzardCommercial9x16 } from './components/LizzardCommercial9x16';
 import { LizzardCStrawLid3DStudio } from './components/LizzardCStrawLid3DStudio';
@@ -7272,7 +7272,7 @@ export default function App() {
                 activeTab === 'lizzard-3d' ? 'text-white font-semibold' : ''
               }`}
             >
-              Lizzard 3D
+              Flask + Lids
             </button>
             <button
               type="button"
@@ -7411,7 +7411,7 @@ export default function App() {
         ) : activeTab === 'lizzard-film' ? (
           <LizzardCommercial9x16 />
         ) : activeTab === 'lizzard-3d' ? (
-          <LizzardBottle3DStudio />
+          <LizzardFitStudio />
         ) : activeTab === 'mix-match' ? (
           <MixMatchStudio isActive={true} />
         ) : activeTab === 'kdp-week' ? (

@@ -11,6 +11,7 @@ import {
   VolumeX,
 } from 'lucide-react';
 import {
+  LIZZARD_650_FINISHES,
   LIZZARD_FINISHES,
   LizzardFinishId,
 } from '../three/lizzardBottle/lizzardBottleGeometry';
@@ -1169,7 +1170,7 @@ export const LizzardCommercial9x16: React.FC = () => {
                 </span>
               </div>
               <div className="flex flex-wrap gap-2">
-                {LIZZARD_FINISHES.map((fin) => {
+                {LIZZARD_650_FINISHES.map((fin) => {
                   const active = fin.id === heroFinishId;
                   return (
                     <button
